@@ -193,7 +193,7 @@
   body[data-style="terminal"] .main { width: 100%; flex: 1; height: auto; padding: 28pt 40pt 26pt; }
   body[data-style="terminal"] .banner + .main { padding-top: 16pt; }
   body[data-style="terminal"] .sec { display: flex; align-items: center; gap: 7pt; font: 700 9pt/1.2 "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: 1.2pt; color: #0f172a; margin: 13pt 0 6pt; }
-  body[data-style="terminal"] .sec::before { content: ">"; color: #059669; font-weight: 800; }
+  body[data-style="terminal"] .sec::before { content: ""; flex: none; width: 4.5pt; height: 4.5pt; border-top: 1.6pt solid #059669; border-right: 1.6pt solid #059669; transform: rotate(45deg); }
   body[data-style="terminal"] .sec::after { content: ""; flex: 1; height: .8pt; background: #e2e8f0; }
   body[data-style="terminal"] .sec.first-on-page { margin-top: 0; }
   body[data-style="terminal"] p.body { font: 400 8.5pt/1.32 Inter, sans-serif; }
@@ -223,7 +223,7 @@
   body[data-style="plain"] .tagline { font: 500 10pt/1.3 Inter, sans-serif; color: #222222; margin: 3pt 0 6pt; }
   body[data-style="plain"] .contact { column-gap: 0; font: 400 8.3pt/1.45 Inter, sans-serif; color: #222222; }
   body[data-style="plain"] .contact svg { display: none; }
-  body[data-style="plain"] .contact span + span::before { content: "|"; margin: 0 7pt; color: #666666; }
+  body[data-style="plain"] .contact span + span { margin-left: 7pt; padding-left: 7pt; border-left: .7pt solid #666666; }
   body[data-style="plain"] .sec { font: 600 9.4pt/1.2 Inter, sans-serif; text-transform: uppercase; letter-spacing: .8pt; color: #111111; margin: 11pt 0 5pt; padding-bottom: 2.5pt; border-bottom: .9pt solid #222222; }
   body[data-style="plain"] .sec.first-on-page { margin-top: 0; }
   body[data-style="plain"] p.body { font: 400 8.1pt/1.28 Inter, sans-serif; }
