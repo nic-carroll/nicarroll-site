@@ -1,7 +1,6 @@
 """Build or verify public/sitemap.xml from HTML pages under public/.
 Run: python3 scripts/build-sitemap.py [--check]"""
-import pathlib, re, sys
-from xml.sax.saxutils import escape
+import html, pathlib, re, sys
 
 BASE = "https://niccarroll.org"
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "public"
@@ -12,11 +11,11 @@ NOINDEX_RE = re.compile(r'<meta\s+[^>]*name=["\']robots["\'][^>]*content=["\'][^
 
 def collect_urls() -> list[str]:
     paths: set[str] = set()
-    for html in ROOT.rglob("*.html"):
-        rel = html.relative_to(ROOT).as_posix()
+    for html_file in ROOT.rglob("*.html"):
+        rel = html_file.relative_to(ROOT).as_posix()
         if any(rel.startswith(p) for p in SKIP_PREFIXES):
             continue
-        head = html.read_text(encoding="utf-8", errors="ignore")[:4096]
+        head = html_file.read_text(encoding="utf-8", errors="ignore")[:4096]
         if NOINDEX_RE.search(head):
             continue
         if rel == "index.html":
@@ -35,7 +34,7 @@ def render_xml(urls: list[str]) -> str:
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ]
     for url in urls:
-        lines.append(f"  <url><loc>{escape(url)}</loc></url>")
+        lines.append(f"  <url><loc>{html.escape(url, quote=True)}</loc></url>")
     lines.append("</urlset>")
     return "\n".join(lines) + "\n"
 
