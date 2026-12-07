@@ -6,6 +6,7 @@
   "location": "Augusta, Georgia",
   "email": "carroll.nic@gmail.com",
   "linkedin": "https://www.linkedin.com/in/nic-carroll/",
+  "site": "https://niccarroll.org",
   "summary": "I've led the whole of information technology as a CIO, CTO, and CISO. Today I lead Information Security and Identity and Access Management at Georgia Southern University.",
   "summaryPoints": [
     {
@@ -48,6 +49,10 @@
       "blurb": "Leads Information Security and the Identity and Access Management group, protecting data integrity and operational resilience for 33,500 students and nearly 4,000 faculty across a global campus network. Uses AI tools built in house to reimagine how the security department works.",
       "bullets": [
         {
+          "h": "AI Vision for IT Leadership",
+          "t": "Co lead the AI vision for IT leadership across Georgia Southern University, guiding how teams adopt AI partners to build mission critical and everyday operational tools."
+        },
+        {
           "h": "Perfect CMMC Level 2 Score",
           "t": "Led the GCC High research enclave, a segregated Microsoft 365 GCC High and Azure Government environment for Controlled Unclassified Information and export controlled (ITAR and EAR) data, through its CMMC Level 2 assessment, implementing all 110 NIST SP 800-171 controls and achieving a perfect score."
         },
@@ -64,6 +69,14 @@
           "t": "In less than three months, revamped and rearchitected the phishing and spam defense process, cutting the phishing and spam that reaches institutional email by 95% and reducing the time the team spends on it."
         },
         {
+          "h": "Compliance and Governance Partnership",
+          "t": "Partner closely with Compliance and Governance to create policy and procedure, revamping IT policies, procedures, and processes from start to finish."
+        },
+        {
+          "h": "Continuous Internal Audit Process",
+          "t": "Created an internal audit process that keeps the team continuously aware of its environment, controls, and operational readiness."
+        },
+        {
           "h": "Single Sign On and Authorization",
           "t": "Mapped every tool, account lifecycle, and sign in path across the university and built a phased plan to move from repeated password prompts to signing in once, with Microsoft Entra ID as the front door and a live tracker for every step."
         },
@@ -72,8 +85,8 @@
           "t": "Created a complete process that takes a need to an approved SOP, policy, and procedure, and built the Policy Library to run it: a leadership dashboard, tracked change revisions with sign offs, sentence by sentence USG alignment, cited AI answers, and nightly change detection."
         },
         {
-          "h": "AI for Information Security",
-          "t": "Building AI tools and resources to reimagine the Information Security department's processes, reporting, and daily operations."
+          "h": "AI for Information Security, IAM, and Automation",
+          "t": "Design and build in house AI tools and resources to reimagine daily operations across Information Security, IAM, and automation, including an open records system that automates the redaction of personal information."
         },
         {
           "h": "Identity and Access Management",
