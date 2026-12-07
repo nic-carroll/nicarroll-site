@@ -127,6 +127,13 @@ def convert_concise_payload(raw_r: dict, photo_uri: str) -> dict:
 
 
 async def save_page_images(pg, key: str, count: int) -> None:
+    for extra in PREVIEW_DIR.glob(f"{key}-*.jpg"):
+        try:
+            n = int(extra.stem.split("-")[-1])
+        except ValueError:
+            continue
+        if n > count:
+            extra.unlink()
     page_els = pg.locator(".page")
     for idx in range(count):
         png_bytes = await page_els.nth(idx).screenshot(type="png")
