@@ -24,6 +24,28 @@
   --amber: #ff6b6b; --accent-fill: #c8102e; --accent-fill-hover: #e01735; --on-accent: #ffffff; --accent-ink: #b3202e;
   --sky: #c8d0da; --sky-soft: #eceff3; --link: #b3202e; --paper: #f4f5f7;
 }
+/* Material Design 3 Light shared roles, shapes, elevation, and modal scroll containment */
+:root {
+  color-scheme: light;
+  --md-surface: var(--paper);
+  --md-surface-lowest: #ffffff;
+  --md-surface-low: color-mix(in srgb, var(--paper) 62%, #ffffff);
+  --md-surface-high: color-mix(in srgb, var(--sky-soft) 55%, var(--paper));
+  --md-outline: #8b98ab;
+  --md-outline-variant: #d9e0e9;
+  --shape-s: 8px;
+  --shape-m: 12px;
+  --shape-l: 16px;
+  --shape-xl: 28px;
+  --shape-pill: 999px;
+  --elev-1: 0 1px 2px rgba(12,26,46,.07), 0 1px 3px 1px rgba(12,26,46,.05);
+  --elev-2: 0 1px 2px rgba(12,26,46,.12), 0 2px 6px 2px rgba(12,26,46,.08);
+  --elev-3: 0 4px 10px 3px rgba(12,26,46,.10), 0 1px 3px rgba(12,26,46,.14);
+  --elev-4: 0 2px 3px rgba(12,26,46,.18), 0 10px 28px 6px rgba(12,26,46,.14);
+}
+dialog:modal { overscroll-behavior: contain; }
+dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
+header.nav .menu > div a[aria-current="page"] { background: var(--sky-soft); box-shadow: inset 3px 0 0 var(--link); }
 /* Scheme picker in the top bar */
 .scheme { position: relative; margin-left: 6px; }
 .scheme > button { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.06); color: #fff; cursor: pointer; }

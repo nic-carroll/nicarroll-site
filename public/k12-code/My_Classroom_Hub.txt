@@ -654,7 +654,7 @@ var NAV=[["home","Home"],["links","Links"],["focus","Focus"],["todos","To Do"],[
 function drawNav(){
   $("rail").innerHTML='<div class="logo" aria-hidden="true">'+esc((S.me.name||"M").replace(/^(Ms|Mr|Mrs|Dr)\.?\s*/i,"").charAt(0)||"M")+'</div>'+NAV.map(function(n){
     return '<button class="navb" type="button" data-act="go" data-id="'+n[0]+'"'+(view===n[0]?' aria-current="page"':'')+'><span class="ic">'+ic(n[0])+'</span>'+n[1]+'</button>';
-  }).join("")+'<a class="navb" href="https://claude.ai/artifact/S9bGSH6neDDqR6Y5qSjhAq" style="margin-top:auto;text-decoration:none"><span class="ic">'+ic("back")+'</span>Playbook</a>';
+  }).join("")+'<a class="navb" href="https://niccarroll.org/k12-playbook.html" style="margin-top:auto;text-decoration:none"><span class="ic">'+ic("back")+'</span>Playbook</a>';
 }
 $("rail").addEventListener("click",function(e){var b=e.target.closest("[data-act=go]");if(b){view=b.dataset.id;draw()}});
 

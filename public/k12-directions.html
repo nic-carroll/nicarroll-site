@@ -13,14 +13,16 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://niccarroll.org/assets/og/k12-directions.jpg">
+<link rel="canonical" href="https://niccarroll.org/k12-directions.html">
 <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="schemes.css">
-<script src="/sitebar.js?v=20261125b" defer></script>
+<script src="/sitebar.js?v=20261207" defer></script>
 <style>
   @font-face { font-family: "Bricolage"; src: url("fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 200 800; font-display: swap; }
   @font-face { font-family: "Public Sans"; src: url("fonts/public-sans-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 100 900; font-display: swap; }
   :root { --display: "Bricolage", "Arial Narrow", sans-serif; --body: "Public Sans", system-ui, sans-serif; --code: "JetBrains Mono", ui-monospace, monospace; --ink: #14233a; --soft: #4a5b72; --line: #d5dde8; --card: #ffffff; }
-  * { box-sizing: border-box; } html { scroll-behavior: smooth; }
+  * { box-sizing: border-box; } html { scroll-behavior: smooth; scroll-padding-top: 84px; }
   body { margin: 0; font: 400 18px/1.6 var(--body); color: var(--ink); background: var(--paper); }
   a { color: var(--link); }
   .acts { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 22px; }
@@ -256,8 +258,8 @@ Do not use any outside libraries, accounts, or keys.</pre></div><p class="see"><
   <p class="foot">Button names were checked against Google's help pages in November 2026. Google moves buttons from time to time, so every step also says what you should see. This is practical guidance, not legal advice. Your district privacy lead owns the final reading of FERPA and state law. The drawings are simplified pictures of each screen, not screenshots. Your screen will have more on it.</p>
   <section class="follow-strip"><p><b>Did These Directions Help?</b>They are free to use and share. Follow me on LinkedIn, where I post new tools and playbooks for schools.</p><a class="btn fill" href="https://www.linkedin.com/in/nic-carroll/" target="_blank" rel="noopener me">Follow on LinkedIn</a></section>
 </main>
-<dialog id="lightbox" aria-label="Enlarged drawing"><div class="lbh"><b id="lb-title"></b><button type="button" class="btn" id="lb-close">Close</button></div><div id="lb-body"></div><p>A simplified drawing, not a screenshot. The numbers show the order to click.</p></dialog>
-<dialog id="ask" aria-labelledby="ask-title"><h2 id="ask-title">Follow Me Before You Download</h2><p>These directions are free. If they help, follow me on LinkedIn, where I share new tools and playbooks for schools.</p><div class="row"><a class="btn fill" id="ask-follow" href="https://www.linkedin.com/in/nic-carroll/" target="_blank" rel="noopener me">Follow on LinkedIn</a><button type="button" class="btn" id="ask-go">Continue</button><button type="button" class="btn" id="ask-close" style="border-color:transparent">Not Now</button></div></dialog>
+<dialog id="lightbox" aria-label="Enlarged drawing" closedby="any"><div class="lbh"><b id="lb-title"></b><button type="button" class="btn" id="lb-close">Close</button></div><div id="lb-body"></div><p>A simplified drawing, not a screenshot. The numbers show the order to click.</p></dialog>
+<dialog id="ask" aria-labelledby="ask-title" closedby="any"><h2 id="ask-title">Follow Me Before You Download</h2><p>These directions are free. If they help, follow me on LinkedIn, where I share new tools and playbooks for schools.</p><div class="row"><a class="btn fill" id="ask-follow" href="https://www.linkedin.com/in/nic-carroll/" target="_blank" rel="noopener me">Follow on LinkedIn</a><button type="button" class="btn" id="ask-go">Continue</button><button type="button" class="btn" id="ask-close" style="border-color:transparent">Not Now</button></div></dialog>
 <script>
 (function () {
   "use strict";

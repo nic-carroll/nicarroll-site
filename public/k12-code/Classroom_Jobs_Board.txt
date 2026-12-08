@@ -213,7 +213,7 @@ body.present .kid{font-size:1.25rem;line-height:1.75rem}
 </head>
 <body>
 <header class="bar"><div class="wrap">
-  <a class="btn text" href="https://claude.ai/artifact/S9bGSH6neDDqR6Y5qSjhAq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Playbook</a>
+  <a class="btn text" href="https://niccarroll.org/k12-playbook.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Playbook</a>
   <span class="lead"><svg class="ico ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>
   <div><h1>Classroom Jobs Board</h1><div class="sub">Invented class roster, elementary</div></div>
   <span class="sp"></span>

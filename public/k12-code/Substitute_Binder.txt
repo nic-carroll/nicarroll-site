@@ -214,7 +214,7 @@ body.student .teach-only{display:none !important}
 </head>
 <body>
 <header class="bar"><div class="wrap">
-  <a class="btn text" href="https://claude.ai/artifact/S9bGSH6neDDqR6Y5qSjhAq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Playbook</a>
+  <a class="btn text" href="https://niccarroll.org/k12-playbook.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Playbook</a>
   <span class="lead"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v16H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 3v18M11 8h5M11 12h5"/></svg></span>
   <div><h1>Substitute Binder</h1><div class="sub">Invented class and school, any grade</div></div>
   <span class="sp"></span>

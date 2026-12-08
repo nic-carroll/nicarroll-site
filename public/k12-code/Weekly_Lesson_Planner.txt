@@ -218,7 +218,7 @@ pre.prompt{margin:0;background:var(--md-surface-container);border-radius:var(--m
 </head>
 <body>
 <header class="bar"><div class="wrap">
-  <a class="btn text" href="https://claude.ai/artifact/S9bGSH6neDDqR6Y5qSjhAq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Playbook</a>
+  <a class="btn text" href="https://niccarroll.org/k12-playbook.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Playbook</a>
   <span class="lead"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14M15 5v14"/></svg></span>
   <div><h1>Weekly Lesson Planner</h1><div class="sub">Grade 3, sample week</div></div>
   <span class="badge">Sample data</span><span class="sp"></span>

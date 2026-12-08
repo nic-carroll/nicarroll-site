@@ -8,7 +8,7 @@
   document.head.appendChild(extra);
   var host = document.createElement("div"); host.id = "nc-sitebar";
   var root = host.attachShadow({ mode: "open" });
-  root.innerHTML = "<style>" + CSS + "</style>" + HTML;
+  root.innerHTML = "<style>" + CSS + "\n.menu > div a[aria-current=\"page\"] { background: var(--sky-soft); box-shadow: inset 3px 0 0 var(--link); }</style>" + HTML;
   function mount() { document.body.insertBefore(host, document.body.firstChild); }
   if (document.body) mount(); else document.addEventListener("DOMContentLoaded", mount);
   var head = root.querySelector("header.nav"), bar = head.querySelector(".wrap"), nav = head.querySelector("nav");
@@ -34,12 +34,23 @@
   bar.appendChild(box);
 
   /* Phone menu. */
-  var t = document.createElement("button"); t.type = "button"; t.className = "nav-toggle"; t.setAttribute("aria-expanded", "false"); t.setAttribute("aria-label", "Open the menu");
+  if (!nav.id) nav.id = "site-menu";
+  var t = document.createElement("button"); t.type = "button"; t.className = "nav-toggle"; t.setAttribute("aria-controls", nav.id); t.setAttribute("aria-expanded", "false"); t.setAttribute("aria-label", "Open the menu");
   t.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="a" d="M4 7h16M4 12h16M4 17h16"/><path class="b" d="M6 6l12 12M18 6L6 18"/></svg><span>Menu</span>';
-  function set(open) { head.classList.toggle("nav-open", open); t.setAttribute("aria-expanded", String(open)); t.setAttribute("aria-label", open ? "Close the menu" : "Open the menu"); }
+  function set(open) { head.classList.toggle("nav-open", open); t.setAttribute("aria-expanded", String(open)); t.setAttribute("aria-label", open ? "Close the menu" : "Open the menu"); if (!open) menus.forEach(function (m) { m.open = false; }); }
   t.addEventListener("click", function () { set(!head.classList.contains("nav-open")); });
   nav.addEventListener("click", function (e) { if (e.target.closest("a")) set(false); });
   bar.appendChild(t);
+
+  var curPath = location.pathname.replace(/\/index\.html$/, "/") || "/";
+  [].forEach.call(nav.querySelectorAll("a[href]"), function (a) {
+    try {
+      var u = new URL(a.getAttribute("href"), location.origin);
+      if (u.origin === location.origin && !u.hash && !u.search && (u.pathname.replace(/\/index\.html$/, "/") || "/") === curPath && curPath !== "/") {
+        a.setAttribute("aria-current", "page");
+      }
+    } catch (e) {}
+  });
 
   menus.forEach(function (m) { m.addEventListener("toggle", function () { if (m.open) menus.forEach(function (x) { if (x !== m) x.open = false; }); }); });
   root.addEventListener("click", function (e) { menus.forEach(function (m) { if (!m.contains(e.target) || e.target.closest("details.menu a")) m.open = false; }); if (!box.contains(e.target)) closePal(); });

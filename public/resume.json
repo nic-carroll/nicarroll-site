@@ -507,7 +507,7 @@
   "projects": [
     {
       "title": "NextGen SIS",
-      "status": "In progress",
+      "status": "Live demo",
       "summary": "A full student information system for K12 districts: records, enrollment, classes, attendance, gradebook, scheduling, student support, and family access, with updates from one hub. Districts run it in their own cloud. Load tested with 10,332 people at once and backed by 116 automated tests.",
       "tags": [
         "K12",
@@ -515,12 +515,14 @@
         "Load tested",
         "OneRoster"
       ],
-      "url": "/showcase.html#sis",
+      "url": "https://sis.niccarroll.org",
+      "showcase": "/showcase.html#sis",
+      "showcaseLabel": "See Overview",
       "repo": "",
       "sub": "A Full K12 Student Information System",
       "metric": "10,332",
       "metricLabel": "people at once in a load test",
-      "linkLabel": "See What It Can Do",
+      "linkLabel": "Open NextGen SIS",
       "image": "assets/showcase/sis-1-principal-dashboard.jpg"
     },
     {
@@ -562,7 +564,7 @@
         "REST API",
         "Google Cloud Run"
       ],
-      "url": "https://rostereditor-388842205758.us-east1.run.app",
+      "url": "https://rostereditor.niccarroll.org",
       "repo": "",
       "featured": true,
       "sub": "Fix OneRoster Files Without the Wait",
@@ -594,7 +596,9 @@
         "AI assistant",
         "Google Cloud Run"
       ],
-      "url": "https://edusite-demo-beta-388842205758.us-east1.run.app",
+      "url": "https://edusite.niccarroll.org",
+      "showcase": "/showcase.html#edusite",
+      "showcaseLabel": "See Screenshots",
       "repo": "",
       "sub": "One Accessible Platform for Every District and School Site",
       "metric": "AA",
@@ -605,19 +609,22 @@
     {
       "title": "Resume Builder",
       "status": "Beta",
-      "summary": "A web app I built that turns one set of resume content into sharp, print ready PDFs. Pick from three styles and six color schemes, place a photo, and run the built in ATS check against a job posting.",
+      "summary": "A web app I built that turns one set of resume content into sharp, print ready PDFs. Pick from seven styles and six color schemes, place a photo, and run the built in ATS check against a job posting.",
       "tags": [
-        "Three styles",
+        "Seven styles",
+        "Six color schemes",
         "ATS check",
         "Google sign in",
         "Google Cloud Run"
       ],
-      "url": "/showcase.html#resume-builder",
+      "url": "https://resume.niccarroll.org",
+      "showcase": "/showcase.html#resume-builder",
+      "showcaseLabel": "See All Seven Styles",
       "repo": "",
-      "sub": "One Resume, Three Sharp Styles",
-      "metric": "3",
+      "sub": "One Resume, Seven Sharp Styles",
+      "metric": "7",
       "metricLabel": "resume styles, six color schemes",
-      "linkLabel": "See the Three Styles",
+      "linkLabel": "Open the Resume Builder",
       "image": "assets/showcase/resume-navy.jpg"
     },
     {
@@ -1007,7 +1014,7 @@
       "links": [
         {
           "label": "See RosterEditor, What I Built Next",
-          "url": "https://rostereditor-388842205758.us-east1.run.app"
+          "url": "https://rostereditor.niccarroll.org"
         }
       ]
     },
@@ -1081,7 +1088,7 @@
       "links": [
         {
           "label": "Try the Live Demo",
-          "url": "https://rostereditor-388842205758.us-east1.run.app"
+          "url": "https://rostereditor.niccarroll.org"
         }
       ],
       "blurb": "Edit OneRoster 1.1 and 1.2 rosters for ClassLink: combine sections and courses, add or swap teachers, and export a clean file. Rules are built in, no AI required."
@@ -1104,7 +1111,7 @@
       "links": [
         {
           "label": "Try the Beta Demo",
-          "url": "https://edusite-demo-beta-388842205758.us-east1.run.app"
+          "url": "https://edusite.niccarroll.org"
         }
       ],
       "blurb": "One accessible platform that runs a district site and every school site from a single dashboard, with an AI assistant for staff updates."

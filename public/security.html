@@ -25,9 +25,9 @@
 <style>
   @font-face { font-family: "Bricolage"; src: url("fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 200 800; font-display: swap; }
   @font-face { font-family: "Public Sans"; src: url("fonts/public-sans-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 100 900; font-display: swap; }
-  :root { --surface: #fff; --ink: #0f1c2e; --ink-soft: #4d5b6e; --line: #d9e0e9; --ok: #5fd38d; --display: "Bricolage", "Arial Narrow", sans-serif; --body: "Public Sans", system-ui, sans-serif; --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace; }
+  :root { --surface: #ffffff; --ink: #0f1c2e; --ink-soft: #4d5b6e; --line: #d9e0e9; --ok: #5fd38d; --display: "Bricolage", "Arial Narrow", sans-serif; --body: "Public Sans", system-ui, sans-serif; --code: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--night); color: #dbe7f5; font: 400 17px/1.65 var(--body); -webkit-font-smoothing: antialiased; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.65 var(--body); -webkit-font-smoothing: antialiased; }
   a { color: inherit; }
   :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 6px; }
   .wrap { width: min(1180px, 100% - 48px); margin-inline: auto; }
@@ -36,10 +36,7 @@
   .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
   .mark { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font: 700 18px var(--display); white-space: nowrap; }
   .mark small { font: 500 15px var(--body); color: #b4c4d8; }
-  .nav nav { display: flex; }
-  .nav nav > a[aria-current] { color: #fff; box-shadow: inset 0 -2px 0 var(--amber); border-radius: 0; }
-  /* Top menu: two grouped menus, one link, one button */
-  .nav nav { gap: 4px; align-items: center; margin-left: auto; }
+  .nav nav { display: flex; gap: 4px; align-items: center; margin-left: auto; }
   .nav nav > a, .menu > summary { color: #dbe7f5; text-decoration: none; font: 500 15px/1 var(--body); padding: 10px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap; list-style: none; }
   .menu > summary::-webkit-details-marker { display: none; }
   .menu > summary::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-3px) rotate(45deg); transition: transform .15s; }
@@ -47,7 +44,7 @@
   .nav nav > a:hover, .menu > summary:hover, .menu[open] > summary { color: #fff; background: rgba(255,255,255,.1); }
   .menu { position: relative; }
   .menu:nth-of-type(n+2) > div { left: auto; right: 0; }
-  .menu > div { position: absolute; top: 46px; left: 0; background: #fff; border-radius: 16px; padding: 8px; min-width: 300px; display: grid; gap: 2px; box-shadow: 0 2px 3px rgba(12,26,46,.2), 0 10px 28px 6px rgba(12,26,46,.16); z-index: 60; }
+  .menu > div { position: absolute; top: 46px; left: 0; background: #fff; border-radius: 16px; padding: 8px; min-width: 300px; display: grid; gap: 2px; box-shadow: var(--elev-4); z-index: 60; }
   .menu > div a { display: grid; gap: 2px; padding: 10px 12px; border-radius: 10px; text-decoration: none; color: #0f1c2e; background: none; }
   .menu > div a:hover { background: var(--sky-soft); }
   .menu > div b { font: 600 15.5px/1.2 var(--body); } .menu > div span { font-size: 13.5px; color: #4d5b6e; }
@@ -59,46 +56,16 @@
   .nav nav > a.nav-cta:hover { background: var(--accent-fill-hover); color: var(--on-accent); }
   .mark .logo { width: 40px; height: 40px; flex: none; } .mark .logo .lp { stroke: var(--amber); } .mark .logo .nn { stroke: #fff; }
 
-  /* The page: a clean terminal look. Mono labels, a faint grid, green status marks. */
-  body::before { content: ""; position: fixed; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 40px 40px; -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 75%); mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 75%); }
-  header.hero { position: relative; padding: 148px 0 72px; background: radial-gradient(800px 400px at 85% 0%, color-mix(in srgb, var(--sky) 22%, transparent), transparent 60%); }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 56px; align-items: center; }
-  .prompt { font: 500 14px/1 var(--mono); color: var(--ok); letter-spacing: .02em; }
-  .prompt b { color: #8ea3bf; font-weight: 500; }
-  h1 { font: 700 clamp(40px, 5.6vw, 68px)/1.02 var(--display); letter-spacing: -.02em; color: #fff; margin: 18px 0; }
-  h1 em { font-style: normal; color: var(--amber); }
-  .lede { font-size: 19px; color: #c5d3e4; max-width: 56ch; margin: 0; }
-  .term { background: #070d18; border: 1px solid rgba(255,255,255,.14); border-radius: 14px; box-shadow: 0 30px 70px rgba(0,0,0,.5), 0 0 0 1px rgba(95,211,141,.08); overflow: hidden; font: 400 14px/1.75 var(--mono); }
-  .term-bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; background: #0d1626; border-bottom: 1px solid rgba(255,255,255,.08); color: #8ea3bf; font-size: 12.5px; }
-  .term-bar i { width: 10px; height: 10px; border-radius: 50%; background: #2a3a55; } .term-bar span { margin-left: 8px; }
-  .term pre { margin: 0; padding: 18px 20px 20px; white-space: pre-wrap; color: #c5d3e4; font: inherit; min-height: 290px; }
-  .term .c { color: #8ea3bf; } .term .ok { color: var(--ok); } .term .a { color: var(--amber); } .term .w { color: #fff; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); gap: 56px; align-items: center; }
   .cursor { display: inline-block; width: 9px; height: 17px; background: var(--ok); vertical-align: -3px; animation: blink 1.1s steps(1) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
-  main section { padding: 76px 0 0; position: relative; }
-  .tag { font: 500 13px/1 var(--mono); color: var(--ok); letter-spacing: .04em; }
-  h2 { font: 700 clamp(30px, 3.8vw, 44px)/1.08 var(--display); letter-spacing: -.02em; color: #fff; margin: 12px 0 8px; }
-  .intro { color: #b4c4d8; max-width: 66ch; margin: 0 0 28px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
-  .card { position: relative; background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border: 1px solid rgba(255,255,255,.12); border-radius: 16px; padding: 22px 22px 24px; transition: border-color .2s, transform .2s; }
-  .card:hover { border-color: color-mix(in srgb, var(--ok) 55%, transparent); transform: translateY(-3px); }
-  .card .k { display: block; font: 500 12.5px/1 var(--mono); color: var(--amber); letter-spacing: .06em; margin-bottom: 14px; }
-  .card h3 { font: 700 21px/1.2 var(--display); color: #fff; margin: 0 0 8px; }
-  .card p { margin: 0; color: #b4c4d8; font-size: 16px; }
-  .card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; font-size: 15.5px; color: #c5d3e4; }
-  .card li { padding-left: 62px; position: relative; line-height: 1.5; }
-  .card li::before { content: "[ ok ]"; position: absolute; left: 0; top: 1px; font: 500 13px/1.6 var(--mono); color: var(--ok); }
-  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-left: 2px solid rgba(255,255,255,.14); margin-left: 8px; }
-  .steps li { position: relative; padding: 0 0 30px 34px; color: #b4c4d8; }
-  .steps li::before { content: ""; position: absolute; left: -9px; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--night); border: 2px solid var(--ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 14%, transparent); }
-  .steps .when { display: block; font: 500 13px/1 var(--mono); color: var(--ok); letter-spacing: .04em; margin-bottom: 8px; }
-  .steps strong { display: block; font: 700 21px/1.2 var(--display); color: #fff; margin-bottom: 6px; }
-  .report { background: #070d18; border: 1px solid color-mix(in srgb, var(--amber) 45%, transparent); border-radius: 18px; padding: 34px; margin-bottom: 84px; }
-  .report h2 { margin-top: 10px; } .report p { color: #c5d3e4; max-width: 74ch; } .report a { color: var(--amber); font-weight: 600; }
-  footer { border-top: 1px solid rgba(255,255,255,.1); color: #8ea3bf; font: 400 13.5px/1 var(--mono); }
-  footer .wrap { padding: 22px 0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+  .steps li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--shape-l, 16px); padding: 24px; box-shadow: var(--elev-1); color: var(--ink-soft); display: grid; gap: 6px; align-content: start; }
+  .steps .when { display: inline-flex; width: max-content; padding: 5px 11px; border-radius: 999px; background: var(--sky-soft); font: 700 11.5px/1 var(--body); color: var(--link); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; }
+  .steps strong { display: block; font: 700 21px/1.2 var(--display); color: var(--ink); }
   @media (max-width: 900px) { .nav nav { display: none; } .mark small { display: none; } .hero-grid { grid-template-columns: 1fr; } header.hero { padding-top: 112px; } }
-  @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } .card { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
 </style>
 <link rel="stylesheet" href="term.css">
 <script src="term.js" defer></script>
@@ -144,51 +111,71 @@
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="prompt"><b>nic@carroll</b>:~/security$ status</span>
+      <span class="prompt">Security and Trust</span>
       <h1>Security Is Part of <em>How I Build</em></h1>
       <p class="lede">I am a Chief Information Security Officer who also builds software for schools and universities. The people those tools serve deserve the same care I would expect from any vendor. This page explains how I protect what I build.</p>
     </div>
     <div class="term" role="img" aria-label="A terminal listing the checks described on this page: daily scans, weekly dependency updates, a monthly AI assisted review, and human approval of every change.">
-      <div class="term-bar"><i></i><i></i><i></i><span>security status</span></div>
+      <div class="term-bar"><i></i><i></i><i></i><span>Security Status</span></div>
       <pre id="term" aria-hidden="true"></pre>
     </div>
   </div>
 </header>
 <main id="main" class="wrap">
   <section aria-labelledby="principles">
-    <span class="tag">01 // principles</span>
+    <span class="tag">01 · Principles</span>
     <h2 id="principles">The Principles I Build By</h2>
     <p class="intro">Education runs on trust. Families hand schools information about their children, and that information has to be handled accordingly.</p>
     <div class="grid">
-      <div class="card"><span class="k">rule.01</span><h3>Collect Less</h3><p>The safest data is data a tool never holds. Public demonstrations use made up or publicly reported information, never real student records.</p></div>
-      <div class="card"><span class="k">rule.02</span><h3>Give Only the Access Needed</h3><p>People and systems receive the permissions their job requires and nothing more, with roles that separate who can edit from who can publish.</p></div>
-      <div class="card"><span class="k">rule.03</span><h3>Keep Secrets Out of Code</h3><p>Deployments authenticate with short lived identity tokens instead of stored passwords or long lived keys wherever the platform allows it.</p></div>
-      <div class="card"><span class="k">rule.04</span><h3>Fail Safely</h3><p>When something required for security is missing, a tool should refuse to run rather than quietly run unprotected.</p></div>
+      <div class="card"><span class="k">Rule 01</span><h3>Collect Less</h3><p>The safest data is data a tool never holds. Public demonstrations use made up or publicly reported information, never real student records.</p></div>
+      <div class="card"><span class="k">Rule 02</span><h3>Give Only the Access Needed</h3><p>People and systems receive the permissions their job requires and nothing more, with roles that separate who can edit from who can publish.</p></div>
+      <div class="card"><span class="k">Rule 03</span><h3>Keep Secrets Out of Code</h3><p>Deployments authenticate with short lived identity tokens instead of stored passwords or long lived keys wherever the platform allows it.</p></div>
+      <div class="card"><span class="k">Rule 04</span><h3>Fail Safely</h3><p>When something required for security is missing, a tool should refuse to run rather than quietly run unprotected.</p></div>
     </div>
   </section>
 
   <section aria-labelledby="products">
-    <span class="tag">02 // controls</span>
+    <span class="tag">02 · Controls</span>
     <h2 id="products">How the Tools Are Protected</h2>
     <p class="intro">Controls match what each tool does. A static website and a multi user platform carry very different risks.</p>
     <div class="grid">
-      <div class="card"><span class="k">this website</span><h3>This Website</h3><ul>
+      <div class="card"><span class="k">This Website</span><h3>This Website</h3><ul>
         <li>Static pages with no database, accounts, or forms to attack</li>
         <li>Encrypted connections and a strict browser security policy</li>
         <li>Automatic deployment with no stored cloud credentials</li>
       </ul></div>
-      <div class="card"><span class="k">edusite</span><h3>EduSite School Website Platform</h3><ul>
+      <div class="card"><span class="k">NextGen SIS</span><h3>NextGen SIS</h3><ul>
+        <li>Separate view, add, and edit permissions across 20 roles, with an audit log of changes</li>
+        <li>Strict browser security, cross origin isolation, and encrypted connections</li>
+        <li>Public demonstration uses invented records from the fictional Oakhaven district</li>
+        <li>Backed by 116 automated tests and nightly security checks</li>
+      </ul></div>
+      <div class="card"><span class="k">EduSite</span><h3>EduSite School Website Platform</h3><ul>
         <li>Slow, salted password hashing and limits on repeated sign in attempts</li>
         <li>District, school, and editor roles with separate publishing rights</li>
         <li>Protection against forged requests and unsafe page content</li>
         <li>Restricted upload types and a record of administrative actions</li>
         <li>Automated tests and a beta release before anything reaches production</li>
       </ul></div>
-      <div class="card"><span class="k">georgia school data</span><h3>Georgia School Data</h3><ul>
+      <div class="card"><span class="k">RosterEditor</span><h3>RosterEditor</h3><ul>
+        <li>Locked down browser policy with no third party scripts, frames, or outside connections</li>
+        <li>Strict OneRoster 1.1 and 1.2 validation using built in deterministic rules</li>
+        <li>Public demonstration uses invented records on public Georgia state course codes</li>
+      </ul></div>
+      <div class="card"><span class="k">Resume Builder</span><h3>Resume Builder</h3><ul>
+        <li>Google sign in with an invitation allow list verified on every request</li>
+        <li>Request size limits, disabled public API docs, and strict security headers</li>
+        <li>Resume content rendered as plain text without raw HTML injection</li>
+      </ul></div>
+      <div class="card"><span class="k">K12 Playbook</span><h3>K12 Playbook Tools</h3><ul>
+        <li>Public previews run locally in the browser on invented Oakhaven sample data</li>
+        <li>District copies run inside Google Workspace and inherit Google Sheet sharing rules</li>
+      </ul></div>
+      <div class="card"><span class="k">Georgia School Data</span><h3>Georgia School Data</h3><ul>
         <li>Built on publicly released education data</li>
         <li>Published as static pages with no accounts or visitor data to protect</li>
       </ul></div>
-      <div class="card"><span class="k">milestone compass</span><h3>Milestone Compass Demo</h3><ul>
+      <div class="card"><span class="k">Milestone Compass</span><h3>Milestone Compass Demo</h3><ul>
         <li>Runs entirely in the browser using demonstration data</li>
         <li>No real sign in, and practice progress stays in the visitor's own browser</li>
       </ul></div>
@@ -196,27 +183,27 @@
   </section>
 
   <section aria-labelledby="monitoring">
-    <span class="tag">03 // monitoring</span>
+    <span class="tag">03 · Monitoring</span>
     <h2 id="monitoring">How They Are Monitored</h2>
     <p class="intro">Security is not a one time review. Automation handles the constant checks, and a person makes the decisions.</p>
     <ol class="steps">
-      <li><span class="when">every day</span><strong>Automated Scans</strong>Each code repository is scanned for exposed credentials, known vulnerable components, and risky coding patterns. This website is checked for its expected security protections.</li>
-      <li><span class="when">every week</span><strong>Dependency Updates</strong>Component and build tool updates are proposed automatically so that fixes can be reviewed and applied quickly.</li>
-      <li><span class="when">every month</span><strong>AI Assisted Security Review</strong>An AI agent reads recent code changes and scan results with a security reviewer's eye and reports what it finds. It only reports, and any change it suggests waits for my review.</li>
-      <li><span class="when">always</span><strong>Human Judgment</strong>I review the findings, decide what gets fixed and in what order, and approve the changes.</li>
+      <li><span class="when">Every Day</span><strong>Automated Scans</strong>Each code repository is scanned for exposed credentials, known vulnerable components, and risky coding patterns. This website is checked for its expected security protections.</li>
+      <li><span class="when">Every Week</span><strong>Dependency Updates</strong>Component and build tool updates are proposed automatically so that fixes can be reviewed and applied quickly.</li>
+      <li><span class="when">Every Month</span><strong>AI Assisted Security Review</strong>An AI agent reads recent code changes and scan results with a security reviewer's eye and reports what it finds. It only reports, and any change it suggests waits for my review.</li>
+      <li><span class="when">Always</span><strong>Human Judgment</strong>I review the findings, decide what gets fixed and in what order, and approve the changes.</li>
     </ol>
   </section>
 
   <section id="report" aria-labelledby="report-h">
     <div class="report">
-      <span class="tag" style="color:var(--amber)">04 // disclosure</span>
+      <span class="tag">04 · Disclosure</span>
       <h2 id="report-h">Report a Security Issue</h2>
       <p>If you believe you have found a vulnerability in anything I build, please email <a href="mailto:carroll.nic@gmail.com?subject=Security%20report">carroll.nic@gmail.com</a> with what you found and how to reproduce it. Please do not post it publicly until it has been addressed, and do not access data that is not yours or disrupt service while testing.</p>
       <p>I will read every good faith report and work with you on a fix. No system is perfectly secure, which is why I value hearing from people who find what I missed.</p>
     </div>
   </section>
 </main>
-<footer><div class="wrap"><span>nic carroll // security</span><a href="/">back to the main site</a><span>designed and updated by nic carroll</span></div></footer>
+<footer><div class="wrap"><span>Nic Carroll, Ed.S., CISSP, CETL</span><a href="/">Back to the main site</a><span>Designed and built by Nic Carroll</span></div></footer>
 <script>
 /* The terminal types out the checks this page describes. With reduced motion it shows them all at once. */
 (() => {

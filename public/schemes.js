@@ -42,6 +42,13 @@
       matchMedia("(min-width: 901px)").addEventListener("change", e => { if (e.matches) set(false); });
       bar.appendChild(t);
     }
+    const curPath = location.pathname.replace(/\/index\.html$/, "/") || "/";
+    bar.querySelectorAll("nav a[href]").forEach(a => {
+      const u = new URL(a.getAttribute("href"), location.origin);
+      if (u.origin === location.origin && !u.hash && !u.search && (u.pathname.replace(/\/index\.html$/, "/") || "/") === curPath && curPath !== "/") {
+        a.setAttribute("aria-current", "page");
+      }
+    });
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
 })();
