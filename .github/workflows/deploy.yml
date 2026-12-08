@@ -54,7 +54,7 @@ jobs:
         run: |
           URL=$(gcloud run services describe "$SERVICE" --region "$REGION" --format='value(status.url)')
           echo "Live at $URL"
-          for path in / /resume.json /robots.txt /sitemap.xml /Nic_Carroll_Resume.pdf; do
+          for path in / /compass/ /resume.json /robots.txt /sitemap.xml /Nic_Carroll_Resume.pdf; do
             code=$(curl -s -o /dev/null -w "%{http_code}" "$URL$path")
             echo "$path -> $code"
             [ "$code" = "200" ] || exit 1
