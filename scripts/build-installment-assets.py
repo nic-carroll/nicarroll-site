@@ -95,6 +95,8 @@ def render_volume_page(ed: dict, slug: str) -> str:
   .btn.fill:hover {{ background: var(--accent-fill-hover); }}
   main {{ padding: 30px 0 72px; }}
   .poster-stage {{ display: flex; justify-content: center; }}
+  .poster-stage > .inst-poster {{ flex: none; }}
+  @media print {{ .poster-stage > .inst-poster {{ zoom: 1 !important; }} }}
   @page {{ size: letter portrait; margin: .2in; }}
   @media print {{
     #nc-sitebar, .hero-strip {{ display: none !important; }}
@@ -129,6 +131,9 @@ def render_volume_page(ed: dict, slug: str) -> str:
     window.InstallmentsKit.injectPosterStyles();
     document.getElementById("mount").innerHTML = window.InstallmentsKit.renderPosterHTML(edition);
   }}
+  /* Phones: shrink the full letter size poster to the screen width instead of squeezing and clipping it. */
+  function fitPoster() {{ var m = document.getElementById("mount"), p = m && m.querySelector(".inst-poster"); if (!p) return; var w = m.clientWidth; p.style.zoom = w < 816 ? String(w / 816) : ""; }}
+  fitPoster(); window.addEventListener("resize", fitPoster);
   document.getElementById("btn-print").addEventListener("click", function () {{ window.print(); }});
 }})();
 </script>

@@ -548,3 +548,23 @@
     downloadStandaloneHTML: downloadStandaloneHTML
   };
 })(window);
+
+/* Phones: when a poster opens in a pop up, shrink the full letter size poster to fit the screen
+   instead of leaving it cut off on both sides. Wide screens are untouched. */
+(function () {
+  "use strict";
+  function fit(dlg) {
+    var body = dlg.querySelector(".inst-dlg-body"); if (!body) return;
+    var cs = getComputedStyle(body), w = body.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    [].forEach.call(body.querySelectorAll(".inst-poster"), function (p) { p.style.flex = "none"; p.style.zoom = w > 0 && w < 816 ? String(w / 816) : ""; });
+  }
+  function watch() {
+    [].forEach.call(document.querySelectorAll("dialog.inst-dlg"), function (dlg) {
+      if (dlg.dataset.fit) return; dlg.dataset.fit = "1";
+      var run = function () { if (dlg.open) requestAnimationFrame(function () { fit(dlg); }); };
+      new MutationObserver(run).observe(dlg, { attributes: true, attributeFilter: ["open"], childList: true, subtree: true });
+      window.addEventListener("resize", run);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watch); else watch();
+})();

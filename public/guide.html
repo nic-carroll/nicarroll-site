@@ -64,6 +64,8 @@
   footer.foot { border-top: 1px solid var(--line); padding: 26px 0 42px; color: var(--ink-soft); font-size: 14.5px; }
   footer.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
   footer.foot a { color: var(--link); text-decoration: none; font-weight: 600; }
+  /* Long links and code wrap on small phones instead of pushing the page sideways. */
+  code, a { overflow-wrap: anywhere; } main * { min-width: 0; }
 </style>
 </head>
 <body>

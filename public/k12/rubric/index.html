@@ -143,6 +143,7 @@ tr:last-child td{border-bottom:0}
 
 /* segmented buttons */
 .seg{display:inline-flex;border:1px solid var(--md-outline);border-radius:var(--md-shape-full);overflow:hidden;flex-wrap:wrap}
+@media (max-width:600px){.seg.tabseg{display:flex;flex-wrap:nowrap;max-width:100%;overflow-x:auto;scrollbar-width:none}.seg.tabseg::-webkit-scrollbar{display:none}.seg.tabseg button{flex:1 0 auto;white-space:nowrap}}
 .seg button{border:0;background:transparent;height:40px;padding:0 16px;display:inline-flex;align-items:center;gap:8px;font:500 .875rem/1.25rem var(--md-font);letter-spacing:.007em;color:var(--md-on-surface)}
 .seg button+button{border-left:1px solid var(--md-outline)}
 .seg button:hover{background:color-mix(in srgb,var(--md-on-surface) 8%,transparent)}
