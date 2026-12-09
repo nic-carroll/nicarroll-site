@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-09T02:59:25Z",
+  "updatedAt": "2026-12-09T03:06:17Z",
   "date": "2026-12-09",
   "dateLabel": "Wednesday, December 9, 2026",
   "focusPillar": "edtech",
   "focusName": "EdTech and Higher Ed",
   "focusDescription": "Operational and instructional technology shifts across K12 districts and universities.",
-  "liveSourceCount": 9,
+  "liveSourceCount": 10,
   "liveSources": [
     "Google Workspace Updates",
     "Google Cloud Blog",
@@ -13,6 +13,7 @@
     "AWS What's New",
     "OpenAI News",
     "CISA Known Exploited Vulnerabilities",
+    "CISA Cybersecurity Advisories",
     "Microsoft Security Blog",
     "EdTech Higher Education",
     "EdTech K12"
@@ -427,6 +428,22 @@
       ]
     },
     {
+      "id": "cisa-advisories-siemensmendixruntime",
+      "pillar": "security",
+      "source": "CISA Cybersecurity Advisories",
+      "title": "Siemens Mendix Runtime",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-09",
+      "published": "2026-12-08",
+      "summary": "View CSAF\nSummary\nThe products listed below contain a session management vulnerability that could allow a deactivated user to continue using an existing session to access and modify data within their previously granted permissions.",
+      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk into plain language for leadership.",
+      "discussionPrompt": "How does your team decide which weekly security alerts require immediate action versus scheduled maintenance?",
+      "tags": [
+        "AI and Agents",
+        "Security",
+        "Identity"
+      ]
+    },
+    {
       "id": "msrc-security-unpackingthesoftwareokattack",
       "pillar": "security",
       "source": "Microsoft Security Blog",
@@ -622,45 +639,33 @@
       ]
     },
     {
-      "id": "msrc-security-microsoftnamedaleaderinthefi",
+      "id": "cisa-advisories-siemensmendixoidcprovider",
       "pillar": "security",
-      "source": "Microsoft Security Blog",
-      "title": "Microsoft named a Leader in the first ever Gartner® Magic Quadrant™ for Integrated Security Operations Center Systems",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/microsoft-named-a-leader-in-the-first-ever-gartner-magic-quadrant-for-integrated-security-operations-center-systems/",
-      "published": "2026-12-01",
-      "summary": "​We’re honored that Microsoft has been named a Leader in the inaugural Gartner® Magic Quadrant™ for Integrated Security Operations Center Systems.\nThe post Microsoft named a Leader in the first ever Gartner® Magic Quadrant™ for Integrated.",
+      "source": "CISA Cybersecurity Advisories",
+      "title": "Siemens Mendix OIDC Provider",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-08",
+      "published": "2026-12-08",
+      "summary": "View CSAF\nSummary\nMendix OIDC Provider contains a token verification vulnerability that could allow an remote attack to hijack an Account.",
       "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk into plain language for leadership.",
       "discussionPrompt": "How does your team decide which weekly security alerts require immediate action versus scheduled maintenance?",
       "tags": [
+        "AI and Agents",
         "Security"
       ]
     },
     {
-      "id": "google-cloud-buildingabugfixingagentthatp",
-      "pillar": "big-tech",
-      "source": "Google Cloud Blog",
-      "title": "Building a bug fixing agent that proves its patches and gets better as it learns",
-      "url": "https://cloud.google.com/blog/topics/systems/bugfixagent-uses-gemini-to-automate-patch-remediation-at-scale/",
+      "id": "cisa-advisories-cisamalcolm",
+      "pillar": "security",
+      "source": "CISA Cybersecurity Advisories",
+      "title": "CISA Malcolm",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-02",
       "published": "2026-12-08",
-      "summary": "Authors: Bill Jia, VP Engineering; Ting Liu, VP Engineering Fellow; Daniel Jacobson, Product Manager\n\nFinding software bugs automatically only helps if engineering teams can land fixes just as fast.",
-      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
-      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
+      "summary": "View CSAF\nSummary\nSuccessful exploitation of this vulnerability could allow an attacker to read and write data, bypass login requirements, inject fabricated indicators, leak exception detail, or execute scripts.\nThe following versions of.",
+      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk into plain language for leadership.",
+      "discussionPrompt": "How does your team decide which weekly security alerts require immediate action versus scheduled maintenance?",
       "tags": [
-        "AI and Agents"
-      ]
-    },
-    {
-      "id": "google-cloud-developersguidetonanobanana3",
-      "pillar": "big-tech",
-      "source": "Google Cloud Blog",
-      "title": "Developer's guide to Nano Banana 3",
-      "url": "https://cloud.google.com/blog/topics/developers-practitioners/devs-guide-to-nano-banana-3/",
-      "published": "2026-12-08",
-      "summary": "Nano Banana 3 is now available to developers in Gemini for business via the API . Building on the generation and editing foundations of earlier Nano Banana releases, this model introduces production focused controls for resolution, layout.",
-      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
-      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
-      "tags": [
-        "AI and Agents"
+        "AI and Agents",
+        "Security"
       ]
     },
     {
