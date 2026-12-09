@@ -1302,17 +1302,25 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
     return String((ed && ed.id) || "edition").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
   }
   function instShareUrl(ed) { return "https://niccarroll.org/installments/" + instSlug(ed) + ".html"; }
+  // LinkedIn's post box caches each exact link, so posts use a dated link that is always fresh to LinkedIn.
+  function instPostUrl(ed) {
+    var d = new Date();
+    var stamp = "" + d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+    return instShareUrl(ed) + "?li=" + stamp;
+  }
   function instPdfPath(ed) { return "installments/" + instSlug(ed) + ".pdf"; }
 
   function buildInstallmentPost(ed) {
-    if (instCfg.customText && instCfg.customText[ed.id]) return instCfg.customText[ed.id];
+    if (instCfg.customText && instCfg.customText[ed.id]) {
+      return instCfg.customText[ed.id].replace(/https:\/\/niccarroll\.org\/installments\/vol-\d+\.html(\?li=\d+)?/g, function () { return instPostUrl(ed); });
+    }
     var hl = ed.highlights || [];
     var lines = hl.map(function (h, i) { return (i + 1) + ". " + cleanNoDashes(h) + "."; }).join("\n");
     return cleanNoDashes(
       "New weekly one pager is up: InSTALLments by NicCarroll.org (" + (ed.vol || "Weekly Edition") + ").\n\n" +
       "Built for staff workrooms, lounges, and campus IT boards so people pick up one practical idea in under 60 seconds:\n\n" +
       (lines || cleanNoDashes(ed.summary || "")) + "\n\n" +
-      "View, download the free PDF, or customize this edition with your own school or campus branding: " + instShareUrl(ed) + "\n\n" +
+      "View, download the free PDF, or customize this edition with your own school or campus branding: " + instPostUrl(ed) + "\n\n" +
       "Which quick tech tip or tool spotlight would help your staff most this week?\n\n" +
       "#EdTech #TechLeadership #InSTALLments"
     );
@@ -1372,7 +1380,7 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
         el("a", { class: "btn", href: "installments/" + instSlug(ed) + ".html", target: "_blank", rel: "noopener" }, ["Open Poster Page"]),
         el("a", { class: "btn", href: instPdfPath(ed), download: "InSTALLments_" + instSlug(ed) + "_NicCarroll.pdf" }, ["Download PDF"]),
         el("button", { type: "button", class: "btn", onclick: async function () {
-          var ok = await copyText(instShareUrl(ed));
+          var ok = await copyText(instPostUrl(ed));
           toast(ok ? "Copied share link for " + ed.vol : "Copy failed");
         } }, ["Copy Share Link"]),
         el("button", { type: "button", class: "btn primary", onclick: function () {
