@@ -59,3 +59,13 @@
   document.addEventListener("toggle", e => { if (e.target.matches && e.target.matches("details.menu") && e.target.open) all().forEach(d => { if (d !== e.target) d.open = false; }); }, true);
   document.addEventListener("keydown", e => { if (e.key === "Escape") all().forEach(d => { d.open = false; }); });
 })();
+
+/* Shared resume chooser popup on every page. */
+(() => {
+  if (window.__ncResumeModalInit || document.querySelector('script[src*="resume-modal.js"]')) return;
+  const s = document.createElement("script");
+  s.src = "/resume-modal.js?v=20261208";
+  s.defer = true;
+  document.head.appendChild(s);
+})();
+
