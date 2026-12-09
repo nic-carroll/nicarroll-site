@@ -64,7 +64,7 @@
 (() => {
   if (window.__ncResumeModalInit || document.querySelector('script[src*="resume-modal.js"]')) return;
   const s = document.createElement("script");
-  s.src = "/resume-modal.js?v=20261208";
+  s.src = "/resume-modal.js?v=20261208b";
   s.defer = true;
   document.head.appendChild(s);
 })();

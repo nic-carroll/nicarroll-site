@@ -95,7 +95,8 @@
       #resume-dlg .rd-tabs button[aria-selected="true"] { background: var(--night, #0c1a2e); color: #fff; border-color: var(--night, #0c1a2e); }
       #resume-dlg .rd-tabs #rd-back { margin-left: auto; background: var(--sky-soft, #e4eef8); border-color: transparent; }
       #resume-dlg .rd-pages { max-height: min(62vh, 760px); overflow: auto; background: #dfe4ea; border-radius: 14px; padding: 18px; display: grid; gap: 18px; justify-items: center; }
-      #resume-dlg .rd-pages img { width: min(100%, 720px); height: auto; background: #fff; box-shadow: 0 3px 14px rgba(12, 26, 46, .25); }
+      #resume-dlg img { max-height: none; }
+      #resume-dlg .rd-pages img { display: block; width: min(100%, 720px); height: auto; max-height: none; aspect-ratio: 85 / 110; object-fit: contain; background: #fff; box-shadow: 0 3px 14px rgba(12, 26, 46, .25); }
       #resume-dlg .rd-act { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 16px; }
       #resume-dlg .rd-act span { margin-right: auto; color: var(--ink-soft, #4d5b6e); font-size: 15px; }
 

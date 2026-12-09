@@ -57,11 +57,11 @@
   function openResume(key) {
     if (typeof window.openResumeModal === "function") { window.openResumeModal(key); return; }
     var s = document.querySelector('script[src*="resume-modal.js"]');
-    if (!s) { s = document.createElement("script"); s.src = "/resume-modal.js?v=20261208"; document.head.appendChild(s); }
+    if (!s) { s = document.createElement("script"); s.src = "/resume-modal.js?v=20261208b"; document.head.appendChild(s); }
     s.addEventListener("load", function () { if (typeof window.openResumeModal === "function") window.openResumeModal(key); }, { once: true });
   }
   if (!window.__ncResumeModalInit && !document.querySelector('script[src*="resume-modal.js"]')) {
-    var rm = document.createElement("script"); rm.src = "/resume-modal.js?v=20261208"; rm.defer = true; document.head.appendChild(rm);
+    var rm = document.createElement("script"); rm.src = "/resume-modal.js?v=20261208b"; rm.defer = true; document.head.appendChild(rm);
   }
   root.addEventListener("click", function (e) {
     var r = e.target.closest && e.target.closest("[data-resume]");
