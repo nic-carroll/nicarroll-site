@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T02:41:44Z",
+  "updatedAt": "2026-12-09T02:42:30Z",
   "date": "2026-12-09",
   "dateLabel": "Wednesday, December 9, 2026",
   "focusPillar": "edtech",
@@ -726,15 +726,15 @@
       "id": "theme-teams-big-vision",
       "pillar": "leadership",
       "source": "Reimagining IT Leadership",
-      "title": "Leading IT Teams of Any Size to Outsized Impact Through Clarity and Vision",
+      "title": "Small, Medium, or Large: Every IT Organization Carries the Same Expectations",
       "url": "https://niccarroll.org/showcase.html",
       "published": "2026-12-09",
-      "summary": "Whether an IT division has five people or five hundred, what separates thriving organizations from burned out ones is leadership clarity: removing repetitive busywork, automating routine checks, and letting people focus on relationships and strategy.",
-      "leaderTakeaway": "Every hour your team gets back from manual data cleanup or repetitive tickets is an hour they can spend mentoring staff, strengthening identity, or improving student outcomes.",
-      "discussionPrompt": "What is one repetitive workflow you eliminated this year that gave your team meaningful time back?",
+      "summary": "Small, medium, and large organizations all have to do the same core work and meet the same expectations to build a safe, secure, and reliable technology environment. The difference is staffing, and leadership clarity is what bridges the gap either way.",
+      "leaderTakeaway": "Whether you lead a large division or a stretched team, focus on removing repetitive friction, aligning people around clear standards, and automating routine checks so your staff can focus on security and reliability.",
+      "discussionPrompt": "What part of keeping a safe, secure, and reliable environment feels hardest to scale at your organization's current size?",
       "tags": [
         "People Leadership",
-        "Automation",
+        "Reliability",
         "Strategy"
       ]
     },
