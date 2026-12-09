@@ -1310,20 +1310,30 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
   }
   function instPdfPath(ed) { return "installments/" + instSlug(ed) + ".pdf"; }
 
+  // LinkedIn turns any bare domain (like NicCarroll.org) into a link and may build the preview card from it,
+  // so InSTALLments posts carry exactly one link: the volume page, which has the poster thumbnail.
+  function stripBareDomains(text, ed) {
+    return String(text || "")
+      .replace(/New weekly one pager is up: InSTALLments by NicCarroll\.org \(([^)]*)\)\./gi, "New weekly InSTALLment ($1) is up.")
+      .replace(/InSTALLments by NicCarroll\.org/gi, "InSTALLments")
+      .replace(/(^|[^\/\w.])(?:www\.)?niccarroll\.org(?!\/installments\/vol-)(\/[^\s]*)?/gi, "$1")
+      .replace(/https:\/\/niccarroll\.org\/installments\/vol-\d+\.html(\?[^\s]*)?/g, function () { return instPostUrl(ed); });
+  }
+
   function buildInstallmentPost(ed) {
     if (instCfg.customText && instCfg.customText[ed.id]) {
-      return instCfg.customText[ed.id].replace(/https:\/\/niccarroll\.org\/installments\/vol-\d+\.html(\?li=\d+)?/g, function () { return instPostUrl(ed); });
+      return stripBareDomains(instCfg.customText[ed.id], ed);
     }
     var hl = ed.highlights || [];
     var lines = hl.map(function (h, i) { return (i + 1) + ". " + cleanNoDashes(h) + "."; }).join("\n");
-    return cleanNoDashes(
-      "New weekly one pager is up: InSTALLments by NicCarroll.org (" + (ed.vol || "Weekly Edition") + ").\n\n" +
+    return stripBareDomains(cleanNoDashes(
+      "New weekly InSTALLment (" + (ed.vol || "Weekly Edition") + ") is up.\n\n" +
       "Built for staff workrooms, lounges, and campus IT boards so people pick up one practical idea in under 60 seconds:\n\n" +
       (lines || cleanNoDashes(ed.summary || "")) + "\n\n" +
       "View, download the free PDF, or customize this edition with your own school or campus branding: " + instPostUrl(ed) + "\n\n" +
       "Which quick tech tip or tool spotlight would help your staff most this week?\n\n" +
       "#EdTech #TechLeadership #InSTALLments"
-    );
+    ), ed);
   }
 
   function getOrderedInstallments() {
@@ -1370,7 +1380,7 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
 
       var acts = [
         el("button", { type: "button", class: "btn accent", onclick: async function () {
-          var clean = cleanNoDashes(ta.value);
+          var clean = stripBareDomains(cleanNoDashes(ta.value), ed);
           ta.value = clean;
           instCfg.customText[ed.id] = clean;
           saveInstCfg();
@@ -1390,7 +1400,7 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
             pillarName: "InSTALLments · " + (ed.vol || ""),
             audience: ed.category || "P20",
             angle: schedLabel + " · " + (ed.vol || ""),
-            post: cleanNoDashes(ta.value),
+            post: stripBareDomains(cleanNoDashes(ta.value), ed),
             sourceUrl: instShareUrl(ed),
             status: "ready",
             at: Date.now()
