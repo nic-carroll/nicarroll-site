@@ -12,28 +12,35 @@
 <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
 <script src="/sitebar.js?v=20261207" defer></script>
 <style>
+  @font-face { font-family: "Bricolage"; src: url("/fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 200 800; font-display: swap; }
+  @font-face { font-family: "Public Sans"; src: url("/fonts/public-sans-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 100 900; font-display: swap; }
+
   :root {
-    --bg: #f9f9f7;
-    --surface: #fcfcfb;
-    --text-primary: #0b0b0b;
-    --text-secondary: #52514e;
-    --muted: #898781;
-    --border: #e1e0d9;
-    --primary: #2a78d6;
-    --primary-dark: #184f95;
-    --primary-wash: #eaf2fc;
-    --good: #0ca30c;
-    --good-text: #006300;
-    --critical: #d03b3b;
-    --dok-1: #2a78d6;
-    --dok-2: #eb6834;
-    --dok-3: #1baf7a;
-    --dok-4: #eda100;
-    --radius-sm: 8px;
-    --radius: 12px;
-    --radius-lg: 16px;
-    --shadow: 0 1px 3px rgba(11,11,11,0.08), 0 1px 2px rgba(11,11,11,0.06);
-    --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --bg: #f3f5f8;
+    --surface: #ffffff;
+    --text-primary: #0f1c2e;
+    --text-secondary: #4d5b6e;
+    --muted: #5a687c;
+    --border: #d9e0e9;
+    --primary: #0c1a2e;
+    --primary-dark: #1c3354;
+    --link: #1f5f9e;
+    --primary-wash: #e4eef8;
+    --accent: #f2b43c;
+    --amber-ink: #8a5d00;
+    --good: #15803d;
+    --good-text: #14532d;
+    --critical: #b91c1c;
+    --dok-1: #1f5f9e;
+    --dok-2: #c2511a;
+    --dok-3: #147a56;
+    --dok-4: #8a5d00;
+    --radius-sm: 10px;
+    --radius: 14px;
+    --radius-lg: 18px;
+    --shadow: 0 1px 3px rgba(12,26,46,0.06), 0 4px 12px rgba(12,26,46,0.04);
+    --display: "Bricolage", "Arial Narrow", sans-serif;
+    --font: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   }
 
   * { box-sizing: border-box; }
@@ -42,25 +49,26 @@
     font-family: var(--font);
     background: var(--bg);
     color: var(--text-primary);
-    line-height: 1.5;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3, h4 { line-height: 1.25; margin: 0 0 8px; }
+  h1, h2, h3, h4 { font-family: var(--display); letter-spacing: -0.02em; line-height: 1.2; margin: 0 0 8px; }
   p { margin: 0 0 12px; color: var(--text-secondary); }
   button { font-family: inherit; cursor: pointer; }
   input, select { font-family: inherit; }
 
-  /* ---------- Demo banner ---------- */
+  /* Demo banner */
   .demo-banner {
-    background: #fff8e6;
-    border-bottom: 1px solid #f0dfa8;
-    color: #6b5416;
+    background: #fdf6e3;
+    border-bottom: 1px solid #eed9a0;
+    color: var(--amber-ink);
     font-size: 13px;
+    font-weight: 500;
     text-align: center;
-    padding: 6px 16px;
+    padding: 8px 16px;
   }
 
-  /* ---------- Top nav ---------- */
+  /* Top nav */
   .app-header {
     background: var(--surface);
     border-bottom: 1px solid var(--border);
@@ -81,19 +89,21 @@
     width: 36px; height: 36px;
     border-radius: 10px;
     background: var(--primary);
-    color: #fff;
+    color: var(--accent);
+    font-family: var(--display);
     display: flex; align-items: center; justify-content: center;
     font-weight: 700;
     font-size: 15px;
+    letter-spacing: -0.02em;
   }
-  .brand-name { font-weight: 700; font-size: 16px; }
+  .brand-name { font-family: var(--display); font-weight: 700; font-size: 17px; letter-spacing: -0.02em; }
   .brand-sub { font-size: 12px; color: var(--muted); }
   .app-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .nav-link {
     border: none; background: transparent; color: var(--text-secondary);
     padding: 8px 14px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 600;
   }
-  .nav-link:hover { background: var(--primary-wash); color: var(--primary-dark); }
+  .nav-link:hover { background: var(--primary-wash); color: var(--primary); }
   .nav-link.active { background: var(--primary); color: #fff; }
   .student-chip {
     display: flex; align-items: center; gap: 8px;
@@ -104,17 +114,18 @@
   }
   .student-avatar {
     width: 26px; height: 26px; border-radius: 50%;
-    background: var(--primary-wash); color: var(--primary-dark);
+    background: var(--primary-wash); color: var(--primary);
     display: flex; align-items: center; justify-content: center;
     font-weight: 700; font-size: 12px;
   }
   .link-btn {
-    border: none; background: none; color: var(--primary-dark);
+    border: none; background: none; color: var(--link);
     font-size: 13px; font-weight: 600; text-decoration: underline;
     padding: 0;
   }
+  .link-btn:hover { color: var(--primary); }
 
-  /* ---------- Layout ---------- */
+  /* Layout */
   .main {
     max-width: 920px;
     margin: 0 auto;
@@ -123,7 +134,7 @@
   .view { display: none; }
   .view.active { display: block; }
 
-  .page-title { font-size: 26px; margin-bottom: 4px; }
+  .page-title { font-size: 28px; margin-bottom: 6px; }
   .page-subtitle { color: var(--text-secondary); margin-bottom: 24px; }
 
   .card {
@@ -136,28 +147,29 @@
 
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    border-radius: var(--radius-sm);
+    border-radius: 999px;
     border: 1px solid transparent;
-    padding: 11px 20px;
+    padding: 11px 22px;
     font-size: 14px;
     font-weight: 600;
     transition: background .12s ease, border-color .12s ease, color .12s ease, opacity .12s ease;
   }
   .btn-primary { background: var(--primary); color: #fff; }
   .btn-primary:hover { background: var(--primary-dark); }
-  .btn-primary:disabled { background: #c7d8ee; cursor: not-allowed; }
+  .btn-primary:disabled { background: #c5cedb; color: #fff; cursor: not-allowed; }
   .btn-secondary { background: var(--surface); color: var(--text-primary); border-color: var(--border); }
-  .btn-secondary:hover { background: var(--primary-wash); border-color: var(--primary); }
+  .btn-secondary:hover { background: var(--primary-wash); border-color: var(--link); }
   .btn-ghost { background: transparent; color: var(--text-secondary); }
   .btn-ghost:hover { color: var(--text-primary); }
   .btn-block { width: 100%; }
 
-  /* ---------- Login ---------- */
-  .login-wrap { max-width: 440px; margin: 64px auto; text-align: center; }
+  /* Login */
+  .login-wrap { max-width: 440px; margin: 56px auto; text-align: center; }
   .login-logo {
-    width: 56px; height: 56px; border-radius: 16px; background: var(--primary);
-    color: #fff; display: flex; align-items: center; justify-content: center;
-    font-weight: 700; font-size: 22px; margin: 0 auto 16px;
+    width: 60px; height: 60px; border-radius: 16px; background: var(--primary);
+    color: var(--accent); font-family: var(--display); display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 24px; letter-spacing: -0.02em; margin: 0 auto 16px;
+    box-shadow: var(--shadow);
   }
   .field { text-align: left; margin-bottom: 16px; }
   .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
@@ -338,15 +350,15 @@
 <body>
 
 <div class="demo-banner">
-  Demo mode — courses, standards, and questions below are sample data, not a live OneRoster / CASE / QTI feed. See CLAUDE.md.
+  Demo mode: courses, standards, and questions below are sample data, not a live OneRoster, CASE, or QTI feed.
 </div>
 
 <header class="app-header hidden" id="appHeader">
   <div class="brand">
-    <div class="brand-mark">SP</div>
+    <div class="brand-mark">MC</div>
     <div>
-      <div class="brand-name">Standards Practice</div>
-      <div class="brand-sub">for districts, students, and standards-aligned growth</div>
+      <div class="brand-name">Milestone Compass</div>
+      <div class="brand-sub">Adaptive practice for Georgia standards</div>
     </div>
   </div>
   <nav class="app-nav">
@@ -365,12 +377,12 @@
   <!-- LOGIN -->
   <section class="view active" id="view-login">
     <div class="login-wrap">
-      <div class="login-logo">SP</div>
-      <h1 class="page-title">Welcome</h1>
-      <p class="page-subtitle">Enter your name to try the demo. (Real deployments would sign you in through your district and load your classes automatically — see the Auth open question in CLAUDE.md.)</p>
+      <div class="login-logo">MC</div>
+      <h1 class="page-title">Milestone Compass</h1>
+      <p class="page-subtitle">Enter your name to try the interactive demo. In a live school deployment, students sign in through their district account and classes load automatically.</p>
       <div class="card">
         <div class="field">
-          <label for="loginName">Your name</label>
+          <label for="loginName">Your Name</label>
           <input type="text" id="loginName" placeholder="e.g. Alex" autocomplete="off">
         </div>
         <button class="btn btn-primary btn-block" id="loginBtn">Continue</button>
@@ -385,7 +397,7 @@
   <section class="view" id="view-teacher">
     <div class="breadcrumb"><button id="teacherBackBtn">← Back to login</button></div>
     <h1 class="page-title">Teacher View (Demo)</h1>
-    <p class="page-subtitle">Shows real practice data for demo students who have used this platform in this browser — not a live class roster.</p>
+    <p class="page-subtitle">Shows practice data for demo students who have used this platform in this browser, not a live class roster.</p>
     <div class="card">
       <div class="builder-step-label">Choose a class</div>
       <div class="chip-row" id="teacherCourseChips"></div>
@@ -424,7 +436,7 @@
       <div class="builder-section">
         <div class="builder-step-label">1. Choose the standards to focus on</div>
         <div class="option-list" id="standardOptions"></div>
-        <div class="hint-text">Most students focus on 3–4 standards at a time — pick as many as you'd like.</div>
+        <div class="hint-text">Most students focus on 3 to 4 standards at a time. Pick as many as you would like.</div>
       </div>
 
       <div class="builder-section">
@@ -436,8 +448,8 @@
           <button class="chip" data-count="10">10</button>
           <input type="number" min="1" max="50" class="count-input" id="customCount" placeholder="Custom">
         </div>
-        <div class="hint-text">Short, focused sets beat long ones — most students grow faster from a few questions at a time, repeated often, than from one long test.</div>
-        <div class="warn-text" id="countWarning" style="display:none;">That's a long set for one sitting. Consider a shorter set now and coming back again soon — small, frequent practice tends to stick better.</div>
+        <div class="hint-text">Short, focused sets beat long ones. Most students grow faster from a few questions at a time, repeated often, than from one long test.</div>
+        <div class="warn-text" id="countWarning" style="display:none;">That is a long set for one sitting. Consider a shorter set now and coming back again soon, since small, frequent practice tends to stick better.</div>
       </div>
 
       <div class="builder-section">
@@ -446,11 +458,11 @@
           <input type="checkbox" id="adaptiveToggle">
           <span>
             <div class="option-main">Adaptive practice (beta)</div>
-            <div class="option-sub">Adjusts difficulty question-by-question based on your last answer. This is a simplified heuristic, not real IRT-based adaptive testing — see CLAUDE.md.</div>
+            <div class="option-sub">Adjusts difficulty after each question based on your last answer using a simplified demonstration rule.</div>
           </span>
         </label>
         <div class="option-list" id="dokOptions"></div>
-        <div class="hint-text" id="dokHint">Based on Webb's Depth of Knowledge — mixing levels gives a more complete picture of understanding than recall alone.</div>
+        <div class="hint-text" id="dokHint">Based on Webb's Depth of Knowledge. Mixing levels gives a more complete picture of understanding than recall alone.</div>
       </div>
 
       <div class="builder-section">
@@ -505,7 +517,7 @@
   <!-- PROGRESS -->
   <section class="view" id="view-progress">
     <h1 class="page-title">My Progress</h1>
-    <p class="page-subtitle">Tracked locally in this browser for this demo session — a real deployment would save this per student account.</p>
+    <p class="page-subtitle">Tracked locally in this browser for this demo session. A live deployment saves progress per student account.</p>
 
     <div class="stat-tiles" id="progressStatTiles"></div>
 
@@ -521,7 +533,7 @@
         <thead><tr><th>Date</th><th>Class</th><th>Standards</th><th>Questions</th><th>Score</th></tr></thead>
         <tbody id="historyTableBody"></tbody>
       </table>
-      <div class="empty-state" id="historyEmptyState" style="display:none;">No practice sets completed yet — head to My Classes to start one.</div>
+      <div class="empty-state" id="historyEmptyState" style="display:none;">No practice sets completed yet. Head to My Classes to start one.</div>
     </div>
     <div style="margin-top:16px;">
       <button class="link-btn" id="clearDataBtn">Clear demo progress data</button>

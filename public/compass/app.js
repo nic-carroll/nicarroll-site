@@ -1,10 +1,9 @@
 /*
- * Standards Practice Platform — demo app.
+ * Milestone Compass demo app.
  * Vanilla JS, no build step, no backend. All "real" data comes from data.js
- * (clearly marked as sample/demo data — see that file's header comment and
- * CLAUDE.md). Login is a name-only stand-in for real district auth/LTI.
+ * (clearly marked as sample demo data). Login is a name only stand in for real district auth or LTI.
  * Progress is tracked in this browser's localStorage only, keyed per local
- * demo student profile (see LS_KEYS.progress) — there is no backend and no
+ * demo student profile (see LS_KEYS.progress), with no backend and no
  * real class roster. The Teacher View only ever shows students who have
  * actually practiced in this browser; it never fabricates a roster.
  */
@@ -229,7 +228,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 function renderBuilder(courseId) {
   const course = COURSES.find((c) => c.id === courseId);
-  document.getElementById("builderCourseLabel").textContent = `${course.title} — ${course.section}`;
+  document.getElementById("builderCourseLabel").textContent = `${course.title}: ${course.section}`;
 
   // standards
   const standardBox = document.getElementById("standardOptions");
@@ -240,7 +239,7 @@ function renderBuilder(courseId) {
     row.innerHTML = `
       <input type="checkbox" checked value="${escapeHtml(s.code)}" data-role="standard">
       <span>
-        <div class="option-main">${escapeHtml(s.code)} <span style="color:var(--muted);font-weight:400;">— ${escapeHtml(s.domain)}</span></div>
+        <div class="option-main">${escapeHtml(s.code)} <span style="color:var(--muted);font-weight:400;">: ${escapeHtml(s.domain)}</span></div>
         <div class="option-sub">${escapeHtml(s.description)}</div>
       </span>
     `;
@@ -256,7 +255,7 @@ function renderBuilder(courseId) {
     row.innerHTML = `
       <input type="checkbox" checked value="${d.level}" data-role="dok">
       <span>
-        <div class="option-main"><span class="dok-swatch" style="background:${d.color}"></span>DOK ${d.level} — ${escapeHtml(d.name)}</div>
+        <div class="option-main"><span class="dok-swatch" style="background:${d.color}"></span>DOK ${d.level}: ${escapeHtml(d.name)}</div>
         <div class="option-sub">${escapeHtml(d.short)}</div>
       </span>
     `;
@@ -343,7 +342,7 @@ function generatePracticeSet() {
   if (adaptive) {
     const matching = QUESTIONS.filter((q) => standards.includes(q.standard) && formats.includes(q.type));
     if (matching.length === 0) {
-      return showBuilderError("No sample questions match that combination in this demo yet — try selecting more standards or question types.");
+      return showBuilderError("No sample questions match that combination in this demo yet. Try selecting more standards or question types.");
     }
     STATE.quiz = {
       adaptive: true,
@@ -373,7 +372,7 @@ function generatePracticeSet() {
     (q) => standards.includes(q.standard) && doks.includes(q.dok) && formats.includes(q.type)
   );
   if (matching.length === 0) {
-    return showBuilderError("No sample questions match that combination in this demo yet — try selecting more standards, difficulty levels, or question types.");
+    return showBuilderError("No sample questions match that combination in this demo yet. Try selecting more standards, difficulty levels, or question types.");
   }
 
   const chosen = shuffle(matching).slice(0, Math.min(count, matching.length));
@@ -435,7 +434,7 @@ function renderQuizQuestion() {
 
   const total = adaptive ? STATE.quiz.targetCount : questions.length;
   let progressLabel = `Question ${index + 1} of ${total}`;
-  if (STATE.quiz.availabilityNote) progressLabel += ` — ${STATE.quiz.availabilityNote}`;
+  if (STATE.quiz.availabilityNote) progressLabel += ` (${STATE.quiz.availabilityNote})`;
   document.getElementById("quizProgressLabel").textContent = progressLabel;
   document.getElementById("quizProgressFill").style.width = `${(index / total) * 100}%`;
 
@@ -594,7 +593,7 @@ function gradeCurrentQuestion() {
     const explain = document.createElement("div");
     explain.className = "choice-explain";
     explain.style.paddingLeft = "0";
-    explain.innerHTML = `<strong>Accepted answer:</strong> ${escapeHtml(q.accepted[0])} — ${escapeHtml(q.explanation)}`;
+    explain.innerHTML = `<strong>Accepted answer:</strong> ${escapeHtml(q.accepted[0])}. ${escapeHtml(q.explanation)}`;
     el.parentElement.after(explain);
 
   } else if (q.type === "matching") {
@@ -609,7 +608,7 @@ function gradeCurrentQuestion() {
 
       const explain = document.createElement("div");
       explain.className = "match-explain";
-      explain.innerHTML = `<span class="choice-icon ${isCorrect ? "good" : "bad"}">${isCorrect ? "✓" : "✗"}</span>Correct match: <strong>${escapeHtml(pair.right)}</strong> — ${escapeHtml(pair.explanation)}`;
+      explain.innerHTML = `<span class="choice-icon ${isCorrect ? "good" : "bad"}">${isCorrect ? "✓" : "✗"}</span>Correct match: <strong>${escapeHtml(pair.right)}</strong>: ${escapeHtml(pair.explanation)}`;
       sel.closest(".match-row").after(explain);
     });
     correct = allCorrect;
@@ -617,13 +616,13 @@ function gradeCurrentQuestion() {
 
   const banner = document.createElement("div");
   banner.className = "feedback-banner " + (correct ? "good" : "bad");
-  banner.textContent = correct ? "✅ Correct!" : "❌ Not quite — here's why.";
+  banner.textContent = correct ? "✅ Correct!" : "❌ Not quite. Here is why.";
   document.getElementById("quizFeedbackArea").prepend(banner);
 
   const skillStub = document.createElement("div");
   skillStub.className = "skill-stub";
   skillStub.title = "This will link to a short lesson once instructional content is connected.";
-  skillStub.innerHTML = `📘 Related skill: <strong>${escapeHtml(q.skill)}</strong> — short lesson coming soon`;
+  skillStub.innerHTML = `📘 Related skill: <strong>${escapeHtml(q.skill)}</strong> (short lesson coming soon)`;
   document.getElementById("quizFeedbackArea").appendChild(skillStub);
 
   STATE.quiz.results.push({ standard: q.standard, dok: q.dok, correct });
@@ -631,8 +630,8 @@ function gradeCurrentQuestion() {
   if (STATE.quiz.adaptive) {
     STATE.quiz.dokTarget = Math.max(1, Math.min(4, STATE.quiz.dokTarget + (correct ? 1 : -1)));
     STATE.quiz.stepNote = correct
-      ? `Adaptive: stepped up to DOK ${STATE.quiz.dokTarget} — last answer correct`
-      : `Adaptive: stepped down to DOK ${STATE.quiz.dokTarget} — last answer incorrect`;
+      ? `Adaptive: stepped up to DOK ${STATE.quiz.dokTarget} (last answer correct)`
+      : `Adaptive: stepped down to DOK ${STATE.quiz.dokTarget} (last answer incorrect)`;
   }
 
   STATE.quiz.mode = "reviewing";
@@ -722,7 +721,7 @@ function barRow(label, correct, total, color) {
     <div class="breakdown-row">
       <div class="breakdown-label">${escapeHtml(label)}</div>
       <div class="breakdown-track"><div class="breakdown-fill" style="width:${p}%;background:${color}"></div></div>
-      <div class="breakdown-value">${total > 0 ? p + "%" : "—"}</div>
+      <div class="breakdown-value">${total > 0 ? p + "%" : "N/A"}</div>
     </div>
   `;
 }
@@ -739,7 +738,7 @@ function standardProgressRow(code, correct, total) {
         <div style="font-size:11px;color:var(--muted);font-weight:400;">${escapeHtml(meta ? meta.domain : "")}</div>
       </div>
       <div class="breakdown-track"><div class="breakdown-fill" style="width:${p}%;background:#2a78d6"></div></div>
-      <div class="breakdown-value">${total > 0 ? p + "%" : "—"}</div>
+      <div class="breakdown-value">${total > 0 ? p + "%" : "N/A"}</div>
       <span class="dok-badge" style="background:${level ? level.color : "#c3c2b7"};white-space:nowrap;">${level ? escapeHtml(level.name) : "No data"}</span>
       <span class="format-badge" style="white-space:nowrap;">${escapeHtml(mastery.label)}</span>
     </div>
@@ -798,7 +797,7 @@ function renderProgress() {
   const byDokCard = document.getElementById("progressByDokCard");
   byDokCard.innerHTML = DOK_LEVELS.map((d) => {
     const g = dokStats[d.level] || { correct: 0, total: 0 };
-    return barRow(`DOK ${d.level} — ${d.name}`, g.correct, g.total, d.color);
+    return barRow(`DOK ${d.level}: ${d.name}`, g.correct, g.total, d.color);
   }).join("");
 
   const tbody = document.getElementById("historyTableBody");
@@ -857,7 +856,7 @@ function renderTeacherHeatmap(courseId) {
   const wrap = document.getElementById("teacherHeatmapWrap");
 
   if (slugs.length === 0) {
-    wrap.innerHTML = `<div class="card"><div class="empty-state">No students have practiced ${escapeHtml(course.title)} in this browser yet. Log in as a student (or use "Switch") and complete a practice set to populate this view — this is real local data, never a fabricated roster.</div></div>`;
+    wrap.innerHTML = `<div class="card"><div class="empty-state">No students have practiced ${escapeHtml(course.title)} in this browser yet. Log in as a student (or use "Switch") and complete a practice set to populate this view. This is local browser data, never a fabricated roster.</div></div>`;
     return;
   }
 
@@ -869,9 +868,9 @@ function renderTeacherHeatmap(courseId) {
         .map((s) => {
           const g = rec.standardStats[s.code] || { correct: 0, total: 0 };
           const level = computeAchievementLevel(g.correct, g.total);
-          if (!level) return `<td><span class="format-badge" title="No attempts yet">—</span></td>`;
+          if (!level) return `<td><span class="format-badge" title="No attempts yet">N/A</span></td>`;
           const initial = ACHIEVEMENT_INITIALS[level.level];
-          return `<td><span class="dok-badge" style="background:${level.color}" title="${escapeHtml(level.name)} — ${pct(g.correct, g.total)}% on ${g.total} attempt(s)">${initial}</span></td>`;
+          return `<td><span class="dok-badge" style="background:${level.color}" title="${escapeHtml(level.name)}: ${pct(g.correct, g.total)}% on ${g.total} attempt(s)">${initial}</span></td>`;
         })
         .join("");
       return `<tr><td><strong>${escapeHtml(rec.displayName)}</strong></td>${cells}</tr>`;
@@ -888,7 +887,7 @@ function renderTeacherHeatmap(courseId) {
         <table class="history-table"><thead><tr><th>Student</th>${headerCells}</tr></thead><tbody>${rows}</tbody></table>
       </div>
       <p class="hint-text" style="margin-top:14px;">${legend}</p>
-      <p class="hint-text" style="margin-top:6px;">Cells show each student's real achievement level for that standard, computed from their own local practice history in this browser — not a live class roster, and not GA's official Milestones cut scores (see CLAUDE.md).</p>
+      <p class="hint-text" style="margin-top:6px;">Cells show each student's real achievement level for that standard, computed from their own local practice history in this browser, not a live class roster and not official Georgia Milestones cut scores.</p>
     </div>
   `;
 }
