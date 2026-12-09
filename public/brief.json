@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T02:17:26Z",
+  "updatedAt": "2026-12-09T02:41:44Z",
   "date": "2026-12-09",
   "dateLabel": "Wednesday, December 9, 2026",
   "focusPillar": "edtech",
@@ -683,7 +683,7 @@
       "published": "2026-12-09",
       "summary": "Many institutions spend a year running AI literacy slide decks before letting staff solve a real bottleneck. When teams build practical workflows and agents around actual daily work, literacy grows organically because people see what works and where guardrails belong.",
       "leaderTakeaway": "Reclaim human capacity first. Pair domain experts with clear security guardrails and build one real workflow together instead of writing another policy binder.",
-      "discussionPrompt": "Have you seen better adoption from broad AI literacy training, or from helping small teams solve one real operational headache first?",
+      "discussionPrompt": "Have you seen better adoption from broad AI literacy training, or from helping teams solve one real operational headache first?",
       "tags": [
         "AI Agents",
         "Human Capacity",
@@ -723,13 +723,13 @@
       ]
     },
     {
-      "id": "theme-small-teams-big-vision",
+      "id": "theme-teams-big-vision",
       "pillar": "leadership",
       "source": "Reimagining IT Leadership",
-      "title": "Leading Small IT Teams to Outsized Impact Through Clarity and Vision",
+      "title": "Leading IT Teams of Any Size to Outsized Impact Through Clarity and Vision",
       "url": "https://niccarroll.org/showcase.html",
       "published": "2026-12-09",
-      "summary": "Public schools and universities rarely have unlimited headcount. What separates thriving IT divisions from burned out ones is leadership clarity: removing repetitive busywork, automating routine checks, and letting people focus on relationships and strategy.",
+      "summary": "Whether an IT division has five people or five hundred, what separates thriving organizations from burned out ones is leadership clarity: removing repetitive busywork, automating routine checks, and letting people focus on relationships and strategy.",
       "leaderTakeaway": "Every hour your team gets back from manual data cleanup or repetitive tickets is an hour they can spend mentoring staff, strengthening identity, or improving student outcomes.",
       "discussionPrompt": "What is one repetitive workflow you eliminated this year that gave your team meaningful time back?",
       "tags": [
@@ -762,7 +762,7 @@
       "pillarName": "Daily Brief Roundup",
       "audience": "P20",
       "angle": "Daily 3 item executive briefing linking to niccarroll.org/brief.html",
-      "post": "Three practical shifts on my radar today for education and technology leaders (December 9, 2026):\n\n1. EdTech Higher Education: Digital Experience in Higher Education: How To Reduce User Friction.\n2. Google Cloud Blog: How enterprises are scaling agentic work with Gemini 4 Hydrogen and Neon on Google Cloud.\n3. Microsoft Security Blog: Security for the agentic era, powered by Microsoft Perception.\n\nNone of this is hype. Each one touches how lean IT and security teams protect people, simplify systems, and free up time for real work.\n\nI pulled the plain language takeaways and source links into today's Daily Tech Brief on niccarroll.org/brief.html.\n\nWhich of these is showing up on your team's agenda this week?\n\n#EdTech #TechLeadership #HigherEdIT",
+      "post": "Three practical shifts on my radar today for education and technology leaders (December 9, 2026):\n\n1. EdTech Higher Education: Digital Experience in Higher Education: How To Reduce User Friction.\n2. Google Cloud Blog: How enterprises are scaling agentic work with Gemini 4 Hydrogen and Neon on Google Cloud.\n3. Microsoft Security Blog: Security for the agentic era, powered by Microsoft Perception.\n\nNone of this is hype. Each one touches how IT and security teams protect people, simplify systems, and free up time for real work.\n\nI pulled the plain language takeaways and source links into today's Daily Tech Brief on niccarroll.org/brief.html.\n\nWhich of these is showing up on your team's agenda this week?\n\n#EdTech #TechLeadership #HigherEdIT",
       "sourceUrl": "https://niccarroll.org/brief.html"
     },
     {

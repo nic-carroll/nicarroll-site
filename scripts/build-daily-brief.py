@@ -172,7 +172,7 @@ LEADERSHIP_THEMES: list[dict[str, str]] = [
         "url": "https://niccarroll.org/k12-playbook.html",
         "summary": "Many institutions spend a year running AI literacy slide decks before letting staff solve a real bottleneck. When teams build practical workflows and agents around actual daily work, literacy grows organically because people see what works and where guardrails belong.",
         "leaderTakeaway": "Reclaim human capacity first. Pair domain experts with clear security guardrails and build one real workflow together instead of writing another policy binder.",
-        "discussionPrompt": "Have you seen better adoption from broad AI literacy training, or from helping small teams solve one real operational headache first?",
+        "discussionPrompt": "Have you seen better adoption from broad AI literacy training, or from helping teams solve one real operational headache first?",
         "audience": "P20",
         "tags": ["AI Agents", "Human Capacity", "EdTech"],
     },
@@ -199,11 +199,11 @@ LEADERSHIP_THEMES: list[dict[str, str]] = [
         "tags": ["CISO", "Campus Culture", "Trust"],
     },
     {
-        "id": "small-teams-big-vision",
-        "title": "Leading Small IT Teams to Outsized Impact Through Clarity and Vision",
+        "id": "teams-big-vision",
+        "title": "Leading IT Teams of Any Size to Outsized Impact Through Clarity and Vision",
         "source": "Reimagining IT Leadership",
         "url": "https://niccarroll.org/showcase.html",
-        "summary": "Public schools and universities rarely have unlimited headcount. What separates thriving IT divisions from burned out ones is leadership clarity: removing repetitive busywork, automating routine checks, and letting people focus on relationships and strategy.",
+        "summary": "Whether an IT division has five people or five hundred, what separates thriving organizations from burned out ones is leadership clarity: removing repetitive busywork, automating routine checks, and letting people focus on relationships and strategy.",
         "leaderTakeaway": "Every hour your team gets back from manual data cleanup or repetitive tickets is an hour they can spend mentoring staff, strengthening identity, or improving student outcomes.",
         "discussionPrompt": "What is one repetitive workflow you eliminated this year that gave your team meaningful time back?",
         "audience": "P20",
@@ -267,8 +267,8 @@ FALLBACK_ALERTS: list[dict[str, Any]] = [
         "title": "Unified Endpoint and Identity Telemetry Strengthens Hybrid Campus Operations",
         "url": "https://blogs.microsoft.com/",
         "published": "",
-        "summary": "Bringing identity signals, device health, and cloud productivity alerts into one operational view reduces alert fatigue for lean IT and security teams.",
-        "leaderTakeaway": "Consolidate overlapping monitoring consoles before adding new point tools. Fewer screens mean faster decisions for small teams.",
+        "summary": "Bringing identity signals, device health, and cloud productivity alerts into one operational view reduces alert fatigue for IT and security teams.",
+        "leaderTakeaway": "Consolidate overlapping monitoring consoles before adding new point tools. Fewer screens mean faster decisions for your team.",
         "discussionPrompt": "How many separate dashboards does your team check each morning to know if systems are healthy?",
         "tags": ["Identity", "Endpoints", "Operations"],
     },
@@ -530,7 +530,7 @@ def build_deterministic_drafts(
     roundup_post = clean_no_dashes(
         f"Three practical shifts on my radar today for education and technology leaders ({date_label}):\n\n"
         f"{bullets}\n\n"
-        f"None of this is hype. Each one touches how lean IT and security teams protect people, simplify systems, and free up time for real work.\n\n"
+        f"None of this is hype. Each one touches how IT and security teams protect people, simplify systems, and free up time for real work.\n\n"
         f"I pulled the plain language takeaways and source links into today's Daily Tech Brief on niccarroll.org/brief.html.\n\n"
         f"Which of these is showing up on your team's agenda this week?\n\n"
         f"#EdTech #TechLeadership #HigherEdIT"
