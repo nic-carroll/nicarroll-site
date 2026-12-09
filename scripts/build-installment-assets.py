@@ -76,7 +76,7 @@ def render_volume_page(ed: dict, slug: str) -> str:
 <script src="/schemes.js"></script>
 <script src="/sitebar.js" defer></script>
 <script src="/track.js" defer></script>
-<script src="/installments-kit.js"></script>
+<script src="/installments-kit.js?v=20261209c"></script>
 <style>
   @font-face {{ font-family: "Bricolage"; src: url("/fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 200 800; font-display: swap; }}
   @font-face {{ font-family: "Public Sans"; src: url("/fonts/public-sans-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 100 900; font-display: swap; }}
@@ -96,7 +96,7 @@ def render_volume_page(ed: dict, slug: str) -> str:
   main {{ padding: 30px 0 72px; }}
   .poster-stage {{ display: flex; justify-content: center; }}
   .poster-stage > .inst-poster {{ flex: none; }}
-  @media print {{ .poster-stage > .inst-poster {{ zoom: 1 !important; }} }}
+  @media print {{ .poster-stage > .inst-poster {{ zoom: 1 !important; transform: none !important; margin: 0 !important; }} }}
   @page {{ size: letter portrait; margin: .2in; }}
   @media print {{
     #nc-sitebar, .hero-strip {{ display: none !important; }}
@@ -132,8 +132,8 @@ def render_volume_page(ed: dict, slug: str) -> str:
     document.getElementById("mount").innerHTML = window.InstallmentsKit.renderPosterHTML(edition);
   }}
   /* Phones: shrink the full letter size poster to the screen width instead of squeezing and clipping it. */
-  function fitPoster() {{ var m = document.getElementById("mount"), p = m && m.querySelector(".inst-poster"); if (!p) return; var w = m.clientWidth; p.style.zoom = w < 816 ? String(w / 816) : ""; }}
-  fitPoster(); window.addEventListener("resize", fitPoster);
+  function fitPoster() {{ var m = document.getElementById("mount"), p = m && m.querySelector(".inst-poster"); if (!p) return; var w = m.clientWidth; if (window.InstallmentsKit && window.InstallmentsKit.fitPoster) window.InstallmentsKit.fitPoster(p, w); }}
+  fitPoster(); window.addEventListener("resize", fitPoster); window.addEventListener("load", fitPoster); window.addEventListener("orientationchange", fitPoster); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitPoster);
   document.getElementById("btn-print").addEventListener("click", function () {{ window.print(); }});
 }})();
 </script>
@@ -148,7 +148,7 @@ def render_print_html(ed: dict) -> str:
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script src="/installments-kit.js"></script>
+<script src="/installments-kit.js?v=20261209c"></script>
 <style>
   @font-face {{ font-family: "Bricolage"; src: url("/fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 200 800; }}
   @font-face {{ font-family: "Public Sans"; src: url("/fonts/public-sans-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 100 900; }}
@@ -187,7 +187,7 @@ def render_og_html(ed: dict) -> str:
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script src="/installments-kit.js"></script>
+<script src="/installments-kit.js?v=20261209c"></script>
 <style>
   @font-face {{ font-family: "Bricolage"; src: url("/fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 200 800; }}
   @font-face {{ font-family: "Public Sans"; src: url("/fonts/public-sans-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 100 900; }}

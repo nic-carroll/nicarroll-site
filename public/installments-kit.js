@@ -443,7 +443,7 @@
   }
 
   var POSTER_CSS = [
-    ".inst-poster{--ip-primary:#0c1a2e;--ip-primary-mid:#173052;--ip-secondary:#1f5f9e;--ip-accent:#b45309;--ip-gold:#f2b43c;--ip-soft:#eef4fb;width:816px;min-height:1056px;background:#f3f6fa;color:#0f1c2e;border:1px solid #cbd5e1;border-radius:10px;display:flex;flex-direction:column;font-family:'Public Sans',system-ui,-apple-system,sans-serif;overflow:hidden;box-shadow:0 18px 42px rgba(12,26,46,.18);}",
+    ".inst-poster{--ip-primary:#0c1a2e;--ip-primary-mid:#173052;--ip-secondary:#1f5f9e;--ip-accent:#b45309;--ip-gold:#f2b43c;--ip-soft:#eef4fb;width:816px;min-height:1056px;background:#f3f6fa;color:#0f1c2e;border:1px solid #cbd5e1;border-radius:10px;display:flex;flex-direction:column;font-family:'Public Sans',system-ui,-apple-system,sans-serif;overflow:hidden;box-shadow:0 18px 42px rgba(12,26,46,.18);-webkit-text-size-adjust:100%;text-size-adjust:100%;}",
     ".inst-head{background:radial-gradient(circle at 88% 18%,rgba(242,180,60,.16) 0%,transparent 42%),linear-gradient(135deg,var(--ip-primary) 0%,var(--ip-primary-mid) 65%,var(--ip-primary) 100%);color:#ffffff;padding:18px 22px 15px;position:relative;}",
     ".inst-head-top{display:flex;align-items:center;justify-content:space-between;gap:14px;}",
     ".inst-org-wrap{display:flex;align-items:center;gap:13px;}",
@@ -540,12 +540,30 @@
     URL.revokeObjectURL(a.href);
   }
 
+  /* Shrink a full letter size poster to fit a narrow screen. Uses a transform (not CSS zoom) so the
+     poster scales like a picture: iPhone Safari enlarges small zoomed text on its own while keeping
+     the line spacing small, which made the lines pile on top of each other. Negative margins give
+     back the space the scaled poster no longer needs. Wide screens are untouched. */
+  function fitPoster(p, avail) {
+    if (!p) return;
+    p.style.zoom = ""; p.style.transform = ""; p.style.transformOrigin = ""; p.style.marginRight = ""; p.style.marginBottom = "";
+    p.style.flex = "none";
+    var w = p.offsetWidth;
+    if (!(avail > 0 && w > 0 && avail < w)) return;
+    var s = avail / w, h = p.offsetHeight;
+    p.style.transformOrigin = "top left";
+    p.style.transform = "scale(" + s + ")";
+    p.style.marginRight = (-w * (1 - s)) + "px";
+    p.style.marginBottom = (-h * (1 - s)) + "px";
+  }
+
   global.InstallmentsKit = {
     QRGen: QRGen,
     THEMES: POSTER_THEMES,
     renderPosterHTML: renderPosterHTML,
     injectPosterStyles: injectPosterStyles,
-    downloadStandaloneHTML: downloadStandaloneHTML
+    downloadStandaloneHTML: downloadStandaloneHTML,
+    fitPoster: fitPoster
   };
 })(window);
 
@@ -556,7 +574,7 @@
   function fit(dlg) {
     var body = dlg.querySelector(".inst-dlg-body"); if (!body) return;
     var cs = getComputedStyle(body), w = body.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    [].forEach.call(body.querySelectorAll(".inst-poster"), function (p) { p.style.flex = "none"; p.style.zoom = w > 0 && w < 816 ? String(w / 816) : ""; });
+    [].forEach.call(body.querySelectorAll(".inst-poster"), function (p) { window.InstallmentsKit.fitPoster(p, w); });
   }
   function watch() {
     [].forEach.call(document.querySelectorAll("dialog.inst-dlg"), function (dlg) {

@@ -1,4 +1,6 @@
 /* Phone layout: long stacks become swipe rows and long blocks fold, so no page is an endless scroll. Inert above 700px. */
+/* Stop iPhone Safari from enlarging text on its own, which breaks line spacing in scaled content. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .m-ctl, .m-more { display: none; }
 @media (max-width: 700px) {
   .m-swipe:not([hidden]) { display: flex !important; grid-template-columns: none !important; flex-wrap: nowrap !important; align-items: stretch; gap: 12px !important; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 0; margin-inline: -20px !important; padding-inline: var(--m-pad, 8%) !important; padding-bottom: 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
