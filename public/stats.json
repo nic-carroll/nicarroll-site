@@ -1,0 +1,65 @@
+{
+  "updatedAt": "2026-12-09T02:59:00Z",
+  "window": "Last 30 Days",
+  "source": "niccarroll.org anonymous click and download counters (zero cookies, zero visitor IDs)",
+  "topDownloads": [
+    {
+      "id": "Reimagine_IT_Guide_Nic_Carroll.pdf",
+      "label": "Reimagine IT Guide (PDF)",
+      "url": "https://niccarroll.org/assets/Reimagine_IT_Guide_Nic_Carroll.pdf",
+      "count": 0
+    },
+    {
+      "id": "Nic_Carroll_Resume.pdf",
+      "label": "Nic Carroll Resume (PDF)",
+      "url": "https://niccarroll.org/Nic_Carroll_Resume.pdf",
+      "count": 0
+    },
+    {
+      "id": "k12_playbook_kit",
+      "label": "K12 AI Playbook Templates and Directions",
+      "url": "https://niccarroll.org/k12-playbook.html",
+      "count": 0
+    }
+  ],
+  "topClicks": [
+    {
+      "id": "reimagine_html",
+      "label": "Reimagine IT: Five Repeatable Moves",
+      "url": "https://niccarroll.org/reimagine.html",
+      "count": 0
+    },
+    {
+      "id": "showcase_html",
+      "label": "Tool Showcase: NextGen SIS, EduSite, RosterEditor",
+      "url": "https://niccarroll.org/showcase.html",
+      "count": 0
+    },
+    {
+      "id": "brief_html",
+      "label": "Daily Tech Brief",
+      "url": "https://niccarroll.org/brief.html",
+      "count": 0
+    }
+  ],
+  "topPages": [
+    {
+      "id": "home",
+      "label": "Nic Carroll Home",
+      "url": "https://niccarroll.org/",
+      "count": 0
+    },
+    {
+      "id": "brief_html",
+      "label": "Daily Tech Brief",
+      "url": "https://niccarroll.org/brief.html",
+      "count": 0
+    },
+    {
+      "id": "reimagine_html",
+      "label": "Reimagine IT",
+      "url": "https://niccarroll.org/reimagine.html",
+      "count": 0
+    }
+  ]
+}

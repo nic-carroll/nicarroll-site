@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write
 
 jobs:
   refresh-brief:
@@ -20,14 +21,29 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python3 scripts/build-daily-brief.py
 
-      - name: Commit updated brief.json if changed
+      - name: Authenticate to Google Cloud for anonymous click stats
+        continue-on-error: true
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/388842205758/locations/global/workloadIdentityPools/github/providers/github
+          service_account: site-deployer@claude-503801.iam.gserviceaccount.com
+
+      - name: Setup gcloud for anonymous stats sync
+        continue-on-error: true
+        uses: google-github-actions/setup-gcloud@v3
+
+      - name: Sync anonymous click and download counts
+        continue-on-error: true
+        run: python3 scripts/sync-stats.py
+
+      - name: Commit updated brief.json and stats.json if changed
         run: |
-          if git diff --quiet public/brief.json; then
-            echo "No changes to public/brief.json"
+          if git diff --quiet public/brief.json public/stats.json; then
+            echo "No changes to public/brief.json or public/stats.json"
             exit 0
           fi
           git config user.name "nic-carroll-brief-bot"
           git config user.email "brief-bot@niccarroll.org"
-          git add public/brief.json
-          git commit -m "Update daily tech brief ($(date -u +%Y-%m-%d))"
+          git add public/brief.json public/stats.json
+          git commit -m "Update daily tech brief and anonymous click stats ($(date -u +%Y-%m-%d))"
           git push

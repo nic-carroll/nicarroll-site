@@ -134,6 +134,7 @@
     <button type="button" role="tab" id="t-queue" data-panel="p-queue" aria-selected="true">Today's Queue <span class="count-tag" id="cnt-queue">0</span></button>
     <button type="button" role="tab" id="t-search" data-panel="p-search" aria-selected="false">Search Big Tech Ideas</button>
     <button type="button" role="tab" id="t-roundup" data-panel="p-roundup" aria-selected="false">Daily Roundup Builder</button>
+    <button type="button" role="tab" id="t-cadence" data-panel="p-cadence" aria-selected="false">Weekly, Monthly, and Stats</button>
     <button type="button" role="tab" id="t-showcase" data-panel="p-showcase" aria-selected="false">LinkedIn Showcase Kit</button>
   </div>
 
@@ -303,6 +304,54 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
             <button type="button" class="btn" id="btn-import">Restore From Backup</button>
             <input type="file" id="import-file" accept="application/json" hidden>
             <button type="button" class="btn" id="btn-reset" style="margin-left:auto">Reset Queue</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: WEEKLY TOP 3, MONTHLY TOP 2, AND ANONYMOUS CLICK STATS -->
+    <section class="panel" id="p-cadence" role="tabpanel" aria-labelledby="t-cadence" hidden>
+      <div class="stack">
+        <div class="card">
+          <h2>Anonymous Click and Download Stats</h2>
+          <p class="muted">Counts only what is clicked or downloaded across niccarroll.org. Zero cookies, zero visitor identities, zero personal data. Combines site wide counts from stats.json with live clicks captured in this browser.</p>
+          <div class="two-col" style="margin-top:12px">
+            <div>
+              <h3>Top Downloads (PDFs, Playbooks, Agents)</h3>
+              <div class="stack" id="stats-downloads" style="gap:8px;margin-top:8px"></div>
+            </div>
+            <div>
+              <h3>Top Clicked Stories and Tools</h3>
+              <div class="stack" id="stats-clicks" style="gap:8px;margin-top:8px"></div>
+            </div>
+          </div>
+          <div class="actions-row" style="margin-top:16px">
+            <button type="button" class="btn sm" id="stats-refresh">Refresh Stats</button>
+            <button type="button" class="btn sm" id="stats-clear-local">Clear Local Test Counts</button>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h2>Weekly Top 3 Stories or Ideas</h2>
+            <p class="muted">Pick 3 highlights from the past week to build your Friday weekly summary post.</p>
+            <div class="stack" id="weekly-checks" style="gap:10px;margin-bottom:14px"></div>
+            <textarea id="weekly-preview" class="editor" style="min-height:240px"></textarea>
+            <div class="actions-row" style="margin-top:10px">
+              <button type="button" class="btn accent" id="weekly-copy">Copy Weekly Top 3</button>
+              <button type="button" class="btn primary" id="weekly-save">Add to Approved Queue</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Monthly Top 2 Most Impactful and Most Clicked</h2>
+            <p class="muted">Pre selects your top 2 most clicked or downloaded items from the last 30 days. Swap any two below to build your monthly LinkedIn spotlight.</p>
+            <div class="stack" id="monthly-checks" style="gap:10px;margin-bottom:14px"></div>
+            <textarea id="monthly-preview" class="editor" style="min-height:240px"></textarea>
+            <div class="actions-row" style="margin-top:10px">
+              <button type="button" class="btn accent" id="monthly-copy">Copy Monthly Top 2</button>
+              <button type="button" class="btn primary" id="monthly-save">Add to Approved Queue</button>
+            </div>
           </div>
         </div>
       </div>
@@ -902,11 +951,222 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
     renderQueue();
   });
 
+  var siteStats = { topDownloads: [], topClicks: [], topPages: [] };
+  var weeklyIds = [];
+  var monthlyIds = [];
+
+  function readLocalStats() {
+    try {
+      var raw = localStorage.getItem("nc.stats.local.v1");
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return { clicks: {}, downloads: {}, pages: {} };
+  }
+
+  function mergeStatsBucket(remoteArr, localObj) {
+    var byId = {};
+    (remoteArr || []).forEach(function (it) {
+      byId[it.id] = { id: it.id, label: it.label || it.id, url: it.url || "", count: Number(it.count || 0) };
+    });
+    Object.keys(localObj || {}).forEach(function (k) {
+      var loc = localObj[k];
+      if (!byId[k]) byId[k] = { id: k, label: loc.label || k, url: loc.url || "", count: 0 };
+      byId[k].count += Number(loc.count || 0);
+      if (loc.label && byId[k].label === k) byId[k].label = loc.label;
+      if (loc.url && !byId[k].url) byId[k].url = loc.url;
+    });
+    return Object.keys(byId).map(function (k) { return byId[k]; }).sort(function (a, b) { return b.count - a.count; });
+  }
+
+  function renderStatsAndCadence() {
+    var loc = readLocalStats();
+    var downloads = mergeStatsBucket(siteStats.topDownloads, loc.downloads);
+    var clicks = mergeStatsBucket(siteStats.topClicks, loc.clicks);
+
+    function drawList(containerId, arr, emptyMsg) {
+      var box = $(containerId);
+      box.textContent = "";
+      if (!arr.length) {
+        box.appendChild(el("p", { class: "muted", text: emptyMsg }));
+        return;
+      }
+      arr.slice(0, 8).forEach(function (it) {
+        box.appendChild(el("div", { class: "alert-item", style: "padding:11px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px" }, [
+          el("span", { style: "font-weight:600;font-size:14.5px", text: it.label }),
+          el("span", { class: "pill dark", text: String(it.count) + (it.count === 1 ? " click" : " clicks") })
+        ]));
+      });
+    }
+    drawList("stats-downloads", downloads, "No downloads recorded yet. Click any PDF or playbook on niccarroll.org to test.");
+    drawList("stats-clicks", clicks, "No clicks recorded yet. Click any story or tool link on niccarroll.org to test.");
+
+    // Weekly Top 3 pool (from topEvents + recent archive items)
+    if (brief) {
+      var wPool = [];
+      var wSeen = {};
+      (brief.topEvents || []).forEach(function (e) {
+        if (!wSeen[e.id]) { wSeen[e.id] = true; wPool.push({ id: e.id, source: e.source, title: e.title, takeaway: e.leaderTakeaway }); }
+      });
+      (brief.archive || []).slice(0, 4).forEach(function (ed) {
+        (ed.items || []).forEach(function (it, idx) {
+          var id = "w-" + ed.date + "-" + idx;
+          if (!wSeen[it.title]) { wSeen[it.title] = true; wPool.push({ id: id, source: it.source, title: it.title, takeaway: it.takeaway }); }
+        });
+      });
+      wPool = wPool.slice(0, 8);
+      if (!weeklyIds.length) weeklyIds = wPool.slice(0, 3).map(function (x) { return x.id; });
+
+      function updateWeekly() {
+        var picks = wPool.filter(function (x) { return weeklyIds.indexOf(x.id) >= 0; });
+        var lines = picks.map(function (it, i) { return (i + 1) + ". " + it.source + ": " + it.title + "."; });
+        $("weekly-preview").value = cleanNoDashes(
+          "Top 3 stories and practical ideas from my week in EdTech, security, and IT leadership:\n\n" +
+          (lines.length ? lines.join("\n") : "Check 3 items above to generate your weekly highlight.") + "\n\n" +
+          "Whether an organization is small, medium, or large, the goal is the same: building a safe, secure, and reliable technology environment for the people we serve.\n\n" +
+          "Full archive and source links are live at niccarroll.org/brief.html.\n\n" +
+          "Which of these three stood out most to your team this week?\n\n" +
+          "#EdTech #TechLeadership #HigherEdIT"
+        );
+      }
+
+      var wBox = $("weekly-checks");
+      wBox.textContent = "";
+      wPool.forEach(function (it) {
+        var cb = el("input", {
+          type: "checkbox",
+          onchange: function () {
+            if (cb.checked) { if (weeklyIds.indexOf(it.id) < 0) weeklyIds.push(it.id); }
+            else { weeklyIds = weeklyIds.filter(function (x) { return x !== it.id; }); }
+            updateWeekly();
+          }
+        });
+        cb.checked = weeklyIds.indexOf(it.id) >= 0;
+        wBox.appendChild(el("label", { class: "check-row" }, [
+          cb,
+          el("div", null, [
+            el("div", { style: "font-size:12px;font-weight:700;color:var(--accent-ink);text-transform:uppercase", text: it.source }),
+            el("div", { style: "font-weight:600;font-size:14.5px;line-height:1.3", text: it.title })
+          ])
+        ]));
+      });
+      updateWeekly();
+    }
+
+    // Monthly Top 2 pool (combined top downloads + top clicks sorted by count)
+    var mPool = downloads.map(function (d) { return { id: "dl-" + d.id, kind: "Download", label: d.label, url: d.url, count: d.count }; })
+      .concat(clicks.map(function (c) { return { id: "cl-" + c.id, kind: "Clicked", label: c.label, url: c.url, count: c.count }; }))
+      .sort(function (a, b) { return b.count - a.count; })
+      .slice(0, 8);
+    if (!monthlyIds.length) monthlyIds = mPool.slice(0, 2).map(function (x) { return x.id; });
+
+    function updateMonthly() {
+      var picks = mPool.filter(function (x) { return monthlyIds.indexOf(x.id) >= 0; });
+      var lines = picks.map(function (it, i) {
+        var statNote = it.count > 0 ? " (" + it.count + " " + (it.kind === "Download" ? "downloads" : "clicks") + ")" : "";
+        return (i + 1) + ". " + it.label + statNote + ".";
+      });
+      var monthName = new Date().toLocaleDateString(undefined, { month: "long", year: "numeric" });
+      $("monthly-preview").value = cleanNoDashes(
+        "Looking back at " + monthName + ", here are the 2 most impactful and most visited resources from niccarroll.org:\n\n" +
+        (lines.length ? lines.join("\n") : "Select 2 items above to build your monthly spotlight.") + "\n\n" +
+        "What stands out to me is how hungry IT leaders are for practical frameworks they can actually repeat consistently, not just theory.\n\n" +
+        "Explore both and browse the full 3 month archive at niccarroll.org/brief.html.\n\n" +
+        "What topic or tool walkthrough would help your team most next month?\n\n" +
+        "#TechLeadership #ReimagineIT #EdTech"
+      );
+    }
+
+    var mBox = $("monthly-checks");
+    mBox.textContent = "";
+    mPool.forEach(function (it) {
+      var cb = el("input", {
+        type: "checkbox",
+        onchange: function () {
+          if (cb.checked) { if (monthlyIds.indexOf(it.id) < 0) monthlyIds.push(it.id); }
+          else { monthlyIds = monthlyIds.filter(function (x) { return x !== it.id; }); }
+          updateMonthly();
+        }
+      });
+      cb.checked = monthlyIds.indexOf(it.id) >= 0;
+      mBox.appendChild(el("label", { class: "check-row" }, [
+        cb,
+        el("div", null, [
+          el("div", { style: "font-size:12px;font-weight:700;color:var(--accent-ink);text-transform:uppercase", text: it.kind + " · " + it.count + " tracked" }),
+          el("div", { style: "font-weight:600;font-size:14.5px;line-height:1.3", text: it.label })
+        ])
+      ]));
+    });
+    updateMonthly();
+  }
+
+  $("weekly-copy").addEventListener("click", async function () {
+    var ok = await copyText($("weekly-preview").value);
+    toast(ok ? "Copied Weekly Top 3 post" : "Select text to copy");
+  });
+  $("weekly-save").addEventListener("click", function () {
+    state.items.unshift({
+      id: "weekly-" + Date.now().toString(36),
+      pillar: "edtech",
+      pillarName: "Weekly Top 3 Highlights",
+      audience: "P20",
+      angle: "Weekly Top 3 Highlights",
+      post: cleanNoDashes($("weekly-preview").value),
+      sourceUrl: "https://niccarroll.org/brief.html",
+      status: "ready",
+      at: Date.now()
+    });
+    saveState();
+    queueStatus = "ready";
+    [].forEach.call(document.querySelectorAll("#queue-tabs .chip-btn"), function (x) { x.setAttribute("aria-pressed", String(x.dataset.status === "ready")); });
+    switchMainTab("t-queue");
+    renderQueue();
+    toast("Added Weekly Top 3 to Approved queue");
+  });
+  $("monthly-copy").addEventListener("click", async function () {
+    var ok = await copyText($("monthly-preview").value);
+    toast(ok ? "Copied Monthly Top 2 post" : "Select text to copy");
+  });
+  $("monthly-save").addEventListener("click", function () {
+    state.items.unshift({
+      id: "monthly-" + Date.now().toString(36),
+      pillar: "how-it-works",
+      pillarName: "Monthly Top 2 Most Clicked",
+      audience: "P20",
+      angle: "Monthly Top 2 Most Impactful and Most Clicked",
+      post: cleanNoDashes($("monthly-preview").value),
+      sourceUrl: "https://niccarroll.org/brief.html",
+      status: "ready",
+      at: Date.now()
+    });
+    saveState();
+    queueStatus = "ready";
+    [].forEach.call(document.querySelectorAll("#queue-tabs .chip-btn"), function (x) { x.setAttribute("aria-pressed", String(x.dataset.status === "ready")); });
+    switchMainTab("t-queue");
+    renderQueue();
+    toast("Added Monthly Top 2 to Approved queue");
+  });
+  $("stats-refresh").addEventListener("click", function () {
+    fetch("stats.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : siteStats; }).then(function (s) {
+      siteStats = s;
+      renderStatsAndCadence();
+      toast("Refreshed anonymous click stats");
+    }).catch(function () { renderStatsAndCadence(); });
+  });
+  $("stats-clear-local").addEventListener("click", function () {
+    if (!confirm("Clear local browser test click counts? Site wide counts in stats.json stay untouched.")) return;
+    try { localStorage.removeItem("nc.stats.local.v1"); } catch (e) {}
+    renderStatsAndCadence();
+    toast("Cleared local test counts");
+  });
+
   loadState();
-  fetch("brief.json", { cache: "no-cache" })
-    .then(function (r) { if (!r.ok) throw new Error("fetch"); return r.json(); })
-    .then(function (json) {
-      brief = json;
+  Promise.all([
+    fetch("brief.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("fetch"); return r.json(); }),
+    fetch("stats.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : siteStats; }).catch(function () { return siteStats; })
+  ])
+    .then(function (res) {
+      brief = res[0];
+      siteStats = res[1] || siteStats;
       $("m-date").textContent = brief.dateLabel || brief.date;
       $("m-focus").textContent = brief.focusName || "EdTech and Leadership";
       $("m-count").textContent = String((brief.allAlerts || []).length);
@@ -914,6 +1174,7 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
       renderQueue();
       renderAlerts();
       renderRoundupChecks();
+      renderStatsAndCadence();
     })
     .catch(function () {
       renderQueue();
