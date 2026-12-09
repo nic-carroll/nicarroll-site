@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Post Desk · Nic Carroll</title>
+<link rel="icon" href="brand/favicon.ico" sizes="32x32"><link rel="icon" href="brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="brand/icon-180.png">
+<link rel="stylesheet" href="schemes.css">
+<script src="schemes.js"></script>
+<style>
+  @font-face { font-family: "Bricolage"; src: url("fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 200 800; font-display: swap; }
+  @font-face { font-family: "Public Sans"; src: url("fonts/public-sans-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 100 900; font-display: swap; }
+  :root { --surface: #ffffff; --ink: #0f1c2e; --ink-soft: #4d5b6e; --line: #d9e0e9; --ok: #1b6b45; --ok-bg: #e6f4ec; --warn: #8a5d00; --warn-bg: #fef4dc; --display: "Bricolage", "Arial Narrow", sans-serif; --body: "Public Sans", system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  button, input, textarea, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; border-radius: 6px; }
+  .wrap { width: min(1140px, 100% - 36px); margin-inline: auto; }
+
+  header.top { background: linear-gradient(150deg, var(--night) 0%, var(--night-2) 65%, var(--night-3) 100%); color: #fff; padding: 26px 0 24px; border-bottom: 4px solid var(--accent-fill); }
+  .top-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
+  .brand svg { width: 38px; height: 38px; flex: none; }
+  .brand .lp { stroke: var(--amber); } .brand .nn { stroke: #fff; }
+  .brand h1 { font: 700 clamp(1.45rem, 3vw, 2rem)/1.1 var(--display); margin: 0; letter-spacing: -.02em; }
+  .brand small { display: block; font: 500 13.5px/1.3 var(--body); color: #c7d6e8; }
+  .top-links { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .btn-top { display: inline-flex; align-items: center; gap: 7px; padding: 10px 16px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.28); color: #fff; text-decoration: none; font: 600 14px/1 var(--body); background: transparent; }
+  .btn-top:hover { background: rgba(255,255,255,.12); }
+  .btn-top.fill { background: var(--accent-fill); color: var(--on-accent); border-color: transparent; }
+  .btn-top.fill:hover { background: var(--accent-fill-hover); }
+
+  .meta-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; font-size: 13.5px; color: #d6e3f2; }
+  .meta-pill { padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); }
+  .meta-pill b { color: var(--amber); }
+
+  .main-tabs { display: flex; gap: 6px; overflow-x: auto; border-bottom: 2px solid var(--line); margin: 24px 0 24px; padding-bottom: 0; }
+  .main-tabs button { position: relative; flex: none; border: 0; background: transparent; padding: 13px 18px; font: 700 15.5px/1 var(--body); color: var(--ink-soft); }
+  .main-tabs button:hover { color: var(--ink); }
+  .main-tabs button[aria-selected="true"] { color: var(--ink); }
+  .main-tabs button[aria-selected="true"]::after { content: ""; position: absolute; inset: auto 0 -2px; border-block-end: 3px solid var(--link); }
+  .count-tag { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--sky-soft); color: var(--ink); font-size: 12px; font-weight: 700; }
+
+  main { padding-bottom: 80px; }
+  .panel[hidden] { display: none; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--shape-l); padding: 20px 22px; box-shadow: var(--elev-1); }
+  .stack { display: grid; gap: 16px; }
+  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+
+  .subtabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; align-items: center; }
+  .chip-btn { border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); padding: 8px 15px; border-radius: 999px; font: 600 14px/1 var(--body); }
+  .chip-btn:hover { border-color: var(--link); }
+  .chip-btn[aria-pressed="true"], .chip-btn[aria-selected="true"] { background: var(--night); border-color: var(--night); color: #fff; }
+
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: 600 14px/1 var(--body); text-decoration: none; }
+  .btn:hover { border-color: var(--link); background: var(--sky-soft); }
+  .btn.primary { background: var(--night); color: #fff; border-color: var(--night); }
+  .btn.primary:hover { background: var(--night-3); }
+  .btn.accent { background: var(--accent-fill); color: var(--on-accent); border-color: transparent; }
+  .btn.accent:hover { background: var(--accent-fill-hover); }
+  .btn.ok { border-color: var(--ok); color: var(--ok); background: var(--ok-bg); }
+  .btn.sm { padding: 7px 12px; font-size: 13px; }
+
+  .draft-card { background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--night); border-radius: var(--shape-l); padding: 20px 22px; box-shadow: var(--elev-1); display: grid; gap: 12px; }
+  .draft-card.ready { border-left-color: var(--accent-fill); }
+  .draft-card.posted { opacity: .72; border-left-color: var(--ok); }
+  .draft-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+  .draft-badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .pill { display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px; font: 700 11.5px/1 var(--body); letter-spacing: .06em; text-transform: uppercase; background: var(--sky-soft); color: var(--ink); }
+  .pill.dark { background: var(--night); color: #fff; }
+  .pill.ok { background: var(--ok-bg); color: var(--ok); }
+  .pill.warn { background: var(--warn-bg); color: var(--warn); }
+  .angle { font: 700 18px/1.28 var(--display); margin: 0; }
+  textarea.editor { width: 100%; min-height: 190px; border: 1.5px solid var(--line); border-radius: var(--shape-m); background: var(--paper); padding: 14px; font: 400 15.5px/1.6 var(--body); resize: vertical; }
+  textarea.editor:focus { border-color: var(--link); background: var(--surface); outline: none; }
+  .stats-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; color: var(--ink-soft); }
+  .actions-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .shifters { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 10px; border-top: 1px dashed var(--line); align-items: center; }
+  .shifters small { font: 700 11.5px/1 var(--body); text-transform: uppercase; letter-spacing: .08em; color: var(--accent-ink); margin-right: 4px; }
+
+  .field-row { display: grid; gap: 8px; margin-bottom: 12px; }
+  .field-row label { font: 600 14px/1.2 var(--body); color: var(--ink); }
+  input[type="text"], input[type="search"], select { height: 44px; padding: 0 14px; border: 1.5px solid var(--md-outline); border-radius: var(--shape-m); background: var(--surface); }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+  .toolbar input[type="search"] { flex: 1 1 260px; border-radius: 999px; }
+
+  .alert-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--shape-m); padding: 16px 18px; display: grid; gap: 8px; }
+  .alert-item h3 { font: 700 17px/1.3 var(--display); margin: 0; }
+  .alert-item p { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
+  .alert-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+
+  .check-row { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--shape-m); background: var(--surface); cursor: pointer; }
+  .check-row input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--night); }
+
+  .kit-box { background: var(--paper); border: 1px solid var(--line); border-radius: var(--shape-m); padding: 14px 16px; white-space: pre-wrap; font-size: 14.5px; line-height: 1.55; margin: 8px 0 12px; }
+  .snack { position: fixed; bottom: 20px; right: 20px; background: var(--night); color: #fff; padding: 12px 18px; border-radius: 12px; box-shadow: var(--elev-4); font: 600 14px/1.3 var(--body); z-index: 90; opacity: 0; pointer-events: none; transition: opacity .18s; }
+  .snack.show { opacity: 1; }
+  h2 { font: 700 22px/1.2 var(--display); margin: 0 0 8px; }
+  h3 { font: 700 18px/1.25 var(--display); margin: 0 0 6px; }
+  .muted { color: var(--ink-soft); font-size: 14.5px; margin: 0 0 14px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="top-row">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(8 12) scale(.86)" fill="none" stroke-linecap="round"><path class="lp" transform="translate(2 2)" stroke-width="5" d="M104 22 C70 6 22 40 14 88 C11 108 30 112 48 104 C66 96 80 84 90 70"/><path class="nn" transform="translate(6 8) scale(.9)" stroke-width="7" stroke-linejoin="miter" stroke-miterlimit="12" d="M20 88 C40 76 56 52 64 24 L58 94 C64 62 80 32 100 10"/></g></svg>
+        <div>
+          <h1>LinkedIn Post Desk</h1>
+          <small>Private Workspace · Non Political EdTech, Security, and Executive IT Leadership</small>
+        </div>
+      </a>
+      <div class="top-links">
+        <a class="btn-top" href="brief.html">Public Daily Brief</a>
+        <a class="btn-top fill" href="https://www.linkedin.com/feed/?shareActive=true" target="_blank" rel="noopener">Open LinkedIn Composer</a>
+      </div>
+    </div>
+    <div class="meta-bar">
+      <span class="meta-pill">Edition: <b id="m-date">Loading</b></span>
+      <span class="meta-pill">Today's Rotation Focus: <b id="m-focus">Loading</b></span>
+      <span class="meta-pill">Alerts Indexed: <b id="m-count">0</b></span>
+      <span class="meta-pill">Writing Guardrail: <b>Zero Dashes · Zero Politics</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="main-tabs" role="tablist" aria-label="Post Desk Sections" id="main-tabs">
+    <button type="button" role="tab" id="t-queue" data-panel="p-queue" aria-selected="true">Today's Queue <span class="count-tag" id="cnt-queue">0</span></button>
+    <button type="button" role="tab" id="t-search" data-panel="p-search" aria-selected="false">Search Big Tech Ideas</button>
+    <button type="button" role="tab" id="t-roundup" data-panel="p-roundup" aria-selected="false">Daily Roundup Builder</button>
+    <button type="button" role="tab" id="t-showcase" data-panel="p-showcase" aria-selected="false">LinkedIn Showcase Kit</button>
+  </div>
+
+  <main>
+    <!-- TAB 1: TODAY'S QUEUE -->
+    <section class="panel" id="p-queue" role="tabpanel" aria-labelledby="t-queue">
+      <div class="subtabs" id="queue-tabs">
+        <button type="button" class="chip-btn" data-status="draft" aria-pressed="true">To Review (<span id="n-draft">0</span>)</button>
+        <button type="button" class="chip-btn" data-status="ready" aria-pressed="false">Approved (<span id="n-ready">0</span>)</button>
+        <button type="button" class="chip-btn" data-status="posted" aria-pressed="false">Posted (<span id="n-posted">0</span>)</button>
+        <button type="button" class="btn sm" id="sync-today" style="margin-left:auto">Reload Today's Fresh Drafts</button>
+      </div>
+      <div class="stack" id="draft-list"></div>
+    </section>
+
+    <!-- TAB 2: SEARCH BIG TECH IDEAS & SPARK COMPOSER -->
+    <section class="panel" id="p-search" role="tabpanel" aria-labelledby="t-search" hidden>
+      <div class="stack">
+        <div class="card">
+          <h2>Turn a Quick Thought Into a Short Post</h2>
+          <p class="muted">Drop a meeting observation, a leadership lesson, or a trend you noticed. Post Desk shapes it into a clean, short LinkedIn discussion starter with zero dashes.</p>
+          <div class="field-row">
+            <label for="spark-input">Your Idea or Observation</label>
+            <textarea id="spark-input" class="editor" style="min-height:92px" placeholder="Example: In one morning I switched from reviewing a vendor security risk to coaching a project lead to helping faculty simplify a workflow."></textarea>
+          </div>
+          <div class="toolbar" style="margin-bottom:0">
+            <select id="spark-pillar" aria-label="Choose pillar">
+              <option value="leadership">Reimagining IT and Multi Hat Leadership</option>
+              <option value="edtech">EdTech and Higher Ed</option>
+              <option value="big-tech">Big Tech and AI</option>
+              <option value="security">Cybersecurity Alerts</option>
+            </select>
+            <select id="spark-style" aria-label="Choose post style">
+              <option value="discussion">Short Take and Discussion Question</option>
+              <option value="multihat">Multi Hat Executive Leader Lens</option>
+              <option value="contrarian">Contrarian Leadership Take</option>
+            </select>
+            <button type="button" class="btn accent" id="spark-go">Draft Short Post</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Search Live Big Tech, Security, and EdTech Alerts</h2>
+          <p class="muted">Every alert below is filtered for practical, non political impact. Pick a post style and click Draft Short Post on any alert to send it straight to your queue.</p>
+          <div class="toolbar">
+            <input type="search" id="alert-q" placeholder="Search alerts: AI agents, CISA, Google Workspace, Microsoft, campus, identity...">
+            <select id="alert-style" aria-label="Draft style for alerts">
+              <option value="discussion">Style: Short Take and Question</option>
+              <option value="multihat">Style: Multi Hat Executive Lens</option>
+              <option value="contrarian">Style: Contrarian Discussion</option>
+            </select>
+          </div>
+          <div class="subtabs" id="alert-filters">
+            <button type="button" class="chip-btn" data-p="all" aria-pressed="true">All Streams</button>
+            <button type="button" class="chip-btn" data-p="big-tech" aria-pressed="false">Big Tech and AI</button>
+            <button type="button" class="chip-btn" data-p="security" aria-pressed="false">Security Alerts</button>
+            <button type="button" class="chip-btn" data-p="edtech" aria-pressed="false">EdTech and Higher Ed</button>
+            <button type="button" class="chip-btn" data-p="leadership" aria-pressed="false">Reimagining IT</button>
+          </div>
+          <div class="stack" id="alert-results"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: DAILY ROUNDUP BUILDER -->
+    <section class="panel" id="p-roundup" role="tabpanel" aria-labelledby="t-roundup" hidden>
+      <div class="two-col">
+        <div class="card">
+          <h2>Pick 2 to 4 Events for Today's Daily Update</h2>
+          <p class="muted">Check the biggest items you want to highlight today. Your post updates live on the right.</p>
+          <div class="stack" id="roundup-checks"></div>
+        </div>
+        <div class="card">
+          <h2>Live Daily Update Preview</h2>
+          <p class="muted">Short, scannable, practical, and links naturally back to your Daily Brief page on niccarroll.org.</p>
+          <div class="field-row">
+            <label><input type="checkbox" id="ru-link" checked> Include link to niccarroll.org/brief.html</label>
+          </div>
+          <textarea id="ru-preview" class="editor" style="min-height:290px"></textarea>
+          <div class="stats-row" style="margin:8px 0 12px">
+            <span id="ru-stats">0 characters</span>
+            <span class="pill ok">Zero Dashes Verified</span>
+          </div>
+          <div class="actions-row">
+            <button type="button" class="btn accent" id="ru-copy">Copy Daily Update</button>
+            <button type="button" class="btn primary" id="ru-save">Add to Approved Queue</button>
+            <a class="btn" href="https://www.linkedin.com/feed/?shareActive=true" target="_blank" rel="noopener">Open LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: LINKEDIN SHOWCASE KIT -->
+    <section class="panel" id="p-showcase" role="tabpanel" aria-labelledby="t-showcase" hidden>
+      <div class="stack">
+        <div class="card">
+          <h2>How to Showcase Your Website on LinkedIn Without Sounding Self Promotional</h2>
+          <p class="muted">Your goal is not pitching tools. It is showing what happens when an executive technology leader blends people leadership, vision, innovation, and security in one role. Use your LinkedIn Featured section as the storefront and your daily posts as the conversation.</p>
+          <div class="two-col">
+            <div>
+              <h3>Option A: Executive Leadership Headline</h3>
+              <div class="kit-box" id="kit-h1">Executive Technology and Security Leader | CIO, CTO, and CISO Perspective Across K12 and Higher Education | Reimagining What IT Can Be</div>
+              <button type="button" class="btn sm" data-copy="kit-h1">Copy Headline</button>
+            </div>
+            <div>
+              <h3>Option B: Vision and People First Headline</h3>
+              <div class="kit-box" id="kit-h2">Technology Executive, CISO, and Educator | Leading People at the Intersection of Innovation, Security, and Learning | Daily Tech Brief at niccarroll.org</div>
+              <button type="button" class="btn sm" data-copy="kit-h2">Copy Headline</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Pin These 4 Links in Your LinkedIn Featured Section</h2>
+          <p class="muted">On your LinkedIn profile, open Featured and click Add a Link for each page below. Every page carries your Follow on LinkedIn button at the top.</p>
+          <div class="two-col">
+            <div>
+              <h3>1. Daily Tech Brief</h3>
+              <div class="kit-box" id="kit-f1">URL: https://niccarroll.org/brief.html
+Title: Daily Tech Brief for Education and IT Leaders
+Description: A daily, non political briefing on the biggest practical shifts in EdTech, Higher Education Technology, Cybersecurity Alerts, and Executive IT Leadership.</div>
+              <button type="button" class="btn sm" data-copy="kit-f1">Copy Featured Card 1</button>
+            </div>
+            <div>
+              <h3>2. Reimagine IT Framework</h3>
+              <div class="kit-box" id="kit-f2">URL: https://niccarroll.org/reimagine.html
+Title: Reimagine IT: Rethinking How Teams Build and Lead
+Description: A practical project life cycle for executive technology leaders who bring security, operations, and people into the same room from day one.</div>
+              <button type="button" class="btn sm" data-copy="kit-f2">Copy Featured Card 2</button>
+            </div>
+            <div>
+              <h3>3. Open Playbooks and Tool Showcase</h3>
+              <div class="kit-box" id="kit-f3">URL: https://niccarroll.org/showcase.html
+Title: What Small IT Teams Can Build When Leadership Reimagines the Work
+Description: Real working prototypes, open playbooks, and governance patterns proving how small public sector teams can reclaim human capacity.</div>
+              <button type="button" class="btn sm" data-copy="kit-f3">Copy Featured Card 3</button>
+            </div>
+            <div>
+              <h3>4. K12 AI Playbook</h3>
+              <div class="kit-box" id="kit-f4">URL: https://niccarroll.org/k12-playbook.html
+Title: K12 AI Playbook: Reclaiming Human Capacity With Practical Workflows
+Description: Free step by step guides helping educators and district staff build governed tools without waiting years for vendor cycles.</div>
+              <button type="button" class="btn sm" data-copy="kit-f4">Copy Featured Card 4</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Weekly 5 Day Rotation to Grow a Following</h2>
+          <p class="muted">Short, consistent, practical posts outperform long essays. Rotate topics so followers know you bring signal every weekday.</p>
+          <div class="kit-box">Monday: Big Tech and AI Shift (What a Google, Microsoft, AWS, or OpenAI release actually means for lean education teams)
+Tuesday: Reimagining IT and the Multi Hat Leader (Leading people while wearing CIO, CTO, CISO, and innovation hats in the same day)
+Wednesday: Cybersecurity Alert in Plain Language (Translating a real CISA or vendor alert into calm executive action)
+Thursday: EdTech and Higher Ed Discussion Question (One practical tension in K12 or higher ed that invites peers to share their take)
+Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with a link to niccarroll.org/brief.html)</div>
+        </div>
+
+        <div class="card">
+          <h2>Backup and Restore Your Post Desk History</h2>
+          <p class="muted">Your approved drafts and posted history are saved in this browser. Export a backup anytime if you switch devices.</p>
+          <div class="actions-row">
+            <button type="button" class="btn" id="btn-export">Download Backup JSON</button>
+            <button type="button" class="btn" id="btn-import">Restore From Backup</button>
+            <input type="file" id="import-file" accept="application/json" hidden>
+            <button type="button" class="btn" id="btn-reset" style="margin-left:auto">Reset Queue</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="snack" id="snack" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var STORAGE_KEY = "nc.postdesk.v2";
+  var brief = null;
+  var state = { items: [], importedDates: {} };
+  var queueStatus = "draft";
+  var alertPillar = "all";
+  var alertQuery = "";
+  var roundupIds = [];
+
+  function $(id) { return document.getElementById(id); }
+
+  function toast(msg) {
+    var s = $("snack");
+    s.textContent = msg;
+    s.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { s.classList.remove("show"); }, 2400);
+  }
+
+  function cleanNoDashes(text) {
+    if (!text) return "";
+    var s = String(text)
+      .replace(/[ \t]*[\u2014\u2013\u2012\u2015][ \t]*/g, ", ")
+      .replace(/[ \t]+-[ \t]+/g, ", ");
+    var lines = s.split(/\r?\n/).map(function (ln) {
+      var trimmed = ln.trim();
+      if (!trimmed) return "";
+      return trimmed.split(" ").map(function (tok) {
+        if (tok.indexOf("://") >= 0 || tok.indexOf("/") >= 0 || tok.charAt(0) === "#") return tok;
+        return tok.replace(/([A-Za-z0-9])-([A-Za-z0-9])/g, "$1 $2");
+      }).join(" ").replace(/[ \t]+/g, " ").replace(/,\s*,/g, ",");
+    });
+    return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  }
+
+  function hasDashIssue(text) {
+    if (!text) return false;
+    if (/[\u2014\u2013\u2012\u2015]/.test(text)) return true;
+    if (/\s-\s/.test(text)) return true;
+    var words = text.split(/\s+/);
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i];
+      if (w.indexOf("://") >= 0 || w.indexOf("/") >= 0 || w.charAt(0) === "#") continue;
+      if (/[A-Za-z0-9]-[A-Za-z0-9]/.test(w)) return true;
+    }
+    return false;
+  }
+
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.items)) state = parsed;
+      }
+    } catch (e) {}
+  }
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  async function copyText(text) {
+    var clean = cleanNoDashes(text);
+    try {
+      await navigator.clipboard.writeText(clean);
+      return true;
+    } catch (e) {
+      var ta = document.createElement("textarea");
+      ta.value = clean;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (err) {}
+      ta.remove();
+      return ok;
+    }
+  }
+
+  function wordCount(text) {
+    var m = (text || "").trim().match(/\S+/g);
+    return m ? m.length : 0;
+  }
+
+  function pillarName(p) {
+    var map = {
+      "big-tech": "Big Tech and AI",
+      "security": "Cybersecurity Alerts",
+      "edtech": "EdTech and Higher Ed",
+      "leadership": "Reimagining IT Leadership"
+    };
+    return map[p] || p;
+  }
+
+  function buildShortPost(item, style) {
+    var tags = item.pillar === "security"
+      ? "#Cybersecurity #CISO #TechLeadership"
+      : item.pillar === "leadership"
+      ? "#TechLeadership #CIO #CISO"
+      : item.pillar === "edtech"
+      ? "#EdTech #HigherEd #TechLeadership"
+      : "#TechLeadership #AIinEducation #EdTech";
+
+    if (style === "multihat") {
+      return cleanNoDashes(
+        "Executive technology leaders rarely get to wear just one hat in a meeting.\n\n" +
+        "Look at this update from " + item.source + ": " + item.title + ".\n\n" +
+        "The CIO asks how it supports the mission. The CTO asks if it simplifies architecture. The CISO asks where the risk sits. And the people leader asks if it actually helps staff breathe easier.\n\n" +
+        item.leaderTakeaway + "\n\n" +
+        item.discussionPrompt + "\n\n" + tags
+      );
+    }
+    if (style === "contrarian") {
+      return cleanNoDashes(
+        "Most organizations react to big technology news by adding another committee or another tool.\n\n" +
+        item.source + " just highlighted: " + item.title + ".\n\n" +
+        "Instead of chasing the headline, ask one harder question: does this reclaim human capacity for your team, or just create more noise?\n\n" +
+        item.leaderTakeaway + "\n\n" +
+        item.discussionPrompt + "\n\n" + tags
+      );
+    }
+    return cleanNoDashes(
+      "Practical update worth watching for education and technology leaders:\n\n" +
+      item.source + ": " + item.title + ".\n\n" +
+      item.summary + "\n\n" +
+      "Takeaway: " + item.leaderTakeaway + "\n\n" +
+      item.discussionPrompt + "\n\n" + tags
+    );
+  }
+
+  function applyShifter(item, kind) {
+    var text = item.post || "";
+    var paras = text.split(/\n\n+/).filter(Boolean);
+    if (kind === "tighten") {
+      if (paras.length > 4) paras.splice(2, 1);
+      item.post = cleanNoDashes(paras.join("\n\n"));
+    } else if (kind === "multihat") {
+      var insert = "Modern IT leadership means wearing the CIO, CTO, CISO, and people leader hats at the same time so vision, innovation, and security stay aligned.";
+      if (text.indexOf("CIO, CTO, CISO") < 0) {
+        paras.splice(Math.max(1, paras.length - 2), 0, insert);
+        item.post = cleanNoDashes(paras.join("\n\n"));
+      }
+    } else if (kind === "brieflink") {
+      var linkLine = "I keep today's practical, non political updates organized at niccarroll.org/brief.html.";
+      if (text.indexOf("niccarroll.org/brief.html") < 0) {
+        paras.splice(Math.max(1, paras.length - 2), 0, linkLine);
+        item.post = cleanNoDashes(paras.join("\n\n"));
+      }
+    } else if (kind === "reimagine") {
+      var rLine = "Reimagining IT is not about chasing shiny tools. It is about leading people and building smarter, safer workflows together.";
+      if (text.indexOf("Reimagining IT is not") < 0) {
+        paras.splice(Math.max(1, paras.length - 2), 0, rLine);
+        item.post = cleanNoDashes(paras.join("\n\n"));
+      }
+    } else if (kind === "question") {
+      var qLine = "Where are you seeing this show up in your organization right now, and how is your team responding?";
+      if (paras.length >= 2 && paras[paras.length - 1].charAt(0) === "#") {
+        paras[paras.length - 2] = qLine;
+      } else {
+        paras.push(qLine);
+      }
+      item.post = cleanNoDashes(paras.join("\n\n"));
+    }
+    saveState();
+    renderQueue();
+    toast("Updated draft angle");
+  }
+
+  function el(tag, attrs, kids) {
+    var node = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        if (k === "class") node.className = attrs[k];
+        else if (k === "text") node.textContent = attrs[k];
+        else if (k.indexOf("on") === 0) node.addEventListener(k.slice(2), attrs[k]);
+        else node.setAttribute(k, attrs[k]);
+      });
+    }
+    if (kids) {
+      kids.forEach(function (c) {
+        if (typeof c === "string") node.appendChild(document.createTextNode(c));
+        else if (c) node.appendChild(c);
+      });
+    }
+    return node;
+  }
+
+  function renderCounts() {
+    var d = state.items.filter(function (i) { return i.status === "draft"; }).length;
+    var r = state.items.filter(function (i) { return i.status === "ready"; }).length;
+    var p = state.items.filter(function (i) { return i.status === "posted"; }).length;
+    $("n-draft").textContent = String(d);
+    $("n-ready").textContent = String(r);
+    $("n-posted").textContent = String(p);
+    $("cnt-queue").textContent = String(d + r);
+  }
+
+  function renderQueue() {
+    renderCounts();
+    var list = $("draft-list");
+    list.textContent = "";
+    var shown = state.items.filter(function (i) { return i.status === queueStatus; });
+    if (!shown.length) {
+      list.appendChild(el("div", { class: "card" }, [
+        el("p", { class: "muted", text: queueStatus === "draft" ? "No drafts waiting for review. Search Big Tech alerts or click Reload Today's Fresh Drafts." : queueStatus === "ready" ? "Approved posts wait here until you copy and share them on LinkedIn." : "Posts you mark as posted appear here so you can track your weekly rotation." })
+      ]));
+      return;
+    }
+
+    shown.forEach(function (it) {
+      var dashBad = hasDashIssue(it.post);
+      var dashBadge = el("span", { class: "pill " + (dashBad ? "warn" : "ok"), text: dashBad ? "Dash Detected" : "Zero Dashes Verified" });
+      var stats = el("span", { text: it.post.length + " characters · " + wordCount(it.post) + " words" });
+
+      var ta = el("textarea", {
+        class: "editor",
+        "aria-label": "LinkedIn post text",
+        oninput: function (e) {
+          it.post = e.target.value;
+          stats.textContent = it.post.length + " characters · " + wordCount(it.post) + " words";
+          var bad = hasDashIssue(it.post);
+          dashBadge.className = "pill " + (bad ? "warn" : "ok");
+          dashBadge.textContent = bad ? "Dash Detected" : "Zero Dashes Verified";
+          saveState();
+        }
+      });
+      ta.value = it.post;
+
+      var acts = [];
+      if (it.status === "draft") {
+        acts.push(el("button", { type: "button", class: "btn accent", onclick: function () { it.post = cleanNoDashes(it.post); it.status = "ready"; saveState(); renderQueue(); toast("Moved to Approved"); } }, ["Approve"]));
+      }
+      acts.push(el("button", { type: "button", class: "btn primary", onclick: async function () {
+        it.post = cleanNoDashes(it.post);
+        ta.value = it.post;
+        saveState();
+        var ok = await copyText(it.post);
+        toast(ok ? "Copied clean post to clipboard" : "Select text to copy");
+      } }, ["Copy Post"]));
+      acts.push(el("a", { class: "btn", href: "https://www.linkedin.com/feed/?shareActive=true", target: "_blank", rel: "noopener" }, ["Open LinkedIn"]));
+      if (it.status !== "posted") {
+        acts.push(el("button", { type: "button", class: "btn ok", onclick: function () { it.status = "posted"; it.postedAt = Date.now(); saveState(); renderQueue(); toast("Marked as Posted"); } }, ["Mark Posted"]));
+      } else {
+        acts.push(el("button", { type: "button", class: "btn", onclick: function () { it.status = "draft"; saveState(); renderQueue(); } }, ["Back to Review"]));
+      }
+      if (dashBad) {
+        acts.push(el("button", { type: "button", class: "btn sm", onclick: function () { it.post = cleanNoDashes(it.post); saveState(); renderQueue(); toast("Removed dashes"); } }, ["Clean Dashes"]));
+      }
+      acts.push(el("button", { type: "button", class: "btn sm", style: "margin-left:auto", onclick: function () {
+        state.items = state.items.filter(function (x) { return x.id !== it.id; });
+        saveState();
+        renderQueue();
+        toast("Removed draft");
+      } }, ["Remove"]));
+
+      var shifters = el("div", { class: "shifters" }, [
+        el("small", { text: "Quick Polish:" }),
+        el("button", { type: "button", class: "btn sm", onclick: function () { applyShifter(it, "tighten"); } }, ["Shorter"]),
+        el("button", { type: "button", class: "btn sm", onclick: function () { applyShifter(it, "multihat"); } }, ["Multi Hat Lens"]),
+        el("button", { type: "button", class: "btn sm", onclick: function () { applyShifter(it, "reimagine"); } }, ["Reimagine IT"]),
+        el("button", { type: "button", class: "btn sm", onclick: function () { applyShifter(it, "brieflink"); } }, ["Add Brief Link"]),
+        el("button", { type: "button", class: "btn sm", onclick: function () { applyShifter(it, "question"); } }, ["Fresh Question"])
+      ]);
+
+      list.appendChild(el("article", { class: "draft-card " + it.status }, [
+        el("div", { class: "draft-head" }, [
+          el("div", { class: "draft-badges" }, [
+            el("span", { class: "pill" + (it.pillar === "leadership" ? " dark" : ""), text: it.pillarName || pillarName(it.pillar) }),
+            el("span", { class: "pill", text: it.audience || "P20" }),
+            dashBadge
+          ]),
+          it.sourceUrl ? el("a", { href: it.sourceUrl, target: "_blank", rel: "noopener", style: "font-size:13px;color:var(--link);font-weight:600;text-decoration:none", text: "Source \u2192" }) : null
+        ]),
+        el("p", { class: "angle", text: it.angle }),
+        ta,
+        el("div", { class: "stats-row" }, [stats, el("span", { text: "Tip: Aim for 100 to 180 words for strong LinkedIn engagement" })]),
+        el("div", { class: "actions-row" }, acts),
+        it.status !== "posted" ? shifters : null
+      ]));
+    });
+  }
+
+  function renderAlerts() {
+    var box = $("alert-results");
+    box.textContent = "";
+    if (!brief) return;
+    var q = alertQuery.trim().toLowerCase();
+    var style = $("alert-style").value;
+    var items = (brief.allAlerts || []).filter(function (it) {
+      if (alertPillar !== "all" && it.pillar !== alertPillar) return false;
+      if (!q) return true;
+      var hay = [it.title, it.source, it.summary, it.leaderTakeaway, (it.tags || []).join(" ")].join(" ").toLowerCase();
+      return hay.indexOf(q) >= 0;
+    });
+    if (!items.length) {
+      box.appendChild(el("p", { class: "muted", text: "No alerts matched that keyword. Try another search term or switch streams." }));
+      return;
+    }
+    items.slice(0, 25).forEach(function (it) {
+      box.appendChild(el("article", { class: "alert-item" }, [
+        el("div", { class: "draft-badges" }, [
+          el("span", { class: "pill" + (it.pillar === "leadership" ? " dark" : ""), text: pillarName(it.pillar) }),
+          el("strong", { style: "font-size:13.5px;color:var(--accent-ink)", text: it.source }),
+          el("span", { style: "font-size:13px;color:var(--ink-soft)", text: it.published || brief.date })
+        ]),
+        el("h3", { text: it.title }),
+        el("p", { text: it.summary }),
+        el("div", { class: "alert-foot" }, [
+          el("a", { href: it.url, target: "_blank", rel: "noopener", style: "font-size:13.5px;color:var(--link);font-weight:600;text-decoration:none", text: "Read Source \u2192" }),
+          el("button", { type: "button", class: "btn accent sm", onclick: function () {
+            var draft = {
+              id: "custom-" + Date.now().toString(36),
+              pillar: it.pillar,
+              pillarName: pillarName(it.pillar),
+              audience: "P20",
+              angle: cleanNoDashes(it.title).slice(0, 110),
+              post: buildShortPost(it, $("alert-style").value),
+              sourceUrl: it.url,
+              status: "draft",
+              at: Date.now()
+            };
+            state.items.unshift(draft);
+            saveState();
+            queueStatus = "draft";
+            switchMainTab("t-queue");
+            renderQueue();
+            toast("Short post added to Today's Queue");
+          } }, ["Draft Short Post"])
+        ])
+      ]));
+    });
+  }
+
+  function updateRoundupPreview() {
+    if (!brief) return;
+    var selected = (brief.allAlerts || []).filter(function (a) { return roundupIds.indexOf(a.id) >= 0; });
+    var includeLink = $("ru-link").checked;
+    var lines = selected.map(function (it, idx) {
+      return (idx + 1) + ". " + it.source + ": " + it.title + ".";
+    });
+    var text = cleanNoDashes(
+      "Biggest practical shifts on my radar today for education and technology leaders (" + (brief.dateLabel || brief.date) + "):\n\n" +
+      (lines.length ? lines.join("\n") : "Select 2 to 4 updates on the left to build today's briefing.") + "\n\n" +
+      "Every one of these comes back to the same leadership focus: protecting people, removing friction, and giving teams time back for work that matters.\n\n" +
+      (includeLink ? "Full plain language takeaways and source links are live in today's Daily Tech Brief at niccarroll.org/brief.html.\n\n" : "") +
+      "Which of these is on your team's radar today?\n\n" +
+      "#EdTech #TechLeadership #HigherEdIT"
+    );
+    $("ru-preview").value = text;
+    $("ru-stats").textContent = text.length + " characters · " + wordCount(text) + " words";
+  }
+
+  function renderRoundupChecks() {
+    var box = $("roundup-checks");
+    box.textContent = "";
+    if (!brief) return;
+    var pool = (brief.topEvents || []).concat((brief.allAlerts || []).slice(0, 8));
+    var seen = {};
+    var uniquePool = pool.filter(function (it) {
+      if (seen[it.id]) return false;
+      seen[it.id] = true;
+      return true;
+    }).slice(0, 10);
+
+    if (!roundupIds.length) {
+      roundupIds = (brief.topEvents || []).filter(function (e) { return e.pillar !== "leadership"; }).slice(0, 3).map(function (e) { return e.id; });
+    }
+
+    uniquePool.forEach(function (it) {
+      var cb = el("input", {
+        type: "checkbox",
+        onchange: function () {
+          if (cb.checked) {
+            if (roundupIds.indexOf(it.id) < 0) roundupIds.push(it.id);
+          } else {
+            roundupIds = roundupIds.filter(function (x) { return x !== it.id; });
+          }
+          updateRoundupPreview();
+        }
+      });
+      cb.checked = roundupIds.indexOf(it.id) >= 0;
+      box.appendChild(el("label", { class: "check-row" }, [
+        cb,
+        el("div", null, [
+          el("div", { style: "font-size:12.5px;font-weight:700;color:var(--accent-ink);text-transform:uppercase;letter-spacing:.05em", text: pillarName(it.pillar) + " · " + it.source }),
+          el("div", { style: "font-weight:600;line-height:1.35", text: it.title })
+        ])
+      ]));
+    });
+    updateRoundupPreview();
+  }
+
+  function importDailyDrafts(force) {
+    if (!brief || !Array.isArray(brief.dailyDrafts)) return;
+    var dateKey = brief.date || "today";
+    if (!force && state.importedDates[dateKey]) return;
+    var existingIds = {};
+    state.items.forEach(function (i) { existingIds[i.id] = true; });
+    var added = 0;
+    brief.dailyDrafts.slice().reverse().forEach(function (d) {
+      if (!existingIds[d.id]) {
+        state.items.unshift({
+          id: d.id,
+          pillar: d.pillar,
+          pillarName: d.pillarName,
+          audience: d.audience || "P20",
+          angle: cleanNoDashes(d.angle),
+          post: cleanNoDashes(d.post),
+          sourceUrl: d.sourceUrl || "https://niccarroll.org/brief.html",
+          status: "draft",
+          at: Date.now()
+        });
+        added++;
+      }
+    });
+    state.importedDates[dateKey] = true;
+    saveState();
+    if (force) toast(added ? "Loaded " + added + " fresh drafts" : "Today's drafts are already in your queue");
+  }
+
+  // Main tabs with keyboard navigation
+  var mainTabs = [].slice.call(document.querySelectorAll('#main-tabs [role="tab"]'));
+  function switchMainTab(tabId) {
+    mainTabs.forEach(function (t) {
+      var active = t.id === tabId;
+      t.setAttribute("aria-selected", String(active));
+      var panel = $(t.dataset.panel);
+      if (panel) panel.hidden = !active;
+    });
+  }
+  mainTabs.forEach(function (t, idx) {
+    t.addEventListener("click", function () { switchMainTab(t.id); });
+    t.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); var n = mainTabs[(idx + 1) % mainTabs.length]; n.focus(); switchMainTab(n.id); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); var p = mainTabs[(idx - 1 + mainTabs.length) % mainTabs.length]; p.focus(); switchMainTab(p.id); }
+    });
+  });
+
+  // Queue subtabs
+  [].forEach.call(document.querySelectorAll("#queue-tabs .chip-btn"), function (b) {
+    b.addEventListener("click", function () {
+      queueStatus = b.dataset.status;
+      [].forEach.call(document.querySelectorAll("#queue-tabs .chip-btn"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      renderQueue();
+    });
+  });
+
+  // Alert search and filters
+  $("alert-q").addEventListener("input", function (e) { alertQuery = e.target.value; renderAlerts(); });
+  [].forEach.call(document.querySelectorAll("#alert-filters .chip-btn"), function (b) {
+    b.addEventListener("click", function () {
+      alertPillar = b.dataset.p;
+      [].forEach.call(document.querySelectorAll("#alert-filters .chip-btn"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      renderAlerts();
+    });
+  });
+
+  // Spark composer
+  $("spark-go").addEventListener("click", function () {
+    var spark = cleanNoDashes($("spark-input").value);
+    if (!spark) { toast("Type a quick idea or observation first"); return; }
+    var pillar = $("spark-pillar").value;
+    var style = $("spark-style").value;
+    var fakeItem = {
+      pillar: pillar,
+      source: "Field Note",
+      title: spark,
+      summary: spark,
+      leaderTakeaway: "When executive technology leaders keep people, vision, innovation, and security in the same conversation, teams move faster with less stress.",
+      discussionPrompt: "How are you balancing these competing priorities on your team this week?",
+      url: "https://niccarroll.org/reimagine.html"
+    };
+    state.items.unshift({
+      id: "spark-" + Date.now().toString(36),
+      pillar: pillar,
+      pillarName: pillarName(pillar),
+      audience: "P20",
+      angle: spark.slice(0, 108),
+      post: buildShortPost(fakeItem, style),
+      sourceUrl: "https://niccarroll.org/reimagine.html",
+      status: "draft",
+      at: Date.now()
+    });
+    $("spark-input").value = "";
+    saveState();
+    queueStatus = "draft";
+    switchMainTab("t-queue");
+    renderQueue();
+    toast("Created short post draft");
+  });
+
+  // Roundup actions
+  $("ru-link").addEventListener("change", updateRoundupPreview);
+  $("ru-preview").addEventListener("input", function (e) {
+    $("ru-stats").textContent = e.target.value.length + " characters · " + wordCount(e.target.value) + " words";
+  });
+  $("ru-copy").addEventListener("click", async function () {
+    var ok = await copyText($("ru-preview").value);
+    toast(ok ? "Copied daily update to clipboard" : "Select text to copy");
+  });
+  $("ru-save").addEventListener("click", function () {
+    var txt = cleanNoDashes($("ru-preview").value);
+    state.items.unshift({
+      id: "roundup-" + Date.now().toString(36),
+      pillar: "edtech",
+      pillarName: "Daily Brief Roundup",
+      audience: "P20",
+      angle: "Daily update for " + (brief ? brief.dateLabel : "today"),
+      post: txt,
+      sourceUrl: "https://niccarroll.org/brief.html",
+      status: "ready",
+      at: Date.now()
+    });
+    saveState();
+    queueStatus = "ready";
+    [].forEach.call(document.querySelectorAll("#queue-tabs .chip-btn"), function (x) { x.setAttribute("aria-pressed", String(x.dataset.status === "ready")); });
+    switchMainTab("t-queue");
+    renderQueue();
+    toast("Added to Approved queue");
+  });
+
+  // Showcase kit copy buttons
+  [].forEach.call(document.querySelectorAll("[data-copy]"), function (b) {
+    b.addEventListener("click", async function () {
+      var target = $(b.dataset.copy);
+      if (!target) return;
+      var ok = await copyText(target.textContent);
+      toast(ok ? "Copied to clipboard" : "Select text to copy");
+    });
+  });
+
+  // Backup and restore
+  $("btn-export").addEventListener("click", function () {
+    var blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "nic-post-desk-backup.json";
+    a.click();
+    toast("Downloaded backup JSON");
+  });
+  $("btn-import").addEventListener("click", function () { $("import-file").click(); });
+  $("import-file").addEventListener("change", function (e) {
+    var file = e.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var parsed = JSON.parse(String(reader.result));
+        if (parsed && Array.isArray(parsed.items)) {
+          state = parsed;
+          saveState();
+          renderQueue();
+          toast("Restored backup");
+        }
+      } catch (err) { toast("Could not read that backup file"); }
+    };
+    reader.readAsText(file);
+  });
+  $("btn-reset").addEventListener("click", function () {
+    if (!confirm("Clear your local Post Desk queue and reload today's fresh drafts?")) return;
+    state = { items: [], importedDates: {} };
+    importDailyDrafts(true);
+    renderQueue();
+  });
+  $("sync-today").addEventListener("click", function () {
+    importDailyDrafts(true);
+    renderQueue();
+  });
+
+  loadState();
+  fetch("brief.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error("fetch"); return r.json(); })
+    .then(function (json) {
+      brief = json;
+      $("m-date").textContent = brief.dateLabel || brief.date;
+      $("m-focus").textContent = brief.focusName || "EdTech and Leadership";
+      $("m-count").textContent = String((brief.allAlerts || []).length);
+      importDailyDrafts(false);
+      renderQueue();
+      renderAlerts();
+      renderRoundupChecks();
+    })
+    .catch(function () {
+      renderQueue();
+      toast("Could not load brief.json");
+    });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+name: Daily Tech Brief
+
+on:
+  schedule:
+    # 6:30 AM Eastern (11:30 UTC during standard time, 10:30 UTC during daylight saving)
+    - cron: "30 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-brief:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build daily brief from live tech, security, and EdTech feeds
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 scripts/build-daily-brief.py
+
+      - name: Commit updated brief.json if changed
+        run: |
+          if git diff --quiet public/brief.json; then
+            echo "No changes to public/brief.json"
+            exit 0
+          fi
+          git config user.name "nic-carroll-brief-bot"
+          git config user.email "brief-bot@niccarroll.org"
+          git add public/brief.json
+          git commit -m "Update daily tech brief ($(date -u +%Y-%m-%d))"
+          git push

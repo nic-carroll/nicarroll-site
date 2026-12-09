@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Tech Brief · Nic Carroll</title>
+<meta name="description" content="A daily, non political briefing on the biggest practical shifts in EdTech, Higher Education Technology, Cybersecurity Alerts, and Executive IT Leadership.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nic Carroll">
+<meta property="og:title" content="Daily Tech Brief · Nic Carroll">
+<meta property="og:description" content="Practical daily shifts in EdTech, Higher Education Tech, Cybersecurity, and Reimagining IT Leadership.">
+<meta property="og:url" content="https://niccarroll.org/brief.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://niccarroll.org/brief.html">
+<link rel="icon" href="brand/favicon.ico" sizes="32x32"><link rel="icon" href="brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="brand/icon-180.png">
+<link rel="stylesheet" href="schemes.css">
+<script src="schemes.js"></script>
+<link rel="stylesheet" href="phone.css">
+<script src="phone.js" defer></script>
+<style>
+  @font-face { font-family: "Bricolage"; src: url("fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 200 800; font-display: swap; }
+  @font-face { font-family: "Public Sans"; src: url("fonts/public-sans-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 100 900; font-display: swap; }
+  :root { --surface: #ffffff; --ink: #0f1c2e; --ink-soft: #4d5b6e; --line: #d9e0e9; --display: "Bricolage", "Arial Narrow", sans-serif; --body: "Public Sans", system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.65 var(--body); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: min(1180px, 100% - 48px); margin-inline: auto; }
+  .skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; z-index: 99; background: #fff; color: #000; padding: 8px 12px; border-radius: 8px; }
+
+  .nav { position: fixed; inset: 0 0 auto; z-index: 40; background: color-mix(in srgb, var(--night) 92%, transparent); backdrop-filter: blur(10px); box-shadow: 0 1px 0 rgba(255,255,255,.08); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .mark { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font: 700 18px var(--display); white-space: nowrap; }
+  .mark small { font: 500 15px var(--body); color: #b4c4d8; }
+  .nav nav { display: flex; gap: 4px; align-items: center; margin-left: auto; }
+  .nav nav > a, .menu > summary { color: #dbe7f5; text-decoration: none; font: 500 15px/1 var(--body); padding: 10px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap; list-style: none; }
+  .menu > summary::-webkit-details-marker { display: none; }
+  .menu > summary::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-3px) rotate(45deg); transition: transform .15s; }
+  .menu[open] > summary::after { transform: translateY(1px) rotate(225deg); }
+  .nav nav > a:hover, .menu > summary:hover, .menu[open] > summary { color: #fff; background: rgba(255,255,255,.1); }
+  .menu { position: relative; }
+  .menu:nth-of-type(n+2) > div { left: auto; right: 0; }
+  .menu > div { position: absolute; top: 46px; left: 0; background: #fff; border-radius: 16px; padding: 8px; min-width: 300px; display: grid; gap: 2px; box-shadow: var(--elev-4); z-index: 60; }
+  .menu > div a { display: grid; gap: 2px; padding: 10px 12px; border-radius: 10px; text-decoration: none; color: #0f1c2e; background: none; }
+  .menu > div a:hover { background: var(--sky-soft); }
+  .menu > div b { font: 600 15.5px/1.2 var(--body); } .menu > div span { font-size: 13.5px; color: #4d5b6e; }
+  .follow { display: inline-flex; align-items: center; gap: 7px; margin-left: 8px; padding: 9px 15px 9px 12px; border-radius: 999px; border: 1.5px solid var(--amber); color: #fff; text-decoration: none; font: 600 15px/1 var(--body); white-space: nowrap; transition: background .15s, color .15s; }
+  .follow svg { width: 16px; height: 16px; color: var(--amber); } .follow i { font-style: normal; }
+  .follow:hover { background: var(--accent-fill); color: var(--on-accent); border-color: transparent; } .follow:hover svg { color: inherit; }
+  @media (max-width: 1120px) { .follow i { display: none; } } @media (max-width: 900px) { .follow { margin-left: auto; } .follow i { display: inline; } } @media (max-width: 420px) { .follow i { display: none; } }
+  .nav nav > a.nav-cta { background: var(--accent-fill); color: var(--on-accent); font-weight: 600; margin-left: 6px; }
+  .nav nav > a.nav-cta:hover { background: var(--accent-fill-hover); color: var(--on-accent); }
+  .mark .logo { width: 40px; height: 40px; flex: none; } .mark .logo .lp { stroke: var(--amber); } .mark .logo .nn { stroke: #fff; }
+
+  header.hero { background: linear-gradient(155deg, var(--night) 0%, var(--night-2) 64%, var(--night-3) 100%); color: #fff; padding: 116px 0 64px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 700 12.5px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--amber); margin: 0 0 14px; }
+  .hero h1 { font: 700 clamp(2.1rem, 4.6vw, 3.35rem)/1.08 var(--display); letter-spacing: -.025em; margin: 0 0 16px; max-width: 18ch; }
+  .hero h1 em { font-style: normal; color: var(--amber); }
+  .hero .lede { font-size: 19px; line-height: 1.6; color: #d6e3f2; max-width: 62ch; margin: 0 0 24px; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 24px; }
+  .pill-dark { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); color: #eaf2fb; font: 600 13.5px/1 var(--body); }
+  .pill-dark b { color: var(--amber); }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 20px; border-radius: 999px; font: 600 15.5px/1 var(--body); text-decoration: none; border: 1.5px solid rgba(255,255,255,.32); color: #fff; transition: background .15s, border-color .15s; cursor: pointer; background: transparent; }
+  .btn:hover { background: rgba(255,255,255,.1); border-color: #fff; }
+  .btn.fill { background: var(--accent-fill); color: var(--on-accent); border-color: transparent; }
+  .btn.fill:hover { background: var(--accent-fill-hover); }
+
+  main { padding: 48px 0 88px; display: grid; gap: 52px; }
+  section > .tag { display: inline-block; font: 700 12px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 8px; }
+  h2 { font: 700 clamp(1.55rem, 3vw, 2.15rem)/1.18 var(--display); letter-spacing: -.02em; margin: 0 0 10px; color: var(--ink); }
+  .intro { margin: 0 0 24px; color: var(--ink-soft); max-width: 68ch; }
+
+  .focus-box { background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--link); border-radius: var(--shape-l); padding: 22px 26px; box-shadow: var(--elev-1); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+  .focus-box small { display: block; font: 700 12px/1 var(--body); text-transform: uppercase; letter-spacing: .1em; color: var(--accent-ink); margin-bottom: 6px; }
+  .focus-box h3 { font: 700 22px/1.2 var(--display); margin: 0 0 6px; }
+  .focus-box p { margin: 0; color: var(--ink-soft); max-width: 66ch; font-size: 15.5px; }
+
+  .top-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--shape-l); padding: 24px; box-shadow: var(--elev-1); display: flex; flex-direction: column; gap: 12px; }
+  .card.lead { border: 2px solid var(--link); box-shadow: var(--elev-2); }
+  .card-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+  .badge { display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px; font: 700 11.5px/1 var(--body); letter-spacing: .06em; text-transform: uppercase; background: var(--sky-soft); color: var(--ink); }
+  .badge.leadership { background: var(--night); color: #fff; }
+  .source { font: 600 13px/1.2 var(--body); color: var(--accent-ink); }
+  .card h3 { font: 700 20px/1.25 var(--display); margin: 0; letter-spacing: -.01em; }
+  .card h3 a { text-decoration: none; }
+  .card h3 a:hover { color: var(--link); text-decoration: underline; }
+  .card .sum { margin: 0; color: var(--ink-soft); font-size: 15.5px; }
+  .takeaway { background: var(--paper); border-radius: var(--shape-m); padding: 13px 15px; font-size: 14.5px; line-height: 1.5; }
+  .takeaway b { display: block; font: 700 11.5px/1.2 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 4px; }
+  .prompt-box { border-top: 1px dashed var(--line); padding-top: 12px; margin-top: auto; font-size: 14.5px; color: var(--ink); }
+  .prompt-box b { color: var(--link); font-weight: 700; }
+  .card-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding-top: 4px; }
+  .read-link { font: 600 14.5px/1 var(--body); color: var(--link); text-decoration: none; }
+  .read-link:hover { text-decoration: underline; }
+  .date-sm { font-size: 13px; color: var(--ink-soft); }
+
+  .toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 20px; }
+  .search-input { flex: 1 1 280px; height: 46px; padding: 0 16px; border: 1.5px solid var(--md-outline); border-radius: var(--shape-pill); background: var(--surface); color: var(--ink); font: 400 15.5px var(--body); }
+  .search-input:focus { border-color: var(--link); outline: 3px solid color-mix(in srgb, var(--link) 22%, transparent); outline-offset: 0; }
+  .filter-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+  .filter-tabs button { position: relative; flex: none; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); padding: 10px 16px; border-radius: var(--shape-pill); font: 600 14px/1 var(--body); cursor: pointer; }
+  .filter-tabs button:hover { border-color: var(--link); }
+  .filter-tabs button[aria-selected="true"] { background: var(--night); border-color: var(--night); color: #fff; }
+  .filter-tabs button[aria-selected="true"]::after { content: ""; position: absolute; inset: auto 18px 4px; border-block-end: 2px solid var(--amber); }
+
+  .alert-list { display: grid; gap: 12px; }
+  .alert-row { background: var(--surface); border: 1px solid var(--line); border-radius: var(--shape-m); padding: 16px 20px; display: grid; gap: 6px; }
+  .alert-row .r-top { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 13px; color: var(--ink-soft); }
+  .alert-row h3 { font: 700 17px/1.3 var(--display); margin: 0; }
+  .alert-row h3 a { text-decoration: none; }
+  .alert-row h3 a:hover { color: var(--link); text-decoration: underline; }
+  .alert-row p { margin: 0; font-size: 15px; color: var(--ink-soft); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .chip { font: 600 12px/1 var(--body); padding: 5px 10px; border-radius: 999px; background: var(--sky-soft); color: var(--ink); }
+
+  .cta-band { background: var(--night); color: #fff; border-radius: var(--shape-xl); padding: 36px 32px; display: grid; grid-template-columns: minmax(0, 1.3fr) auto; gap: 24px; align-items: center; box-shadow: var(--elev-2); }
+  .cta-band h2 { color: #fff; margin: 0 0 8px; }
+  .cta-band p { color: #d6e3f2; margin: 0; max-width: 58ch; }
+  @media (max-width: 780px) { .cta-band { grid-template-columns: 1fr; padding: 28px 22px; } }
+
+  footer.foot { border-top: 1px solid var(--line); padding: 28px 0 44px; color: var(--ink-soft); font-size: 14.5px; }
+  footer.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer.foot a { color: var(--link); text-decoration: none; font-weight: 600; }
+  footer.foot a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to Content</a>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="mark" href="/"><svg class="logo" viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(8 12) scale(.86)" fill="none" stroke-linecap="round"><path class="lp" transform="translate(2 2)" stroke-width="5" d="M104 22 C70 6 22 40 14 88 C11 108 30 112 48 104 C66 96 80 84 90 70"/><path class="nn" transform="translate(6 8) scale(.9)" stroke-width="7" stroke-linejoin="miter" stroke-miterlimit="12" d="M20 88 C40 76 56 52 64 24 L58 94 C64 62 80 32 100 10"/></g></svg><span>Nic Carroll<small>, Ed.S., CISSP, CETL</small></span></a>
+    <nav aria-label="Site">
+      <details class="menu"><summary>About</summary><div>
+        <a href="/#approach"><b>How I Lead</b><span>The principles behind every team</span></a>
+        <a href="/#experience"><b>Experience</b><span>CIO, CTO, and CISO roles</span></a>
+        <a href="/#credentials"><b>Credentials</b><span>Education, certifications, boards</span></a>
+        <a href="reimagine.html"><b>Reimagine IT</b><span>A new way to build products and projects</span></a>
+        <a href="brand.html"><b>Brand</b><span>Logos, colors, and downloads</span></a>
+      </div></details>
+      <details class="menu"><summary>Resume</summary><div>
+        <a href="index.html?resume=navy" data-resume="navy"><b>Navy</b><span>Two columns with a dark sidebar. 2 pages.</span></a>
+        <a href="index.html?resume=executive" data-resume="executive"><b>Executive</b><span>One column with serif headings. 3 pages.</span></a>
+        <a href="index.html?resume=modern" data-resume="modern"><b>Modern</b><span>A light layout with a color accent. 2 pages.</span></a>
+        <a href="index.html?resume=terminal" data-resume="terminal"><b>Terminal</b><span>A dark command line header with monospace labels. 4 pages.</span></a>
+        <a href="index.html?resume=graphite" data-resume="graphite"><b>Graphite</b><span>A graphite header with a red edge and silver bars. 4 pages.</span></a>
+        <a href="index.html?resume=patriot" data-resume="patriot"><b>Patriot</b><span>Red, white, and blue with a deep blue sidebar. 3 pages.</span></a>
+        <a href="index.html?resume=plain" data-resume="plain"><b>ATS Plain</b><span>One column of plain text for applicant tracking systems. 4 pages.</span></a>
+        <a href="index.html?resume=all" data-resume="all"><b>Compare All Styles</b><span>Preview every page, then download</span></a>
+      </div></details>
+      <details class="menu"><summary>Work</summary><div>
+        <a href="brief.html" aria-current="page"><b>Daily Tech Brief</b><span>Top daily shifts in EdTech, security, and IT leadership</span></a>
+        <a href="/#agents"><b>AI Agents, Jobs, and Skills</b><span>The library behind the work</span></a>
+        <a href="k12-directions.html"><b>K12 Click by Click Directions</b><span>Build with free Gemini, step by step</span></a>
+        <a href="k12-playbook.html"><b>K12 AI Playbook</b><span>School staff build their own tools in Gemini</span></a>
+        <a href="showcase.html"><b>Tool Showcase</b><span>Real screens from the tools I built</span></a>
+        <a href="/#building"><b>Things I'm Building</b><span>Every product and prototype</span></a>
+        <a href="/#cases"><b>Case Studies</b><span>The challenge, what I did, what changed</span></a>
+        <a href="security.html"><b>Security</b><span>How I protect what I build</span></a>
+      </div></details>
+      <a class="nav-cta" href="/#contact">Contact</a>
+    </nav>
+    <a class="follow" href="https://www.linkedin.com/in/nic-carroll/" target="_blank" rel="noopener me" aria-label="Follow Nic Carroll on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span>Follow <i>on LinkedIn</i></span></a>
+  </div>
+</header>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Updated Every Morning · Practical Signal Only</p>
+    <h1>Daily Tech Brief for <em>Education and IT Leaders</em></h1>
+    <p class="lede">The biggest practical shifts in EdTech, Higher Education Technology, Cybersecurity Alerts, and Executive IT Leadership. Zero politics, zero hype, focused on leading people and reimagining what IT can be.</p>
+    <div class="hero-meta">
+      <span class="pill-dark">Edition: <b id="edition-date">Loading</b></span>
+      <span class="pill-dark">Today's Focus: <b id="edition-focus">Loading</b></span>
+      <span class="pill-dark">Live Feeds: <b id="edition-feeds">0</b></span>
+    </div>
+    <div class="cta">
+      <a class="btn fill" href="https://www.linkedin.com/in/nic-carroll/" target="_blank" rel="noopener">Join the Discussion on LinkedIn</a>
+      <a class="btn" href="reimagine.html">Explore Reimagine IT</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section aria-labelledby="focus-heading">
+    <div class="focus-box">
+      <div>
+        <small>Today's Rotating Focus</small>
+        <h3 id="focus-heading">Loading Today's Focus</h3>
+        <p id="focus-desc">Rotating daily across Big Tech and AI, Cybersecurity Alerts, EdTech and Higher Ed, and Multi Hat Executive Leadership.</p>
+      </div>
+      <a class="read-link" href="#radar">Browse All Tracked Alerts &rarr;</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="top-heading">
+    <span class="tag">01 · Today's Top Shifts</span>
+    <h2 id="top-heading">What Matters Most Today</h2>
+    <p class="intro">Curated from official technology company updates, CISA alerts, higher education publications, and executive leadership notes. Every item includes a practical takeaway and a question to spark discussion with your team.</p>
+    <div class="top-grid" id="top-grid" aria-live="polite"></div>
+  </section>
+
+  <section id="radar" aria-labelledby="radar-heading">
+    <span class="tag">02 · Search Big Tech and EdTech Alerts</span>
+    <h2 id="radar-heading">Searchable Alert Radar</h2>
+    <p class="intro">Filter recent non political updates across Google Workspace, Google Cloud, Microsoft, AWS, OpenAI, CISA, and education technology sources.</p>
+    <div class="toolbar">
+      <label class="skip" for="q">Search alerts</label>
+      <input class="search-input" id="q" type="search" placeholder="Search by topic: AI agents, CISA, identity, campus, Google Workspace...">
+      <div class="filter-tabs" role="tablist" aria-label="Filter alerts by category" id="pillar-tabs">
+        <button type="button" role="tab" data-pillar="all" aria-selected="true">All Updates</button>
+        <button type="button" role="tab" data-pillar="big-tech" aria-selected="false">Big Tech and AI</button>
+        <button type="button" role="tab" data-pillar="security" aria-selected="false">Security Alerts</button>
+        <button type="button" role="tab" data-pillar="edtech" aria-selected="false">EdTech and Higher Ed</button>
+        <button type="button" role="tab" data-pillar="leadership" aria-selected="false">Reimagining IT</button>
+      </div>
+    </div>
+    <div class="alert-list" id="alert-list" role="tabpanel" aria-live="polite"></div>
+  </section>
+
+  <section class="cta-band" aria-labelledby="cta-heading">
+    <div>
+      <h2 id="cta-heading">Reimagining What Executive IT Leadership Can Be</h2>
+      <p>The modern CIO, CTO, or CISO wears leadership, technology, innovation, and security hats in the same day. Follow on LinkedIn for daily discussions, or explore the open frameworks and playbooks built to prove what small teams can do.</p>
+    </div>
+    <div class="cta">
+      <a class="btn fill" href="https://www.linkedin.com/in/nic-carroll/" target="_blank" rel="noopener">Follow on LinkedIn</a>
+      <a class="btn" href="showcase.html">View Tool Showcase</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Nic Carroll · Practical EdTech, Security, and Executive IT Leadership</span>
+    <span><a href="/">Home</a> · <a href="reimagine.html">Reimagine IT</a> · <a href="showcase.html">Tool Showcase</a> · <a href="https://www.linkedin.com/in/nic-carroll/" target="_blank" rel="noopener">LinkedIn</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var data = null;
+  var activePillar = "all";
+  var query = "";
+
+  function el(tag, attrs, kids) {
+    var node = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        if (k === "class") node.className = attrs[k];
+        else if (k === "text") node.textContent = attrs[k];
+        else node.setAttribute(k, attrs[k]);
+      });
+    }
+    if (kids) {
+      kids.forEach(function (c) {
+        if (typeof c === "string") node.appendChild(document.createTextNode(c));
+        else if (c) node.appendChild(c);
+      });
+    }
+    return node;
+  }
+
+  function pillarLabel(p) {
+    if (data && data.pillars && data.pillars[p]) return data.pillars[p].short;
+    return p;
+  }
+
+  function renderTop() {
+    var grid = document.getElementById("top-grid");
+    grid.textContent = "";
+    (data.topEvents || []).forEach(function (item) {
+      var isLead = item.pillar === "leadership";
+      var card = el("article", { class: "card" + (isLead ? " lead" : "") }, [
+        el("div", { class: "card-top" }, [
+          el("span", { class: "badge" + (isLead ? " leadership" : ""), text: pillarLabel(item.pillar) }),
+          el("span", { class: "source", text: item.source })
+        ]),
+        el("h3", null, [
+          el("a", { href: item.url, target: "_blank", rel: "noopener", text: item.title })
+        ]),
+        el("p", { class: "sum", text: item.summary }),
+        el("div", { class: "takeaway" }, [
+          el("b", { text: "Why It Matters for IT Leaders" }),
+          document.createTextNode(item.leaderTakeaway)
+        ]),
+        el("div", { class: "prompt-box" }, [
+          el("b", { text: "Discussion Question: " }),
+          document.createTextNode(item.discussionPrompt)
+        ]),
+        el("div", { class: "card-foot" }, [
+          el("a", { class: "read-link", href: item.url, target: "_blank", rel: "noopener", text: "Read Source Update \u2192" }),
+          el("span", { class: "date-sm", text: item.published || data.date })
+        ])
+      ]);
+      grid.appendChild(card);
+    });
+  }
+
+  function renderAlerts() {
+    var list = document.getElementById("alert-list");
+    list.textContent = "";
+    var q = query.trim().toLowerCase();
+    var rows = (data.allAlerts || []).filter(function (it) {
+      if (activePillar !== "all" && it.pillar !== activePillar) return false;
+      if (!q) return true;
+      var hay = [it.title, it.source, it.summary, it.leaderTakeaway, (it.tags || []).join(" ")].join(" ").toLowerCase();
+      return hay.indexOf(q) >= 0;
+    });
+    if (!rows.length) {
+      list.appendChild(el("p", { class: "intro", text: "No alerts matched that search. Try a broader term or switch categories." }));
+      return;
+    }
+    rows.slice(0, 24).forEach(function (it) {
+      var chips = el("div", { class: "chips" }, (it.tags || []).map(function (t) {
+        return el("span", { class: "chip", text: t });
+      }));
+      list.appendChild(el("article", { class: "alert-row" }, [
+        el("div", { class: "r-top" }, [
+          el("span", { class: "badge" + (it.pillar === "leadership" ? " leadership" : ""), text: pillarLabel(it.pillar) }),
+          el("strong", { text: it.source }),
+          el("span", { text: it.published || data.date })
+        ]),
+        el("h3", null, [
+          el("a", { href: it.url, target: "_blank", rel: "noopener", text: it.title })
+        ]),
+        el("p", { text: it.summary }),
+        chips
+      ]));
+    });
+  }
+
+  var tablist = document.getElementById("pillar-tabs");
+  var tabs = [].slice.call(tablist.querySelectorAll('[role="tab"]'));
+  function selectTab(btn) {
+    activePillar = btn.dataset.pillar;
+    tabs.forEach(function (t) { t.setAttribute("aria-selected", String(t === btn)); });
+    btn.scrollIntoView({ block: "nearest", inline: "nearest" });
+    if (data) renderAlerts();
+  }
+  tabs.forEach(function (btn, idx) {
+    btn.addEventListener("click", function () { selectTab(btn); });
+    btn.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); var n = tabs[(idx + 1) % tabs.length]; n.focus(); selectTab(n); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); var p = tabs[(idx - 1 + tabs.length) % tabs.length]; p.focus(); selectTab(p); }
+    });
+  });
+
+  document.getElementById("q").addEventListener("input", function (e) {
+    query = e.target.value;
+    if (data) renderAlerts();
+  });
+
+  fetch("brief.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error("fetch"); return r.json(); })
+    .then(function (json) {
+      data = json;
+      document.getElementById("edition-date").textContent = data.dateLabel || data.date;
+      document.getElementById("edition-focus").textContent = data.focusName || "EdTech and Leadership";
+      document.getElementById("edition-feeds").textContent = String(data.liveSourceCount || 0) + " Active";
+      document.getElementById("focus-heading").textContent = data.focusName || "Daily Focus";
+      document.getElementById("focus-desc").textContent = data.focusDescription || "";
+      renderTop();
+      renderAlerts();
+    })
+    .catch(function () {
+      document.getElementById("top-grid").textContent = "Unable to load today's brief right now. Please refresh in a moment.";
+    });
+})();
+</script>
+</body>
+</html>

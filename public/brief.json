@@ -1,0 +1,809 @@
+{
+  "updatedAt": "2026-12-09T02:17:26Z",
+  "date": "2026-12-09",
+  "dateLabel": "Wednesday, December 9, 2026",
+  "focusPillar": "edtech",
+  "focusName": "EdTech and Higher Ed",
+  "focusDescription": "Operational and instructional technology shifts across K12 districts and universities.",
+  "liveSourceCount": 9,
+  "liveSources": [
+    "Google Workspace Updates",
+    "Google Cloud Blog",
+    "Microsoft Official Blog",
+    "AWS What's New",
+    "OpenAI News",
+    "CISA Known Exploited Vulnerabilities",
+    "Microsoft Security Blog",
+    "EdTech Higher Education",
+    "EdTech K12"
+  ],
+  "pillars": {
+    "big-tech": {
+      "name": "Big Tech and AI",
+      "short": "Big Tech and AI",
+      "description": "Platform shifts and AI releases from major technology companies that change how teams build and work."
+    },
+    "security": {
+      "name": "Cybersecurity Alerts",
+      "short": "Security Alerts",
+      "description": "Practical advisories and vulnerability alerts translated for technology leaders and cabinets."
+    },
+    "edtech": {
+      "name": "EdTech and Higher Ed",
+      "short": "EdTech and Higher Ed",
+      "description": "Operational and instructional technology shifts across K12 districts and universities."
+    },
+    "leadership": {
+      "name": "Reimagining IT Leadership",
+      "short": "Reimagining IT",
+      "description": "Leading people and wearing the CIO, CTO, CISO, and innovation hats in one unified executive role."
+    }
+  },
+  "topEvents": [
+    {
+      "id": "edtech-higher-digitalexperienceinhigheredu",
+      "pillar": "edtech",
+      "source": "EdTech Higher Education",
+      "title": "Digital Experience in Higher Education: How To Reduce User Friction",
+      "url": "https://edtechmagazine.com/higher/article/2026/12/digital-experience-higher-education-how-reduce-user-friction",
+      "published": "2026-12-03",
+      "summary": "Key Takeaways\n\nIdentify digital friction by analyzing IT help desk metrics and gathering feedback from students, faculty and staff.\nConnect user experience issues to underlying systems such as identity management, device provisioning and.",
+      "leaderTakeaway": "Look past the feature announcement and ask how this changes daily work for teachers, faculty, students, and support staff.",
+      "discussionPrompt": "Does this shift actually reduce friction in classrooms and offices, or does it add another layer to manage?",
+      "tags": [
+        "Identity",
+        "Higher Ed"
+      ]
+    },
+    {
+      "id": "lead-security-enables-learning",
+      "pillar": "leadership",
+      "source": "Reimagining IT Leadership",
+      "title": "Security as an Enabler of Teaching and Innovation, Not the Department of No",
+      "url": "https://niccarroll.org/security.html",
+      "published": "2026-12-09",
+      "summary": "When security teams only show up at the end of a project with a checklist, innovation slows to a crawl and shadow IT grows. When security leaders partner early with faculty, staff, and builders, campuses get safer systems and faster progress.",
+      "leaderTakeaway": "Measure security leadership by how safely you help the institution move forward, not by how many requests you block.",
+      "discussionPrompt": "How does your team bring security into new technology conversations early enough to say yes safely?",
+      "tags": [
+        "CISO",
+        "Campus Culture",
+        "Trust"
+      ]
+    },
+    {
+      "id": "google-cloud-howenterprisesarescalingagen",
+      "pillar": "big-tech",
+      "source": "Google Cloud Blog",
+      "title": "How enterprises are scaling agentic work with Gemini 4 Hydrogen and Neon on Google Cloud",
+      "url": "https://cloud.google.com/blog/products/ai-machine-learning/gemini-4-hydrogen-and-gemini-4-neon-on-google-cloud/",
+      "published": "2026-12-07",
+      "summary": "Since launching Gemini 4 Hydrogen and Gemini 4 Neon on Google Cloud, forward looking enterprises are moving fast to bring agents to production, with launch volume more than doubling what we saw for Gemini 3 Pro.",
+      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
+      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
+      "tags": [
+        "AI and Agents",
+        "Cloud"
+      ]
+    },
+    {
+      "id": "msrc-security-securityfortheagenticerapowe",
+      "pillar": "security",
+      "source": "Microsoft Security Blog",
+      "title": "Security for the agentic era, powered by Microsoft Perception",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/11/17/security-for-the-agentic-era-powered-by-microsoft-perception/",
+      "published": "2026-11-17",
+      "summary": "Read about updates to Microsoft Perception and the new Microsoft Security cyber stack to defend against threats, secure agents, and protect your digital estate.\nThe post Security for the agentic era, powered by Microsoft Perception .",
+      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk into plain language for leadership.",
+      "discussionPrompt": "How does your team decide which weekly security alerts require immediate action versus scheduled maintenance?",
+      "tags": [
+        "AI and Agents",
+        "Security"
+      ]
+    },
+    {
+      "id": "edtech-k12-whydistrictsshouldintroducea",
+      "pillar": "edtech",
+      "source": "EdTech K12",
+      "title": "Why Districts Should Introduce AI to Teachers and Staff Before Students",
+      "url": "https://edtechmagazine.com/k12/article/2026/11/why-districts-should-introduce-ai-teachers-and-staff-students",
+      "published": "2026-11-24",
+      "summary": "At the Sweet Home Central School District, outside Buffalo, N.Y., laying out a single after school bus run used to take the transportation office about six hours, and a student who wanted a seat had to sign up two weeks ahead.",
+      "leaderTakeaway": "Look past the feature announcement and ask how this changes daily work for teachers, faculty, students, and support staff.",
+      "discussionPrompt": "Does this shift actually reduce friction in classrooms and offices, or does it add another layer to manage?",
+      "tags": [
+        "AI and Agents",
+        "Identity",
+        "K12"
+      ]
+    }
+  ],
+  "allAlerts": [
+    {
+      "id": "msrc-security-securityfortheagenticerapowe",
+      "pillar": "security",
+      "source": "Microsoft Security Blog",
+      "title": "Security for the agentic era, powered by Microsoft Perception",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/11/17/security-for-the-agentic-era-powered-by-microsoft-perception/",
+      "published": "2026-11-17",
+      "summary": "Read about updates to Microsoft Perception and the new Microsoft Security cyber stack to defend against threats, secure agents, and protect your digital estate.\nThe post Security for the agentic era, powered by Microsoft Perception .",
+      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk into plain language for leadership.",
+      "discussionPrompt": "How does your team decide which weekly security alerts require immediate action versus scheduled maintenance?",
+      "tags": [
+        "AI and Agents",
+        "Security"
+      ]
+    },
+    {
+      "id": "kev-cve2026145693",
+      "pillar": "security",
+      "source": "CISA Known Exploited Vulnerabilities",
+      "title": "Microsoft Exchange Server: Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross site Scripting) Vulnerability (CVE 2026 145693)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-12-07",
+      "summary": "Microsoft Exchange Server contains an improper neutralization of input during web page generation vulnerability in Outlook on the web.",
+      "leaderTakeaway": "Confirm whether Microsoft Exchange Server runs anywhere on your network and verify remediation before the CISA due date.",
+      "discussionPrompt": "How do you keep active vulnerability tracking clear and calm for non technical executives?",
+      "tags": [
+        "CISA KEV",
+        "Security",
+        "Patching"
+      ]
+    },
+    {
+      "id": "kev-cve2026139934",
+      "pillar": "security",
+      "source": "CISA Known Exploited Vulnerabilities",
+      "title": "Microsoft Azure API Management (APIM): Microsoft Azure API Management Incorrect Authorization Vulnerability (CVE 2026 139934)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-12-04",
+      "summary": "Microsoft Azure API Management contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to send specially crafted requests to affected APIM Classic instances and perform unauthorized administrative.",
+      "leaderTakeaway": "Confirm whether Microsoft Azure API Management (APIM) runs anywhere on your network and verify remediation before the CISA due date.",
+      "discussionPrompt": "How do you keep active vulnerability tracking clear and calm for non technical executives?",
+      "tags": [
+        "CISA KEV",
+        "Security",
+        "Patching"
+      ]
+    },
+    {
+      "id": "kev-cve202680325",
+      "pillar": "security",
+      "source": "CISA Known Exploited Vulnerabilities",
+      "title": "Ping Identity PingIDM: Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability (CVE 2026 80325)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-12-04",
+      "summary": "Ping Identity PingIDM contains an incorrect permission assignment for critical resource vulnerability that allows an authenticated user to use policy object validation to execute arbitrary scripts on the IDM server.",
+      "leaderTakeaway": "Confirm whether Ping Identity PingIDM runs anywhere on your network and verify remediation before the CISA due date.",
+      "discussionPrompt": "How do you keep active vulnerability tracking clear and calm for non technical executives?",
+      "tags": [
+        "CISA KEV",
+        "Security",
+        "Patching"
+      ]
+    },
+    {
+      "id": "kev-cve202680326",
+      "pillar": "security",
+      "source": "CISA Known Exploited Vulnerabilities",
+      "title": "Ping Identity PingIDM: Ping Identity PingIDM Improper Preservation of Permissions Vulnerability (CVE 2026 80326)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-12-04",
+      "summary": "Ping Identity PingIDM contains an improper preservation of permissions vulnerability that allows a lower privileged user to bypass field level access controls through managed object copying.",
+      "leaderTakeaway": "Confirm whether Ping Identity PingIDM runs anywhere on your network and verify remediation before the CISA due date.",
+      "discussionPrompt": "How do you keep active vulnerability tracking clear and calm for non technical executives?",
+      "tags": [
+        "CISA KEV",
+        "Security",
+        "Patching"
+      ]
+    },
+    {
+      "id": "kev-cve202687887",
+      "pillar": "security",
+      "source": "CISA Known Exploited Vulnerabilities",
+      "title": "Acronis Acronis Backup: Acronis Acronis Backup Incorrect Authorization Vulnerability (CVE 2026 87887)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-12-03",
+      "summary": "Acronis Backup plugin for cPanel & WHM and Acronis Backup extension for Plesk contain an incorrect authorization vulnerability that allows for sensitive information disclosure.",
+      "leaderTakeaway": "Confirm whether Acronis Acronis Backup runs anywhere on your network and verify remediation before the CISA due date.",
+      "discussionPrompt": "How do you keep active vulnerability tracking clear and calm for non technical executives?",
+      "tags": [
+        "CISA KEV",
+        "Security",
+        "Patching"
+      ]
+    },
+    {
+      "id": "kev-cve2026125160",
+      "pillar": "security",
+      "source": "CISA Known Exploited Vulnerabilities",
+      "title": "TYPO3 TYPO3 CMS: TYPO3 CMS Information Disclosure Vulnerability (CVE 2026 125160)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-11-30",
+      "summary": "TYPO3 CMS contains a generation of error message containing sensitive information vulnerability that could allow an unauthenticated remote attacker to disclose upload storage paths and determine the public URL of attacker uploaded files.",
+      "leaderTakeaway": "Confirm whether TYPO3 TYPO3 CMS runs anywhere on your network and verify remediation before the CISA due date.",
+      "discussionPrompt": "How do you keep active vulnerability tracking clear and calm for non technical executives?",
+      "tags": [
+        "CISA KEV",
+        "Security",
+        "Patching"
+      ]
+    },
+    {
+      "id": "google-cloud-howenterprisesarescalingagen",
+      "pillar": "big-tech",
+      "source": "Google Cloud Blog",
+      "title": "How enterprises are scaling agentic work with Gemini 4 Hydrogen and Neon on Google Cloud",
+      "url": "https://cloud.google.com/blog/products/ai-machine-learning/gemini-4-hydrogen-and-gemini-4-neon-on-google-cloud/",
+      "published": "2026-12-07",
+      "summary": "Since launching Gemini 4 Hydrogen and Gemini 4 Neon on Google Cloud, forward looking enterprises are moving fast to bring agents to production, with launch volume more than doubling what we saw for Gemini 3 Pro.",
+      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
+      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
+      "tags": [
+        "AI and Agents",
+        "Cloud"
+      ]
+    },
+    {
+      "id": "google-cloud-automatingcicdandagentopsfor",
+      "pillar": "big-tech",
+      "source": "Google Cloud Blog",
+      "title": "Automating CI/CD and AgentOps for BigQuery data agents",
+      "url": "https://cloud.google.com/blog/products/data-analytics/how-to-build-cicd-pipelines-for-bigquery-data-agents/",
+      "published": "2026-12-07",
+      "summary": "With Conversational Analytics in BigQuery generally available (GA), domain experts and analysts can build and publish no code data agents in minutes.",
+      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
+      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
+      "tags": [
+        "AI and Agents"
+      ]
+    },
+    {
+      "id": "edtech-higher-digitalexperienceinhigheredu",
+      "pillar": "edtech",
+      "source": "EdTech Higher Education",
+      "title": "Digital Experience in Higher Education: How To Reduce User Friction",
+      "url": "https://edtechmagazine.com/higher/article/2026/12/digital-experience-higher-education-how-reduce-user-friction",
+      "published": "2026-12-03",
+      "summary": "Key Takeaways\n\nIdentify digital friction by analyzing IT help desk metrics and gathering feedback from students, faculty and staff.\nConnect user experience issues to underlying systems such as identity management, device provisioning and.",
+      "leaderTakeaway": "Look past the feature announcement and ask how this changes daily work for teachers, faculty, students, and support staff.",
+      "discussionPrompt": "Does this shift actually reduce friction in classrooms and offices, or does it add another layer to manage?",
+      "tags": [
+        "Identity",
+        "Higher Ed"
+      ]
+    },
+    {
+      "id": "edtech-k12-whydistrictsshouldintroducea",
+      "pillar": "edtech",
+      "source": "EdTech K12",
+      "title": "Why Districts Should Introduce AI to Teachers and Staff Before Students",
+      "url": "https://edtechmagazine.com/k12/article/2026/11/why-districts-should-introduce-ai-teachers-and-staff-students",
+      "published": "2026-11-24",
+      "summary": "At the Sweet Home Central School District, outside Buffalo, N.Y., laying out a single after school bus run used to take the transportation office about six hours, and a student who wanted a seat had to sign up two weeks ahead.",
+      "leaderTakeaway": "Look past the feature announcement and ask how this changes daily work for teachers, faculty, students, and support staff.",
+      "discussionPrompt": "Does this shift actually reduce friction in classrooms and offices, or does it add another layer to manage?",
+      "tags": [
+        "AI and Agents",
+        "Identity",
+        "K12"
+      ]
+    },
+    {
+      "id": "edtech-k12-reviewivantiunifiedendpointm",
+      "pillar": "edtech",
+      "source": "EdTech K12",
+      "title": "Review: Ivanti Unified Endpoint Manager Finds Hidden Devices",
+      "url": "https://edtechmagazine.com/k12/article/2026/11/review-ivanti-unified-endpoint-manager-finds-hidden-devices",
+      "published": "2026-11-23",
+      "summary": "K, 12 districts handle a lot of sensitive information, from financial records to student grades. Yet many schools struggle when it comes to providing enough IT or security resources to protect their networks or environment.",
+      "leaderTakeaway": "Look past the feature announcement and ask how this changes daily work for teachers, faculty, students, and support staff.",
+      "discussionPrompt": "Does this shift actually reduce friction in classrooms and offices, or does it add another layer to manage?",
+      "tags": [
+        "Security",
+        "K12"
+      ]
+    },
+    {
+      "id": "msrc-security-whatsnewinmicrosoftsecurityd",
+      "pillar": "security",
+      "source": "Microsoft Security Blog",
+      "title": "What’s new in Microsoft Security: December 2026",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/03/whats-new-in-microsoft-security-december-2026/",
+      "published": "2026-12-03",
+      "summary": "This month’s In the Loop focuses on their practical implications for security, endpoint, and identity teams.\nThe post What’s new in Microsoft Security: December 2026 appeared first on Microsoft Security Blog .",
+      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk into plain language for leadership.",
+      "discussionPrompt": "How does your team decide which weekly security alerts require immediate action versus scheduled maintenance?",
+      "tags": [
+        "Security",
+        "Identity"
+      ]
+    },
+    {
+      "id": "msrc-security-threatactorsuseaiassistedfra",
+      "pillar": "security",
+      "source": "Microsoft Security Blog",
+      "title": "Threat actors use AI assisted framework to target Linux systems",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+      "published": "2026-12-01",
+      "summary": "Learn how AI assisted attacks accelerated Linux server intrusions, and how defenders can detect, contain, and mitigate similar activity.\nThe post Threat actors use AI assisted framework to target Linux systems appeared first on Microsoft.",
+      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk into plain language for leadership.",
+      "discussionPrompt": "How does your team decide which weekly security alerts require immediate action versus scheduled maintenance?",
+      "tags": [
+        "AI and Agents"
+      ]
+    },
+    {
+      "id": "msrc-security-whatdefendersneedtoknowabout",
+      "pillar": "security",
+      "source": "Microsoft Security Blog",
+      "title": "What defenders need to know about ARTEX, the agentic AI framework threat actors abuse",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/",
+      "published": "2026-11-25",
+      "summary": "The AI powered penetration testing framework ARTEX has been abused by threat actors like Storm 0940, Storm 3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon, and Salt Typhoon to accelerate their existing workflows related to network.",
+      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk into plain language for leadership.",
+      "discussionPrompt": "How does your team decide which weekly security alerts require immediate action versus scheduled maintenance?",
+      "tags": [
+        "AI and Agents"
+      ]
+    },
+    {
+      "id": "aws-whats-new-amazonrdsfororaclenowsupport",
+      "pillar": "big-tech",
+      "source": "AWS What's New",
+      "title": "Amazon RDS for Oracle now supports October 2026 Release Update and Supplemental Patch Bundle",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/rds-oracle-oct-2026-ru-spb/",
+      "published": "2026-12-08",
+      "summary": "Amazon Relational Database Service (Amazon RDS) for Oracle now supports the Oracle October 2026 Release Update (RU) for Oracle Database versions 19c, 21c, and 26ai, and the corresponding Supplemental Patch Bundle (SPB) for Oracle Database.",
+      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
+      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
+      "tags": [
+        "AI and Agents"
+      ]
+    },
+    {
+      "id": "google-workspace-viewstudentinformationsystem",
+      "pillar": "big-tech",
+      "source": "Google Workspace Updates",
+      "title": "View Student Information System assignment grades in Google Classroom analytics",
+      "url": "http://workspaceupdates.googleblog.com/2026/12/view-student-information-system-assignment-grades-in-Google-Classroom-analytics.html",
+      "published": "2026-12-07",
+      "summary": "Building on existing OneRoster Student Information System (SIS) integrations in Google Classroom, which let educators import class rosters, co teachers, grading categories, and grading periods, as well as export grades, Classroom can now.",
+      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
+      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
+      "tags": [
+        "K12"
+      ]
+    },
+    {
+      "id": "edtech-higher-higheredsecurityrequiresshar",
+      "pillar": "edtech",
+      "source": "EdTech Higher Education",
+      "title": "Higher Ed Security Requires Shared Responsibility for Incident Response",
+      "url": "https://edtechmagazine.com/higher/article/2026/11/higher-ed-security-requires-shared-responsibility-incident-response",
+      "published": "2026-11-20",
+      "summary": "Like many areas of higher education, campus security has changed dramatically over time. The systems that help protect people, places and assets increasingly depend on one another.\nPhysical safety technologies rely on digital.",
+      "leaderTakeaway": "Look past the feature announcement and ask how this changes daily work for teachers, faculty, students, and support staff.",
+      "discussionPrompt": "Does this shift actually reduce friction in classrooms and offices, or does it add another layer to manage?",
+      "tags": [
+        "Security",
+        "Higher Ed"
+      ]
+    },
+    {
+      "id": "edtech-k12-newreportrevealshalfofk12sch",
+      "pillar": "edtech",
+      "source": "EdTech K12",
+      "title": "New Report Reveals Half of K, 12 Schools Had a Cybersecurity Incident Last Year",
+      "url": "https://edtechmagazine.com/k12/article/2026/11/new-report-reveals-half-k-12-schools-had-cybersecurity-incident-last-year",
+      "published": "2026-11-19",
+      "summary": "Last year, half of K, 12 schools dealt with a cybersecurity incident. That’s according to data in The State of K, 12 Cybersecurity 2026, a report from the Center for Internet Security and the Multi State Information Sharing and Analysis.",
+      "leaderTakeaway": "Look past the feature announcement and ask how this changes daily work for teachers, faculty, students, and support staff.",
+      "discussionPrompt": "Does this shift actually reduce friction in classrooms and offices, or does it add another layer to manage?",
+      "tags": [
+        "Security",
+        "K12"
+      ]
+    },
+    {
+      "id": "microsoft-blog-introducingthemicrosoftcopil",
+      "pillar": "big-tech",
+      "source": "Microsoft Official Blog",
+      "title": "Introducing the Microsoft Copilot harness: Unlocking the potential of truly multi model agentic work",
+      "url": "https://blogs.microsoft.com/blog/2026/10/28/introducing-the-microsoft-copilot-harness-unlocking-the-potential-of-truly-multi-model-agentic-work/",
+      "published": "2026-10-28",
+      "summary": "If you want to compete, you need to be multi model. And if you want to take advantage of everything that different AI models have to offer, you need a great harness.",
+      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
+      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
+      "tags": [
+        "AI and Agents"
+      ]
+    },
+    {
+      "id": "msrc-security-unpackingthesoftwareokattack",
+      "pillar": "security",
+      "source": "Microsoft Security Blog",
+      "title": "Unpacking the SoftwareOK attack chain: A Python RAT and native backdoor",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/",
+      "published": "2026-12-03",
+      "summary": "Microsoft investigates tampered Q Dir and DesktopOK installers that deployed Python based backdoors, enabling persistent remote access to Windows devices.\nThe post Unpacking the SoftwareOK attack chain: A Python RAT and native backdoor.",
+      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk into plain language for leadership.",
+      "discussionPrompt": "How does your team decide which weekly security alerts require immediate action versus scheduled maintenance?",
+      "tags": [
+        "AI and Agents",
+        "Identity"
+      ]
+    },
+    {
+      "id": "msrc-security-defendingagainstartexwithmic",
+      "pillar": "security",
+      "source": "Microsoft Security Blog",
+      "title": "Defending against ARTEX with Microsoft Perception",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/11/29/defending-against-artex-with-microsoft-perception/",
+      "published": "2026-11-29",
+      "summary": "ARTEX attacks at machine speed. See how Microsoft Perception turns one threat article into exposure checks, detections, and prioritized fixes.\nThe post Defending against ARTEX with Microsoft Perception appeared first on Microsoft Security.",
+      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk into plain language for leadership.",
+      "discussionPrompt": "How does your team decide which weekly security alerts require immediate action versus scheduled maintenance?",
+      "tags": [
+        "AI and Agents",
+        "Security"
+      ]
+    },
+    {
+      "id": "msrc-security-microsoftnamedaleaderinthe20",
+      "pillar": "security",
+      "source": "Microsoft Security Blog",
+      "title": "Microsoft named a Leader in the 2026 Gartner® Magic Quadrant™ for Email Security",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/microsoft-named-a-leader-in-the-2026-gartner-magic-quadrant-for-email-security/",
+      "published": "2026-11-25",
+      "summary": "We're honored to share that Microsoft has been named a Leader in the 2026 Gartner® Magic Quadrant™ for Email Security, for the second consecutive year.\nThe post Microsoft named a Leader in the 2026 Gartner® Magic Quadrant™ for Email.",
+      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk into plain language for leadership.",
+      "discussionPrompt": "How does your team decide which weekly security alerts require immediate action versus scheduled maintenance?",
+      "tags": [
+        "AI and Agents",
+        "Security"
+      ]
+    },
+    {
+      "id": "msrc-security-microsoftnamedaleaderinthe20",
+      "pillar": "security",
+      "source": "Microsoft Security Blog",
+      "title": "Microsoft named a Leader in the 2026 Gartner® Magic Quadrant™ for SIEM",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/11/20/microsoft-named-a-leader-in-the-2026-gartner-magic-quadrant-for-siem/",
+      "published": "2026-11-20",
+      "summary": "We're honored that Microsoft has once again been recognized as a Leader in the 2026 Gartner® Magic Quadrant™ for Security Information and Event Management (SIEM).\nThe post Microsoft named a Leader in the 2026 Gartner® Magic Quadrant™ for.",
+      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk into plain language for leadership.",
+      "discussionPrompt": "How does your team decide which weekly security alerts require immediate action versus scheduled maintenance?",
+      "tags": [
+        "AI and Agents",
+        "Security"
+      ]
+    },
+    {
+      "id": "openai-news-scalingacoordinatedresponset",
+      "pillar": "big-tech",
+      "source": "OpenAI News",
+      "title": "Scaling a coordinated response to critical vulnerabilities",
+      "url": "https://openai.com/index/vulnerability-response-with-ai",
+      "published": "2026-12-08",
+      "summary": "Learn how OpenAI uses Codex to coordinate vulnerability response, assess risks across software products, and test defenses before patches are available.",
+      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
+      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
+      "tags": [
+        "AI and Agents",
+        "Security"
+      ]
+    },
+    {
+      "id": "google-workspace-sheetscanvasisnowavailablein",
+      "pillar": "big-tech",
+      "source": "Google Workspace Updates",
+      "title": "Sheets canvas is now available in 28 additional languages",
+      "url": "http://workspaceupdates.googleblog.com/2026/12/sheets-canvas-is-now-available-in-28-additional-languages.html",
+      "published": "2026-12-07",
+      "summary": "Earlier this year, we introduced Sheets canvas , a Gemini powered capability that turns your spreadsheet data into custom, interactive mini apps using simple natural language prompts.",
+      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
+      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
+      "tags": [
+        "AI and Agents"
+      ]
+    },
+    {
+      "id": "edtech-k12-whenteachersandstudentsworkw",
+      "pillar": "edtech",
+      "source": "EdTech K12",
+      "title": "When Teachers and Students Work With AI, More Friction Is Better",
+      "url": "https://edtechmagazine.com/k12/article/2026/12/when-teachers-and-students-work-ai-more-friction-better",
+      "published": "2026-12-03",
+      "summary": "When generative artificial intelligence was first discussed in my district (and we realized it wasn’t going away), we were told to just play around with it. So that’s what I did. I didn't use specific prompt formulas.",
+      "leaderTakeaway": "Look past the feature announcement and ask how this changes daily work for teachers, faculty, students, and support staff.",
+      "discussionPrompt": "Does this shift actually reduce friction in classrooms and offices, or does it add another layer to manage?",
+      "tags": [
+        "AI and Agents",
+        "K12"
+      ]
+    },
+    {
+      "id": "edtech-higher-areyouruniversitysecurityope",
+      "pillar": "edtech",
+      "source": "EdTech Higher Education",
+      "title": "Are Your University Security Operations as Strong as Your Stack?",
+      "url": "https://edtechmagazine.com/higher/article/2026/11/are-your-university-security-operations-strong-your-stack",
+      "published": "2026-11-25",
+      "summary": "Modern university security operations centers (SOCs) are often well equipped and outfitted with the latest technology. Multiple screens show dashboards from security information and event management (SIEM) consoles, extended detection and.",
+      "leaderTakeaway": "Look past the feature announcement and ask how this changes daily work for teachers, faculty, students, and support staff.",
+      "discussionPrompt": "Does this shift actually reduce friction in classrooms and offices, or does it add another layer to manage?",
+      "tags": [
+        "Security",
+        "Higher Ed"
+      ]
+    },
+    {
+      "id": "edtech-higher-ohiostateandmicrosoftpartner",
+      "pillar": "edtech",
+      "source": "EdTech Higher Education",
+      "title": "Ohio State and Microsoft Partner To Support Healthcare Career Development",
+      "url": "https://edtechmagazine.com/higher/article/2026/11/ohio-state-and-microsoft-partner-support-healthcare-career-development",
+      "published": "2026-11-24",
+      "summary": "The Ohio State University announced a five year partnership with Microsoft that aims to accelerate scientific discovery, strengthen patient care and support healthcare workers.",
+      "leaderTakeaway": "Look past the feature announcement and ask how this changes daily work for teachers, faculty, students, and support staff.",
+      "discussionPrompt": "Does this shift actually reduce friction in classrooms and offices, or does it add another layer to manage?",
+      "tags": [
+        "AI and Agents",
+        "Higher Ed"
+      ]
+    },
+    {
+      "id": "edtech-higher-universityhackathonaimstofos",
+      "pillar": "edtech",
+      "source": "EdTech Higher Education",
+      "title": "University Hackathon Aims To Foster AI Skills Among IT Staff",
+      "url": "https://edtechmagazine.com/higher/article/2026/11/university-hackathon-aims-foster-ai-skills-among-it-staff",
+      "published": "2026-11-19",
+      "summary": "At the University of Chicago, artificial intelligence tools, policies and training opportunities have been rolling out across campus.",
+      "leaderTakeaway": "Look past the feature announcement and ask how this changes daily work for teachers, faculty, students, and support staff.",
+      "discussionPrompt": "Does this shift actually reduce friction in classrooms and offices, or does it add another layer to manage?",
+      "tags": [
+        "AI and Agents",
+        "Higher Ed"
+      ]
+    },
+    {
+      "id": "edtech-higher-howtoapproachlicensingandbud",
+      "pillar": "edtech",
+      "source": "EdTech Higher Education",
+      "title": "How To Approach Licensing and Budgeting for AI Education",
+      "url": "https://edtechmagazine.com/higher/article/2026/11/how-approach-licensing-and-budgeting-ai-education",
+      "published": "2026-11-18",
+      "summary": "Key Takeaways\n\nDefine AI learning outcomes before selecting tools or access levels\nReview existing Microsoft or Google licenses for included AI features\nExplore state and federal workforce development grants to fund AI programs\nMonitor.",
+      "leaderTakeaway": "Look past the feature announcement and ask how this changes daily work for teachers, faculty, students, and support staff.",
+      "discussionPrompt": "Does this shift actually reduce friction in classrooms and offices, or does it add another layer to manage?",
+      "tags": [
+        "AI and Agents",
+        "Identity"
+      ]
+    },
+    {
+      "id": "edtech-k12-howtomanageaifeaturecreepink",
+      "pillar": "edtech",
+      "source": "EdTech K12",
+      "title": "How To Manage AI Feature Creep in K, 12 Ed Tech",
+      "url": "https://edtechmagazine.com/k12/article/2026/11/how-manage-ai-feature-creep-k-12-ed-tech",
+      "published": "2026-11-18",
+      "summary": "Key Takeaways\n\nInventory existing AI tools, including providers, data access and risk tiers.\nRequire vendors to notify you before adding AI to contracted systems.\nAsk procurement about planned AI upgrades, data access and security.",
+      "leaderTakeaway": "Look past the feature announcement and ask how this changes daily work for teachers, faculty, students, and support staff.",
+      "discussionPrompt": "Does this shift actually reduce friction in classrooms and offices, or does it add another layer to manage?",
+      "tags": [
+        "AI and Agents",
+        "Security",
+        "Identity"
+      ]
+    },
+    {
+      "id": "microsoft-blog-scalingaivaluewithoutlosingc",
+      "pillar": "big-tech",
+      "source": "Microsoft Official Blog",
+      "title": "Scaling AI value without losing control: Lessons from Frontier Firms",
+      "url": "https://blogs.microsoft.com/blog/2026/11/12/scaling-ai-value-without-losing-control-lessons-from-frontier-firms/",
+      "published": "2026-11-12",
+      "summary": "Results are widespread. Value at scale is not, and that gap is what this year’s research from IDC, commissioned by Microsoft, set out to explain.",
+      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
+      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
+      "tags": [
+        "AI and Agents",
+        "Identity"
+      ]
+    },
+    {
+      "id": "msrc-security-microsoftnamedaleaderinthefi",
+      "pillar": "security",
+      "source": "Microsoft Security Blog",
+      "title": "Microsoft named a Leader in the first ever Gartner® Magic Quadrant™ for Integrated Security Operations Center Systems",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/microsoft-named-a-leader-in-the-first-ever-gartner-magic-quadrant-for-integrated-security-operations-center-systems/",
+      "published": "2026-12-01",
+      "summary": "​We’re honored that Microsoft has been named a Leader in the inaugural Gartner® Magic Quadrant™ for Integrated Security Operations Center Systems.\nThe post Microsoft named a Leader in the first ever Gartner® Magic Quadrant™ for Integrated.",
+      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk into plain language for leadership.",
+      "discussionPrompt": "How does your team decide which weekly security alerts require immediate action versus scheduled maintenance?",
+      "tags": [
+        "Security"
+      ]
+    },
+    {
+      "id": "google-cloud-buildingabugfixingagentthatp",
+      "pillar": "big-tech",
+      "source": "Google Cloud Blog",
+      "title": "Building a bug fixing agent that proves its patches and gets better as it learns",
+      "url": "https://cloud.google.com/blog/topics/systems/bugfixagent-uses-gemini-to-automate-patch-remediation-at-scale/",
+      "published": "2026-12-08",
+      "summary": "Authors: Bill Jia, VP Engineering; Ting Liu, VP Engineering Fellow; Daniel Jacobson, Product Manager\n\nFinding software bugs automatically only helps if engineering teams can land fixes just as fast.",
+      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
+      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
+      "tags": [
+        "AI and Agents"
+      ]
+    },
+    {
+      "id": "google-cloud-developersguidetonanobanana3",
+      "pillar": "big-tech",
+      "source": "Google Cloud Blog",
+      "title": "Developer's guide to Nano Banana 3",
+      "url": "https://cloud.google.com/blog/topics/developers-practitioners/devs-guide-to-nano-banana-3/",
+      "published": "2026-12-08",
+      "summary": "Nano Banana 3 is now available to developers in Gemini for business via the API . Building on the generation and editing foundations of earlier Nano Banana releases, this model introduces production focused controls for resolution, layout.",
+      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
+      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
+      "tags": [
+        "AI and Agents"
+      ]
+    },
+    {
+      "id": "theme-multi-hat-leader",
+      "pillar": "leadership",
+      "source": "Reimagining IT Leadership",
+      "title": "The Modern Executive Tech Leader Wears Every Hat at Once",
+      "url": "https://niccarroll.org/reimagine.html",
+      "published": "2026-12-09",
+      "summary": "In one morning, an executive technology leader shifts from security risk, to instructional impact, to infrastructure budget, to coaching staff through change. The role is no longer managing tickets. It is unifying leadership, technology, innovation, and security around people.",
+      "leaderTakeaway": "Stop treating CIO, CTO, and CISO thinking as separate silos. The strongest decisions happen when vision, architecture, and risk sit in the same room from minute one.",
+      "discussionPrompt": "Which hat is hardest to balance in your meetings right now: innovation, security, budget, or people leadership?",
+      "tags": [
+        "Executive Leadership",
+        "CIO",
+        "CISO",
+        "People First"
+      ]
+    },
+    {
+      "id": "theme-agents-over-chatbots",
+      "pillar": "leadership",
+      "source": "Reimagining IT Leadership",
+      "title": "Why AI Agents Build Real Literacy Faster Than Chatbot Workshops",
+      "url": "https://niccarroll.org/k12-playbook.html",
+      "published": "2026-12-09",
+      "summary": "Many institutions spend a year running AI literacy slide decks before letting staff solve a real bottleneck. When teams build practical workflows and agents around actual daily work, literacy grows organically because people see what works and where guardrails belong.",
+      "leaderTakeaway": "Reclaim human capacity first. Pair domain experts with clear security guardrails and build one real workflow together instead of writing another policy binder.",
+      "discussionPrompt": "Have you seen better adoption from broad AI literacy training, or from helping small teams solve one real operational headache first?",
+      "tags": [
+        "AI Agents",
+        "Human Capacity",
+        "EdTech"
+      ]
+    },
+    {
+      "id": "theme-build-in-the-room",
+      "pillar": "leadership",
+      "source": "Reimagining IT Leadership",
+      "title": "Reimagining Project Delivery: From Months of Planning to Building in the Room",
+      "url": "https://niccarroll.org/reimagine.html",
+      "published": "2026-12-09",
+      "summary": "Traditional IT projects spend months scoping behind closed doors before users ever touch a screen. Putting the project owner, security, and operations in the same room turns months of handoffs into short, governed build loops.",
+      "leaderTakeaway": "Speed does not require cutting corners. Security and accessibility move faster when experts build them in from hour one rather than bolting them on at launch.",
+      "discussionPrompt": "What is one recurring campus or district project that takes months today only because the right decision makers are not in the room together?",
+      "tags": [
+        "Reimagine IT",
+        "Governance",
+        "Delivery"
+      ]
+    },
+    {
+      "id": "theme-security-enables-learning",
+      "pillar": "leadership",
+      "source": "Reimagining IT Leadership",
+      "title": "Security as an Enabler of Teaching and Innovation, Not the Department of No",
+      "url": "https://niccarroll.org/security.html",
+      "published": "2026-12-09",
+      "summary": "When security teams only show up at the end of a project with a checklist, innovation slows to a crawl and shadow IT grows. When security leaders partner early with faculty, staff, and builders, campuses get safer systems and faster progress.",
+      "leaderTakeaway": "Measure security leadership by how safely you help the institution move forward, not by how many requests you block.",
+      "discussionPrompt": "How does your team bring security into new technology conversations early enough to say yes safely?",
+      "tags": [
+        "CISO",
+        "Campus Culture",
+        "Trust"
+      ]
+    },
+    {
+      "id": "theme-small-teams-big-vision",
+      "pillar": "leadership",
+      "source": "Reimagining IT Leadership",
+      "title": "Leading Small IT Teams to Outsized Impact Through Clarity and Vision",
+      "url": "https://niccarroll.org/showcase.html",
+      "published": "2026-12-09",
+      "summary": "Public schools and universities rarely have unlimited headcount. What separates thriving IT divisions from burned out ones is leadership clarity: removing repetitive busywork, automating routine checks, and letting people focus on relationships and strategy.",
+      "leaderTakeaway": "Every hour your team gets back from manual data cleanup or repetitive tickets is an hour they can spend mentoring staff, strengthening identity, or improving student outcomes.",
+      "discussionPrompt": "What is one repetitive workflow you eliminated this year that gave your team meaningful time back?",
+      "tags": [
+        "People Leadership",
+        "Automation",
+        "Strategy"
+      ]
+    },
+    {
+      "id": "theme-identity-is-foundation",
+      "pillar": "leadership",
+      "source": "Reimagining IT Leadership",
+      "title": "Why Clean Identity and Access Management Unlocks Everything Else",
+      "url": "https://niccarroll.org/showcase.html",
+      "published": "2026-12-09",
+      "summary": "Every new AI tool, portal, and classroom platform depends on knowing who someone is and what they should access. Without clean rostering and role based access, even the best software creates friction and risk.",
+      "leaderTakeaway": "Invest in identity hygiene before buying the next shiny platform. Clean roles protect data and make single sign on invisible for students and staff.",
+      "discussionPrompt": "Where does identity or access friction slow your students and staff down the most today?",
+      "tags": [
+        "IAM",
+        "SSO",
+        "Architecture"
+      ]
+    }
+  ],
+  "dailyDrafts": [
+    {
+      "id": "daily-roundup-2026-12-09",
+      "pillar": "edtech",
+      "pillarName": "Daily Brief Roundup",
+      "audience": "P20",
+      "angle": "Daily 3 item executive briefing linking to niccarroll.org/brief.html",
+      "post": "Three practical shifts on my radar today for education and technology leaders (December 9, 2026):\n\n1. EdTech Higher Education: Digital Experience in Higher Education: How To Reduce User Friction.\n2. Google Cloud Blog: How enterprises are scaling agentic work with Gemini 4 Hydrogen and Neon on Google Cloud.\n3. Microsoft Security Blog: Security for the agentic era, powered by Microsoft Perception.\n\nNone of this is hype. Each one touches how lean IT and security teams protect people, simplify systems, and free up time for real work.\n\nI pulled the plain language takeaways and source links into today's Daily Tech Brief on niccarroll.org/brief.html.\n\nWhich of these is showing up on your team's agenda this week?\n\n#EdTech #TechLeadership #HigherEdIT",
+      "sourceUrl": "https://niccarroll.org/brief.html"
+    },
+    {
+      "id": "daily-leadership-2026-12-09",
+      "pillar": "leadership",
+      "pillarName": "Reimagining IT Leadership",
+      "audience": "Higher Ed",
+      "angle": "Security as an Enabler of Teaching and Innovation, Not the Department of No",
+      "post": "Being an executive technology leader today is rarely about wearing one title.\n\nWhen security teams only show up at the end of a project with a checklist, innovation slows to a crawl and shadow IT grows. When security leaders partner early with faculty, staff, and builders, campuses get safer systems and faster progress.\n\nMeasure security leadership by how safely you help the institution move forward, not by how many requests you block.\n\nThis is why I focus so much on reimagining what IT can be. It is not about chasing another tool. It is about leading people and blending vision, technology, innovation, and security into one clear direction.\n\nHow does your team bring security into new technology conversations early enough to say yes safely?\n\n#TechLeadership #CIO #CISO",
+      "sourceUrl": "https://niccarroll.org/security.html"
+    },
+    {
+      "id": "daily-bigtech-2026-12-09",
+      "pillar": "big-tech",
+      "pillarName": "Big Tech and AI",
+      "audience": "P20",
+      "angle": "How enterprises are scaling agentic work with Gemini 4 Hydrogen and Neon on Google Cloud",
+      "post": "Big tech announcements are loud. The leadership question is simple: does this give people time back?\n\nGoogle Cloud Blog just highlighted: How enterprises are scaling agentic work with Gemini 4 Hydrogen and Neon on Google Cloud.\n\nEvaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.\n\nThe real win is not adopting every new feature on day one. It is choosing the few updates that remove repetitive friction for staff and students.\n\nIf your team adopted this capability next quarter, which manual workflow would you retire first?\n\n#EdTech #AIinEducation #ITLeadership",
+      "sourceUrl": "https://cloud.google.com/blog/products/ai-machine-learning/gemini-4-hydrogen-and-gemini-4-neon-on-google-cloud/"
+    },
+    {
+      "id": "daily-security-2026-12-09",
+      "pillar": "security",
+      "pillarName": "Cybersecurity Alerts",
+      "audience": "Higher Ed",
+      "angle": "Security for the agentic era, powered by Microsoft Perception",
+      "post": "Good security leadership translates technical alerts into clear decisions without creating panic.\n\nOn the radar from Microsoft Security Blog: Security for the agentic era, powered by Microsoft Perception.\n\nReview whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk into plain language for leadership.\n\nBoards and cabinets do not need a wall of acronyms. They need to know what is exposed, who owns the fix, and when it will be closed.\n\nHow does your team decide which weekly security alerts require immediate action versus scheduled maintenance?\n\n#Cybersecurity #CISO #HigherEd",
+      "sourceUrl": "https://www.microsoft.com/en-us/security/blog/2026/11/17/security-for-the-agentic-era-powered-by-microsoft-perception/"
+    }
+  ],
+  "archive": [
+    {
+      "date": "2026-12-09",
+      "dateLabel": "Wednesday, December 9, 2026",
+      "focusPillar": "edtech",
+      "headlines": [
+        "Digital Experience in Higher Education: How To Reduce User Friction",
+        "Security as an Enabler of Teaching and Innovation, Not the Department of No",
+        "How enterprises are scaling agentic work with Gemini 4 Hydrogen and Neon on Google Cloud",
+        "Security for the agentic era, powered by Microsoft Perception"
+      ]
+    }
+  ]
+}
