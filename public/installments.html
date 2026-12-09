@@ -10,7 +10,12 @@
 <meta property="og:title" content="InSTALLments by NicCarroll.org">
 <meta property="og:description" content="Browse, download, print, and customize weekly one page IT and EdTech InSTALLments for teachers, staff, and campus leaders.">
 <meta property="og:url" content="https://niccarroll.org/installments.html">
+<meta property="og:image" content="https://niccarroll.org/assets/og/installments.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="InSTALLments weekly one page IT brief by NicCarroll.org">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://niccarroll.org/assets/og/installments.jpg">
 <link rel="canonical" href="https://niccarroll.org/installments.html">
 <link rel="icon" href="brand/favicon.ico" sizes="32x32"><link rel="icon" href="brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="brand/icon-180.png">
 <link rel="stylesheet" href="schemes.css">
@@ -386,6 +391,13 @@
     else renderBuilder();
   }
 
+  // Published volumes (Vol NN in brief.json) have a prebuilt page, PDF, and LinkedIn thumbnail under /installments/.
+  function volSlug(ed) {
+    if (!ed || String(ed.id || "").indexOf("wk-") !== 0) return "";
+    var m = /vol\s*(\d+)/i.exec(String(ed.vol || ""));
+    return m ? "vol-" + m[1] : "";
+  }
+
   function renderArchive() {
     var grid = document.getElementById("arch-grid");
     var q = searchQuery.trim().toLowerCase();
@@ -412,7 +424,9 @@
           '<p class="ed-sub">' + esc(ed.summary || "") + "</p>" +
           '<div class="ed-actions">' +
             '<button type="button" class="btn-light primary sm" data-open="' + esc(ed.id) + '">View &amp; Print</button>' +
-            '<button type="button" class="btn-light sm" data-dl="' + esc(ed.id) + '">Download</button>' +
+            (volSlug(ed) ? '<a class="btn-light sm" href="installments/' + volSlug(ed) + '.pdf" download="InSTALLments_' + volSlug(ed) + '_NicCarroll.pdf" data-track-id="pdf_' + volSlug(ed) + '" data-track-label="InSTALLments ' + esc(ed.vol) + ' PDF">Download PDF</a>' +
+              '<a class="btn-light sm" href="installments/' + volSlug(ed) + '.html" data-track-id="page_' + volSlug(ed) + '" data-track-label="InSTALLments ' + esc(ed.vol) + ' Page">Share Page</a>'
+              : '<button type="button" class="btn-light sm" data-dl="' + esc(ed.id) + '">Download</button>') +
             '<button type="button" class="btn-light accent sm" data-edit="' + esc(ed.id) + '">Customize</button>' +
           "</div>" +
         "</div>" +

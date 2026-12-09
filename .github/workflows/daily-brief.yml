@@ -9,6 +9,7 @@ on:
 permissions:
   contents: write
   id-token: write
+  actions: write
 
 jobs:
   refresh-brief:
@@ -36,14 +37,31 @@ jobs:
         continue-on-error: true
         run: python3 scripts/sync-stats.py
 
-      - name: Commit updated brief.json and stats.json if changed
+      - name: Build PDFs and LinkedIn thumbnails for any new InSTALLments volume
+        continue-on-error: true
         run: |
-          if git diff --quiet public/brief.json public/stats.json; then
-            echo "No changes to public/brief.json or public/stats.json"
+          pip install --quiet pillow
+          python3 scripts/build-installment-assets.py --missing-only
+          python3 scripts/build-sitemap.py
+
+      - name: Commit updated brief, stats, and InSTALLments assets if changed
+        id: commit
+        run: |
+          git add public/brief.json public/stats.json public/installments public/assets/og/installments.jpg public/sitemap.xml
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "nic-carroll-brief-bot"
           git config user.email "brief-bot@niccarroll.org"
-          git add public/brief.json public/stats.json
           git commit -m "Update daily tech brief and anonymous click stats ($(date -u +%Y-%m-%d))"
           git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # Pushes made with GITHUB_TOKEN do not trigger other workflows, so start the deploy explicitly.
+      - name: Deploy updated brief to niccarroll.org
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main

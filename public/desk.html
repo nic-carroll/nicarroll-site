@@ -1296,6 +1296,14 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
     return d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric" });
   }
 
+  function instSlug(ed) {
+    var m = /vol\s*(\d+)/i.exec(String((ed && ed.vol) || ""));
+    if (m) return "vol-" + m[1];
+    return String((ed && ed.id) || "edition").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+  function instShareUrl(ed) { return "https://niccarroll.org/installments/" + instSlug(ed) + ".html"; }
+  function instPdfPath(ed) { return "installments/" + instSlug(ed) + ".pdf"; }
+
   function buildInstallmentPost(ed) {
     if (instCfg.customText && instCfg.customText[ed.id]) return instCfg.customText[ed.id];
     var hl = ed.highlights || [];
@@ -1304,7 +1312,7 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
       "New weekly one pager is up: InSTALLments by NicCarroll.org (" + (ed.vol || "Weekly Edition") + ").\n\n" +
       "Built for staff workrooms, lounges, and campus IT boards so people pick up one practical idea in under 60 seconds:\n\n" +
       (lines || cleanNoDashes(ed.summary || "")) + "\n\n" +
-      "You can view, print, or customize this edition with your own school or campus branding for free at niccarroll.org/installments.html.\n\n" +
+      "View, download the free PDF, or customize this edition with your own school or campus branding: " + instShareUrl(ed) + "\n\n" +
       "Which quick tech tip or tool spotlight would help your staff most this week?\n\n" +
       "#EdTech #TechLeadership #InSTALLments"
     );
@@ -1361,7 +1369,12 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
           var ok = await copyText(clean);
           toast(ok ? "Copied " + ed.vol + " post" : "Select text to copy");
         } }, ["Copy Post"]),
-        el("a", { class: "btn", href: "installments.html", target: "_blank", rel: "noopener" }, ["Open Poster Image"]),
+        el("a", { class: "btn", href: "installments/" + instSlug(ed) + ".html", target: "_blank", rel: "noopener" }, ["Open Poster Page"]),
+        el("a", { class: "btn", href: instPdfPath(ed), download: "InSTALLments_" + instSlug(ed) + "_NicCarroll.pdf" }, ["Download PDF"]),
+        el("button", { type: "button", class: "btn", onclick: async function () {
+          var ok = await copyText(instShareUrl(ed));
+          toast(ok ? "Copied share link for " + ed.vol : "Copy failed");
+        } }, ["Copy Share Link"]),
         el("button", { type: "button", class: "btn primary", onclick: function () {
           state.items.unshift({
             id: "inst-" + ed.id + "-" + Date.now().toString(36),
@@ -1370,7 +1383,7 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
             audience: ed.category || "P20",
             angle: schedLabel + " · " + (ed.vol || ""),
             post: cleanNoDashes(ta.value),
-            sourceUrl: "https://niccarroll.org/installments.html",
+            sourceUrl: instShareUrl(ed),
             status: "ready",
             at: Date.now()
           });
@@ -1422,7 +1435,7 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
         audience: ed.category || "P20",
         angle: "Scheduled " + formatInstDate(dates[origIdx]) + " · " + (ed.vol || ""),
         post: buildInstallmentPost(ed),
-        sourceUrl: "https://niccarroll.org/installments.html",
+        sourceUrl: instShareUrl(ed),
         status: "ready",
         at: Date.now()
       });
@@ -1459,7 +1472,7 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
       lines.push("DTSTART:" + icsDate(dates[idx]));
       lines.push("DTEND:" + icsEnd(dates[idx]));
       lines.push("SUMMARY:Post InSTALLments " + (ed.vol || "") + " on LinkedIn");
-      lines.push("DESCRIPTION:Open Post Desk: https://niccarroll.org/desk.html\\nPoster: https://niccarroll.org/installments.html\\n\\n" + post);
+      lines.push("DESCRIPTION:Open Post Desk: https://niccarroll.org/desk.html\\nPoster Page: " + instShareUrl(ed) + "\\nPDF: https://niccarroll.org/" + instPdfPath(ed) + "\\n\\n" + post);
       lines.push("END:VEVENT");
     });
     lines.push("END:VCALENDAR");
