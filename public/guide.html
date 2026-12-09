@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>How to Use Your LinkedIn and Brief Tools · Nic Carroll</title>
+<link rel="icon" href="brand/favicon.ico" sizes="32x32"><link rel="icon" href="brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="brand/icon-180.png">
+<link rel="stylesheet" href="schemes.css">
+<script src="schemes.js"></script>
+<style>
+  @font-face { font-family: "Bricolage"; src: url("fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 200 800; font-display: swap; }
+  @font-face { font-family: "Public Sans"; src: url("fonts/public-sans-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 100 900; font-display: swap; }
+  :root { --surface: #ffffff; --ink: #0f1c2e; --ink-soft: #4d5b6e; --line: #d9e0e9; --display: "Bricolage", "Arial Narrow", sans-serif; --body: "Public Sans", system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16.5px/1.65 var(--body); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; border-radius: 6px; }
+  .wrap { width: min(1080px, 100% - 36px); margin-inline: auto; }
+
+  header.top { background: linear-gradient(150deg, var(--night) 0%, var(--night-2) 65%, var(--night-3) 100%); color: #fff; padding: 34px 0 32px; border-bottom: 4px solid var(--accent-fill); }
+  .top-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
+  .brand svg { width: 40px; height: 40px; flex: none; }
+  .brand .lp { stroke: var(--amber); } .brand .nn { stroke: #fff; }
+  .brand h1 { font: 700 clamp(1.5rem, 3.2vw, 2.2rem)/1.1 var(--display); margin: 0; letter-spacing: -.02em; }
+  .brand small { display: block; font: 500 14px/1.3 var(--body); color: #c7d6e8; margin-top: 3px; }
+  .top-links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn-top { display: inline-flex; align-items: center; gap: 7px; padding: 10px 16px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.28); color: #fff; text-decoration: none; font: 600 14px/1 var(--body); }
+  .btn-top:hover { background: rgba(255,255,255,.12); }
+  .btn-top.fill { background: var(--accent-fill); color: var(--on-accent); border-color: transparent; }
+  .btn-top.fill:hover { background: var(--accent-fill-hover); }
+
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .toc a { text-decoration: none; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); color: #eef4fb; font: 600 13.5px/1 var(--body); }
+  .toc a:hover { background: rgba(255,255,255,.2); }
+
+  main { padding: 38px 0 84px; display: grid; gap: 40px; }
+  .tag { display: inline-block; font: 700 12px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 6px; }
+  h2 { font: 700 clamp(1.45rem, 2.8vw, 2rem)/1.18 var(--display); letter-spacing: -.02em; margin: 0 0 10px; }
+  h3 { font: 700 19px/1.25 var(--display); margin: 0 0 8px; }
+  .intro { margin: 0 0 20px; color: var(--ink-soft); max-width: 70ch; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--shape-l); padding: 22px 24px; box-shadow: var(--elev-1); display: grid; gap: 10px; align-content: start; }
+  .card.accent { border-top: 4px solid var(--link); }
+  .card.dark { background: var(--night); color: #fff; border-color: var(--night); }
+  .card.dark p, .card.dark li { color: #d6e3f2; }
+  .card.dark h3 { color: #fff; }
+  .card.dark .k { color: var(--amber); }
+
+  .k { font: 700 11.5px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--accent-ink); }
+  .card p { margin: 0; font-size: 15.5px; color: var(--ink-soft); }
+  ol.steps, ul.bullets { margin: 4px 0 0; padding-left: 20px; display: grid; gap: 8px; font-size: 15.5px; }
+  ol.steps li b, ul.bullets li b { color: var(--ink); }
+  .card.dark ol.steps li b, .card.dark ul.bullets li b { color: #fff; }
+
+  .url-pill { display: inline-flex; align-items: center; gap: 8px; justify-self: start; padding: 8px 14px; border-radius: 999px; background: var(--sky-soft); color: var(--link); text-decoration: none; font: 700 14px/1 var(--body); margin-top: 4px; }
+  .url-pill:hover { text-decoration: underline; }
+
+  .cadence-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+  .code-box { background: var(--paper); border: 1px solid var(--line); border-radius: var(--shape-m); padding: 12px 14px; font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-size: 13px; overflow-x: auto; color: var(--ink); }
+
+  footer.foot { border-top: 1px solid var(--line); padding: 26px 0 42px; color: var(--ink-soft); font-size: 14.5px; }
+  footer.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer.foot a { color: var(--link); text-decoration: none; font-weight: 600; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="top-row">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(8 12) scale(.86)" fill="none" stroke-linecap="round"><path class="lp" transform="translate(2 2)" stroke-width="5" d="M104 22 C70 6 22 40 14 88 C11 108 30 112 48 104 C66 96 80 84 90 70"/><path class="nn" transform="translate(6 8) scale(.9)" stroke-width="7" stroke-linejoin="miter" stroke-miterlimit="12" d="M20 88 C40 76 56 52 64 24 L58 94 C64 62 80 32 100 10"/></g></svg>
+        <div>
+          <h1>How to Use Your Publishing Tools</h1>
+          <small>Private Owner Guide · Daily Tech Brief, LinkedIn Post Desk, and Anonymous Click Stats</small>
+        </div>
+      </a>
+      <div class="top-links">
+        <a class="btn-top fill" href="desk.html">Open Post Desk</a>
+        <a class="btn-top" href="brief.html">Open Daily Tech Brief</a>
+      </div>
+    </div>
+    <nav class="toc" aria-label="Guide sections">
+      <a href="#map">Tool Map</a>
+      <a href="#routine">Daily, Weekly, Monthly Routine</a>
+      <a href="#desk-tabs">Every Tab in Post Desk</a>
+      <a href="#brief-page">Public Daily Brief</a>
+      <a href="#stats">Click and Download Stats</a>
+      <a href="#automation">Automation Behind the Scenes</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="map">
+    <span class="tag">01 · The Big Picture</span>
+    <h2>Three Tools Working Together</h2>
+    <p class="intro">Everything runs inside niccarroll.org with zero extra subscriptions. Each morning an automated workflow gathers official Big Tech, CISA security, and EdTech updates, refreshes your public page, and queues short LinkedIn drafts for you.</p>
+    <div class="grid">
+      <article class="card accent">
+        <span class="k">Public Page · Share on LinkedIn</span>
+        <h3>Daily Tech Brief</h3>
+        <p>Your public destination for LinkedIn readers. Shows today's top shifts, a searchable alert radar, How It Works tool walkthroughs, and your 3 month archive.</p>
+        <a class="url-pill" href="brief.html">niccarroll.org/brief.html &rarr;</a>
+      </article>
+      <article class="card accent">
+        <span class="k">Private Workspace · Unlisted</span>
+        <h3>LinkedIn Post Desk</h3>
+        <p>Your private drafting studio. Review morning drafts, search alerts for new ideas, build daily/weekly/monthly roundups, track clicks, and copy posts in one click.</p>
+        <a class="url-pill" href="desk.html">niccarroll.org/desk.html &rarr;</a>
+      </article>
+      <article class="card accent">
+        <span class="k">Automatic · Zero Cookies</span>
+        <h3>Anonymous Click Tracker</h3>
+        <p>Quietly counts what stories, PDFs, playbooks, and tool pages people click or download across niccarroll.org without tracking who visited.</p>
+        <a class="url-pill" href="desk.html">View Stats Inside Post Desk &rarr;</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="routine">
+    <span class="tag">02 · Your Simple Cadence</span>
+    <h2>How to Run This Consistently</h2>
+    <p class="intro">Consistency beats perfection. Here is the exact five minute rhythm across each day, week, and month.</p>
+    <div class="cadence-grid">
+      <article class="card dark">
+        <span class="k">Every Weekday · 5 Minutes</span>
+        <h3>Daily Short Post</h3>
+        <ol class="steps">
+          <li>Open <b>niccarroll.org/desk.html</b>.</li>
+          <li>Pick 1 draft from <b>Today's Queue</b> (5 fresh drafts wait for you each morning, including a How It Works walkthrough).</li>
+          <li>Make a quick edit or click a <b>Quick Polish</b> button.</li>
+          <li>Click <b>Copy Post</b>, click <b>Open LinkedIn</b>, paste, and post.</li>
+          <li>Click <b>Mark Posted</b> so you track what you shared.</li>
+        </ol>
+      </article>
+      <article class="card">
+        <span class="k">Every Friday · 5 Minutes</span>
+        <h3>Weekly Top 3 Highlights</h3>
+        <ol class="steps">
+          <li>Open the <b>Weekly, Monthly, and Stats</b> tab in Post Desk.</li>
+          <li>Under <b>Weekly Top 3 Stories or Ideas</b>, review the 3 pre checked highlights (or swap any item).</li>
+          <li>Edit the preview if needed and click <b>Copy Weekly Top 3</b>.</li>
+          <li>Paste into LinkedIn with the link to <b>niccarroll.org/brief.html</b>.</li>
+        </ol>
+      </article>
+      <article class="card">
+        <span class="k">End of Each Month · 5 Minutes</span>
+        <h3>Monthly Top 2 Most Clicked</h3>
+        <ol class="steps">
+          <li>Open the <b>Weekly, Monthly, and Stats</b> tab in Post Desk.</li>
+          <li>Check <b>Anonymous Click and Download Stats</b> to see what people clicked and downloaded most.</li>
+          <li>Review the 2 pre selected items under <b>Monthly Top 2 Most Impactful and Most Clicked</b>.</li>
+          <li>Click <b>Copy Monthly Top 2</b> and share on LinkedIn.</li>
+        </ol>
+      </article>
+    </div>
+  </section>
+
+  <section id="desk-tabs">
+    <span class="tag">03 · Step by Step</span>
+    <h2>Every Tab Inside LinkedIn Post Desk</h2>
+    <p class="intro">Post Desk is hidden from search engines and the public navigation menu. Bookmark <b>niccarroll.org/desk.html</b> on your phone and laptop.</p>
+    <div class="grid">
+      <article class="card">
+        <span class="k">Tab 1</span>
+        <h3>Today's Queue</h3>
+        <ul class="bullets">
+          <li><b>To Review / Approved / Posted:</b> Move drafts through a simple three stage workflow.</li>
+          <li><b>Zero Dashes Guardrail:</b> Every card checks your text live and cleans any stray dashes automatically before copying.</li>
+          <li><b>Quick Polish Buttons:</b> Click <i>Shorter</i>, <i>Multi Hat Lens</i>, <i>Reimagine IT</i>, <i>Add Brief Link</i>, or <i>Fresh Question</i> to reshape a draft instantly.</li>
+          <li><b>Reload Today's Fresh Drafts:</b> Pulls in any newly generated morning drafts without erasing your edited posts.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <span class="k">Tab 2</span>
+        <h3>Search Big Tech Ideas</h3>
+        <ul class="bullets">
+          <li><b>Turn a Quick Thought Into a Short Post:</b> Type one sentence from a meeting or observation, pick a pillar and style, and click <b>Draft Short Post</b>.</li>
+          <li><b>Search Live Alerts and Tools:</b> Search across all 60+ indexed Big Tech, CISA, EdTech, and How It Works items from the last 3 months.</li>
+          <li><b>Pick Your Style:</b> Switch between <i>Short Take and Question</i>, <i>How It Works Walkthrough</i>, <i>Multi Hat Executive Lens</i>, or <i>Contrarian Discussion</i> before clicking <b>Draft Short Post</b>.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <span class="k">Tab 3</span>
+        <h3>Daily Roundup Builder</h3>
+        <ul class="bullets">
+          <li>Check 2 to 4 boxes from today's top updates.</li>
+          <li>Toggle whether to include the link to <b>niccarroll.org/brief.html</b>.</li>
+          <li>Click <b>Copy Daily Update</b> to post immediately, or <b>Add to Approved Queue</b> to save for later in the day.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <span class="k">Tab 4</span>
+        <h3>Weekly, Monthly, and Stats</h3>
+        <ul class="bullets">
+          <li><b>Anonymous Click and Download Stats:</b> Live leaderboard of top downloaded PDFs/playbooks and top clicked stories/tools.</li>
+          <li><b>Weekly Top 3 Builder:</b> Check 3 highlights from the week and copy your Friday roundup.</li>
+          <li><b>Monthly Top 2 Builder:</b> Automatically surfaces your top 2 most clicked or downloaded resources for a monthly spotlight post.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <span class="k">Tab 5</span>
+        <h3>LinkedIn Showcase Kit</h3>
+        <ul class="bullets">
+          <li><b>Headline Options:</b> Ready to copy LinkedIn headlines centered on leading people across CIO, CTO, CISO, and innovation roles.</li>
+          <li><b>4 Featured Section Cards:</b> Exact URLs, titles, and descriptions to pin on your LinkedIn profile (Daily Brief, Reimagine IT, Showcase, K12 Playbook).</li>
+          <li><b>Weekly 5 Day Rotation:</b> Suggested topic for Monday through Friday, including Thursday's How It Works tool walkthrough.</li>
+          <li><b>Backup and Restore:</b> Export your Post Desk history to JSON anytime if you switch devices.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="brief-page">
+    <span class="tag">04 · Public Destination</span>
+    <h2>How Visitors Use Your Daily Tech Brief</h2>
+    <p class="intro">Your public page at <b>niccarroll.org/brief.html</b> is linked in the <b>Work</b> menu on every page of your site.</p>
+    <div class="grid">
+      <article class="card">
+        <span class="k">Section 01</span>
+        <h3>Today's Top Shifts</h3>
+        <p>Displays 5 high signal items balanced across EdTech, Big Tech and AI, Cybersecurity Alerts, and Reimagining IT Leadership, each with a plain language takeaway and discussion question.</p>
+      </article>
+      <article class="card">
+        <span class="k">Section 02</span>
+        <h3>Searchable Alert Radar</h3>
+        <p>Visitors can search by keyword (such as Gemini, CISA, identity, or NextGen SIS) or filter by category including your <b>How It Works</b> tool walkthroughs.</p>
+      </article>
+      <article class="card">
+        <span class="k">Section 03</span>
+        <h3>Three Month Archive</h3>
+        <p>Shows your recent editions from September through December 2026 with month filter buttons so new LinkedIn visitors immediately see a consistent track record.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="stats">
+    <span class="tag">05 · Privacy First Stats</span>
+    <h2>How Anonymous Click and Download Tracking Works</h2>
+    <div class="card">
+      <ul class="bullets">
+        <li><b>What is tracked:</b> Every click on a PDF, ZIP, Markdown agent/skill, playbook, Daily Brief story link, or tool page sends a tiny anonymous ping to <code>/_t</code> with only the item name (never IP, name, cookie, or visitor identity).</li>
+        <li><b>Immediate local testing:</b> Any clicks you make in your browser appear right away in Post Desk under <b>Weekly, Monthly, and Stats</b>.</li>
+        <li><b>Site wide daily rollups:</b> Each morning the GitHub Action aggregates 30 day totals across all visitors into <code>public/stats.json</code> so your Monthly Top 2 post reflects real audience interest.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="automation">
+    <span class="tag">06 · Behind the Scenes</span>
+    <h2>How the Daily Automation Runs</h2>
+    <div class="grid">
+      <article class="card">
+        <span class="k">Automatic Schedule</span>
+        <h3>6:30 AM Eastern Daily Refresh</h3>
+        <p>GitHub Actions runs <code>.github/workflows/daily-brief.yml</code> every morning, fetches 10 official Big Tech, CISA, and EdTech feeds, updates <code>brief.json</code> and <code>stats.json</code>, and automatically deploys niccarroll.org to Cloud Run.</p>
+      </article>
+      <article class="card">
+        <span class="k">On Demand Refresh</span>
+        <h3>Run Anytime Manually</h3>
+        <p>Want a fresh batch mid day? Open your GitHub repo <b>nic-carroll/nicarroll-site</b>, click <b>Actions</b>, pick <b>Daily Tech Brief</b>, and click <b>Run workflow</b>. It finishes in about 25 seconds.</p>
+      </article>
+      <article class="card">
+        <span class="k">Optional AI Polish</span>
+        <h3>Adding a Gemini API Key Later</h3>
+        <p>The tool works out of the box with zero API cost. If you ever want Gemini to rewrite your 5 morning drafts automatically, add a repository secret named <code>GEMINI_API_KEY</code> under GitHub Settings &rarr; Secrets and variables &rarr; Actions.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Nic Carroll · Private Tool Guide (Unlisted)</span>
+    <span><a href="desk.html">Open Post Desk</a> · <a href="brief.html">Open Daily Tech Brief</a> · <a href="/">Home</a></span>
+  </div>
+</footer>
+</body>
+</html>
