@@ -133,6 +133,7 @@
 <div class="wrap">
   <div class="main-tabs" role="tablist" aria-label="Post Desk Sections" id="main-tabs">
     <button type="button" role="tab" id="t-queue" data-panel="p-queue" aria-selected="true">Today's Queue <span class="count-tag" id="cnt-queue">0</span></button>
+    <button type="button" role="tab" id="t-installments" data-panel="p-installments" aria-selected="false">InSTALLments Cycle <span class="count-tag" id="cnt-inst">0</span></button>
     <button type="button" role="tab" id="t-search" data-panel="p-search" aria-selected="false">Search Big Tech Ideas</button>
     <button type="button" role="tab" id="t-roundup" data-panel="p-roundup" aria-selected="false">Daily Roundup Builder</button>
     <button type="button" role="tab" id="t-cadence" data-panel="p-cadence" aria-selected="false">Weekly, Monthly, and Stats</button>
@@ -355,6 +356,37 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: INSTALLMENTS CYCLE SCHEDULER -->
+    <section class="panel" id="p-installments" role="tabpanel" aria-labelledby="t-installments" hidden>
+      <div class="stack">
+        <div class="card">
+          <h2>InSTALLments by NicCarroll.org · Scheduled Posting Cycle</h2>
+          <p class="muted">Schedule your 12 weekly InSTALLment one pagers to post on a repeating cycle. Each card writes a ready to post LinkedIn summary with zero dashes and links straight to the printable poster so you can attach the image and post in seconds.</p>
+          <div class="toolbar" style="margin-bottom:12px">
+            <select id="inst-cadence" aria-label="Posting cycle frequency">
+              <option value="weekly-mon">Cycle: Weekly (Every Monday)</option>
+              <option value="weekly-wed">Cycle: Weekly (Every Wednesday)</option>
+              <option value="weekly-fri">Cycle: Weekly (Every Friday)</option>
+              <option value="twice-mon-thu">Cycle: Twice a Week (Monday and Thursday)</option>
+              <option value="every-3-days">Cycle: Every 3 Days (Fast Showcase)</option>
+            </select>
+            <select id="inst-order" aria-label="Volume order">
+              <option value="newest">Order: Newest First (Vol 50 down to Vol 39)</option>
+              <option value="oldest">Order: Chronological (Vol 39 up to Vol 50)</option>
+            </select>
+            <input type="date" id="inst-start" aria-label="Cycle start date" style="height:44px;padding:0 12px;border:1.5px solid var(--md-outline);border-radius:var(--shape-m);background:var(--surface)">
+          </div>
+          <div class="actions-row">
+            <button type="button" class="btn accent" id="inst-queue-next">Queue Next 4 Into Approved</button>
+            <button type="button" class="btn primary" id="inst-ics">Download Calendar Reminders (.ics)</button>
+            <a class="btn" href="installments.html" target="_blank" rel="noopener">Open InSTALLments Showcase</a>
+            <button type="button" class="btn sm" id="inst-reset-cycle" style="margin-left:auto">Reset Cycle Progress</button>
+          </div>
+        </div>
+        <div class="stack" id="inst-list"></div>
       </div>
     </section>
   </main>
@@ -1160,7 +1192,244 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
     toast("Cleared local test counts");
   });
 
+  var instCfgKey = "nc.inst.cycle.v1";
+  var instCfg = { cadence: "weekly-mon", order: "newest", start: "", posted: {}, customText: {} };
+
+  function loadInstCfg() {
+    try {
+      var raw = localStorage.getItem(instCfgKey);
+      if (raw) instCfg = Object.assign(instCfg, JSON.parse(raw));
+    } catch (e) {}
+    if (!instCfg.start) {
+      var d = new Date();
+      d.setDate(d.getDate() + 1);
+      instCfg.start = d.toISOString().slice(0, 10);
+    }
+  }
+  function saveInstCfg() {
+    try { localStorage.setItem(instCfgKey, JSON.stringify(instCfg)); } catch (e) {}
+  }
+
+  function nextDayOfWeek(startDate, targetDow) {
+    var d = new Date(startDate.getTime());
+    var diff = (targetDow - d.getDay() + 7) % 7;
+    d.setDate(d.getDate() + diff);
+    return d;
+  }
+
+  function computeCycleDates(count, startStr, cadence) {
+    var base = new Date((startStr || new Date().toISOString().slice(0, 10)) + "T09:00:00");
+    if (isNaN(base.getTime())) base = new Date();
+    var dates = [];
+    var cur = new Date(base.getTime());
+    if (cadence === "weekly-mon") cur = nextDayOfWeek(cur, 1);
+    else if (cadence === "weekly-wed") cur = nextDayOfWeek(cur, 3);
+    else if (cadence === "weekly-fri") cur = nextDayOfWeek(cur, 5);
+    else if (cadence === "twice-mon-thu") {
+      while (cur.getDay() !== 1 && cur.getDay() !== 4) cur.setDate(cur.getDate() + 1);
+    }
+    for (var i = 0; i < count; i++) {
+      dates.push(new Date(cur.getTime()));
+      if (cadence === "twice-mon-thu") {
+        cur.setDate(cur.getDate() + (cur.getDay() === 1 ? 3 : 4));
+      } else if (cadence === "every-3-days") {
+        cur.setDate(cur.getDate() + 3);
+      } else {
+        cur.setDate(cur.getDate() + 7);
+      }
+    }
+    return dates;
+  }
+
+  function formatInstDate(d) {
+    return d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+  }
+
+  function buildInstallmentPost(ed) {
+    if (instCfg.customText && instCfg.customText[ed.id]) return instCfg.customText[ed.id];
+    var hl = ed.highlights || [];
+    var lines = hl.map(function (h, i) { return (i + 1) + ". " + cleanNoDashes(h) + "."; }).join("\n");
+    return cleanNoDashes(
+      "New weekly one pager is up: InSTALLments by NicCarroll.org (" + (ed.vol || "Weekly Edition") + ").\n\n" +
+      "Built for staff workrooms, lounges, and campus IT boards so people pick up one practical idea in under 60 seconds:\n\n" +
+      (lines || cleanNoDashes(ed.summary || "")) + "\n\n" +
+      "You can view, print, or customize this edition with your own school or campus branding for free at niccarroll.org/installments.html.\n\n" +
+      "Which quick tech tip or tool spotlight would help your staff most this week?\n\n" +
+      "#EdTech #TechLeadership #InSTALLments"
+    );
+  }
+
+  function getOrderedInstallments() {
+    var arr = (brief && Array.isArray(brief.installmentArchive)) ? brief.installmentArchive.slice() : [];
+    if (!arr.length && brief && brief.weeklyInstallment) arr = [brief.weeklyInstallment];
+    if (instCfg.order === "oldest") arr.reverse();
+    return arr;
+  }
+
+  function renderInstallments() {
+    var list = $("inst-list");
+    list.textContent = "";
+    var arr = getOrderedInstallments();
+    $("cnt-inst").textContent = String(arr.length);
+    if (!arr.length) {
+      list.appendChild(el("div", { class: "card" }, [el("p", { class: "muted", text: "No InSTALLment volumes found in brief.json yet." })]));
+      return;
+    }
+
+    $("inst-cadence").value = instCfg.cadence;
+    $("inst-order").value = instCfg.order;
+    $("inst-start").value = instCfg.start;
+
+    var unposted = arr.filter(function (ed) { return !instCfg.posted[ed.id]; });
+    var dates = computeCycleDates(unposted.length, instCfg.start, instCfg.cadence);
+    var dateById = {};
+    unposted.forEach(function (ed, idx) { dateById[ed.id] = dates[idx]; });
+
+    arr.forEach(function (ed) {
+      var isPosted = Boolean(instCfg.posted[ed.id]);
+      var schedDate = dateById[ed.id];
+      var schedLabel = isPosted ? "Posted in Current Cycle" : ("Scheduled: " + formatInstDate(schedDate));
+      var postText = buildInstallmentPost(ed);
+
+      var ta = el("textarea", {
+        class: "editor",
+        "aria-label": "InSTALLment LinkedIn post",
+        oninput: function (e) {
+          instCfg.customText[ed.id] = e.target.value;
+          saveInstCfg();
+        }
+      });
+      ta.value = postText;
+
+      var acts = [
+        el("button", { type: "button", class: "btn accent", onclick: async function () {
+          var clean = cleanNoDashes(ta.value);
+          ta.value = clean;
+          instCfg.customText[ed.id] = clean;
+          saveInstCfg();
+          var ok = await copyText(clean);
+          toast(ok ? "Copied " + ed.vol + " post" : "Select text to copy");
+        } }, ["Copy Post"]),
+        el("a", { class: "btn", href: "installments.html", target: "_blank", rel: "noopener" }, ["Open Poster Image"]),
+        el("button", { type: "button", class: "btn primary", onclick: function () {
+          state.items.unshift({
+            id: "inst-" + ed.id + "-" + Date.now().toString(36),
+            pillar: "how-it-works",
+            pillarName: "InSTALLments · " + (ed.vol || ""),
+            audience: ed.category || "P20",
+            angle: schedLabel + " · " + (ed.vol || ""),
+            post: cleanNoDashes(ta.value),
+            sourceUrl: "https://niccarroll.org/installments.html",
+            status: "ready",
+            at: Date.now()
+          });
+          saveState();
+          renderCounts();
+          toast("Added " + ed.vol + " to Approved Queue");
+        } }, ["Send to Approved"]),
+        el("a", { class: "btn", href: "https://www.linkedin.com/feed/?shareActive=true", target: "_blank", rel: "noopener" }, ["Open LinkedIn"]),
+        el("button", { type: "button", class: isPosted ? "btn" : "btn ok", onclick: function () {
+          if (isPosted) delete instCfg.posted[ed.id];
+          else instCfg.posted[ed.id] = new Date().toISOString().slice(0, 10);
+          saveInstCfg();
+          renderInstallments();
+          toast(isPosted ? "Returned " + ed.vol + " to cycle" : "Marked " + ed.vol + " posted");
+        } }, [isPosted ? "Undo Posted" : "Mark Posted"])
+      ];
+
+      list.appendChild(el("article", { class: "draft-card " + (isPosted ? "posted" : "ready") }, [
+        el("div", { class: "draft-head" }, [
+          el("div", { class: "draft-badges" }, [
+            el("span", { class: "pill dark", text: ed.vol || "InSTALLment" }),
+            el("span", { class: "pill", text: ed.category || "K12 and Higher Ed" }),
+            el("span", { class: "pill " + (isPosted ? "ok" : "warn"), text: schedLabel })
+          ]),
+          el("span", { style: "font-size:13px;color:var(--ink-soft)", text: ed.editionTag || "" })
+        ]),
+        el("p", { class: "angle", text: cleanNoDashes(ed.summary || ed.vol) }),
+        ta,
+        el("div", { class: "actions-row" }, acts)
+      ]));
+    });
+  }
+
+  $("inst-cadence").addEventListener("change", function (e) { instCfg.cadence = e.target.value; saveInstCfg(); renderInstallments(); });
+  $("inst-order").addEventListener("change", function (e) { instCfg.order = e.target.value; saveInstCfg(); renderInstallments(); });
+  $("inst-start").addEventListener("change", function (e) { instCfg.start = e.target.value; saveInstCfg(); renderInstallments(); });
+
+  $("inst-queue-next").addEventListener("click", function () {
+    var arr = getOrderedInstallments().filter(function (ed) { return !instCfg.posted[ed.id]; });
+    var dates = computeCycleDates(arr.length, instCfg.start, instCfg.cadence);
+    var batch = arr.slice(0, 4);
+    if (!batch.length) { toast("All 12 volumes are marked posted. Click Reset Cycle Progress to loop again."); return; }
+    batch.slice().reverse().forEach(function (ed, revIdx) {
+      var origIdx = batch.length - 1 - revIdx;
+      state.items.unshift({
+        id: "inst-sched-" + ed.id + "-" + Date.now().toString(36),
+        pillar: "how-it-works",
+        pillarName: "InSTALLments · " + (ed.vol || ""),
+        audience: ed.category || "P20",
+        angle: "Scheduled " + formatInstDate(dates[origIdx]) + " · " + (ed.vol || ""),
+        post: buildInstallmentPost(ed),
+        sourceUrl: "https://niccarroll.org/installments.html",
+        status: "ready",
+        at: Date.now()
+      });
+    });
+    saveState();
+    queueStatus = "ready";
+    [].forEach.call(document.querySelectorAll("#queue-tabs .chip-btn"), function (x) { x.setAttribute("aria-pressed", String(x.dataset.status === "ready")); });
+    switchMainTab("t-queue");
+    renderQueue();
+    toast("Queued next " + batch.length + " InSTALLments into Approved");
+  });
+
+  $("inst-ics").addEventListener("click", function () {
+    var arr = getOrderedInstallments().filter(function (ed) { return !instCfg.posted[ed.id]; });
+    var dates = computeCycleDates(arr.length, instCfg.start, instCfg.cadence);
+    if (!arr.length) { toast("No upcoming unposted volumes to export"); return; }
+    function icsDate(d) {
+      var y = d.getFullYear();
+      var m = String(d.getMonth() + 1).padStart(2, "0");
+      var day = String(d.getDate()).padStart(2, "0");
+      return "" + y + m + day + "T083000";
+    }
+    function icsEnd(d) {
+      var y = d.getFullYear();
+      var m = String(d.getMonth() + 1).padStart(2, "0");
+      var day = String(d.getDate()).padStart(2, "0");
+      return "" + y + m + day + "T084500";
+    }
+    var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//NicCarroll.org//InSTALLments Cycle//EN"];
+    arr.forEach(function (ed, idx) {
+      var post = buildInstallmentPost(ed).replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
+      lines.push("BEGIN:VEVENT");
+      lines.push("UID:installment-" + ed.id + "@niccarroll.org");
+      lines.push("DTSTART:" + icsDate(dates[idx]));
+      lines.push("DTEND:" + icsEnd(dates[idx]));
+      lines.push("SUMMARY:Post InSTALLments " + (ed.vol || "") + " on LinkedIn");
+      lines.push("DESCRIPTION:Open Post Desk: https://niccarroll.org/desk.html\\nPoster: https://niccarroll.org/installments.html\\n\\n" + post);
+      lines.push("END:VEVENT");
+    });
+    lines.push("END:VCALENDAR");
+    var blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "nic-installments-posting-cycle.ics";
+    a.click();
+    toast("Downloaded Google Calendar cycle reminders (.ics)");
+  });
+
+  $("inst-reset-cycle").addEventListener("click", function () {
+    if (!confirm("Reset posted checkmarks so all 12 InSTALLments loop back into the cycle?")) return;
+    instCfg.posted = {};
+    saveInstCfg();
+    renderInstallments();
+    toast("Reset all 12 volumes for a fresh cycle");
+  });
+
   loadState();
+  loadInstCfg();
   Promise.all([
     fetch("brief.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("fetch"); return r.json(); }),
     fetch("stats.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : siteStats; }).catch(function () { return siteStats; })
@@ -1173,6 +1442,7 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
       $("m-count").textContent = String((brief.allAlerts || []).length);
       importDailyDrafts(false);
       renderQueue();
+      renderInstallments();
       renderAlerts();
       renderRoundupChecks();
       renderStatsAndCadence();
