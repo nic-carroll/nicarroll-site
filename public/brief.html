@@ -136,6 +136,39 @@
   footer.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
   footer.foot a { color: var(--link); text-decoration: none; font-weight: 600; }
   footer.foot a:hover { text-decoration: underline; }
+
+  .weekly-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--shape-xl); padding: 26px; box-shadow: var(--elev-2); display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); gap: 28px; align-items: center; }
+  @media (max-width: 860px) { .weekly-card { grid-template-columns: 1fr; padding: 20px; } }
+  .weekly-preview { background: var(--paper); border: 1px solid var(--line); border-radius: var(--shape-l); height: 390px; padding: 14px; overflow: hidden; display: flex; justify-content: center; align-items: flex-start; cursor: pointer; position: relative; }
+  .weekly-preview-scaler { width: 816px; transform: scale(0.35); transform-origin: top center; pointer-events: none; flex-shrink: 0; }
+  .weekly-preview-badge { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); background: var(--night); color: #fff; font: 600 13px/1 var(--body); padding: 8px 14px; border-radius: 999px; box-shadow: var(--elev-2); white-space: nowrap; }
+  .weekly-copy { display: flex; flex-direction: column; gap: 14px; }
+  .weekly-copy h3 { font: 700 clamp(1.35rem, 2.4vw, 1.85rem)/1.2 var(--display); margin: 0; color: var(--ink); }
+  .weekly-copy p { margin: 0; color: var(--ink-soft); font-size: 15.5px; }
+  .weekly-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .weekly-list li { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--link); border-radius: var(--shape-m); padding: 10px 14px; font-size: 14.5px; color: var(--ink); }
+  .weekly-actions { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 4px; }
+  .btn-light { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; font: 600 14.5px/1 var(--body); text-decoration: none; border: 1.5px solid var(--line); color: var(--ink); background: var(--surface); cursor: pointer; transition: border-color .15s, background .15s; }
+  .btn-light:hover { border-color: var(--link); background: var(--sky-soft); }
+  .btn-light.primary { background: var(--night); color: #fff; border-color: var(--night); }
+  .btn-light.primary:hover { background: var(--night-2); }
+  .btn-light.accent { background: var(--accent-fill); color: var(--on-accent); border-color: transparent; }
+  .btn-light.accent:hover { background: var(--accent-fill-hover); }
+
+  dialog.inst-dlg { border: none; border-radius: var(--shape-xl); padding: 0; background: var(--surface); color: var(--ink); box-shadow: var(--elev-4); max-width: min(96vw, 900px); max-height: 92vh; overflow: hidden; }
+  dialog.inst-dlg[open] { display: flex; flex-direction: column; }
+  dialog.inst-dlg::backdrop { background: rgba(12, 26, 46, 0.6); backdrop-filter: blur(3px); }
+  .inst-dlg-head { padding: 14px 20px; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+  .inst-dlg-head h1 { font: 700 18px/1.2 var(--display); margin: 0; }
+  .inst-dlg-body { padding: 18px; overflow: auto; background: var(--paper); display: flex; justify-content: center; }
+
+  #print-only-poster { display: none; }
+  @page { size: letter portrait; margin: 0.2in; }
+  @media print {
+    body > *:not(#print-only-poster) { display: none !important; }
+    #print-only-poster { display: block !important; }
+    #print-only-poster .inst-poster { width: 100% !important; min-height: 10.4in !important; box-shadow: none !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  }
 </style>
 <script src="track.js" defer></script>
 </head>
@@ -155,6 +188,7 @@
       <a href="index.html?resume=all" data-resume="all" aria-haspopup="dialog">Resume</a>
       <details class="menu"><summary>Work</summary><div>
         <a href="brief.html" aria-current="page"><b>Daily Tech Brief</b><span>Top daily shifts in EdTech, security, and IT leadership</span></a>
+        <a href="installments.html"><b>Weekly InSTALLments</b><span>Printable one page IT posters, tips, and builder</span></a>
         <a href="/#agents"><b>AI Agents, Jobs, and Skills</b><span>The library behind the work</span></a>
         <a href="k12-directions.html"><b>K12 Click by Click Directions</b><span>Build with free Gemini, step by step</span></a>
         <a href="k12-playbook.html"><b>K12 AI Playbook</b><span>School staff build their own tools in Gemini</span></a>
@@ -207,8 +241,34 @@
     <div class="top-grid" id="top-grid" aria-live="polite"></div>
   </section>
 
+  <section id="weekly-installment" aria-labelledby="weekly-heading">
+    <span class="tag">02 · Weekly InSTALLment Showcase</span>
+    <h2 id="weekly-heading">This Week's Printable Tech InSTALLment</h2>
+    <p class="intro">A ready to post, one page poster highlighting the best thing seen in K12 and Higher Ed EdTech this week, a practical tool walkthrough, and two quick tech tips teachers and leaders can use right away.</p>
+    <div class="weekly-card" id="weekly-card">
+      <div class="weekly-preview" id="weekly-preview" role="button" tabindex="0" aria-label="Open full size weekly installment poster">
+        <div class="weekly-preview-scaler" id="weekly-preview-mount"></div>
+        <span class="weekly-preview-badge">Click to View Full Size</span>
+      </div>
+      <div class="weekly-copy">
+        <div>
+          <span class="badge" id="weekly-vol-badge">Weekly Edition</span>
+        </div>
+        <h3 id="weekly-title">Loading This Week's InSTALLment</h3>
+        <p id="weekly-summary">Each week features the best practical shift in EdTech, a step by step tool spotlight, two time saving tech tips, and scannable QR codes ready for staff breakrooms and campus portals.</p>
+        <ul class="weekly-list" id="weekly-highlights"></ul>
+        <div class="weekly-actions">
+          <button type="button" class="btn-light primary" id="btn-weekly-view">View &amp; Print Poster</button>
+          <button type="button" class="btn-light" id="btn-weekly-download">Download Printable HTML</button>
+          <a class="btn-light accent" href="installments.html">See All Weekly InSTALLments &rarr;</a>
+          <a class="btn-light" href="installments.html#builder">Customize Your Own</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="radar" aria-labelledby="radar-heading">
-    <span class="tag">02 · Search Big Tech and EdTech Alerts</span>
+    <span class="tag">03 · Search Big Tech and EdTech Alerts</span>
     <h2 id="radar-heading">Searchable Alert Radar</h2>
     <p class="intro">Filter recent practical updates across Google Workspace, Google Cloud, Microsoft, AWS, OpenAI, CISA, and education technology sources.</p>
     <div class="toolbar">
@@ -442,6 +502,7 @@
       document.getElementById("focus-heading").textContent = data.focusName || "Daily Focus";
       document.getElementById("focus-desc").textContent = data.focusDescription || "";
       renderTop();
+      renderWeeklyInstallment();
       renderAlerts();
       initMonthTabs();
       renderArchive();
@@ -449,7 +510,36 @@
     .catch(function () {
       document.getElementById("top-grid").textContent = "Unable to load today's brief right now. Please refresh in a moment.";
     });
+
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    var dlgEl = document.getElementById("weekly-lightbox");
+    if (dlgEl) {
+      var downOut = false;
+      function outside(e) {
+        var r = dlgEl.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      }
+      dlgEl.addEventListener("pointerdown", function (e) { downOut = outside(e); });
+      dlgEl.addEventListener("pointerup", function (e) { if (downOut && outside(e)) dlgEl.close(); });
+    }
+  }
 })();
 </script>
+
+<dialog id="weekly-lightbox" class="inst-dlg" closedby="any" aria-labelledby="weekly-dlg-title">
+  <div class="inst-dlg-head">
+    <h1 id="weekly-dlg-title">Weekly InSTALLment</h1>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+      <button type="button" class="btn-light primary" id="btn-dlg-print">Print or Save PDF</button>
+      <button type="button" class="btn-light" id="btn-dlg-dl">Download HTML</button>
+      <a class="btn-light accent" href="installments.html">All Editions</a>
+      <form method="dialog" style="margin:0;"><button type="submit" class="btn-light">Close</button></form>
+    </div>
+  </div>
+  <div class="inst-dlg-body">
+    <div id="weekly-dlg-mount"></div>
+  </div>
+</dialog>
+<div id="print-only-poster" aria-hidden="true"></div>
 </body>
 </html>

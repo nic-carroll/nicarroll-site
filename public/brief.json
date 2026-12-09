@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-09T03:06:17Z",
+  "updatedAt": "2026-12-09T03:07:10Z",
   "date": "2026-12-09",
   "dateLabel": "Wednesday, December 9, 2026",
   "focusPillar": "edtech",
   "focusName": "EdTech and Higher Ed",
   "focusDescription": "Operational and instructional technology shifts across K12 districts and universities.",
-  "liveSourceCount": 10,
+  "liveSourceCount": 9,
   "liveSources": [
     "Google Workspace Updates",
     "Google Cloud Blog",
@@ -13,7 +13,6 @@
     "AWS What's New",
     "OpenAI News",
     "CISA Known Exploited Vulnerabilities",
-    "CISA Cybersecurity Advisories",
     "Microsoft Security Blog",
     "EdTech Higher Education",
     "EdTech K12"
@@ -122,6 +121,745 @@
         "AI and Agents",
         "Identity",
         "K12"
+      ]
+    }
+  ],
+  "weeklyInstallment": {
+    "id": "wk-2026-w50",
+    "weekKey": "2026-W50",
+    "orgName": "Weekly Tech Brief",
+    "orgSub": "K12 and Higher Ed Technology",
+    "vol": "Vol 50, 2026",
+    "editionTag": "Week of December 7, 2026",
+    "category": "K12 & Higher Ed",
+    "theme": "navy-amber",
+    "leaderName": "Nic Carroll",
+    "leaderRole": "niccarroll.org/brief.html",
+    "summary": "Best in EdTech: Digital Experience in Higher Education: How To Reduce User Friction. Tool Spotlight: How EduSite Keeps Every School Website Accessible and On Brand Consistently. Plus two practical classroom and leadership tech tips.",
+    "highlights": [
+      "Best in EdTech: Digital Experience in Higher Education: How To Reduce User Friction",
+      "How to Use: EduSite CMS",
+      "Tech Tips: Reopen an Accidentally Closed Tab and Faster Tech Support in Three Details"
+    ],
+    "tiles": [
+      {
+        "id": "w50-edtech",
+        "type": "qr",
+        "kicker": "Best in EdTech This Week",
+        "fullWidth": true,
+        "headingColor": "secondary",
+        "bgStyle": "soft-blue",
+        "title": "Digital Experience in Higher Education: How To Reduce User Friction",
+        "subtitle": "Spotted in EdTech Higher Education",
+        "text": "Key Takeaways\n\nIdentify digital friction by analyzing IT help desk metrics and gathering feedback from students, faculty and staff.\nConnect user experience issues to underlying systems such as identity management, device provisioning and.",
+        "bullets": [
+          "Practical Takeaway: Look past the feature announcement and ask how this changes daily work for teachers, faculty, students, and support staff."
+        ],
+        "qrUrl": "https://edtechmagazine.com/higher/article/2026/12/digital-experience-higher-education-how-reduce-user-friction",
+        "qrLabel": "Read Source"
+      },
+      {
+        "id": "w50-tool",
+        "type": "qr",
+        "kicker": "Tool Spotlight: How to Use It",
+        "fullWidth": true,
+        "headingColor": "primary",
+        "bgStyle": "white",
+        "title": "How EduSite Keeps Every School Website Accessible and On Brand Consistently",
+        "subtitle": "Give districts one accessible Section 508 and 504 website platform so every school site stays compliant without duplicating design work.",
+        "text": "Separates content from design through an uploadable district brand package. Colors, contrast ratios, typography, and accessible layouts are enforced automatically across every school page.",
+        "bullets": [
+          "Try This Week: Lock accessibility and brand contrast into the template layer and test it automatically before publishing, so compliance happens by default instead of through manual audits."
+        ],
+        "qrUrl": "https://niccarroll.org/showcase.html#edusite",
+        "qrLabel": "Open Tool"
+      },
+      {
+        "id": "w50-tip1",
+        "type": "shortcut",
+        "kicker": "Tech Tip #1",
+        "fullWidth": false,
+        "headingColor": "secondary",
+        "bgStyle": "white",
+        "title": "Reopen an Accidentally Closed Tab",
+        "keys": [
+          "Ctrl",
+          "Shift",
+          "T"
+        ],
+        "text": "Closed a gradebook, document, or attendance tab by mistake? Press this shortcut to bring it right back.",
+        "footerNote": "Press repeatedly to restore several recent tabs."
+      },
+      {
+        "id": "w50-tip2",
+        "type": "standard",
+        "kicker": "Tech Tip #2",
+        "fullWidth": false,
+        "headingColor": "primary",
+        "bgStyle": "white",
+        "title": "Faster Tech Support in Three Details",
+        "subtitle": "Help technicians resolve classroom issues on the first visit",
+        "text": "",
+        "bullets": [
+          "Include the device asset tag number from the bottom or side label.",
+          "Add the room number and whether the issue affects one user or the whole class.",
+          "Attach a quick screenshot of any error message you see."
+        ],
+        "footerNote": "Clear ticket details cut resolution time dramatically.",
+        "qrUrl": "",
+        "qrLabel": ""
+      },
+      {
+        "id": "w50-sec",
+        "type": "callout",
+        "kicker": "Security & Privacy Habit",
+        "fullWidth": false,
+        "headingColor": "white",
+        "bgStyle": "solid-primary",
+        "title": "Back Up Local Files Before Breaks and Upgrades",
+        "subtitle": "",
+        "text": "",
+        "bullets": [
+          "Store lesson plans and rubrics in Google Drive or OneDrive, not Downloads.",
+          "Cloud sync ensures your files survive device swaps and summer imaging.",
+          "Review shared folder permissions once each grading period."
+        ],
+        "footerNote": "Five minutes of cleanup prevents lost work all semester."
+      },
+      {
+        "id": "w50-all",
+        "type": "qr",
+        "kicker": "Download & Customize",
+        "fullWidth": false,
+        "headingColor": "accent",
+        "bgStyle": "white",
+        "title": "See All Weekly InSTALLments",
+        "subtitle": "Free one page posters for schools and campuses",
+        "text": "Scan to browse past editions, download print ready PDFs, or customize this poster with your own school or university logo.",
+        "bullets": [
+          "New edition published every week",
+          "Zero login required to download"
+        ],
+        "qrUrl": "https://niccarroll.org/installments.html",
+        "qrLabel": "All Editions"
+      }
+    ]
+  },
+  "installmentArchive": [
+    {
+      "id": "wk-2026-w50",
+      "weekKey": "2026-W50",
+      "orgName": "Weekly Tech Brief",
+      "orgSub": "K12 and Higher Ed Technology",
+      "vol": "Vol 50, 2026",
+      "editionTag": "Week of December 7, 2026",
+      "category": "K12 & Higher Ed",
+      "theme": "navy-amber",
+      "leaderName": "Nic Carroll",
+      "leaderRole": "niccarroll.org/brief.html",
+      "summary": "Best in EdTech: Digital Experience in Higher Education: How To Reduce User Friction. Tool Spotlight: How EduSite Keeps Every School Website Accessible and On Brand Consistently. Plus two practical classroom and leadership tech tips.",
+      "highlights": [
+        "Best in EdTech: Digital Experience in Higher Education: How To Reduce User Friction",
+        "How to Use: EduSite CMS",
+        "Tech Tips: Reopen an Accidentally Closed Tab and Faster Tech Support in Three Details"
+      ],
+      "tiles": [
+        {
+          "id": "w50-edtech",
+          "type": "qr",
+          "kicker": "Best in EdTech This Week",
+          "fullWidth": true,
+          "headingColor": "secondary",
+          "bgStyle": "soft-blue",
+          "title": "Digital Experience in Higher Education: How To Reduce User Friction",
+          "subtitle": "Spotted in EdTech Higher Education",
+          "text": "Key Takeaways\n\nIdentify digital friction by analyzing IT help desk metrics and gathering feedback from students, faculty and staff.\nConnect user experience issues to underlying systems such as identity management, device provisioning and.",
+          "bullets": [
+            "Practical Takeaway: Look past the feature announcement and ask how this changes daily work for teachers, faculty, students, and support staff."
+          ],
+          "qrUrl": "https://edtechmagazine.com/higher/article/2026/12/digital-experience-higher-education-how-reduce-user-friction",
+          "qrLabel": "Read Source"
+        },
+        {
+          "id": "w50-tool",
+          "type": "qr",
+          "kicker": "Tool Spotlight: How to Use It",
+          "fullWidth": true,
+          "headingColor": "primary",
+          "bgStyle": "white",
+          "title": "How EduSite Keeps Every School Website Accessible and On Brand Consistently",
+          "subtitle": "Give districts one accessible Section 508 and 504 website platform so every school site stays compliant without duplicating design work.",
+          "text": "Separates content from design through an uploadable district brand package. Colors, contrast ratios, typography, and accessible layouts are enforced automatically across every school page.",
+          "bullets": [
+            "Try This Week: Lock accessibility and brand contrast into the template layer and test it automatically before publishing, so compliance happens by default instead of through manual audits."
+          ],
+          "qrUrl": "https://niccarroll.org/showcase.html#edusite",
+          "qrLabel": "Open Tool"
+        },
+        {
+          "id": "w50-tip1",
+          "type": "shortcut",
+          "kicker": "Tech Tip #1",
+          "fullWidth": false,
+          "headingColor": "secondary",
+          "bgStyle": "white",
+          "title": "Reopen an Accidentally Closed Tab",
+          "keys": [
+            "Ctrl",
+            "Shift",
+            "T"
+          ],
+          "text": "Closed a gradebook, document, or attendance tab by mistake? Press this shortcut to bring it right back.",
+          "footerNote": "Press repeatedly to restore several recent tabs."
+        },
+        {
+          "id": "w50-tip2",
+          "type": "standard",
+          "kicker": "Tech Tip #2",
+          "fullWidth": false,
+          "headingColor": "primary",
+          "bgStyle": "white",
+          "title": "Faster Tech Support in Three Details",
+          "subtitle": "Help technicians resolve classroom issues on the first visit",
+          "text": "",
+          "bullets": [
+            "Include the device asset tag number from the bottom or side label.",
+            "Add the room number and whether the issue affects one user or the whole class.",
+            "Attach a quick screenshot of any error message you see."
+          ],
+          "footerNote": "Clear ticket details cut resolution time dramatically.",
+          "qrUrl": "",
+          "qrLabel": ""
+        },
+        {
+          "id": "w50-sec",
+          "type": "callout",
+          "kicker": "Security & Privacy Habit",
+          "fullWidth": false,
+          "headingColor": "white",
+          "bgStyle": "solid-primary",
+          "title": "Back Up Local Files Before Breaks and Upgrades",
+          "subtitle": "",
+          "text": "",
+          "bullets": [
+            "Store lesson plans and rubrics in Google Drive or OneDrive, not Downloads.",
+            "Cloud sync ensures your files survive device swaps and summer imaging.",
+            "Review shared folder permissions once each grading period."
+          ],
+          "footerNote": "Five minutes of cleanup prevents lost work all semester."
+        },
+        {
+          "id": "w50-all",
+          "type": "qr",
+          "kicker": "Download & Customize",
+          "fullWidth": false,
+          "headingColor": "accent",
+          "bgStyle": "white",
+          "title": "See All Weekly InSTALLments",
+          "subtitle": "Free one page posters for schools and campuses",
+          "text": "Scan to browse past editions, download print ready PDFs, or customize this poster with your own school or university logo.",
+          "bullets": [
+            "New edition published every week",
+            "Zero login required to download"
+          ],
+          "qrUrl": "https://niccarroll.org/installments.html",
+          "qrLabel": "All Editions"
+        }
+      ]
+    },
+    {
+      "id": "wk-2026-w49",
+      "weekKey": "2026-W49",
+      "orgName": "Weekly Tech Brief",
+      "orgSub": "K12 and Higher Ed Technology",
+      "vol": "Vol 49, 2026",
+      "editionTag": "Week of November 30, 2026",
+      "category": "Classroom Tools",
+      "theme": "district-green",
+      "leaderName": "Nic Carroll",
+      "leaderRole": "niccarroll.org/installments",
+      "summary": "Best in EdTech: Why Districts Should Introduce AI to Teachers and Staff Before Students. Tool Spotlight: How Reimagine IT Works: Five Repeatable Moves for Any IT Project.",
+      "highlights": [
+        "Best in EdTech: Why Districts Should Introduce AI to Teachers and Staff Before Students",
+        "How to Use: Reimagine IT",
+        "Tech Tips: Instant Screen Snip for Slides and Tickets and Separate Work and Personal Browser Profiles"
+      ],
+      "tiles": [
+        {
+          "id": "w49-edtech",
+          "type": "qr",
+          "kicker": "Best in EdTech This Week",
+          "fullWidth": true,
+          "headingColor": "secondary",
+          "bgStyle": "soft-blue",
+          "title": "Why Districts Should Introduce AI to Teachers and Staff Before Students",
+          "subtitle": "Spotted in EdTech K12",
+          "text": "At the Sweet Home Central School District, outside Buffalo, N.Y., laying out a single after school bus run used to take the transportation office about six hours, and a student who wanted a seat had to sign up two weeks ahead.",
+          "bullets": [
+            "Practical Takeaway: Look past the feature announcement and ask how this changes daily work for teachers, faculty, students, and support staff."
+          ],
+          "qrUrl": "https://edtechmagazine.com/k12/article/2026/11/why-districts-should-introduce-ai-teachers-and-staff-students",
+          "qrLabel": "Read Source"
+        },
+        {
+          "id": "w49-tool",
+          "type": "qr",
+          "kicker": "Tool Spotlight: How to Use It",
+          "fullWidth": true,
+          "headingColor": "primary",
+          "bgStyle": "white",
+          "title": "How Reimagine IT Works: Five Repeatable Moves for Any IT Project",
+          "subtitle": "Replace months of siloed planning with a governed, repeatable project loop that works for an app, a process, or a campus initiative.",
+          "text": "Every project follows the exact same five moves: Frame it, Build it, Loop it, Launch it, and Tend it. The project owner, security, and operations sit in the room from hour one so guardrails are built in rather than bolted on.",
+          "bullets": [
+            "Try This Week: Pick one recurring bottleneck this week, put the decision makers in one room for 60 minutes, frame the end goal, and leave with a working first draft instead of another meeting invite."
+          ],
+          "qrUrl": "https://niccarroll.org/reimagine.html",
+          "qrLabel": "Open Tool"
+        },
+        {
+          "id": "w49-tip1",
+          "type": "shortcut",
+          "kicker": "Tech Tip #1",
+          "fullWidth": false,
+          "headingColor": "secondary",
+          "bgStyle": "white",
+          "title": "Instant Screen Snip for Slides and Tickets",
+          "keys": [
+            "Win",
+            "Shift",
+            "S"
+          ],
+          "text": "Capture any portion of your screen cleanly and paste it straight into lesson slides, emails, or IT support tickets.",
+          "footerNote": "On Mac, press Command + Shift + 4."
+        },
+        {
+          "id": "w49-tip2",
+          "type": "standard",
+          "kicker": "Tech Tip #2",
+          "fullWidth": false,
+          "headingColor": "primary",
+          "bgStyle": "white",
+          "title": "Separate Work and Personal Browser Profiles",
+          "subtitle": "Protect FERPA data and keep bookmarks synced",
+          "text": "",
+          "bullets": [
+            "Sign into Chrome or Edge with your institutional account for work.",
+            "Bookmarks, saved tabs, and extensions follow you to any classroom device.",
+            "Keep personal logins in a separate profile so work data stays contained."
+          ],
+          "footerNote": "Cleaner workflow for you and safer data for students.",
+          "qrUrl": "",
+          "qrLabel": ""
+        },
+        {
+          "id": "w49-sec",
+          "type": "callout",
+          "kicker": "Security & Privacy Habit",
+          "fullWidth": false,
+          "headingColor": "white",
+          "bgStyle": "solid-primary",
+          "title": "Verify Before You Install a New Classroom App",
+          "subtitle": "",
+          "text": "",
+          "bullets": [
+            "Check your district or campus approved software catalog first.",
+            "Look for FERPA, COPPA, and accessibility compliance before uploading rosters.",
+            "Avoid signing into unvetted tools with institutional SSO credentials."
+          ],
+          "footerNote": "Vetted tools protect student privacy without slowing down teaching."
+        },
+        {
+          "id": "w49-all",
+          "type": "qr",
+          "kicker": "Download & Customize",
+          "fullWidth": false,
+          "headingColor": "accent",
+          "bgStyle": "white",
+          "title": "See All Weekly InSTALLments",
+          "subtitle": "Free one page posters for schools and campuses",
+          "text": "Scan to browse past editions, download print ready PDFs, or customize this poster with your own school or university logo.",
+          "bullets": [
+            "New edition published every week",
+            "Zero login required to download"
+          ],
+          "qrUrl": "https://niccarroll.org/installments.html",
+          "qrLabel": "All Editions"
+        }
+      ]
+    },
+    {
+      "id": "wk-2026-w48",
+      "weekKey": "2026-W48",
+      "orgName": "Weekly Tech Brief",
+      "orgSub": "K12 and Higher Ed Technology",
+      "vol": "Vol 48, 2026",
+      "editionTag": "Week of November 23, 2026",
+      "category": "Higher Ed",
+      "theme": "campus-blue",
+      "leaderName": "Nic Carroll",
+      "leaderRole": "niccarroll.org/installments",
+      "summary": "Best in EdTech: Review: Ivanti Unified Endpoint Manager Finds Hidden Devices. Tool Spotlight: How My Automated Daily Tech Brief Turns Official Alerts Into a Morning Habit.",
+      "highlights": [
+        "Best in EdTech: Review: Ivanti Unified Endpoint Manager Finds Hidden Devices",
+        "How to Use: Daily Tech Brief",
+        "Tech Tips: Lock Your Screen in One Second and Quick Accessibility Check: POUR and SCULPT"
+      ],
+      "tiles": [
+        {
+          "id": "w48-edtech",
+          "type": "qr",
+          "kicker": "Best in EdTech This Week",
+          "fullWidth": true,
+          "headingColor": "secondary",
+          "bgStyle": "soft-blue",
+          "title": "Review: Ivanti Unified Endpoint Manager Finds Hidden Devices",
+          "subtitle": "Spotted in EdTech K12",
+          "text": "K, 12 districts handle a lot of sensitive information, from financial records to student grades. Yet many schools struggle when it comes to providing enough IT or security resources to protect their networks or environment.",
+          "bullets": [
+            "Practical Takeaway: Look past the feature announcement and ask how this changes daily work for teachers, faculty, students, and support staff."
+          ],
+          "qrUrl": "https://edtechmagazine.com/k12/article/2026/11/review-ivanti-unified-endpoint-manager-finds-hidden-devices",
+          "qrLabel": "Read Source"
+        },
+        {
+          "id": "w48-tool",
+          "type": "qr",
+          "kicker": "Tool Spotlight: How to Use It",
+          "fullWidth": true,
+          "headingColor": "primary",
+          "bgStyle": "white",
+          "title": "How My Automated Daily Tech Brief Turns Official Alerts Into a Morning Habit",
+          "subtitle": "Keep technology leaders informed on practical Big Tech, CISA security, and education shifts in five minutes a morning without hunting through dozens of tabs.",
+          "text": "A scheduled workflow pulls official RSS and JSON alerts from Google, Microsoft, AWS, OpenAI, CISA, and education publications each morning, ranks practical impact, and publishes one clean page.",
+          "bullets": [
+            "Try This Week: Automate your daily information intake on a fixed schedule so you spend your morning thinking and leading people instead of scrolling for updates."
+          ],
+          "qrUrl": "https://niccarroll.org/brief.html",
+          "qrLabel": "Open Tool"
+        },
+        {
+          "id": "w48-tip1",
+          "type": "shortcut",
+          "kicker": "Tech Tip #1",
+          "fullWidth": false,
+          "headingColor": "secondary",
+          "bgStyle": "white",
+          "title": "Lock Your Screen in One Second",
+          "keys": [
+            "Win",
+            "L"
+          ],
+          "text": "Press Windows Key + L whenever you step away from your desk to protect student records, grades, and email.",
+          "footerNote": "On Mac, press Control + Command + Q."
+        },
+        {
+          "id": "w48-tip2",
+          "type": "standard",
+          "kicker": "Tech Tip #2",
+          "fullWidth": false,
+          "headingColor": "primary",
+          "bgStyle": "white",
+          "title": "Quick Accessibility Check: POUR and SCULPT",
+          "subtitle": "Keep digital documents readable for every learner",
+          "text": "",
+          "bullets": [
+            "Use real heading styles instead of just bolding larger text.",
+            "Add descriptive alt text to charts and instructional images.",
+            "Write meaningful link text instead of pasting raw URLs."
+          ],
+          "footerNote": "Small formatting habits make every handout accessible by default.",
+          "qrUrl": "",
+          "qrLabel": ""
+        },
+        {
+          "id": "w48-sec",
+          "type": "callout",
+          "kicker": "Security & Privacy Habit",
+          "fullWidth": false,
+          "headingColor": "white",
+          "bgStyle": "solid-primary",
+          "title": "Pause Before You Approve an MFA Prompt",
+          "subtitle": "",
+          "text": "",
+          "bullets": [
+            "Only approve a sign in prompt you actively triggered yourself.",
+            "If an unexpected prompt appears, tap Deny and report it to IT.",
+            "Never share one time passcodes over phone, text, or email."
+          ],
+          "footerNote": "Your two second pause stops credential phishing cold."
+        },
+        {
+          "id": "w48-all",
+          "type": "qr",
+          "kicker": "Download & Customize",
+          "fullWidth": false,
+          "headingColor": "accent",
+          "bgStyle": "white",
+          "title": "See All Weekly InSTALLments",
+          "subtitle": "Free one page posters for schools and campuses",
+          "text": "Scan to browse past editions, download print ready PDFs, or customize this poster with your own school or university logo.",
+          "bullets": [
+            "New edition published every week",
+            "Zero login required to download"
+          ],
+          "qrUrl": "https://niccarroll.org/installments.html",
+          "qrLabel": "All Editions"
+        }
+      ]
+    },
+    {
+      "id": "wk-2026-w47",
+      "weekKey": "2026-W47",
+      "orgName": "Weekly Tech Brief",
+      "orgSub": "K12 and Higher Ed Technology",
+      "vol": "Vol 47, 2026",
+      "editionTag": "Week of November 16, 2026",
+      "category": "Security & Privacy",
+      "theme": "cyber-slate",
+      "leaderName": "Nic Carroll",
+      "leaderRole": "niccarroll.org/installments",
+      "summary": "Best in EdTech: Higher Ed Security Requires Shared Responsibility for Incident Response. Tool Spotlight: How One Structured File Powers Seven Consistent Career Documents.",
+      "highlights": [
+        "Best in EdTech: Higher Ed Security Requires Shared Responsibility for Incident Response",
+        "How to Use: Resume Builder",
+        "Tech Tips: Find Anything on a Page Instantly and Know Your Everyday Menu Icons"
+      ],
+      "tiles": [
+        {
+          "id": "w47-edtech",
+          "type": "qr",
+          "kicker": "Best in EdTech This Week",
+          "fullWidth": true,
+          "headingColor": "secondary",
+          "bgStyle": "soft-blue",
+          "title": "Higher Ed Security Requires Shared Responsibility for Incident Response",
+          "subtitle": "Spotted in EdTech Higher Education",
+          "text": "Like many areas of higher education, campus security has changed dramatically over time. The systems that help protect people, places and assets increasingly depend on one another.\nPhysical safety technologies rely on digital.",
+          "bullets": [
+            "Practical Takeaway: Look past the feature announcement and ask how this changes daily work for teachers, faculty, students, and support staff."
+          ],
+          "qrUrl": "https://edtechmagazine.com/higher/article/2026/11/higher-ed-security-requires-shared-responsibility-incident-response",
+          "qrLabel": "Read Source"
+        },
+        {
+          "id": "w47-tool",
+          "type": "qr",
+          "kicker": "Tool Spotlight: How to Use It",
+          "fullWidth": true,
+          "headingColor": "primary",
+          "bgStyle": "white",
+          "title": "How One Structured File Powers Seven Consistent Career Documents",
+          "subtitle": "Eliminate version drift by separating career facts from visual layout so updates happen once and stay accurate everywhere.",
+          "text": "Reads one structured JSON source of truth and renders seven clean resume styles plus a full portfolio site, keeping every date, credential, and metric aligned automatically.",
+          "bullets": [
+            "Try This Week: Apply the single source of truth pattern to your IT documentation, service catalogs, and board reports: update the data once and let templates render every view consistently."
+          ],
+          "qrUrl": "https://niccarroll.org/showcase.html#resume-builder",
+          "qrLabel": "Open Tool"
+        },
+        {
+          "id": "w47-tip1",
+          "type": "shortcut",
+          "kicker": "Tech Tip #1",
+          "fullWidth": false,
+          "headingColor": "secondary",
+          "bgStyle": "white",
+          "title": "Find Anything on a Page Instantly",
+          "keys": [
+            "Ctrl",
+            "F"
+          ],
+          "text": "Jump straight to a policy term, student name, or setting inside any web page, PDF, or spreadsheet.",
+          "footerNote": "On Mac, press Command + F."
+        },
+        {
+          "id": "w47-tip2",
+          "type": "vocab",
+          "kicker": "Tech Tip #2",
+          "fullWidth": false,
+          "headingColor": "dark",
+          "bgStyle": "white",
+          "title": "Know Your Everyday Menu Icons",
+          "subtitle": "Quick names to help students and colleagues navigate faster",
+          "vocabItems": [
+            {
+              "icon": "waffle",
+              "label": "The Waffle (Apps)",
+              "color": "#0d9488"
+            },
+            {
+              "icon": "snowman",
+              "label": "The Snowman (More)",
+              "color": "#b91c1c"
+            },
+            {
+              "icon": "hamburger",
+              "label": "The Hamburger (Menu)",
+              "color": "#b45309"
+            },
+            {
+              "icon": "kebab",
+              "label": "The Kebab (Options)",
+              "color": "#1f5f9e"
+            }
+          ]
+        },
+        {
+          "id": "w47-sec",
+          "type": "callout",
+          "kicker": "Security & Privacy Habit",
+          "fullWidth": false,
+          "headingColor": "white",
+          "bgStyle": "solid-primary",
+          "title": "Back Up Local Files Before Breaks and Upgrades",
+          "subtitle": "",
+          "text": "",
+          "bullets": [
+            "Store lesson plans and rubrics in Google Drive or OneDrive, not Downloads.",
+            "Cloud sync ensures your files survive device swaps and summer imaging.",
+            "Review shared folder permissions once each grading period."
+          ],
+          "footerNote": "Five minutes of cleanup prevents lost work all semester."
+        },
+        {
+          "id": "w47-all",
+          "type": "qr",
+          "kicker": "Download & Customize",
+          "fullWidth": false,
+          "headingColor": "accent",
+          "bgStyle": "white",
+          "title": "See All Weekly InSTALLments",
+          "subtitle": "Free one page posters for schools and campuses",
+          "text": "Scan to browse past editions, download print ready PDFs, or customize this poster with your own school or university logo.",
+          "bullets": [
+            "New edition published every week",
+            "Zero login required to download"
+          ],
+          "qrUrl": "https://niccarroll.org/installments.html",
+          "qrLabel": "All Editions"
+        }
+      ]
+    },
+    {
+      "id": "wk-2026-w46",
+      "weekKey": "2026-W46",
+      "orgName": "Weekly Tech Brief",
+      "orgSub": "K12 and Higher Ed Technology",
+      "vol": "Vol 46, 2026",
+      "editionTag": "Week of November 9, 2026",
+      "category": "K12 & Higher Ed",
+      "theme": "navy-amber",
+      "leaderName": "Nic Carroll",
+      "leaderRole": "niccarroll.org/installments",
+      "summary": "Best in EdTech: New Report Reveals Half of K, 12 Schools Had a Cybersecurity Incident Last Year. Tool Spotlight: How RosterEditor Fixes OneRoster Files Before Classroom Logins Break.",
+      "highlights": [
+        "Best in EdTech: New Report Reveals Half of K, 12 Schools Had a Cybersecurity Incident Last Year",
+        "How to Use: RosterEditor",
+        "Tech Tips: Reopen an Accidentally Closed Tab and Faster Tech Support in Three Details"
+      ],
+      "tiles": [
+        {
+          "id": "w46-edtech",
+          "type": "qr",
+          "kicker": "Best in EdTech This Week",
+          "fullWidth": true,
+          "headingColor": "secondary",
+          "bgStyle": "soft-blue",
+          "title": "New Report Reveals Half of K, 12 Schools Had a Cybersecurity Incident Last Year",
+          "subtitle": "Spotted in EdTech K12",
+          "text": "Last year, half of K, 12 schools dealt with a cybersecurity incident. That’s according to data in The State of K, 12 Cybersecurity 2026, a report from the Center for Internet Security and the Multi State Information Sharing and Analysis.",
+          "bullets": [
+            "Practical Takeaway: Look past the feature announcement and ask how this changes daily work for teachers, faculty, students, and support staff."
+          ],
+          "qrUrl": "https://edtechmagazine.com/k12/article/2026/11/new-report-reveals-half-k-12-schools-had-cybersecurity-incident-last-year",
+          "qrLabel": "Read Source"
+        },
+        {
+          "id": "w46-tool",
+          "type": "qr",
+          "kicker": "Tool Spotlight: How to Use It",
+          "fullWidth": true,
+          "headingColor": "primary",
+          "bgStyle": "white",
+          "title": "How RosterEditor Fixes OneRoster Files Before Classroom Logins Break",
+          "subtitle": "Let IT teams inspect, validate, and clean OneRoster 1.1 and 1.2 files immediately without waiting on support tickets.",
+          "text": "Loads standard OneRoster CSV bundles directly in the browser, flags missing links or schema mismatches, lets staff fix records visually, and exports clean, validated files ready for sync.",
+          "bullets": [
+            "Try This Week: Run every roster export through a repeatable validation check before pushing to identity and learning platforms so sync errors never reach teachers on Monday morning."
+          ],
+          "qrUrl": "https://rostereditor.niccarroll.org",
+          "qrLabel": "Open Tool"
+        },
+        {
+          "id": "w46-tip1",
+          "type": "shortcut",
+          "kicker": "Tech Tip #1",
+          "fullWidth": false,
+          "headingColor": "secondary",
+          "bgStyle": "white",
+          "title": "Reopen an Accidentally Closed Tab",
+          "keys": [
+            "Ctrl",
+            "Shift",
+            "T"
+          ],
+          "text": "Closed a gradebook, document, or attendance tab by mistake? Press this shortcut to bring it right back.",
+          "footerNote": "Press repeatedly to restore several recent tabs."
+        },
+        {
+          "id": "w46-tip2",
+          "type": "standard",
+          "kicker": "Tech Tip #2",
+          "fullWidth": false,
+          "headingColor": "primary",
+          "bgStyle": "white",
+          "title": "Faster Tech Support in Three Details",
+          "subtitle": "Help technicians resolve classroom issues on the first visit",
+          "text": "",
+          "bullets": [
+            "Include the device asset tag number from the bottom or side label.",
+            "Add the room number and whether the issue affects one user or the whole class.",
+            "Attach a quick screenshot of any error message you see."
+          ],
+          "footerNote": "Clear ticket details cut resolution time dramatically.",
+          "qrUrl": "",
+          "qrLabel": ""
+        },
+        {
+          "id": "w46-sec",
+          "type": "callout",
+          "kicker": "Security & Privacy Habit",
+          "fullWidth": false,
+          "headingColor": "white",
+          "bgStyle": "solid-primary",
+          "title": "Verify Before You Install a New Classroom App",
+          "subtitle": "",
+          "text": "",
+          "bullets": [
+            "Check your district or campus approved software catalog first.",
+            "Look for FERPA, COPPA, and accessibility compliance before uploading rosters.",
+            "Avoid signing into unvetted tools with institutional SSO credentials."
+          ],
+          "footerNote": "Vetted tools protect student privacy without slowing down teaching."
+        },
+        {
+          "id": "w46-all",
+          "type": "qr",
+          "kicker": "Download & Customize",
+          "fullWidth": false,
+          "headingColor": "accent",
+          "bgStyle": "white",
+          "title": "See All Weekly InSTALLments",
+          "subtitle": "Free one page posters for schools and campuses",
+          "text": "Scan to browse past editions, download print ready PDFs, or customize this poster with your own school or university logo.",
+          "bullets": [
+            "New edition published every week",
+            "Zero login required to download"
+          ],
+          "qrUrl": "https://niccarroll.org/installments.html",
+          "qrLabel": "All Editions"
+        }
       ]
     }
   ],
@@ -428,22 +1166,6 @@
       ]
     },
     {
-      "id": "cisa-advisories-siemensmendixruntime",
-      "pillar": "security",
-      "source": "CISA Cybersecurity Advisories",
-      "title": "Siemens Mendix Runtime",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-09",
-      "published": "2026-12-08",
-      "summary": "View CSAF\nSummary\nThe products listed below contain a session management vulnerability that could allow a deactivated user to continue using an existing session to access and modify data within their previously granted permissions.",
-      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk into plain language for leadership.",
-      "discussionPrompt": "How does your team decide which weekly security alerts require immediate action versus scheduled maintenance?",
-      "tags": [
-        "AI and Agents",
-        "Security",
-        "Identity"
-      ]
-    },
-    {
       "id": "msrc-security-unpackingthesoftwareokattack",
       "pillar": "security",
       "source": "Microsoft Security Blog",
@@ -639,33 +1361,45 @@
       ]
     },
     {
-      "id": "cisa-advisories-siemensmendixoidcprovider",
+      "id": "msrc-security-microsoftnamedaleaderinthefi",
       "pillar": "security",
-      "source": "CISA Cybersecurity Advisories",
-      "title": "Siemens Mendix OIDC Provider",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-08",
-      "published": "2026-12-08",
-      "summary": "View CSAF\nSummary\nMendix OIDC Provider contains a token verification vulnerability that could allow an remote attack to hijack an Account.",
+      "source": "Microsoft Security Blog",
+      "title": "Microsoft named a Leader in the first ever Gartner® Magic Quadrant™ for Integrated Security Operations Center Systems",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/microsoft-named-a-leader-in-the-first-ever-gartner-magic-quadrant-for-integrated-security-operations-center-systems/",
+      "published": "2026-12-01",
+      "summary": "​We’re honored that Microsoft has been named a Leader in the inaugural Gartner® Magic Quadrant™ for Integrated Security Operations Center Systems.\nThe post Microsoft named a Leader in the first ever Gartner® Magic Quadrant™ for Integrated.",
       "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk into plain language for leadership.",
       "discussionPrompt": "How does your team decide which weekly security alerts require immediate action versus scheduled maintenance?",
       "tags": [
-        "AI and Agents",
         "Security"
       ]
     },
     {
-      "id": "cisa-advisories-cisamalcolm",
-      "pillar": "security",
-      "source": "CISA Cybersecurity Advisories",
-      "title": "CISA Malcolm",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-02",
+      "id": "google-cloud-buildingabugfixingagentthatp",
+      "pillar": "big-tech",
+      "source": "Google Cloud Blog",
+      "title": "Building a bug fixing agent that proves its patches and gets better as it learns",
+      "url": "https://cloud.google.com/blog/topics/systems/bugfixagent-uses-gemini-to-automate-patch-remediation-at-scale/",
       "published": "2026-12-08",
-      "summary": "View CSAF\nSummary\nSuccessful exploitation of this vulnerability could allow an attacker to read and write data, bypass login requirements, inject fabricated indicators, leak exception detail, or execute scripts.\nThe following versions of.",
-      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk into plain language for leadership.",
-      "discussionPrompt": "How does your team decide which weekly security alerts require immediate action versus scheduled maintenance?",
+      "summary": "Authors: Bill Jia, VP Engineering; Ting Liu, VP Engineering Fellow; Daniel Jacobson, Product Manager\n\nFinding software bugs automatically only helps if engineering teams can land fixes just as fast.",
+      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
+      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
       "tags": [
-        "AI and Agents",
-        "Security"
+        "AI and Agents"
+      ]
+    },
+    {
+      "id": "google-cloud-developersguidetonanobanana3",
+      "pillar": "big-tech",
+      "source": "Google Cloud Blog",
+      "title": "Developer's guide to Nano Banana 3",
+      "url": "https://cloud.google.com/blog/topics/developers-practitioners/devs-guide-to-nano-banana-3/",
+      "published": "2026-12-08",
+      "summary": "Nano Banana 3 is now available to developers in Gemini for business via the API . Building on the generation and editing foundations of earlier Nano Banana releases, this model introduces production focused controls for resolution, layout.",
+      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
+      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
+      "tags": [
+        "AI and Agents"
       ]
     },
     {

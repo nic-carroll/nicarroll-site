@@ -776,6 +776,359 @@ def maybe_enhance_with_gemini(
     return drafts
 
 
+WEEKLY_SHORTCUT_TIPS: list[dict[str, Any]] = [
+    {
+        "title": "Lock Your Screen in One Second",
+        "keys": ["Win", "L"],
+        "text": "Press Windows Key + L whenever you step away from your desk to protect student records, grades, and email.",
+        "footerNote": "On Mac, press Control + Command + Q.",
+    },
+    {
+        "title": "Instant Screen Snip for Slides and Tickets",
+        "keys": ["Win", "Shift", "S"],
+        "text": "Capture any portion of your screen cleanly and paste it straight into lesson slides, emails, or IT support tickets.",
+        "footerNote": "On Mac, press Command + Shift + 4.",
+    },
+    {
+        "title": "Reopen an Accidentally Closed Tab",
+        "keys": ["Ctrl", "Shift", "T"],
+        "text": "Closed a gradebook, document, or attendance tab by mistake? Press this shortcut to bring it right back.",
+        "footerNote": "Press repeatedly to restore several recent tabs.",
+    },
+    {
+        "title": "Find Anything on a Page Instantly",
+        "keys": ["Ctrl", "F"],
+        "text": "Jump straight to a policy term, student name, or setting inside any web page, PDF, or spreadsheet.",
+        "footerNote": "On Mac, press Command + F.",
+    },
+]
+
+WEEKLY_PRACTICAL_TIPS: list[dict[str, Any]] = [
+    {
+        "title": "Quick Accessibility Check: POUR and SCULPT",
+        "subtitle": "Keep digital documents readable for every learner",
+        "bullets": [
+            "Use real heading styles instead of just bolding larger text.",
+            "Add descriptive alt text to charts and instructional images.",
+            "Write meaningful link text instead of pasting raw URLs.",
+        ],
+        "footerNote": "Small formatting habits make every handout accessible by default.",
+    },
+    {
+        "title": "Separate Work and Personal Browser Profiles",
+        "subtitle": "Protect FERPA data and keep bookmarks synced",
+        "bullets": [
+            "Sign into Chrome or Edge with your institutional account for work.",
+            "Bookmarks, saved tabs, and extensions follow you to any classroom device.",
+            "Keep personal logins in a separate profile so work data stays contained.",
+        ],
+        "footerNote": "Cleaner workflow for you and safer data for students.",
+    },
+    {
+        "title": "Faster Tech Support in Three Details",
+        "subtitle": "Help technicians resolve classroom issues on the first visit",
+        "bullets": [
+            "Include the device asset tag number from the bottom or side label.",
+            "Add the room number and whether the issue affects one user or the whole class.",
+            "Attach a quick screenshot of any error message you see.",
+        ],
+        "footerNote": "Clear ticket details cut resolution time dramatically.",
+    },
+    {
+        "title": "Know Your Everyday Menu Icons",
+        "type": "vocab",
+        "subtitle": "Quick names to help students and colleagues navigate faster",
+        "vocabItems": [
+            {"icon": "waffle", "label": "The Waffle (Apps)", "color": "#0d9488"},
+            {"icon": "snowman", "label": "The Snowman (More)", "color": "#b91c1c"},
+            {"icon": "hamburger", "label": "The Hamburger (Menu)", "color": "#b45309"},
+            {"icon": "kebab", "label": "The Kebab (Options)", "color": "#1f5f9e"},
+        ],
+    },
+]
+
+WEEKLY_SECURITY_HABITS: list[dict[str, Any]] = [
+    {
+        "title": "Pause Before You Approve an MFA Prompt",
+        "bullets": [
+            "Only approve a sign in prompt you actively triggered yourself.",
+            "If an unexpected prompt appears, tap Deny and report it to IT.",
+            "Never share one time passcodes over phone, text, or email.",
+        ],
+        "footerNote": "Your two second pause stops credential phishing cold.",
+    },
+    {
+        "title": "Verify Before You Install a New Classroom App",
+        "bullets": [
+            "Check your district or campus approved software catalog first.",
+            "Look for FERPA, COPPA, and accessibility compliance before uploading rosters.",
+            "Avoid signing into unvetted tools with institutional SSO credentials.",
+        ],
+        "footerNote": "Vetted tools protect student privacy without slowing down teaching.",
+    },
+    {
+        "title": "Back Up Local Files Before Breaks and Upgrades",
+        "bullets": [
+            "Store lesson plans and rubrics in Google Drive or OneDrive, not Downloads.",
+            "Cloud sync ensures your files survive device swaps and summer imaging.",
+            "Review shared folder permissions once each grading period.",
+        ],
+        "footerNote": "Five minutes of cleanup prevents lost work all semester.",
+    },
+]
+
+
+def build_weekly_installments(
+    today: dt.date,
+    by_pillar: dict[str, list[dict[str, Any]]],
+    tool_item: dict[str, Any],
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    iso_year, iso_week, _ = today.isocalendar()
+    week_monday = today - dt.timedelta(days=today.weekday())
+    week_label = (
+        week_monday.strftime("Week of %B %-d, %Y")
+        if sys.platform != "win32"
+        else week_monday.strftime("Week of %B %d, %Y")
+    )
+
+    edtech_list = by_pillar.get("edtech") or []
+    best_edtech = edtech_list[0] if edtech_list else FALLBACK_ALERTS[1]
+    shortcut_tip = WEEKLY_SHORTCUT_TIPS[iso_week % len(WEEKLY_SHORTCUT_TIPS)]
+    practical_tip = WEEKLY_PRACTICAL_TIPS[iso_week % len(WEEKLY_PRACTICAL_TIPS)]
+    sec_habit = WEEKLY_SECURITY_HABITS[iso_week % len(WEEKLY_SECURITY_HABITS)]
+
+    def make_practical_tile(tip: dict[str, Any], tile_id: str) -> dict[str, Any]:
+        if tip.get("type") == "vocab":
+            return {
+                "id": tile_id,
+                "type": "vocab",
+                "kicker": "Tech Tip #2",
+                "fullWidth": False,
+                "headingColor": "dark",
+                "bgStyle": "white",
+                "title": clean_no_dashes(tip["title"]),
+                "subtitle": clean_no_dashes(tip["subtitle"]),
+                "vocabItems": tip["vocabItems"],
+            }
+        return {
+            "id": tile_id,
+            "type": "standard",
+            "kicker": "Tech Tip #2",
+            "fullWidth": False,
+            "headingColor": "primary",
+            "bgStyle": "white",
+            "title": clean_no_dashes(tip["title"]),
+            "subtitle": clean_no_dashes(tip.get("subtitle", "")),
+            "text": "",
+            "bullets": [clean_no_dashes(b) for b in tip.get("bullets", [])],
+            "footerNote": clean_no_dashes(tip.get("footerNote", "")),
+            "qrUrl": "",
+            "qrLabel": "",
+        }
+
+    current_edition: dict[str, Any] = {
+        "id": f"wk-{iso_year}-w{iso_week:02d}",
+        "weekKey": f"{iso_year}-W{iso_week:02d}",
+        "orgName": "Weekly Tech Brief",
+        "orgSub": "K12 and Higher Ed Technology",
+        "vol": f"Vol {iso_week}, {iso_year}",
+        "editionTag": week_label,
+        "category": "K12 & Higher Ed",
+        "theme": "navy-amber",
+        "leaderName": "Nic Carroll",
+        "leaderRole": "niccarroll.org/brief.html",
+        "summary": clean_no_dashes(
+            f"Best in EdTech: {best_edtech['title']}. Tool Spotlight: {tool_item['title']}. Plus two practical classroom and leadership tech tips."
+        ),
+        "highlights": [
+            clean_no_dashes(f"Best in EdTech: {best_edtech['title']}"),
+            clean_no_dashes(f"How to Use: {tool_item['source'].replace('Tool Walkthrough · ', '')}"),
+            clean_no_dashes(f"Tech Tips: {shortcut_tip['title']} and {practical_tip['title']}"),
+        ],
+        "tiles": [
+            {
+                "id": f"w{iso_week}-edtech",
+                "type": "qr",
+                "kicker": "Best in EdTech This Week",
+                "fullWidth": True,
+                "headingColor": "secondary",
+                "bgStyle": "soft-blue",
+                "title": clean_no_dashes(best_edtech["title"]),
+                "subtitle": clean_no_dashes(f"Spotted in {best_edtech['source']}"),
+                "text": clean_no_dashes(best_edtech["summary"]),
+                "bullets": [clean_no_dashes(f"Practical Takeaway: {best_edtech['leaderTakeaway']}")],
+                "qrUrl": best_edtech["url"],
+                "qrLabel": "Read Source",
+            },
+            {
+                "id": f"w{iso_week}-tool",
+                "type": "qr",
+                "kicker": "Tool Spotlight: How to Use It",
+                "fullWidth": True,
+                "headingColor": "primary",
+                "bgStyle": "white",
+                "title": clean_no_dashes(tool_item["title"]),
+                "subtitle": clean_no_dashes(tool_item["purpose"]),
+                "text": clean_no_dashes(tool_item["howItFunctions"]),
+                "bullets": [clean_no_dashes(f"Try This Week: {tool_item['consistentMethod']}")],
+                "qrUrl": tool_item["url"],
+                "qrLabel": "Open Tool",
+            },
+            {
+                "id": f"w{iso_week}-tip1",
+                "type": "shortcut",
+                "kicker": "Tech Tip #1",
+                "fullWidth": False,
+                "headingColor": "secondary",
+                "bgStyle": "white",
+                "title": clean_no_dashes(shortcut_tip["title"]),
+                "keys": shortcut_tip["keys"],
+                "text": clean_no_dashes(shortcut_tip["text"]),
+                "footerNote": clean_no_dashes(shortcut_tip["footerNote"]),
+            },
+            make_practical_tile(practical_tip, f"w{iso_week}-tip2"),
+            {
+                "id": f"w{iso_week}-sec",
+                "type": "callout",
+                "kicker": "Security & Privacy Habit",
+                "fullWidth": False,
+                "headingColor": "white",
+                "bgStyle": "solid-primary",
+                "title": clean_no_dashes(sec_habit["title"]),
+                "subtitle": "",
+                "text": "",
+                "bullets": [clean_no_dashes(b) for b in sec_habit["bullets"]],
+                "footerNote": clean_no_dashes(sec_habit["footerNote"]),
+            },
+            {
+                "id": f"w{iso_week}-all",
+                "type": "qr",
+                "kicker": "Download & Customize",
+                "fullWidth": False,
+                "headingColor": "accent",
+                "bgStyle": "white",
+                "title": "See All Weekly InSTALLments",
+                "subtitle": "Free one page posters for schools and campuses",
+                "text": "Scan to browse past editions, download print ready PDFs, or customize this poster with your own school or university logo.",
+                "bullets": ["New edition published every week", "Zero login required to download"],
+                "qrUrl": "https://niccarroll.org/installments.html",
+                "qrLabel": "All Editions",
+            },
+        ],
+    }
+
+    # Build 4 curated recent editions so visitors always see a rich archive
+    archive_editions: list[dict[str, Any]] = [current_edition]
+    for offset in range(1, 5):
+        past_date = week_monday - dt.timedelta(days=7 * offset)
+        p_year, p_week, _ = past_date.isocalendar()
+        p_label = (
+            past_date.strftime("Week of %B %-d, %Y")
+            if sys.platform != "win32"
+            else past_date.strftime("Week of %B %d, %Y")
+        )
+        p_tool = TOOL_WALKTHROUGHS[(iso_week - offset) % len(TOOL_WALKTHROUGHS)]
+        p_short = WEEKLY_SHORTCUT_TIPS[(iso_week - offset) % len(WEEKLY_SHORTCUT_TIPS)]
+        p_prac = WEEKLY_PRACTICAL_TIPS[(iso_week - offset) % len(WEEKLY_PRACTICAL_TIPS)]
+        p_sec = WEEKLY_SECURITY_HABITS[(iso_week - offset) % len(WEEKLY_SECURITY_HABITS)]
+        p_edtech = edtech_list[offset % len(edtech_list)] if edtech_list else FALLBACK_ALERTS[1]
+        themes_cycle = ["district-green", "campus-blue", "cyber-slate", "navy-amber"]
+        cats_cycle = ["Classroom Tools", "Higher Ed", "Security & Privacy", "K12 & Higher Ed"]
+
+        archive_editions.append({
+            "id": f"wk-{p_year}-w{p_week:02d}",
+            "weekKey": f"{p_year}-W{p_week:02d}",
+            "orgName": "Weekly Tech Brief",
+            "orgSub": "K12 and Higher Ed Technology",
+            "vol": f"Vol {p_week}, {p_year}",
+            "editionTag": p_label,
+            "category": cats_cycle[(offset - 1) % len(cats_cycle)],
+            "theme": themes_cycle[(offset - 1) % len(themes_cycle)],
+            "leaderName": "Nic Carroll",
+            "leaderRole": "niccarroll.org/installments",
+            "summary": clean_no_dashes(
+                f"Best in EdTech: {p_edtech['title']}. Tool Spotlight: {p_tool['title']}."
+            ),
+            "highlights": [
+                clean_no_dashes(f"Best in EdTech: {p_edtech['title']}"),
+                clean_no_dashes(f"How to Use: {p_tool['source'].replace('Tool Walkthrough · ', '')}"),
+                clean_no_dashes(f"Tech Tips: {p_short['title']} and {p_prac['title']}"),
+            ],
+            "tiles": [
+                {
+                    "id": f"w{p_week}-edtech",
+                    "type": "qr",
+                    "kicker": "Best in EdTech This Week",
+                    "fullWidth": True,
+                    "headingColor": "secondary",
+                    "bgStyle": "soft-blue",
+                    "title": clean_no_dashes(p_edtech["title"]),
+                    "subtitle": clean_no_dashes(f"Spotted in {p_edtech['source']}"),
+                    "text": clean_no_dashes(p_edtech["summary"]),
+                    "bullets": [clean_no_dashes(f"Practical Takeaway: {p_edtech['leaderTakeaway']}")],
+                    "qrUrl": p_edtech["url"],
+                    "qrLabel": "Read Source",
+                },
+                {
+                    "id": f"w{p_week}-tool",
+                    "type": "qr",
+                    "kicker": "Tool Spotlight: How to Use It",
+                    "fullWidth": True,
+                    "headingColor": "primary",
+                    "bgStyle": "white",
+                    "title": clean_no_dashes(p_tool["title"]),
+                    "subtitle": clean_no_dashes(p_tool["purpose"]),
+                    "text": clean_no_dashes(p_tool["howItFunctions"]),
+                    "bullets": [clean_no_dashes(f"Try This Week: {p_tool['consistentMethod']}")],
+                    "qrUrl": p_tool["url"],
+                    "qrLabel": "Open Tool",
+                },
+                {
+                    "id": f"w{p_week}-tip1",
+                    "type": "shortcut",
+                    "kicker": "Tech Tip #1",
+                    "fullWidth": False,
+                    "headingColor": "secondary",
+                    "bgStyle": "white",
+                    "title": clean_no_dashes(p_short["title"]),
+                    "keys": p_short["keys"],
+                    "text": clean_no_dashes(p_short["text"]),
+                    "footerNote": clean_no_dashes(p_short["footerNote"]),
+                },
+                make_practical_tile(p_prac, f"w{p_week}-tip2"),
+                {
+                    "id": f"w{p_week}-sec",
+                    "type": "callout",
+                    "kicker": "Security & Privacy Habit",
+                    "fullWidth": False,
+                    "headingColor": "white",
+                    "bgStyle": "solid-primary",
+                    "title": clean_no_dashes(p_sec["title"]),
+                    "subtitle": "",
+                    "text": "",
+                    "bullets": [clean_no_dashes(b) for b in p_sec["bullets"]],
+                    "footerNote": clean_no_dashes(p_sec["footerNote"]),
+                },
+                {
+                    "id": f"w{p_week}-all",
+                    "type": "qr",
+                    "kicker": "Download & Customize",
+                    "fullWidth": False,
+                    "headingColor": "accent",
+                    "bgStyle": "white",
+                    "title": "See All Weekly InSTALLments",
+                    "subtitle": "Free one page posters for schools and campuses",
+                    "text": "Scan to browse past editions, download print ready PDFs, or customize this poster with your own school or university logo.",
+                    "bullets": ["New edition published every week", "Zero login required to download"],
+                    "qrUrl": "https://niccarroll.org/installments.html",
+                    "qrLabel": "All Editions",
+                },
+            ],
+        })
+
+    return current_edition, archive_editions
+
+
 def main() -> int:
     now = dt.datetime.now(dt.timezone.utc)
     today = now.date()
@@ -849,6 +1202,9 @@ def main() -> int:
 
     # Pick today's rotating Tool Walkthrough (How It Works)
     tool_item = dict(TOOL_WALKTHROUGHS[day_index % len(TOOL_WALKTHROUGHS)])
+
+    # Build this week's printable InSTALLment and recent weekly archive
+    weekly_installment, installment_archive = build_weekly_installments(today, by_pillar, tool_item)
 
     # Build daily LinkedIn short post drafts
     drafts = build_deterministic_drafts(today, top_events, leadership_item, tool_item)
@@ -1247,6 +1603,8 @@ def main() -> int:
         "archiveSpan": "September to December 2026",
         "pillars": PILLAR_META,
         "topEvents": top_events[:5],
+        "weeklyInstallment": weekly_installment,
+        "installmentArchive": installment_archive,
         "allAlerts": all_alerts,
         "dailyDrafts": drafts,
         "archive": archive,

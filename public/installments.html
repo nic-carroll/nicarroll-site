@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly InSTALLments · Nic Carroll</title>
+<meta name="description" content="Printable one page weekly EdTech and IT InSTALLments showcasing the best in K12 and Higher Ed technology, tool walkthroughs, and practical tech tips.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nic Carroll">
+<meta property="og:title" content="Weekly InSTALLments · Nic Carroll">
+<meta property="og:description" content="Browse, download, print, and customize weekly one page IT and EdTech InSTALLments for teachers, staff, and campus leaders.">
+<meta property="og:url" content="https://niccarroll.org/installments.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://niccarroll.org/installments.html">
+<link rel="icon" href="brand/favicon.ico" sizes="32x32"><link rel="icon" href="brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="brand/icon-180.png">
+<link rel="stylesheet" href="schemes.css">
+<script src="schemes.js?v=20261208"></script>
+<script src="resume-modal.js?v=20261208" defer></script>
+<link rel="stylesheet" href="phone.css">
+<script src="phone.js" defer></script>
+<script src="track.js" defer></script>
+<script src="installments-kit.js?v=20261208"></script>
+<style>
+  @font-face { font-family: "Bricolage"; src: url("fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 200 800; font-display: swap; }
+  @font-face { font-family: "Public Sans"; src: url("fonts/public-sans-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 100 900; font-display: swap; }
+  :root { --surface: #ffffff; --ink: #0f1c2e; --ink-soft: #4d5b6e; --line: #d9e0e9; --display: "Bricolage", "Arial Narrow", sans-serif; --body: "Public Sans", system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.65 var(--body); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  button, input, select, textarea { font-family: inherit; font-size: 14.5px; }
+  :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: min(1220px, 100% - 48px); margin-inline: auto; }
+  .skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; z-index: 99; background: #fff; color: #000; padding: 8px 12px; border-radius: 8px; }
+
+  .nav { position: fixed; inset: 0 0 auto; z-index: 40; background: color-mix(in srgb, var(--night) 92%, transparent); backdrop-filter: blur(10px); box-shadow: 0 1px 0 rgba(255,255,255,.08); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .mark { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font: 700 18px var(--display); white-space: nowrap; }
+  .mark small { font: 500 15px var(--body); color: #b4c4d8; }
+  .nav nav { display: flex; gap: 4px; align-items: center; margin-left: auto; }
+  .nav nav > a, .menu > summary { color: #dbe7f5; text-decoration: none; font: 500 15px/1 var(--body); padding: 10px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap; list-style: none; }
+  .menu > summary::-webkit-details-marker { display: none; }
+  .menu > summary::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-3px) rotate(45deg); transition: transform .15s; }
+  .menu[open] > summary::after { transform: translateY(1px) rotate(225deg); }
+  .nav nav > a:hover, .menu > summary:hover, .menu[open] > summary { color: #fff; background: rgba(255,255,255,.1); }
+  .menu { position: relative; }
+  .menu:nth-of-type(n+2) > div { left: auto; right: 0; }
+  .menu > div { position: absolute; top: 46px; left: 0; background: #fff; border-radius: 16px; padding: 8px; min-width: 300px; display: grid; gap: 2px; box-shadow: var(--elev-4); z-index: 60; }
+  .menu > div a { display: grid; gap: 2px; padding: 10px 12px; border-radius: 10px; text-decoration: none; color: #0f1c2e; background: none; }
+  .menu > div a:hover { background: var(--sky-soft); }
+  .menu > div b { font: 600 15.5px/1.2 var(--body); } .menu > div span { font-size: 13.5px; color: #4d5b6e; }
+  .follow { display: inline-flex; align-items: center; gap: 7px; margin-left: 8px; padding: 9px 15px 9px 12px; border-radius: 999px; border: 1.5px solid var(--amber); color: #fff; text-decoration: none; font: 600 15px/1 var(--body); white-space: nowrap; transition: background .15s, color .15s; }
+  .follow svg { width: 16px; height: 16px; color: var(--amber); } .follow i { font-style: normal; }
+  .follow:hover { background: var(--accent-fill); color: var(--on-accent); border-color: transparent; } .follow:hover svg { color: inherit; }
+  @media (max-width: 1120px) { .follow i { display: none; } } @media (max-width: 900px) { .follow { margin-left: auto; } .follow i { display: inline; } } @media (max-width: 420px) { .follow i { display: none; } }
+  .nav nav > a.nav-cta { background: var(--accent-fill); color: var(--on-accent); font-weight: 600; margin-left: 6px; }
+  .nav nav > a.nav-cta:hover { background: var(--accent-fill-hover); color: var(--on-accent); }
+  .mark .logo { width: 40px; height: 40px; flex: none; } .mark .logo .lp { stroke: var(--amber); } .mark .logo .nn { stroke: #fff; }
+
+  header.hero { background: linear-gradient(155deg, var(--night) 0%, var(--night-2) 64%, var(--night-3) 100%); color: #fff; padding: 116px 0 58px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 700 12.5px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--amber); margin: 0 0 14px; }
+  .hero h1 { font: 700 clamp(2.05rem, 4.4vw, 3.25rem)/1.08 var(--display); letter-spacing: -.025em; margin: 0 0 14px; max-width: 20ch; }
+  .hero h1 em { font-style: normal; color: var(--amber); }
+  .hero .lede { font-size: 18.5px; line-height: 1.6; color: #d6e3f2; max-width: 64ch; margin: 0 0 24px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font: 600 15px/1 var(--body); text-decoration: none; border: 1.5px solid rgba(255,255,255,.32); color: #fff; transition: background .15s, border-color .15s; cursor: pointer; background: transparent; }
+  .btn:hover { background: rgba(255,255,255,.1); border-color: #fff; }
+  .btn.fill { background: var(--accent-fill); color: var(--on-accent); border-color: transparent; }
+  .btn.fill:hover { background: var(--accent-fill-hover); }
+
+  main { padding: 40px 0 84px; display: grid; gap: 36px; }
+  .mode-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--shape-xl); padding: 12px 16px; box-shadow: var(--elev-1); }
+  .mode-tabs { display: flex; gap: 6px; background: var(--paper); padding: 4px; border-radius: var(--shape-pill); }
+  .mode-tab { border: none; background: transparent; color: var(--ink-soft); padding: 10px 18px; border-radius: var(--shape-pill); font: 700 14px/1 var(--body); cursor: pointer; }
+  .mode-tab[aria-selected="true"] { background: var(--night); color: #fff; }
+
+  .btn-light { display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; font: 600 14px/1 var(--body); text-decoration: none; border: 1.5px solid var(--line); color: var(--ink); background: var(--surface); cursor: pointer; transition: border-color .15s, background .15s; white-space: nowrap; }
+  .btn-light:hover { border-color: var(--link); background: var(--sky-soft); }
+  .btn-light.primary { background: var(--night); color: #fff; border-color: var(--night); }
+  .btn-light.primary:hover { background: var(--night-2); }
+  .btn-light.accent { background: var(--accent-fill); color: var(--on-accent); border-color: transparent; }
+  .btn-light.accent:hover { background: var(--accent-fill-hover); }
+  .btn-light.sm { padding: 7px 12px; font-size: 13px; }
+
+  .view-panel { display: none; }
+  .view-panel.active { display: block; }
+
+  .toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 20px; }
+  .search-input { flex: 1 1 260px; height: 44px; padding: 0 16px; border: 1.5px solid var(--md-outline); border-radius: var(--shape-pill); background: var(--surface); color: var(--ink); }
+  .filter-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip-btn { border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); padding: 8px 14px; border-radius: var(--shape-pill); font: 600 13.5px/1 var(--body); cursor: pointer; }
+  .chip-btn.active { background: var(--night); border-color: var(--night); color: #fff; }
+
+  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px; }
+  .ed-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--shape-l); overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--elev-1); transition: transform .15s, box-shadow .15s; }
+  .ed-card:hover { transform: translateY(-2px); box-shadow: var(--elev-2); }
+  .ed-frame { background: var(--paper); height: 355px; padding: 14px; overflow: hidden; display: flex; justify-content: center; align-items: flex-start; cursor: pointer; border-bottom: 1px solid var(--line); position: relative; }
+  .ed-scaler { width: 816px; transform: scale(0.32); transform-origin: top center; pointer-events: none; flex-shrink: 0; }
+  .ed-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .ed-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .ed-title { font: 700 18px/1.25 var(--display); margin: 0; }
+  .ed-sub { font-size: 13.5px; color: var(--ink-soft); margin: 0; }
+  .badge { display: inline-flex; padding: 4px 10px; border-radius: 999px; font: 700 11.5px/1 var(--body); text-transform: uppercase; letter-spacing: .05em; background: var(--sky-soft); color: var(--ink); white-space: nowrap; }
+  .ed-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--paper); }
+
+  /* Builder Split Layout */
+  .studio-grid { display: grid; grid-template-columns: 390px minmax(0, 1fr); gap: 22px; align-items: start; }
+  @media (max-width: 1080px) { .studio-grid { grid-template-columns: 1fr; } }
+  .studio-side { background: var(--surface); border: 1px solid var(--line); border-radius: var(--shape-l); padding: 18px; box-shadow: var(--elev-1); display: grid; gap: 14px; }
+  .sub-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--paper); padding: 4px; border-radius: var(--shape-m); }
+  .sub-tab { border: none; background: transparent; padding: 8px; border-radius: 8px; font: 600 13.5px/1 var(--body); color: var(--ink-soft); cursor: pointer; }
+  .sub-tab.active { background: var(--surface); color: var(--ink); box-shadow: var(--elev-1); }
+
+  .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field.full { grid-column: 1 / -1; }
+  .field label { font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+  .field input, .field select, .field textarea { border: 1px solid var(--line); border-radius: var(--shape-s); padding: 8px 10px; background: var(--surface); color: var(--ink); width: 100%; }
+  .field textarea { min-height: 76px; resize: vertical; }
+
+  .tile-list { display: grid; gap: 8px; }
+  .tile-row { border: 1px solid var(--line); border-radius: var(--shape-m); padding: 10px 12px; background: var(--surface); display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; }
+  .tile-row:hover { background: var(--paper); }
+  .tile-row.active { border-color: var(--link); background: var(--sky-soft); }
+  .tile-row-title { font-weight: 700; font-size: 13.5px; }
+  .tile-row-meta { font-size: 11.5px; color: var(--ink-soft); }
+
+  .tpl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tpl-btn { border: 1px dashed var(--md-outline); background: var(--paper); border-radius: var(--shape-m); padding: 9px 10px; text-align: left; cursor: pointer; }
+  .tpl-btn:hover { border-style: solid; border-color: var(--link); background: var(--sky-soft); }
+  .tpl-btn strong { display: block; font-size: 12.5px; }
+  .tpl-btn span { font-size: 11px; color: var(--ink-soft); }
+
+  .stage { background: var(--paper); border: 1px solid var(--line); border-radius: var(--shape-l); padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 14px; overflow-x: auto; }
+  .stage-bar { width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: var(--shape-m); padding: 10px 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+
+  dialog.inst-dlg { border: none; border-radius: var(--shape-xl); padding: 0; background: var(--surface); color: var(--ink); box-shadow: var(--elev-4); max-width: min(96vw, 900px); max-height: 92vh; overflow: hidden; }
+  dialog.inst-dlg[open] { display: flex; flex-direction: column; }
+  dialog.inst-dlg::backdrop { background: rgba(12, 26, 46, 0.6); backdrop-filter: blur(3px); }
+  .inst-dlg-head { padding: 14px 20px; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+  .inst-dlg-head h1 { font: 700 18px/1.2 var(--display); margin: 0; }
+  .inst-dlg-body { padding: 18px; overflow: auto; background: var(--paper); }
+  .inst-dlg-foot { padding: 12px 20px; border-top: 1px solid var(--line); display: flex; justify-content: flex-end; gap: 8px; background: var(--surface); }
+
+  footer.foot { border-top: 1px solid var(--line); padding: 28px 0 44px; color: var(--ink-soft); font-size: 14.5px; }
+  footer.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer.foot a { color: var(--link); text-decoration: none; font-weight: 600; }
+
+  #print-only-poster { display: none; }
+  @page { size: letter portrait; margin: 0.2in; }
+  @media print {
+    body > *:not(#print-only-poster) { display: none !important; }
+    #print-only-poster { display: block !important; }
+    #print-only-poster .inst-poster { width: 100% !important; min-height: 10.4in !important; box-shadow: none !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to Content</a>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="mark" href="/"><svg class="logo" viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(8 12) scale(.86)" fill="none" stroke-linecap="round"><path class="lp" transform="translate(2 2)" stroke-width="5" d="M104 22 C70 6 22 40 14 88 C11 108 30 112 48 104 C66 96 80 84 90 70"/><path class="nn" transform="translate(6 8) scale(.9)" stroke-width="7" stroke-linejoin="miter" stroke-miterlimit="12" d="M20 88 C40 76 56 52 64 24 L58 94 C64 62 80 32 100 10"/></g></svg><span>Nic Carroll<small>, Ed.S., CISSP, CETL</small></span></a>
+    <nav aria-label="Site">
+      <details class="menu"><summary>About</summary><div>
+        <a href="/#approach"><b>How I Lead</b><span>The principles behind every team</span></a>
+        <a href="/#experience"><b>Experience</b><span>CIO, CTO, and CISO roles</span></a>
+        <a href="/#credentials"><b>Credentials</b><span>Education, certifications, boards</span></a>
+        <a href="reimagine.html"><b>Reimagine IT</b><span>A new way to build products and projects</span></a>
+        <a href="brand.html"><b>Brand</b><span>Logos, colors, and downloads</span></a>
+      </div></details>
+      <a href="index.html?resume=all" data-resume="all" aria-haspopup="dialog">Resume</a>
+      <details class="menu"><summary>Work</summary><div>
+        <a href="brief.html"><b>Daily Tech Brief</b><span>Top daily shifts in EdTech, security, and IT leadership</span></a>
+        <a href="installments.html" aria-current="page"><b>Weekly InSTALLments</b><span>Printable one page IT posters, tips, and builder</span></a>
+        <a href="/#agents"><b>AI Agents, Jobs, and Skills</b><span>The library behind the work</span></a>
+        <a href="k12-directions.html"><b>K12 Click by Click Directions</b><span>Build with free Gemini, step by step</span></a>
+        <a href="k12-playbook.html"><b>K12 AI Playbook</b><span>School staff build their own tools in Gemini</span></a>
+        <a href="showcase.html"><b>Tool Showcase</b><span>Real screens from the tools I built</span></a>
+        <a href="/#building"><b>Things I'm Building</b><span>Every product and prototype</span></a>
+        <a href="/#cases"><b>Case Studies</b><span>The challenge, what I did, what changed</span></a>
+        <a href="security.html"><b>Security</b><span>How I protect what I build</span></a>
+      </div></details>
+      <a class="nav-cta" href="/#contact">Contact</a>
+    </nav>
+    <a class="follow" href="https://www.linkedin.com/in/nic-carroll/" target="_blank" rel="noopener me" aria-label="Follow Nic Carroll on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span>Follow <i>on LinkedIn</i></span></a>
+  </div>
+</header>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Updated Every Week · Free for Schools &amp; Campuses</p>
+    <h1>Weekly <em>InSTALLments</em> From Technology</h1>
+    <p class="lede">One page printable IT posters designed for staff breakrooms, hallways, and digital portals. Every edition highlights the best thing in K12 and Higher Ed EdTech, walks through a practical tool, and shares two quick tech tips teachers and leaders can use immediately.</p>
+    <div class="cta">
+      <a class="btn fill" href="#builder" id="hero-open-builder">Customize Your Own InSTALLment</a>
+      <a class="btn" href="brief.html">Back to Daily Tech Brief</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div class="mode-bar">
+    <div class="mode-tabs" role="tablist" aria-label="Installments workspace">
+      <button type="button" class="mode-tab" role="tab" data-mode="archive" aria-selected="true">Weekly Showcase Archive</button>
+      <button type="button" class="mode-tab" role="tab" data-mode="builder" aria-selected="false">Installment Builder</button>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button type="button" class="btn-light" id="btn-new-custom">+ Create Custom Edition</button>
+    </div>
+  </div>
+
+  <!-- VIEW 1: ARCHIVE GALLERY -->
+  <section id="panel-archive" class="view-panel active" aria-label="Weekly installments archive">
+    <div class="toolbar">
+      <label class="skip" for="arch-search">Search weekly installments</label>
+      <input class="search-input" id="arch-search" type="search" placeholder="Search editions, EdTech tools, keyboard shortcuts, security tips...">
+      <div class="filter-chips" id="arch-filters">
+        <button type="button" class="chip-btn active" data-cat="all">All Editions</button>
+        <button type="button" class="chip-btn" data-cat="K12 & Higher Ed">K12 &amp; Higher Ed</button>
+        <button type="button" class="chip-btn" data-cat="Classroom Tools">Classroom Tools</button>
+        <button type="button" class="chip-btn" data-cat="Higher Ed">Higher Ed</button>
+        <button type="button" class="chip-btn" data-cat="Security & Privacy">Security &amp; Privacy</button>
+        <button type="button" class="chip-btn" data-cat="Custom">My Custom Editions</button>
+      </div>
+    </div>
+    <div class="gallery-grid" id="arch-grid"></div>
+  </section>
+
+  <!-- VIEW 2: INTERACTIVE BUILDER -->
+  <section id="panel-builder" class="view-panel" aria-label="Installment builder">
+    <div class="studio-grid">
+      <aside class="studio-side">
+        <div class="field">
+          <label for="b-switcher">Active Edition</label>
+          <select id="b-switcher"></select>
+        </div>
+
+        <div class="sub-tabs" role="tablist">
+          <button type="button" class="sub-tab active" data-btab="tiles">Tiles &amp; Tips</button>
+          <button type="button" class="sub-tab" data-btab="brand">Header &amp; Brand</button>
+        </div>
+
+        <div id="btab-tiles">
+          <div class="tile-list" id="b-tile-list"></div>
+          <div style="font-size:12px; font-weight:700; color:var(--ink-soft); margin:14px 0 8px;">Add a Tile Template</div>
+          <div class="tpl-grid">
+            <button type="button" class="tpl-btn" data-add="standard"><strong>Tip or Update</strong><span>Bullets + optional QR</span></button>
+            <button type="button" class="tpl-btn" data-add="shortcut"><strong>Keyboard Shortcut</strong><span>Visual keycaps + tip</span></button>
+            <button type="button" class="tpl-btn" data-add="qr"><strong>QR Resource</strong><span>Link + scannable QR</span></button>
+            <button type="button" class="tpl-btn" data-add="callout"><strong>Solid Callout</strong><span>Bold highlight box</span></button>
+            <button type="button" class="tpl-btn" data-add="schedule"><strong>Dates Schedule</strong><span>Two column dates</span></button>
+            <button type="button" class="tpl-btn" data-add="vocab"><strong>Tech Vocab</strong><span>4 visual UI icons</span></button>
+          </div>
+        </div>
+
+        <div id="btab-brand" style="display:none;">
+          <div class="field-grid">
+            <div class="field full"><label for="b-org">School, District, or Campus Name</label><input type="text" id="b-org"></div>
+            <div class="field full"><label for="b-sub">Subtitle</label><input type="text" id="b-sub"></div>
+            <div class="field"><label for="b-vol">Volume / Year</label><input type="text" id="b-vol"></div>
+            <div class="field"><label for="b-tag">Edition Subtitle</label><input type="text" id="b-tag"></div>
+            <div class="field"><label for="b-leader">Leader Name</label><input type="text" id="b-leader"></div>
+            <div class="field"><label for="b-role">Leader Title / URL</label><input type="text" id="b-role"></div>
+            <div class="field full">
+              <label for="b-theme">Poster Color Theme</label>
+              <select id="b-theme">
+                <option value="navy-amber">Navy and Amber</option>
+                <option value="district-green">District Green and Blue</option>
+                <option value="campus-blue">Campus Royal Blue</option>
+                <option value="cyber-slate">Cybersecurity Slate</option>
+              </select>
+            </div>
+            <div class="field full"><label for="b-logo">Upload Custom Logo (Optional PNG/SVG)</label><input type="file" id="b-logo" accept="image/*"></div>
+          </div>
+        </div>
+      </aside>
+
+      <div class="stage">
+        <div class="stage-bar">
+          <span style="font-size:13px; color:var(--ink-soft);">Live US Letter (8.5 x 11 in) Preview. Click any tile on the poster to edit it directly.</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-light sm" id="b-download">Download HTML</button>
+            <button type="button" class="btn-light primary sm" id="b-print">Print or Save PDF</button>
+          </div>
+        </div>
+        <div id="b-poster-mount"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Nic Carroll · Practical EdTech, Security, and Executive IT Leadership</span>
+    <span><a href="/">Home</a> · <a href="brief.html">Daily Tech Brief</a> · <a href="showcase.html">Tool Showcase</a> · <a href="https://www.linkedin.com/in/nic-carroll/" target="_blank" rel="noopener">LinkedIn</a></span>
+  </div>
+</footer>
+
+<dialog id="dlg-view" class="inst-dlg" closedby="any" aria-labelledby="dlg-view-title">
+  <div class="inst-dlg-head">
+    <h1 id="dlg-view-title">Weekly InSTALLment</h1>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+      <button type="button" class="btn-light primary sm" id="dlg-v-print">Print or Save PDF</button>
+      <button type="button" class="btn-light sm" id="dlg-v-dl">Download HTML</button>
+      <button type="button" class="btn-light accent sm" id="dlg-v-edit">Customize in Builder</button>
+      <form method="dialog" style="margin:0;"><button type="submit" class="btn-light sm">Close</button></form>
+    </div>
+  </div>
+  <div class="inst-dlg-body" style="display:flex; justify-content:center;">
+    <div id="dlg-view-mount"></div>
+  </div>
+</dialog>
+
+<dialog id="dlg-tile" class="inst-dlg" closedby="any" aria-labelledby="dlg-tile-title" style="width:min(95vw,560px);">
+  <div class="inst-dlg-head">
+    <h1 id="dlg-tile-title">Edit Tile</h1>
+    <form method="dialog" style="margin:0;"><button type="submit" class="btn-light sm">Close</button></form>
+  </div>
+  <div class="inst-dlg-body" style="background:var(--surface);">
+    <div class="field-grid" id="tile-fields"></div>
+  </div>
+  <div class="inst-dlg-foot">
+    <button type="button" class="btn-light sm" id="t-del" style="margin-right:auto;">Delete Tile</button>
+    <form method="dialog" style="margin:0;"><button type="submit" class="btn-light sm">Cancel</button></form>
+    <button type="button" class="btn-light primary sm" id="t-save">Save Changes</button>
+  </div>
+</dialog>
+
+<div id="print-only-poster" aria-hidden="true"></div>
+
+<script>
+(function () {
+  window.InstallmentsKit.injectPosterStyles();
+
+  var CUSTOM_KEY = "nc_custom_installments_v1";
+  var feedEditions = [];
+  var customEditions = [];
+  var activeId = "";
+  var selectedTileId = "";
+  var filterCat = "all";
+  var searchQuery = "";
+  var lightboxId = "";
+
+  function loadCustom() {
+    try {
+      var raw = localStorage.getItem(CUSTOM_KEY);
+      if (raw) customEditions = JSON.parse(raw) || [];
+    } catch (e) { customEditions = []; }
+  }
+  function saveCustom() {
+    try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(customEditions)); } catch (e) {}
+  }
+  function allEditions() {
+    return customEditions.concat(feedEditions);
+  }
+  function findEdition(id) {
+    return allEditions().find(function (e) { return e.id === id; }) || allEditions()[0];
+  }
+  function uid(p) {
+    return p + "-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 5);
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function ensureEditableCopy(ed) {
+    if (customEditions.some(function (c) { return c.id === ed.id; })) return ed;
+    var copy = JSON.parse(JSON.stringify(ed));
+    copy.id = uid("custom");
+    copy.category = "Custom";
+    copy.orgName = "Oakhaven County Schools";
+    copy.editionTag = (ed.editionTag || "Weekly Edition") + " (Custom)";
+    customEditions.unshift(copy);
+    activeId = copy.id;
+    saveCustom();
+    return copy;
+  }
+
+  function switchMode(mode) {
+    document.querySelectorAll(".mode-tab").forEach(function (b) {
+      b.setAttribute("aria-selected", String(b.dataset.mode === mode));
+    });
+    document.getElementById("panel-archive").classList.toggle("active", mode === "archive");
+    document.getElementById("panel-builder").classList.toggle("active", mode === "builder");
+    if (mode === "archive") renderArchive();
+    else renderBuilder();
+  }
+
+  function renderArchive() {
+    var grid = document.getElementById("arch-grid");
+    var q = searchQuery.trim().toLowerCase();
+    var list = allEditions().filter(function (ed) {
+      if (filterCat !== "all" && ed.category !== filterCat) return false;
+      if (!q) return true;
+      var hay = [ed.vol, ed.editionTag, ed.orgName, ed.summary, (ed.tiles || []).map(function (t) { return t.title + " " + (t.text || ""); }).join(" ")].join(" ").toLowerCase();
+      return hay.indexOf(q) >= 0;
+    });
+    if (!list.length) {
+      grid.innerHTML = '<div style="grid-column:1/-1;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:36px;text-align:center;">No weekly installments matched that filter.</div>';
+      return;
+    }
+    grid.innerHTML = list.map(function (ed) {
+      return '<article class="ed-card">' +
+        '<div class="ed-frame" data-open="' + esc(ed.id) + '" role="button" tabindex="0" aria-label="View ' + esc(ed.vol) + '">' +
+          '<div class="ed-scaler">' + window.InstallmentsKit.renderPosterHTML(ed) + "</div>" +
+        "</div>" +
+        '<div class="ed-body">' +
+          '<div class="ed-top">' +
+            '<div><h2 class="ed-title">' + esc(ed.vol) + '</h2><p class="ed-sub">' + esc(ed.editionTag || ed.orgName) + "</p></div>" +
+            '<span class="badge">' + esc(ed.category || "Weekly") + "</span>" +
+          "</div>" +
+          '<p class="ed-sub">' + esc(ed.summary || "") + "</p>" +
+          '<div class="ed-actions">' +
+            '<button type="button" class="btn-light primary sm" data-open="' + esc(ed.id) + '">View &amp; Print</button>' +
+            '<button type="button" class="btn-light sm" data-dl="' + esc(ed.id) + '">Download</button>' +
+            '<button type="button" class="btn-light accent sm" data-edit="' + esc(ed.id) + '">Customize</button>' +
+          "</div>" +
+        "</div>" +
+      "</article>";
+    }).join("");
+
+    grid.querySelectorAll("[data-open]").forEach(function (el) {
+      el.addEventListener("click", function () { openLightbox(el.dataset.open); });
+    });
+    grid.querySelectorAll("[data-dl]").forEach(function (el) {
+      el.addEventListener("click", function () {
+        var ed = findEdition(el.dataset.dl);
+        if (ed) window.InstallmentsKit.downloadStandaloneHTML(ed);
+      });
+    });
+    grid.querySelectorAll("[data-edit]").forEach(function (el) {
+      el.addEventListener("click", function () {
+        var ed = findEdition(el.dataset.edit);
+        if (ed) {
+          var editable = ensureEditableCopy(ed);
+          activeId = editable.id;
+          selectedTileId = "";
+          switchMode("builder");
+        }
+      });
+    });
+  }
+
+  function openLightbox(id) {
+    var ed = findEdition(id);
+    if (!ed) return;
+    lightboxId = ed.id;
+    var html = window.InstallmentsKit.renderPosterHTML(ed);
+    document.getElementById("dlg-view-title").textContent = ed.vol + (ed.editionTag ? " · " + ed.editionTag : "");
+    document.getElementById("dlg-view-mount").innerHTML = html;
+    document.getElementById("print-only-poster").innerHTML = html;
+    document.getElementById("dlg-view").showModal();
+  }
+
+  function renderBuilder() {
+    var ed = findEdition(activeId);
+    if (!ed) return;
+    activeId = ed.id;
+
+    var sw = document.getElementById("b-switcher");
+    sw.innerHTML = allEditions().map(function (e) {
+      return '<option value="' + esc(e.id) + '"' + (e.id === ed.id ? " selected" : "") + ">" + esc(e.vol + (e.editionTag ? " (" + e.editionTag + ")" : "")) + "</option>";
+    }).join("");
+
+    document.getElementById("b-org").value = ed.orgName || "";
+    document.getElementById("b-sub").value = ed.orgSub || "";
+    document.getElementById("b-vol").value = ed.vol || "";
+    document.getElementById("b-tag").value = ed.editionTag || "";
+    document.getElementById("b-leader").value = ed.leaderName || "";
+    document.getElementById("b-role").value = ed.leaderRole || "";
+    document.getElementById("b-theme").value = ed.theme || "navy-amber";
+
+    var listEl = document.getElementById("b-tile-list");
+    listEl.innerHTML = (ed.tiles || []).map(function (t, idx) {
+      return '<div class="tile-row' + (t.id === selectedTileId ? " active" : "") + '" data-trow="' + esc(t.id) + '">' +
+        '<div style="min-width:0;flex:1;"><div class="tile-row-title">' + esc(t.title) + '</div><div class="tile-row-meta">' + esc(t.type.toUpperCase()) + " · " + (t.fullWidth ? "Full Width" : "Half Width") + "</div></div>" +
+        '<div style="display:flex;gap:4px;">' +
+          '<button type="button" class="btn-light sm" data-up="' + idx + '"' + (idx === 0 ? " disabled" : "") + ">&#8593;</button>" +
+          '<button type="button" class="btn-light sm" data-dn="' + idx + '"' + (idx === ed.tiles.length - 1 ? " disabled" : "") + ">&#8595;</button>" +
+          '<button type="button" class="btn-light primary sm" data-tedit="' + esc(t.id) + '">Edit</button>' +
+        "</div>" +
+      "</div>";
+    }).join("");
+
+    listEl.querySelectorAll("[data-tedit]").forEach(function (b) {
+      b.addEventListener("click", function () { openTileModal(b.dataset.tedit); });
+    });
+    listEl.querySelectorAll("[data-up]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var cur = ensureEditableCopy(findEdition(activeId));
+        var i = Number(b.dataset.up);
+        if (i > 0) { var tmp = cur.tiles[i - 1]; cur.tiles[i - 1] = cur.tiles[i]; cur.tiles[i] = tmp; saveCustom(); renderBuilder(); }
+      });
+    });
+    listEl.querySelectorAll("[data-dn]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var cur = ensureEditableCopy(findEdition(activeId));
+        var i = Number(b.dataset.dn);
+        if (i < cur.tiles.length - 1) { var tmp = cur.tiles[i + 1]; cur.tiles[i + 1] = cur.tiles[i]; cur.tiles[i] = tmp; saveCustom(); renderBuilder(); }
+      });
+    });
+
+    var posterHTML = window.InstallmentsKit.renderPosterHTML(ed, { interactive: true, selectedTileId: selectedTileId });
+    document.getElementById("b-poster-mount").innerHTML = posterHTML;
+    document.getElementById("print-only-poster").innerHTML = window.InstallmentsKit.renderPosterHTML(ed);
+    document.getElementById("b-poster-mount").querySelectorAll(".inst-interactive").forEach(function (el) {
+      el.addEventListener("click", function (ev) {
+        if (ev.target.closest("a")) return;
+        openTileModal(el.dataset.tileId);
+      });
+    });
+  }
+
+  function openTileModal(tileId) {
+    var ed = ensureEditableCopy(findEdition(activeId));
+    var tile = (ed.tiles || []).find(function (t) { return t.id === tileId; });
+    if (!tile) return;
+    selectedTileId = tileId;
+    document.getElementById("dlg-tile-title").textContent = "Edit Tile";
+    var extra = "";
+    if (tile.type === "shortcut") {
+      extra = '<div class="field full"><label for="tf-keys">Keys (comma separated)</label><input id="tf-keys" value="' + esc((tile.keys || []).join(", ")) + '"></div>' +
+        '<div class="field full"><label for="tf-text">Description</label><textarea id="tf-text">' + esc(tile.text || "") + "</textarea></div>" +
+        '<div class="field full"><label for="tf-foot">Footer Note</label><input id="tf-foot" value="' + esc(tile.footerNote || "") + '"></div>';
+    } else if (tile.type === "schedule") {
+      extra = '<div class="field full"><label for="tf-sched">Dates (one per line: Location: Date)</label><textarea id="tf-sched">' + esc((tile.scheduleItems || []).join("\n")) + "</textarea></div>";
+    } else if (tile.type === "vocab") {
+      extra = '<div class="field full"><label for="tf-vocab">Items (icon | Label | Color)</label><textarea id="tf-vocab">' + esc((tile.vocabItems || []).map(function (v) { return v.icon + " | " + v.label + " | " + (v.color || "#0d9488"); }).join("\n")) + "</textarea></div>";
+    } else {
+      extra = '<div class="field full"><label for="tf-text">Main Text</label><textarea id="tf-text">' + esc(tile.text || "") + "</textarea></div>" +
+        '<div class="field full"><label for="tf-bullets">Bullets (one per line)</label><textarea id="tf-bullets">' + esc((tile.bullets || []).join("\n")) + "</textarea></div>" +
+        '<div class="field"><label for="tf-qr">QR URL (optional)</label><input id="tf-qr" type="url" value="' + esc(tile.qrUrl || "") + '"></div>' +
+        '<div class="field"><label for="tf-qrlbl">QR Link Label</label><input id="tf-qrlbl" value="' + esc(tile.qrLabel || "") + '"></div>' +
+        '<div class="field full"><label for="tf-foot">Footer Note</label><input id="tf-foot" value="' + esc(tile.footerNote || "") + '"></div>';
+    }
+    document.getElementById("tile-fields").innerHTML =
+      '<div class="field full"><label for="tf-kicker">Section Kicker (optional)</label><input id="tf-kicker" value="' + esc(tile.kicker || "") + '"></div>' +
+      '<div class="field full"><label for="tf-title">Heading</label><input id="tf-title" value="' + esc(tile.title || "") + '" autofocus></div>' +
+      '<div class="field full"><label for="tf-sub">Subtitle</label><input id="tf-sub" value="' + esc(tile.subtitle || "") + '"></div>' +
+      '<div class="field"><label for="tf-width">Width</label><select id="tf-width"><option value="half"' + (!tile.fullWidth ? " selected" : "") + '>Half Width</option><option value="full"' + (tile.fullWidth ? " selected" : "") + '>Full Width</option></select></div>' +
+      '<div class="field"><label for="tf-bg">Style</label><select id="tf-bg"><option value="white"' + (tile.bgStyle === "white" ? " selected" : "") + '>Clean White</option><option value="soft-blue"' + (tile.bgStyle === "soft-blue" ? " selected" : "") + '>Soft Blue</option><option value="soft-alert"' + (tile.bgStyle === "soft-alert" ? " selected" : "") + '>Soft Alert</option><option value="solid-primary"' + (tile.bgStyle === "solid-primary" ? " selected" : "") + '>Solid Brand</option><option value="solid-blue"' + (tile.bgStyle === "solid-blue" ? " selected" : "") + '>Solid Accent Blue</option></select></div>' +
+      extra;
+    document.getElementById("dlg-tile").showModal();
+  }
+
+  document.getElementById("t-save").addEventListener("click", function () {
+    var ed = ensureEditableCopy(findEdition(activeId));
+    var tile = (ed.tiles || []).find(function (t) { return t.id === selectedTileId; });
+    if (!tile) return;
+    tile.kicker = document.getElementById("tf-kicker").value.trim();
+    tile.title = document.getElementById("tf-title").value.trim() || "Untitled Tile";
+    tile.subtitle = document.getElementById("tf-sub").value.trim();
+    tile.fullWidth = document.getElementById("tf-width").value === "full";
+    tile.bgStyle = document.getElementById("tf-bg").value;
+    if (tile.type === "shortcut") {
+      tile.keys = document.getElementById("tf-keys").value.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+      tile.text = document.getElementById("tf-text").value.trim();
+      tile.footerNote = document.getElementById("tf-foot").value.trim();
+    } else if (tile.type === "schedule") {
+      tile.scheduleItems = document.getElementById("tf-sched").value.split("\n").map(function (s) { return s.trim(); }).filter(Boolean);
+    } else if (tile.type === "vocab") {
+      tile.vocabItems = document.getElementById("tf-vocab").value.split("\n").map(function (line) {
+        var p = line.split("|").map(function (s) { return (s || "").trim(); });
+        return p[1] ? { icon: p[0] || "waffle", label: p[1], color: p[2] || "#0d9488" } : null;
+      }).filter(Boolean);
+    } else {
+      tile.text = document.getElementById("tf-text").value.trim();
+      tile.bullets = document.getElementById("tf-bullets").value.split("\n").map(function (s) { return s.trim(); }).filter(Boolean);
+      tile.qrUrl = document.getElementById("tf-qr").value.trim();
+      tile.qrLabel = document.getElementById("tf-qrlbl").value.trim();
+      tile.footerNote = document.getElementById("tf-foot").value.trim();
+    }
+    saveCustom();
+    document.getElementById("dlg-tile").close();
+    renderBuilder();
+  });
+
+  document.getElementById("t-del").addEventListener("click", function () {
+    var ed = ensureEditableCopy(findEdition(activeId));
+    ed.tiles = ed.tiles.filter(function (t) { return t.id !== selectedTileId; });
+    selectedTileId = "";
+    saveCustom();
+    document.getElementById("dlg-tile").close();
+    renderBuilder();
+  });
+
+  document.querySelectorAll("[data-add]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var ed = ensureEditableCopy(findEdition(activeId));
+      var k = btn.dataset.add;
+      var id = uid("t");
+      var map = {
+        standard: { id: id, type: "standard", kicker: "Tech Tip", fullWidth: false, headingColor: "primary", bgStyle: "white", title: "Practical Tip for Staff", subtitle: "Quick takeaway", text: "", bullets: ["Step one to try today", "Where to find help"], qrUrl: "", qrLabel: "" },
+        shortcut: { id: id, type: "shortcut", kicker: "Shortcut", fullWidth: false, headingColor: "secondary", bgStyle: "white", title: "Quick Keyboard Shortcut", keys: ["Win", "L"], text: "Lock your screen immediately whenever you step away.", footerNote: "Works on all Windows laptops." },
+        qr: { id: id, type: "qr", kicker: "Resource Spotlight", fullWidth: false, headingColor: "secondary", bgStyle: "white", title: "Scan for Guide", subtitle: "Quick walkthrough", text: "Point your phone camera here to open the step by step resource.", bullets: [], qrUrl: "https://niccarroll.org/installments.html", qrLabel: "Open Guide" },
+        callout: { id: id, type: "callout", kicker: "Highlight", fullWidth: false, headingColor: "white", bgStyle: "solid-primary", title: "Helpful Hints", subtitle: "", text: "", bullets: ["Restarting fixes many quick glitches.", "Include your asset tag on tickets."] },
+        schedule: { id: id, type: "schedule", kicker: "Dates", fullWidth: false, headingColor: "secondary", bgStyle: "white", title: "Campus Tech Schedule", subtitle: "Key dates", scheduleItems: ["Oakhaven High: May 14", "Cedar Fork Middle: May 16", "Willow Bend Elem: May 19"] },
+        vocab: { id: id, type: "vocab", kicker: "Tech Vocab", fullWidth: false, headingColor: "dark", bgStyle: "white", title: "Everyday Menu Icons", subtitle: "Quick reference", vocabItems: [{ icon: "waffle", label: "The Waffle", color: "#0d9488" }, { icon: "snowman", label: "The Snowman", color: "#b91c1c" }, { icon: "hamburger", label: "The Hamburger", color: "#b45309" }, { icon: "kebab", label: "The Kebab", color: "#1f5f9e" }] }
+      };
+      var nt = map[k] || map.standard;
+      ed.tiles.push(nt);
+      saveCustom();
+      renderBuilder();
+      openTileModal(nt.id);
+    });
+  });
+
+  document.querySelectorAll(".mode-tab").forEach(function (b) {
+    b.addEventListener("click", function () { switchMode(b.dataset.mode); });
+  });
+  document.getElementById("hero-open-builder").addEventListener("click", function (e) {
+    e.preventDefault();
+    switchMode("builder");
+  });
+  document.getElementById("btn-new-custom").addEventListener("click", function () {
+    var base = findEdition(activeId) || feedEditions[0];
+    if (base) ensureEditableCopy(base);
+    switchMode("builder");
+  });
+
+  document.querySelectorAll(".sub-tab").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll(".sub-tab").forEach(function (x) { x.classList.toggle("active", x === b); });
+      document.getElementById("btab-tiles").style.display = b.dataset.btab === "tiles" ? "block" : "none";
+      document.getElementById("btab-brand").style.display = b.dataset.btab === "brand" ? "block" : "none";
+    });
+  });
+
+  document.getElementById("arch-search").addEventListener("input", function (e) { searchQuery = e.target.value; renderArchive(); });
+  document.querySelectorAll("#arch-filters .chip-btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      filterCat = b.dataset.cat;
+      document.querySelectorAll("#arch-filters .chip-btn").forEach(function (x) { x.classList.toggle("active", x === b); });
+      renderArchive();
+    });
+  });
+
+  document.getElementById("b-switcher").addEventListener("change", function (e) { activeId = e.target.value; selectedTileId = ""; renderBuilder(); });
+  [["b-org","orgName"],["b-sub","orgSub"],["b-vol","vol"],["b-tag","editionTag"],["b-leader","leaderName"],["b-role","leaderRole"],["b-theme","theme"]].forEach(function (pair) {
+    document.getElementById(pair[0]).addEventListener("input", function (e) {
+      var ed = ensureEditableCopy(findEdition(activeId));
+      ed[pair[1]] = e.target.value;
+      saveCustom();
+      renderBuilder();
+    });
+  });
+  document.getElementById("b-logo").addEventListener("change", function (e) {
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function () {
+      var ed = ensureEditableCopy(findEdition(activeId));
+      ed.logoDataUrl = r.result;
+      saveCustom();
+      renderBuilder();
+    };
+    r.readAsDataURL(f);
+  });
+
+  document.getElementById("b-print").addEventListener("click", function () { window.print(); });
+  document.getElementById("b-download").addEventListener("click", function () { window.InstallmentsKit.downloadStandaloneHTML(findEdition(activeId)); });
+  document.getElementById("dlg-v-print").addEventListener("click", function () { document.getElementById("dlg-view").close(); setTimeout(function () { window.print(); }, 80); });
+  document.getElementById("dlg-v-dl").addEventListener("click", function () { window.InstallmentsKit.downloadStandaloneHTML(findEdition(lightboxId)); });
+  document.getElementById("dlg-v-edit").addEventListener("click", function () {
+    var ed = ensureEditableCopy(findEdition(lightboxId));
+    activeId = ed.id;
+    document.getElementById("dlg-view").close();
+    switchMode("builder");
+  });
+
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    document.querySelectorAll('dialog[closedby="any"]').forEach(function (dlg) {
+      var downOut = false;
+      function out(e) { var r = dlg.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; }
+      dlg.addEventListener("pointerdown", function (e) { downOut = out(e); });
+      dlg.addEventListener("pointerup", function (e) { if (downOut && out(e)) dlg.close(); });
+    });
+  }
+
+  loadCustom();
+  fetch("brief.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error("fetch"); return r.json(); })
+    .then(function (json) {
+      feedEditions = json.installmentArchive || (json.weeklyInstallment ? [json.weeklyInstallment] : []);
+      if (allEditions().length) activeId = allEditions()[0].id;
+      if (location.hash === "#builder") switchMode("builder");
+      else renderArchive();
+    })
+    .catch(function () {
+      document.getElementById("arch-grid").textContent = "Unable to load weekly installments right now. Please refresh in a moment.";
+    });
+})();
+</script>
+</body>
+</html>
