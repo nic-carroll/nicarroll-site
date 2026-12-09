@@ -1,4 +1,4 @@
-/* Shared Weekly InSTALLments poster renderer and offline SVG QR code generator
+/* Shared InSTALLments by NicCarroll.org poster renderer and offline SVG QR code generator
    for niccarroll.org/brief.html and niccarroll.org/installments.html. */
 (function (global) {
   "use strict";
@@ -234,17 +234,49 @@
           if (m[r][c] === 1) d += "M" + (c + pad) + "," + (r + pad) + "h1v1h-1z";
         }
       }
-      return '<svg viewBox="0 0 ' + dim + " " + dim + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Scannable QR code"><rect width="' + dim + '" height="' + dim + '" fill="#FFFFFF"/><path d="' + d + '" fill="#0f1c2e"/></svg>';
+      return '<svg viewBox="0 0 ' + dim + " " + dim + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Scannable QR code"><rect width="' + dim + '" height="' + dim + '" fill="#FFFFFF"/><path d="' + d + '" fill="#0c1a2e"/></svg>';
     }
 
     return { toSVG: toSVG };
   })();
 
   var POSTER_THEMES = {
-    "navy-amber": { name: "Navy and Amber", primary: "#0c1a2e", secondary: "#1f5f9e", accent: "#b45309", gold: "#d97706" },
-    "district-green": { name: "District Green and Blue", primary: "#15803d", secondary: "#1d4ed8", accent: "#b91c1c", gold: "#d97706" },
-    "campus-blue": { name: "Campus Royal Blue", primary: "#0b57d0", secondary: "#00639b", accent: "#b3261e", gold: "#0d9488" },
-    "cyber-slate": { name: "Cybersecurity Slate", primary: "#1e293b", secondary: "#0369a1", accent: "#b91c1c", gold: "#d97706" }
+    "navy-amber": {
+      name: "Navy and Amber",
+      primary: "#0c1a2e",
+      primaryMid: "#173052",
+      secondary: "#1f5f9e",
+      accent: "#b45309",
+      gold: "#f2b43c",
+      softBg: "#eef4fb"
+    },
+    "district-green": {
+      name: "District Green and Gold",
+      primary: "#14532d",
+      primaryMid: "#166534",
+      secondary: "#1d4ed8",
+      accent: "#b91c1c",
+      gold: "#f59e0b",
+      softBg: "#ecfdf5"
+    },
+    "campus-blue": {
+      name: "Campus Royal Blue",
+      primary: "#0b3b8c",
+      primaryMid: "#1251b5",
+      secondary: "#0369a1",
+      accent: "#b3261e",
+      gold: "#38bdf8",
+      softBg: "#eff6ff"
+    },
+    "cyber-slate": {
+      name: "Cybersecurity Slate",
+      primary: "#111827",
+      primaryMid: "#1f2937",
+      secondary: "#0369a1",
+      accent: "#b91c1c",
+      gold: "#f59e0b",
+      softBg: "#f1f5f9"
+    }
   };
 
   function esc(str) {
@@ -255,13 +287,30 @@
       .replace(/"/g, "&quot;");
   }
 
-  function defaultLogoSVG(primary, gold) {
-    return '<svg viewBox="0 0 120 120" width="54" height="54" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-      '<rect width="120" height="120" rx="26" fill="' + primary + '"/>' +
+  function nicLogoSVG(gold, size) {
+    var s = size || 54;
+    return '<svg viewBox="0 0 120 120" width="' + s + '" height="' + s + '" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
       '<g transform="translate(8 12) scale(.86)" fill="none" stroke-linecap="round">' +
       '<path transform="translate(2 2)" stroke="' + gold + '" stroke-width="6" d="M104 22 C70 6 22 40 14 88 C11 108 30 112 48 104 C66 96 80 84 90 70"/>' +
       '<path transform="translate(6 8) scale(.9)" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="miter" stroke-miterlimit="12" d="M20 88 C40 76 56 52 64 24 L58 94 C64 62 80 32 100 10"/>' +
       "</g></svg>";
+  }
+
+  function kickerIconSVG(tile) {
+    var k = ((tile.kicker || "") + " " + (tile.type || "")).toLowerCase();
+    if (k.indexOf("edtech") >= 0 || k.indexOf("best") >= 0) {
+      return '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+    }
+    if (k.indexOf("tool") >= 0 || k.indexOf("how") >= 0) {
+      return '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>';
+    }
+    if (k.indexOf("security") >= 0 || k.indexOf("privacy") >= 0 || k.indexOf("callout") >= 0) {
+      return '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>';
+    }
+    if (k.indexOf("shortcut") >= 0 || k.indexOf("tip") >= 0) {
+      return '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>';
+    }
+    return '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg>';
   }
 
   function vocabIconSVG(kind, color) {
@@ -269,7 +318,7 @@
       var rects = "";
       for (var r = 0; r < 3; r++) {
         for (var c = 0; c < 3; c++) {
-          rects += '<rect x="' + (4 + c * 11) + '" y="' + (4 + r * 11) + '" width="8" height="8" rx="1.5" fill="' + color + '"/>';
+          rects += '<rect x="' + (4 + c * 11) + '" y="' + (4 + r * 11) + '" width="8" height="8" rx="1.8" fill="' + color + '"/>';
         }
       }
       return '<svg viewBox="0 0 38 38" width="32" height="32">' + rects + "</svg>";
@@ -280,7 +329,7 @@
     if (kind === "hamburger") {
       return '<svg viewBox="0 0 38 38" width="32" height="32"><rect x="4" y="7" width="30" height="5" rx="2.5" fill="' + color + '"/><rect x="4" y="16.5" width="30" height="5" rx="2.5" fill="' + color + '"/><rect x="4" y="26" width="30" height="5" rx="2.5" fill="' + color + '"/></svg>';
     }
-    return '<svg viewBox="0 0 38 38" width="32" height="32"><circle cx="8" cy="19" r="4" fill="none" stroke="' + color + '" stroke-width="2.5"/><circle cx="19" cy="19" r="4" fill="none" stroke="' + color + '" stroke-width="2.5"/><circle cx="30" cy="19" r="4" fill="none" stroke="' + color + '" stroke-width="2.5"/></svg>';
+    return '<svg viewBox="0 0 38 38" width="32" height="32"><circle cx="8" cy="19" r="4" fill="none" stroke="' + color + '" stroke-width="2.6"/><circle cx="19" cy="19" r="4" fill="none" stroke="' + color + '" stroke-width="2.6"/><circle cx="30" cy="19" r="4" fill="none" stroke="' + color + '" stroke-width="2.6"/></svg>';
   }
 
   function renderPosterHTML(edition, options) {
@@ -291,7 +340,7 @@
 
     var logoMarkup = edition.logoDataUrl
       ? '<img src="' + esc(edition.logoDataUrl) + '" alt="' + esc(edition.orgName) + ' logo">'
-      : defaultLogoSVG(theme.primary, theme.gold);
+      : nicLogoSVG(theme.gold, 56);
 
     var tilesMarkup = (edition.tiles || []).map(function (tile) {
       var classes = ["inst-tile"];
@@ -308,7 +357,7 @@
 
       var inner = "";
       if (tile.kicker) {
-        inner += '<div class="inst-kicker">' + esc(tile.kicker) + "</div>";
+        inner += '<div class="inst-kicker-wrap"><span class="inst-kicker">' + kickerIconSVG(tile) + "<span>" + esc(tile.kicker) + "</span></span></div>";
       }
       inner += '<h3 class="inst-tile-h ' + hClass + '">' + esc(tile.title) + "</h3>";
       if (tile.subtitle) {
@@ -350,7 +399,10 @@
           : "";
         var textHTML = tile.text ? '<p class="inst-text">' + esc(tile.text) + "</p>" : "";
         var qrHTML = hasQR
-          ? '<div class="inst-qr">' + QRGen.toSVG(tile.qrUrl.trim()) + '<a class="inst-qr-lbl" href="' + esc(tile.qrUrl.trim()) + '" target="_blank" rel="noopener">' + esc(tile.qrLabel || "Open Link") + "</a></div>"
+          ? '<div class="inst-qr">' +
+              '<div class="inst-qr-frame">' + QRGen.toSVG(tile.qrUrl.trim()) + "</div>" +
+              '<a class="inst-qr-lbl" href="' + esc(tile.qrUrl.trim()) + '" target="_blank" rel="noopener">' + esc(tile.qrLabel || "Open Link") + "</a>" +
+            "</div>"
           : "";
         inner += '<div class="inst-row"><div class="inst-col">' + textHTML + bulletsHTML + "</div>" + qrHTML + "</div>";
         if (tile.footerNote) {
@@ -361,92 +413,106 @@
       return '<article class="' + classes.join(" ") + '"' + (interactive ? ' data-tile-id="' + esc(tile.id) + '"' : "") + ">" + inner + "</article>";
     }).join("");
 
-    return '<div class="inst-poster" style="--ip-primary:' + theme.primary + ";--ip-secondary:" + theme.secondary + ";--ip-accent:" + theme.accent + ";--ip-gold:" + theme.gold + ';">' +
+    return '<div class="inst-poster" style="--ip-primary:' + theme.primary + ";--ip-primary-mid:" + theme.primaryMid + ";--ip-secondary:" + theme.secondary + ";--ip-accent:" + theme.accent + ";--ip-gold:" + theme.gold + ";--ip-soft:" + theme.softBg + ';">' +
       '<div class="inst-head">' +
         '<div class="inst-head-top">' +
           '<div class="inst-org-wrap">' +
             '<div class="inst-logo">' + logoMarkup + "</div>" +
-            '<div><div class="inst-org-name">' + esc(edition.orgName || "Weekly Tech Brief") + '</div><div class="inst-org-sub">' + esc(edition.orgSub || "EdTech, Tools, and Practical Tips") + "</div></div>" +
+            '<div><div class="inst-org-name">' + esc(edition.orgName || "Weekly Tech Brief") + '</div><div class="inst-org-sub">' + esc(edition.orgSub || "K12 and Higher Ed Technology") + "</div></div>" +
           "</div>" +
-          '<div class="inst-leader">' +
-            '<div class="inst-leader-name">' + esc(edition.leaderName || "Nic Carroll") + "</div>" +
-            '<div class="inst-leader-role">' + esc(edition.leaderRole || "niccarroll.org/installments") + "</div>" +
-          "</div>" +
-        "</div>" +
-        '<div class="inst-title-row">' +
-          '<div class="inst-main-title">In<span class="inst-stall">STALL</span>ments by NicCarroll.org</div>' +
-          '<div class="inst-vol-wrap">' +
+          '<div class="inst-vol-pill">' +
             '<div class="inst-vol">' + esc(edition.vol || "Weekly Edition") + "</div>" +
             (edition.editionTag ? '<div class="inst-ed-tag">' + esc(edition.editionTag) + "</div>" : "") +
           "</div>" +
         "</div>" +
+        '<div class="inst-title-row">' +
+          '<div class="inst-main-title">In<span class="inst-stall">STALL</span>ments <span class="inst-by-brand">by NicCarroll.org</span></div>' +
+          '<div class="inst-leader">' +
+            '<span class="inst-leader-name">' + esc(edition.leaderName || "Nic Carroll") + "</span>" +
+            '<span class="inst-leader-role">' + esc(edition.leaderRole || "Ed.S., CISSP, CETL") + "</span>" +
+          "</div>" +
+        "</div>" +
       "</div>" +
+      '<div class="inst-gold-rule"></div>' +
       '<div class="inst-grid">' + tilesMarkup + "</div>" +
-      '<div class="inst-poster-foot"><span>Post in breakrooms, staff portals, or classrooms</span><span>InSTALLments by NicCarroll.org · niccarroll.org/installments.html</span></div>' +
+      '<div class="inst-poster-foot">' +
+        '<div class="inst-foot-brand">' + nicLogoSVG(theme.gold, 22) + '<span>InSTALLments by NicCarroll.org</span></div>' +
+        '<span>Print, Post, or Customize Free at niccarroll.org/installments.html</span>' +
+      "</div>" +
     "</div>";
   }
 
   var POSTER_CSS = [
-    ".inst-poster{--ip-primary:#0c1a2e;--ip-secondary:#1f5f9e;--ip-accent:#b45309;--ip-gold:#d97706;width:816px;min-height:1056px;background:#ffffff;color:#0f1c2e;border:3px solid var(--ip-primary);display:flex;flex-direction:column;font-family:'Public Sans',system-ui,-apple-system,sans-serif;overflow:hidden;box-shadow:0 12px 32px rgba(12,26,46,.16);}",
-    ".inst-head{background:linear-gradient(135deg,#f4f6f9 0%,#e7edf5 60%,#f4f6f9 100%);border-bottom:3px solid var(--ip-primary);padding:14px 20px 12px;}",
+    ".inst-poster{--ip-primary:#0c1a2e;--ip-primary-mid:#173052;--ip-secondary:#1f5f9e;--ip-accent:#b45309;--ip-gold:#f2b43c;--ip-soft:#eef4fb;width:816px;min-height:1056px;background:#f3f6fa;color:#0f1c2e;border:1px solid #cbd5e1;border-radius:10px;display:flex;flex-direction:column;font-family:'Public Sans',system-ui,-apple-system,sans-serif;overflow:hidden;box-shadow:0 18px 42px rgba(12,26,46,.18);}",
+    ".inst-head{background:radial-gradient(circle at 88% 18%,rgba(242,180,60,.16) 0%,transparent 42%),linear-gradient(135deg,var(--ip-primary) 0%,var(--ip-primary-mid) 65%,var(--ip-primary) 100%);color:#ffffff;padding:18px 22px 15px;position:relative;}",
     ".inst-head-top{display:flex;align-items:center;justify-content:space-between;gap:14px;}",
-    ".inst-org-wrap{display:flex;align-items:center;gap:12px;}",
-    ".inst-logo{width:56px;height:56px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}",
-    ".inst-logo img{max-width:100%;max-height:100%;object-fit:contain;}",
-    ".inst-org-name{font-size:24px;font-weight:800;letter-spacing:.04em;color:#0f1c2e;line-height:1.08;text-transform:uppercase;}",
-    ".inst-org-sub{font-size:12px;font-weight:700;letter-spacing:.14em;color:#4d5b6e;text-transform:uppercase;margin-top:2px;}",
-    ".inst-leader{text-align:right;flex-shrink:0;}",
-    ".inst-leader-name{font-size:14px;font-weight:800;color:#0f1c2e;}",
-    ".inst-leader-role{font-size:12px;font-weight:600;color:#4d5b6e;}",
-    ".inst-title-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:8px;padding-top:7px;border-top:1px dashed rgba(15,28,46,.18);}",
-    ".inst-main-title{font-size:34px;font-weight:900;letter-spacing:-.02em;color:#0f1c2e;line-height:1.05;}",
-    ".inst-stall{color:var(--ip-primary);}",
-    ".inst-vol-wrap{text-align:right;}",
-    ".inst-vol{font-size:15px;font-weight:800;color:#0f1c2e;}",
-    ".inst-ed-tag{font-size:12.5px;font-weight:800;color:var(--ip-accent);}",
-    ".inst-grid{display:grid;grid-template-columns:1fr 1fr;flex:1;}",
-    ".inst-tile{padding:14px 16px;border-right:2px solid var(--ip-primary);border-bottom:2px solid var(--ip-primary);display:flex;flex-direction:column;gap:7px;background:#ffffff;}",
-    ".inst-tile.inst-full{grid-column:1 / -1;border-right:none;}",
-    ".inst-tile.inst-interactive:hover{outline:3px solid #1f5f9e;outline-offset:-3px;cursor:pointer;}",
-    ".inst-tile.inst-selected{outline:3px solid #1f5f9e;outline-offset:-3px;background:#f5f9ff;}",
-    ".inst-tile.inst-solid-blue{background:var(--ip-secondary);color:#ffffff;}",
-    ".inst-tile.inst-solid-primary{background:var(--ip-primary);color:#ffffff;}",
-    ".inst-tile.inst-soft-blue{background:#e8f2fc;}",
-    ".inst-tile.inst-soft-alert{background:#fef2f2;}",
-    ".inst-kicker{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ip-accent);text-align:center;}",
-    ".inst-solid-blue .inst-kicker,.inst-solid-primary .inst-kicker{color:#fde68a;}",
-    ".inst-tile-h{font-size:18px;font-weight:800;line-height:1.18;margin:0;text-align:center;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px;}",
+    ".inst-org-wrap{display:flex;align-items:center;gap:13px;}",
+    ".inst-logo{width:56px;height:56px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;flex-shrink:0;padding:4px;}",
+    ".inst-logo img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;}",
+    ".inst-org-name{font-family:'Bricolage','Public Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:.03em;color:#ffffff;line-height:1.1;text-transform:uppercase;}",
+    ".inst-org-sub{font-size:11.5px;font-weight:600;letter-spacing:.14em;color:#cbd8ea;text-transform:uppercase;margin-top:3px;}",
+    ".inst-vol-pill{text-align:right;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:7px 14px;flex-shrink:0;}",
+    ".inst-vol{font-size:14.5px;font-weight:800;color:#ffffff;line-height:1.15;}",
+    ".inst-ed-tag{font-size:11.5px;font-weight:700;color:var(--ip-gold);margin-top:2px;}",
+    ".inst-title-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.14);}",
+    ".inst-main-title{font-family:'Bricolage','Public Sans',sans-serif;font-size:34px;font-weight:800;letter-spacing:-.025em;color:#ffffff;line-height:1.05;}",
+    ".inst-stall{color:var(--ip-gold);}",
+    ".inst-by-brand{font-size:18px;font-weight:700;color:#dbe7f5;letter-spacing:-.01em;margin-left:4px;}",
+    ".inst-leader{text-align:right;display:flex;flex-direction:column;line-height:1.2;flex-shrink:0;}",
+    ".inst-leader-name{font-size:13px;font-weight:700;color:#ffffff;}",
+    ".inst-leader-role{font-size:11px;font-weight:500;color:#cbd8ea;}",
+    ".inst-gold-rule{height:5px;background:linear-gradient(90deg,var(--ip-gold) 0%,var(--ip-secondary) 55%,var(--ip-gold) 100%);}",
+    ".inst-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px;flex:1;align-content:stretch;}",
+    ".inst-tile{padding:14px 16px;border:1px solid #d5dfe9;border-top:4px solid var(--ip-secondary);border-radius:14px;display:flex;flex-direction:column;gap:7px;background:#ffffff;box-shadow:0 2px 6px rgba(12,26,46,.05);position:relative;}",
+    ".inst-tile.inst-full{grid-column:1 / -1;}",
+    ".inst-tile.inst-interactive:hover{outline:3px solid var(--ip-secondary);outline-offset:-2px;cursor:pointer;}",
+    ".inst-tile.inst-selected{outline:3px solid var(--ip-secondary);outline-offset:-2px;background:#f5f9ff;}",
+    ".inst-tile.inst-solid-blue{background:linear-gradient(145deg,var(--ip-secondary) 0%,var(--ip-primary-mid) 100%);color:#ffffff;border-color:transparent;border-top-color:var(--ip-gold);}",
+    ".inst-tile.inst-solid-primary{background:linear-gradient(145deg,var(--ip-primary) 0%,var(--ip-primary-mid) 100%);color:#ffffff;border-color:transparent;border-top-color:var(--ip-gold);}",
+    ".inst-tile.inst-soft-blue{background:linear-gradient(135deg,#ffffff 0%,var(--ip-soft) 100%);border-top-color:var(--ip-secondary);}",
+    ".inst-tile.inst-soft-alert{background:linear-gradient(135deg,#ffffff 0%,#fef2f2 100%);border-top-color:#b91c1c;}",
+    ".inst-kicker-wrap{display:flex;align-items:center;justify-content:flex-start;}",
+    ".inst-kicker{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ip-primary);background:var(--ip-soft);padding:4px 10px;border-radius:999px;border:1px solid rgba(15,28,46,.08);}",
+    ".inst-solid-blue .inst-kicker,.inst-solid-primary .inst-kicker{color:var(--ip-gold);background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.18);}",
+    ".inst-tile-h{font-family:'Bricolage','Public Sans',sans-serif;font-size:18.5px;font-weight:800;line-height:1.18;margin:0;letter-spacing:-.015em;}",
     ".inst-hc-primary{color:var(--ip-primary);}",
     ".inst-hc-secondary{color:var(--ip-secondary);}",
     ".inst-hc-accent{color:var(--ip-accent);}",
     ".inst-hc-dark{color:#0f1c2e;}",
-    ".inst-hc-white{color:#ffffff;text-decoration:none;}",
-    ".inst-tile-sub{font-size:13px;font-weight:700;margin:0;text-align:center;}",
-    ".inst-row{display:flex;align-items:center;gap:12px;flex:1;}",
+    ".inst-hc-white{color:#ffffff;}",
+    ".inst-tile-sub{font-size:12.8px;font-weight:700;margin:0;color:#475569;}",
+    ".inst-solid-blue .inst-tile-sub,.inst-solid-primary .inst-tile-sub{color:#dbe7f5;}",
+    ".inst-row{display:flex;align-items:center;gap:14px;flex:1;}",
     ".inst-col{flex:1;min-width:0;}",
-    ".inst-text{font-size:13px;margin:0 0 6px;line-height:1.4;}",
+    ".inst-text{font-size:12.8px;margin:0 0 6px;line-height:1.42;color:#1e293b;}",
+    ".inst-solid-blue .inst-text,.inst-solid-primary .inst-text{color:#eaf2fb;}",
     ".inst-center{text-align:center;font-weight:600;}",
-    ".inst-bullets{margin:0;padding-left:18px;font-size:12.8px;line-height:1.4;}",
+    ".inst-bullets{margin:0;padding-left:17px;font-size:12.5px;line-height:1.42;color:#1e293b;}",
     ".inst-bullets li{margin-bottom:4px;}",
-    ".inst-foot-note{font-size:12px;font-weight:800;text-align:center;padding-top:4px;color:var(--ip-primary);}",
-    ".inst-solid-blue .inst-foot-note,.inst-solid-primary .inst-foot-note{color:#fde68a;}",
-    ".inst-keys{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0;flex-wrap:wrap;}",
-    ".inst-keycap{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:38px;padding:0 12px;border-radius:7px;background:linear-gradient(180deg,#f9fafb 0%,#e5e7eb 100%);border:1.5px solid #6b7280;box-shadow:0 3px 0 #4b5563;font-size:15px;font-weight:800;color:#0f1c2e;}",
-    ".inst-plus{font-size:19px;font-weight:900;color:#0f1c2e;}",
-    ".inst-qr{display:flex;flex-direction:column;align-items:center;gap:4px;flex-shrink:0;background:#ffffff;padding:6px;border-radius:8px;border:1px solid #d9e0e9;}",
+    ".inst-bullets li::marker{color:var(--ip-secondary);}",
+    ".inst-solid-blue .inst-bullets,.inst-solid-primary .inst-bullets{color:#f1f5f9;}",
+    ".inst-solid-blue .inst-bullets li::marker,.inst-solid-primary .inst-bullets li::marker{color:var(--ip-gold);}",
+    ".inst-foot-note{font-size:11.8px;font-weight:700;padding:6px 10px;border-radius:8px;background:rgba(15,28,46,.04);color:var(--ip-primary);margin-top:auto;}",
+    ".inst-solid-blue .inst-foot-note,.inst-solid-primary .inst-foot-note{background:rgba(255,255,255,.1);color:var(--ip-gold);}",
+    ".inst-keys{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0;flex-wrap:wrap;}",
+    ".inst-keycap{display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:40px;padding:0 13px;border-radius:9px;background:linear-gradient(180deg,#ffffff 0%,#e2e8f0 100%);border:1.5px solid #94a3b8;box-shadow:0 3px 0 #64748b,inset 0 1px 0 #ffffff;font-size:15px;font-weight:800;color:#0f1c2e;}",
+    ".inst-plus{font-size:18px;font-weight:900;color:var(--ip-secondary);}",
+    ".inst-qr{display:flex;flex-direction:column;align-items:center;gap:5px;flex-shrink:0;background:#ffffff;padding:8px;border-radius:12px;border:1.5px solid #cbd5e1;box-shadow:0 3px 10px rgba(12,26,46,.08);}",
+    ".inst-qr-frame{padding:3px;border-radius:6px;background:#ffffff;}",
     ".inst-qr svg{display:block;width:82px;height:82px;}",
-    ".inst-qr-lbl{font-size:11px;font-weight:800;color:var(--ip-secondary);text-align:center;text-decoration:underline;max-width:98px;word-break:break-word;}",
-    ".inst-vocab{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;padding:4px 0;}",
-    ".inst-vocab-item{display:flex;align-items:center;gap:10px;}",
-    ".inst-vocab-ic{width:34px;height:34px;display:grid;place-items:center;flex-shrink:0;}",
-    ".inst-vocab-lbl{font-size:13px;font-weight:800;}",
-    ".inst-sched{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:12.2px;line-height:1.38;}",
+    ".inst-qr-lbl{font-size:10.5px;font-weight:800;color:#ffffff;background:var(--ip-primary);padding:3px 9px;border-radius:999px;text-align:center;text-decoration:none;max-width:102px;word-break:break-word;}",
+    ".inst-vocab{display:grid;grid-template-columns:1fr 1fr;gap:9px 12px;padding:4px 0;}",
+    ".inst-vocab-item{display:flex;align-items:center;gap:9px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 9px;}",
+    ".inst-vocab-ic{width:32px;height:32px;display:grid;place-items:center;flex-shrink:0;}",
+    ".inst-vocab-lbl{font-size:12.5px;font-weight:800;}",
+    ".inst-sched{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:12px;line-height:1.38;}",
     ".inst-team{display:flex;justify-content:space-around;gap:10px;padding-top:4px;}",
     ".inst-member{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;flex:1;}",
-    ".inst-avatar{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:18px;color:#ffffff;box-shadow:0 2px 6px rgba(0,0,0,.15);}",
+    ".inst-avatar{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:17px;color:#ffffff;box-shadow:0 3px 8px rgba(12,26,46,.18);}",
     ".inst-m-name{font-size:12.5px;font-weight:800;}",
     ".inst-m-role{font-size:11px;color:#4d5b6e;}",
-    ".inst-poster-foot{display:flex;justify-content:space-between;align-items:center;padding:7px 16px;background:#f4f6f9;font-size:11px;font-weight:700;color:#4d5b6e;}"
+    ".inst-poster-foot{display:flex;justify-content:space-between;align-items:center;padding:9px 18px;background:var(--ip-primary);color:#dbe7f5;font-size:11px;font-weight:600;}",
+    ".inst-foot-brand{display:inline-flex;align-items:center;gap:8px;color:#ffffff;font-weight:800;letter-spacing:.01em;}"
   ].join("\n");
 
   function injectPosterStyles() {
@@ -460,16 +526,16 @@
   function downloadStandaloneHTML(edition) {
     var html = "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>" +
       esc("InSTALLments by NicCarroll.org: " + edition.vol + (edition.editionTag ? " " + edition.editionTag : "")) +
-      "</title><style>*{box-sizing:border-box;}body{margin:0;padding:20px;background:#e9eef6;display:flex;justify-content:center;}" +
+      "</title><style>*{box-sizing:border-box;}body{margin:0;padding:24px;background:#e4ebf4;display:flex;justify-content:center;}" +
       POSTER_CSS +
-      "@page{size:letter portrait;margin:.2in;}@media print{body{background:#ffffff;padding:0;}.inst-poster{width:100%!important;min-height:10.4in!important;box-shadow:none!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}}</style></head><body>" +
+      "@page{size:letter portrait;margin:.2in;}@media print{body{background:#ffffff;padding:0;}.inst-poster{width:100%!important;min-height:10.4in!important;border:none!important;border-radius:0!important;box-shadow:none!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}}</style></head><body>" +
       renderPosterHTML(edition) +
       "</body></html>";
     var blob = new Blob([html], { type: "text/html" });
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     var slug = (edition.vol + "_" + (edition.editionTag || "installment")).toLowerCase().replace(/[^a-z0-9]+/g, "_");
-    a.download = "installment_" + slug + ".html";
+    a.download = "installments_niccarroll_" + slug + ".html";
     a.click();
     URL.revokeObjectURL(a.href);
   }

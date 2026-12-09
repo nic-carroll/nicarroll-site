@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="phone.css">
 <script src="phone.js" defer></script>
 <script src="track.js" defer></script>
-<script src="installments-kit.js?v=20261208"></script>
+<script src="installments-kit.js?v=20261209"></script>
 <style>
   @font-face { font-family: "Bricolage"; src: url("fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 200 800; font-display: swap; }
   @font-face { font-family: "Public Sans"; src: url("fonts/public-sans-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 100 900; font-display: swap; }
@@ -93,8 +93,9 @@
   .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px; }
   .ed-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--shape-l); overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--elev-1); transition: transform .15s, box-shadow .15s; }
   .ed-card:hover { transform: translateY(-2px); box-shadow: var(--elev-2); }
-  .ed-frame { background: var(--paper); height: 355px; padding: 14px; overflow: hidden; display: flex; justify-content: center; align-items: flex-start; cursor: pointer; border-bottom: 1px solid var(--line); position: relative; }
-  .ed-scaler { width: 816px; transform: scale(0.32); transform-origin: top center; pointer-events: none; flex-shrink: 0; }
+  .ed-frame { background: radial-gradient(circle at 50% 25%, #ffffff 0%, var(--paper) 85%); height: 365px; padding: 15px; overflow: hidden; display: flex; justify-content: center; align-items: flex-start; cursor: pointer; border-bottom: 1px solid var(--line); position: relative; }
+  .ed-scaler { width: 816px; transform: scale(0.325); transform-origin: top center; pointer-events: none; flex-shrink: 0; transition: transform .22s ease; }
+  .ed-frame:hover .ed-scaler { transform: scale(0.335) translateY(-4px); }
   .ed-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
   .ed-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
   .ed-title { font: 700 18px/1.25 var(--display); margin: 0; }
