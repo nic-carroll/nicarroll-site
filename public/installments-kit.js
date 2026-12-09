@@ -374,7 +374,7 @@
           "</div>" +
         "</div>" +
         '<div class="inst-title-row">' +
-          '<div class="inst-main-title">In<span class="inst-stall">STALL</span>ments From Technology</div>' +
+          '<div class="inst-main-title">In<span class="inst-stall">STALL</span>ments by NicCarroll.org</div>' +
           '<div class="inst-vol-wrap">' +
             '<div class="inst-vol">' + esc(edition.vol || "Weekly Edition") + "</div>" +
             (edition.editionTag ? '<div class="inst-ed-tag">' + esc(edition.editionTag) + "</div>" : "") +
@@ -382,7 +382,7 @@
         "</div>" +
       "</div>" +
       '<div class="inst-grid">' + tilesMarkup + "</div>" +
-      '<div class="inst-poster-foot"><span>Post in breakrooms, staff portals, or classrooms</span><span>Browse all editions at niccarroll.org/installments.html</span></div>' +
+      '<div class="inst-poster-foot"><span>Post in breakrooms, staff portals, or classrooms</span><span>InSTALLments by NicCarroll.org · niccarroll.org/installments.html</span></div>' +
     "</div>";
   }
 
@@ -459,7 +459,7 @@
 
   function downloadStandaloneHTML(edition) {
     var html = "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>" +
-      esc(edition.vol + " " + (edition.editionTag || "InSTALLments From Technology")) +
+      esc("InSTALLments by NicCarroll.org: " + edition.vol + (edition.editionTag ? " " + edition.editionTag : "")) +
       "</title><style>*{box-sizing:border-box;}body{margin:0;padding:20px;background:#e9eef6;display:flex;justify-content:center;}" +
       POSTER_CSS +
       "@page{size:letter portrait;margin:.2in;}@media print{body{background:#ffffff;padding:0;}.inst-poster{width:100%!important;min-height:10.4in!important;box-shadow:none!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}}</style></head><body>" +
