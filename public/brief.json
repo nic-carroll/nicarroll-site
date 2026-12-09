@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T02:42:30Z",
+  "updatedAt": "2026-12-09T02:52:14Z",
   "date": "2026-12-09",
   "dateLabel": "Wednesday, December 9, 2026",
   "focusPillar": "edtech",
@@ -37,6 +37,11 @@
       "name": "Reimagining IT Leadership",
       "short": "Reimagining IT",
       "description": "Leading people and wearing the CIO, CTO, CISO, and innovation hats in one unified executive role."
+    },
+    "how-it-works": {
+      "name": "How It Works: Tool Walkthroughs",
+      "short": "How It Works",
+      "description": "Concrete walkthroughs showing how open tools and playbooks function, why they exist, and how teams can run them consistently."
     }
   },
   "topEvents": [
@@ -658,6 +663,139 @@
       ]
     },
     {
+      "id": "walkthrough-reimagine-it",
+      "pillar": "how-it-works",
+      "source": "Tool Walkthrough · Reimagine IT",
+      "title": "How Reimagine IT Works: Five Repeatable Moves for Any IT Project",
+      "url": "https://niccarroll.org/reimagine.html",
+      "published": "2026-12-09",
+      "summary": "Purpose: Replace months of siloed planning with a governed, repeatable project loop that works for an app, a process, or a campus initiative. How it functions: Every project follows the exact same five moves: Frame it, Build it, Loop it, Launch it, and Tend it. The project owner, security, and operations sit in the room from hour one so guardrails are built in rather than bolted on.",
+      "leaderTakeaway": "Pick one recurring bottleneck this week, put the decision makers in one room for 60 minutes, frame the end goal, and leave with a working first draft instead of another meeting invite.",
+      "discussionPrompt": "What is one project in your queue right now that would move faster if you ran a repeatable five step loop with security and operations in the room from day one?",
+      "purpose": "Replace months of siloed planning with a governed, repeatable project loop that works for an app, a process, or a campus initiative.",
+      "howItFunctions": "Every project follows the exact same five moves: Frame it, Build it, Loop it, Launch it, and Tend it. The project owner, security, and operations sit in the room from hour one so guardrails are built in rather than bolted on.",
+      "consistentMethod": "Pick one recurring bottleneck this week, put the decision makers in one room for 60 minutes, frame the end goal, and leave with a working first draft instead of another meeting invite.",
+      "tags": [
+        "Reimagine IT",
+        "How It Works",
+        "Consistency"
+      ]
+    },
+    {
+      "id": "walkthrough-k12-playbook",
+      "pillar": "how-it-works",
+      "source": "Tool Walkthrough · K12 AI Playbook",
+      "title": "How the K12 AI Playbook Functions: 24 Live Tools Built on Google Workspace",
+      "url": "https://niccarroll.org/k12-playbook.html",
+      "published": "2026-12-09",
+      "summary": "Purpose: Help educators and district staff build safe, practical operational tools inside Google Workspace without waiting years for custom vendor software. How it functions: Each tool shares one clean Material Design 3 Light template backed by Google Sheets and Apps Script, with built in Georgia standards lookup, offline first saving, and zero external API keys required.",
+      "leaderTakeaway": "Standardize on one shared template and one copy and deploy guide (niccarroll.org/k12-directions.html) so every new tool looks, saves, and backs up the exact same way.",
+      "discussionPrompt": "If your staff had one shared, governed template for building simple Google Sheets backed tools, which spreadsheet headache would disappear first?",
+      "purpose": "Help educators and district staff build safe, practical operational tools inside Google Workspace without waiting years for custom vendor software.",
+      "howItFunctions": "Each tool shares one clean Material Design 3 Light template backed by Google Sheets and Apps Script, with built in Georgia standards lookup, offline first saving, and zero external API keys required.",
+      "consistentMethod": "Standardize on one shared template and one copy and deploy guide (niccarroll.org/k12-directions.html) so every new tool looks, saves, and backs up the exact same way.",
+      "tags": [
+        "K12 Playbook",
+        "How It Works",
+        "Google Workspace"
+      ]
+    },
+    {
+      "id": "walkthrough-nextgen-sis",
+      "pillar": "how-it-works",
+      "source": "Tool Walkthrough · NextGen SIS",
+      "title": "How NextGen SIS Stays Fast and Reliable Under Real School Day Load",
+      "url": "https://niccarroll.org/showcase.html#sis",
+      "published": "2026-12-09",
+      "summary": "Purpose: Demonstrate how a district self hosted student information system can keep full data ownership while meeting enterprise reliability expectations. How it functions: Runs as a containerized web app with shared cached district reports, paginated state reporting checks, and single query teacher home pages. Load tested with 42 machines simulating 10,332 concurrent users and 387,677 pages served in 26 minutes.",
+      "leaderTakeaway": "Build automated nightly quality checks and real load testing into your release rhythm so performance and reliability are measured every week, not guessed on the first day of school.",
+      "discussionPrompt": "How does your team test whether mission critical campus systems will hold up on the busiest morning of the semester before users hit them?",
+      "purpose": "Demonstrate how a district self hosted student information system can keep full data ownership while meeting enterprise reliability expectations.",
+      "howItFunctions": "Runs as a containerized web app with shared cached district reports, paginated state reporting checks, and single query teacher home pages. Load tested with 42 machines simulating 10,332 concurrent users and 387,677 pages served in 26 minutes.",
+      "consistentMethod": "Build automated nightly quality checks and real load testing into your release rhythm so performance and reliability are measured every week, not guessed on the first day of school.",
+      "tags": [
+        "NextGen SIS",
+        "Reliability",
+        "How It Works"
+      ]
+    },
+    {
+      "id": "walkthrough-edusite",
+      "pillar": "how-it-works",
+      "source": "Tool Walkthrough · EduSite CMS",
+      "title": "How EduSite Keeps Every School Website Accessible and On Brand Consistently",
+      "url": "https://niccarroll.org/showcase.html#edusite",
+      "published": "2026-12-09",
+      "summary": "Purpose: Give districts one accessible Section 508 and 504 website platform so every school site stays compliant without duplicating design work. How it functions: Separates content from design through an uploadable district brand package. Colors, contrast ratios, typography, and accessible layouts are enforced automatically across every school page.",
+      "leaderTakeaway": "Lock accessibility and brand contrast into the template layer and test it automatically before publishing, so compliance happens by default instead of through manual audits.",
+      "discussionPrompt": "Where does website accessibility or brand drift usually creep in across your schools or departments?",
+      "purpose": "Give districts one accessible Section 508 and 504 website platform so every school site stays compliant without duplicating design work.",
+      "howItFunctions": "Separates content from design through an uploadable district brand package. Colors, contrast ratios, typography, and accessible layouts are enforced automatically across every school page.",
+      "consistentMethod": "Lock accessibility and brand contrast into the template layer and test it automatically before publishing, so compliance happens by default instead of through manual audits.",
+      "tags": [
+        "EduSite",
+        "Accessibility",
+        "How It Works"
+      ]
+    },
+    {
+      "id": "walkthrough-rostereditor",
+      "pillar": "how-it-works",
+      "source": "Tool Walkthrough · RosterEditor",
+      "title": "How RosterEditor Fixes OneRoster Files Before Classroom Logins Break",
+      "url": "https://rostereditor.niccarroll.org",
+      "published": "2026-12-09",
+      "summary": "Purpose: Let IT teams inspect, validate, and clean OneRoster 1.1 and 1.2 files immediately without waiting on support tickets. How it functions: Loads standard OneRoster CSV bundles directly in the browser, flags missing links or schema mismatches, lets staff fix records visually, and exports clean, validated files ready for sync.",
+      "leaderTakeaway": "Run every roster export through a repeatable validation check before pushing to identity and learning platforms so sync errors never reach teachers on Monday morning.",
+      "discussionPrompt": "How much time does your team spend each semester chasing down broken roster syncs and missing class enrollments?",
+      "purpose": "Let IT teams inspect, validate, and clean OneRoster 1.1 and 1.2 files immediately without waiting on support tickets.",
+      "howItFunctions": "Loads standard OneRoster CSV bundles directly in the browser, flags missing links or schema mismatches, lets staff fix records visually, and exports clean, validated files ready for sync.",
+      "consistentMethod": "Run every roster export through a repeatable validation check before pushing to identity and learning platforms so sync errors never reach teachers on Monday morning.",
+      "tags": [
+        "RosterEditor",
+        "OneRoster",
+        "How It Works"
+      ]
+    },
+    {
+      "id": "walkthrough-resume-builder",
+      "pillar": "how-it-works",
+      "source": "Tool Walkthrough · Resume Builder",
+      "title": "How One Structured File Powers Seven Consistent Career Documents",
+      "url": "https://niccarroll.org/showcase.html#resume-builder",
+      "published": "2026-12-09",
+      "summary": "Purpose: Eliminate version drift by separating career facts from visual layout so updates happen once and stay accurate everywhere. How it functions: Reads one structured JSON source of truth and renders seven clean resume styles plus a full portfolio site, keeping every date, credential, and metric aligned automatically.",
+      "leaderTakeaway": "Apply the single source of truth pattern to your IT documentation, service catalogs, and board reports: update the data once and let templates render every view consistently.",
+      "discussionPrompt": "Where in your IT department are people still copying and pasting the same facts into four different documents every month?",
+      "purpose": "Eliminate version drift by separating career facts from visual layout so updates happen once and stay accurate everywhere.",
+      "howItFunctions": "Reads one structured JSON source of truth and renders seven clean resume styles plus a full portfolio site, keeping every date, credential, and metric aligned automatically.",
+      "consistentMethod": "Apply the single source of truth pattern to your IT documentation, service catalogs, and board reports: update the data once and let templates render every view consistently.",
+      "tags": [
+        "Resume Builder",
+        "Single Source of Truth",
+        "How It Works"
+      ]
+    },
+    {
+      "id": "walkthrough-daily-brief",
+      "pillar": "how-it-works",
+      "source": "Tool Walkthrough · Daily Tech Brief",
+      "title": "How My Automated Daily Tech Brief Turns Official Alerts Into a Morning Habit",
+      "url": "https://niccarroll.org/brief.html",
+      "published": "2026-12-09",
+      "summary": "Purpose: Keep technology leaders informed on practical Big Tech, CISA security, and education shifts in five minutes a morning without hunting through dozens of tabs. How it functions: A scheduled workflow pulls official RSS and JSON alerts from Google, Microsoft, AWS, OpenAI, CISA, and education publications each morning, ranks practical impact, and publishes one clean page.",
+      "leaderTakeaway": "Automate your daily information intake on a fixed schedule so you spend your morning thinking and leading people instead of scrolling for updates.",
+      "discussionPrompt": "What is your daily habit for tracking major platform releases and security alerts without letting news take over your morning?",
+      "purpose": "Keep technology leaders informed on practical Big Tech, CISA security, and education shifts in five minutes a morning without hunting through dozens of tabs.",
+      "howItFunctions": "A scheduled workflow pulls official RSS and JSON alerts from Google, Microsoft, AWS, OpenAI, CISA, and education publications each morning, ranks practical impact, and publishes one clean page.",
+      "consistentMethod": "Automate your daily information intake on a fixed schedule so you spend your morning thinking and leading people instead of scrolling for updates.",
+      "tags": [
+        "Daily Brief",
+        "Automation",
+        "How It Works"
+      ]
+    },
+    {
       "id": "theme-multi-hat-leader",
       "pillar": "leadership",
       "source": "Reimagining IT Leadership",
@@ -791,6 +929,15 @@
       "angle": "Security for the agentic era, powered by Microsoft Perception",
       "post": "Good security leadership translates technical alerts into clear decisions without creating panic.\n\nOn the radar from Microsoft Security Blog: Security for the agentic era, powered by Microsoft Perception.\n\nReview whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk into plain language for leadership.\n\nBoards and cabinets do not need a wall of acronyms. They need to know what is exposed, who owns the fix, and when it will be closed.\n\nHow does your team decide which weekly security alerts require immediate action versus scheduled maintenance?\n\n#Cybersecurity #CISO #HigherEd",
       "sourceUrl": "https://www.microsoft.com/en-us/security/blog/2026/11/17/security-for-the-agentic-era-powered-by-microsoft-perception/"
+    },
+    {
+      "id": "daily-walkthrough-2026-12-09",
+      "pillar": "how-it-works",
+      "pillarName": "How It Works Walkthrough",
+      "audience": "P20",
+      "angle": "How EduSite Keeps Every School Website Accessible and On Brand Consistently",
+      "post": "Talking about reimagining IT is easy. Showing how the work actually functions and how to repeat it consistently is what helps teams move.\n\nPurpose: Give districts one accessible Section 508 and 504 website platform so every school site stays compliant without duplicating design work.\n\nHow it functions: Separates content from design through an uploadable district brand package. Colors, contrast ratios, typography, and accessible layouts are enforced automatically across every school page.\n\nHow to do it consistently: Lock accessibility and brand contrast into the template layer and test it automatically before publishing, so compliance happens by default instead of through manual audits.\n\nSee it live: niccarroll.org/showcase.html#edusite\n\nWhere does website accessibility or brand drift usually creep in across your schools or departments?\n\n#ReimagineIT #EdTech #TechLeadership",
+      "sourceUrl": "https://niccarroll.org/showcase.html#edusite"
     }
   ],
   "archive": [

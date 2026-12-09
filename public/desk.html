@@ -161,12 +161,14 @@
           </div>
           <div class="toolbar" style="margin-bottom:0">
             <select id="spark-pillar" aria-label="Choose pillar">
+              <option value="how-it-works">How It Works: Tool Walkthrough</option>
               <option value="leadership">Reimagining IT and Multi Hat Leadership</option>
               <option value="edtech">EdTech and Higher Ed</option>
               <option value="big-tech">Big Tech and AI</option>
               <option value="security">Cybersecurity Alerts</option>
             </select>
             <select id="spark-style" aria-label="Choose post style">
+              <option value="walkthrough">How It Works: Purpose, Function, Consistency</option>
               <option value="discussion">Short Take and Discussion Question</option>
               <option value="multihat">Multi Hat Executive Leader Lens</option>
               <option value="contrarian">Contrarian Leadership Take</option>
@@ -176,18 +178,20 @@
         </div>
 
         <div class="card">
-          <h2>Search Live Big Tech, Security, and EdTech Alerts</h2>
-          <p class="muted">Every alert below is curated for practical operational impact. Pick a post style and click Draft Short Post on any alert to send it straight to your queue.</p>
+          <h2>Search Live Big Tech, Security, EdTech, and Tool Walkthroughs</h2>
+          <p class="muted">Every item below is curated for practical operational impact. Pick a post style and click Draft Short Post on any alert or tool walkthrough to send it straight to your queue.</p>
           <div class="toolbar">
-            <input type="search" id="alert-q" placeholder="Search alerts: AI agents, CISA, Google Workspace, Microsoft, campus, identity...">
+            <input type="search" id="alert-q" placeholder="Search alerts or tools: NextGen SIS, K12 Playbook, AI agents, CISA, Google Workspace...">
             <select id="alert-style" aria-label="Draft style for alerts">
               <option value="discussion">Style: Short Take and Question</option>
+              <option value="walkthrough">Style: How It Works Walkthrough</option>
               <option value="multihat">Style: Multi Hat Executive Lens</option>
               <option value="contrarian">Style: Contrarian Discussion</option>
             </select>
           </div>
           <div class="subtabs" id="alert-filters">
             <button type="button" class="chip-btn" data-p="all" aria-pressed="true">All Streams</button>
+            <button type="button" class="chip-btn" data-p="how-it-works" aria-pressed="false">How It Works</button>
             <button type="button" class="chip-btn" data-p="big-tech" aria-pressed="false">Big Tech and AI</button>
             <button type="button" class="chip-btn" data-p="security" aria-pressed="false">Security Alerts</button>
             <button type="button" class="chip-btn" data-p="edtech" aria-pressed="false">EdTech and Higher Ed</button>
@@ -287,7 +291,7 @@ Description: Free step by step guides helping educators and district staff build
           <div class="kit-box">Monday: Big Tech and AI Shift (What a Google, Microsoft, AWS, or OpenAI release actually means for education technology teams)
 Tuesday: Reimagining IT and the Multi Hat Leader (Leading people while wearing CIO, CTO, CISO, and innovation hats in the same day)
 Wednesday: Cybersecurity Alert in Plain Language (Translating a real CISA or vendor alert into calm executive action)
-Thursday: EdTech and Higher Ed Discussion Question (One practical tension in K12 or higher ed that invites peers to share their take)
+Thursday: How It Works Walkthrough (Show one real tool's purpose, how it functions, and how any team can repeat it consistently)
 Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with a link to niccarroll.org/brief.html)</div>
         </div>
 
@@ -400,7 +404,8 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
       "big-tech": "Big Tech and AI",
       "security": "Cybersecurity Alerts",
       "edtech": "EdTech and Higher Ed",
-      "leadership": "Reimagining IT Leadership"
+      "leadership": "Reimagining IT Leadership",
+      "how-it-works": "How It Works Walkthrough"
     };
     return map[p] || p;
   }
@@ -410,9 +415,26 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
       ? "#Cybersecurity #CISO #TechLeadership"
       : item.pillar === "leadership"
       ? "#TechLeadership #CIO #CISO"
+      : item.pillar === "how-it-works"
+      ? "#ReimagineIT #EdTech #TechLeadership"
       : item.pillar === "edtech"
       ? "#EdTech #HigherEd #TechLeadership"
       : "#TechLeadership #AIinEducation #EdTech";
+
+    if (style === "walkthrough" || item.pillar === "how-it-works") {
+      var purpose = item.purpose || item.title;
+      var fn = item.howItFunctions || item.summary;
+      var consistent = item.consistentMethod || item.leaderTakeaway;
+      var link = (item.url || "https://niccarroll.org/showcase.html").replace(/^https?:\/\//, "");
+      return cleanNoDashes(
+        "Talking about better IT systems is easy. Showing how a tool actually functions and how to run it consistently is what helps teams move.\n\n" +
+        "Purpose: " + purpose + "\n\n" +
+        "How it functions: " + fn + "\n\n" +
+        "How to do it consistently: " + consistent + "\n\n" +
+        "See it live: " + link + "\n\n" +
+        item.discussionPrompt + "\n\n" + tags
+      );
+    }
 
     if (style === "multihat") {
       return cleanNoDashes(

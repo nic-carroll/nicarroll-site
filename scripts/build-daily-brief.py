@@ -150,7 +150,100 @@ PILLAR_META = {
         "short": "Reimagining IT",
         "description": "Leading people and wearing the CIO, CTO, CISO, and innovation hats in one unified executive role.",
     },
+    "how-it-works": {
+        "name": "How It Works: Tool Walkthroughs",
+        "short": "How It Works",
+        "description": "Concrete walkthroughs showing how open tools and playbooks function, why they exist, and how teams can run them consistently.",
+    },
 }
+
+# Concrete tool walkthroughs showing purpose, how each tool functions, and how to repeat it consistently
+TOOL_WALKTHROUGHS: list[dict[str, Any]] = [
+    {
+        "id": "walkthrough-reimagine-it",
+        "title": "How Reimagine IT Works: Five Repeatable Moves for Any IT Project",
+        "source": "Tool Walkthrough · Reimagine IT",
+        "url": "https://niccarroll.org/reimagine.html",
+        "purpose": "Replace months of siloed planning with a governed, repeatable project loop that works for an app, a process, or a campus initiative.",
+        "howItFunctions": "Every project follows the exact same five moves: Frame it, Build it, Loop it, Launch it, and Tend it. The project owner, security, and operations sit in the room from hour one so guardrails are built in rather than bolted on.",
+        "consistentMethod": "Pick one recurring bottleneck this week, put the decision makers in one room for 60 minutes, frame the end goal, and leave with a working first draft instead of another meeting invite.",
+        "discussionPrompt": "What is one project in your queue right now that would move faster if you ran a repeatable five step loop with security and operations in the room from day one?",
+        "audience": "P20",
+        "tags": ["Reimagine IT", "How It Works", "Consistency"],
+    },
+    {
+        "id": "walkthrough-k12-playbook",
+        "title": "How the K12 AI Playbook Functions: 24 Live Tools Built on Google Workspace",
+        "source": "Tool Walkthrough · K12 AI Playbook",
+        "url": "https://niccarroll.org/k12-playbook.html",
+        "purpose": "Help educators and district staff build safe, practical operational tools inside Google Workspace without waiting years for custom vendor software.",
+        "howItFunctions": "Each tool shares one clean Material Design 3 Light template backed by Google Sheets and Apps Script, with built in Georgia standards lookup, offline first saving, and zero external API keys required.",
+        "consistentMethod": "Standardize on one shared template and one copy and deploy guide (niccarroll.org/k12-directions.html) so every new tool looks, saves, and backs up the exact same way.",
+        "discussionPrompt": "If your staff had one shared, governed template for building simple Google Sheets backed tools, which spreadsheet headache would disappear first?",
+        "audience": "K12",
+        "tags": ["K12 Playbook", "How It Works", "Google Workspace"],
+    },
+    {
+        "id": "walkthrough-nextgen-sis",
+        "title": "How NextGen SIS Stays Fast and Reliable Under Real School Day Load",
+        "source": "Tool Walkthrough · NextGen SIS",
+        "url": "https://niccarroll.org/showcase.html#sis",
+        "purpose": "Demonstrate how a district self hosted student information system can keep full data ownership while meeting enterprise reliability expectations.",
+        "howItFunctions": "Runs as a containerized web app with shared cached district reports, paginated state reporting checks, and single query teacher home pages. Load tested with 42 machines simulating 10,332 concurrent users and 387,677 pages served in 26 minutes.",
+        "consistentMethod": "Build automated nightly quality checks and real load testing into your release rhythm so performance and reliability are measured every week, not guessed on the first day of school.",
+        "discussionPrompt": "How does your team test whether mission critical campus systems will hold up on the busiest morning of the semester before users hit them?",
+        "audience": "P20",
+        "tags": ["NextGen SIS", "Reliability", "How It Works"],
+    },
+    {
+        "id": "walkthrough-edusite",
+        "title": "How EduSite Keeps Every School Website Accessible and On Brand Consistently",
+        "source": "Tool Walkthrough · EduSite CMS",
+        "url": "https://niccarroll.org/showcase.html#edusite",
+        "purpose": "Give districts one accessible Section 508 and 504 website platform so every school site stays compliant without duplicating design work.",
+        "howItFunctions": "Separates content from design through an uploadable district brand package. Colors, contrast ratios, typography, and accessible layouts are enforced automatically across every school page.",
+        "consistentMethod": "Lock accessibility and brand contrast into the template layer and test it automatically before publishing, so compliance happens by default instead of through manual audits.",
+        "discussionPrompt": "Where does website accessibility or brand drift usually creep in across your schools or departments?",
+        "audience": "P20",
+        "tags": ["EduSite", "Accessibility", "How It Works"],
+    },
+    {
+        "id": "walkthrough-rostereditor",
+        "title": "How RosterEditor Fixes OneRoster Files Before Classroom Logins Break",
+        "source": "Tool Walkthrough · RosterEditor",
+        "url": "https://rostereditor.niccarroll.org",
+        "purpose": "Let IT teams inspect, validate, and clean OneRoster 1.1 and 1.2 files immediately without waiting on support tickets.",
+        "howItFunctions": "Loads standard OneRoster CSV bundles directly in the browser, flags missing links or schema mismatches, lets staff fix records visually, and exports clean, validated files ready for sync.",
+        "consistentMethod": "Run every roster export through a repeatable validation check before pushing to identity and learning platforms so sync errors never reach teachers on Monday morning.",
+        "discussionPrompt": "How much time does your team spend each semester chasing down broken roster syncs and missing class enrollments?",
+        "audience": "K12",
+        "tags": ["RosterEditor", "OneRoster", "How It Works"],
+    },
+    {
+        "id": "walkthrough-resume-builder",
+        "title": "How One Structured File Powers Seven Consistent Career Documents",
+        "source": "Tool Walkthrough · Resume Builder",
+        "url": "https://niccarroll.org/showcase.html#resume-builder",
+        "purpose": "Eliminate version drift by separating career facts from visual layout so updates happen once and stay accurate everywhere.",
+        "howItFunctions": "Reads one structured JSON source of truth and renders seven clean resume styles plus a full portfolio site, keeping every date, credential, and metric aligned automatically.",
+        "consistentMethod": "Apply the single source of truth pattern to your IT documentation, service catalogs, and board reports: update the data once and let templates render every view consistently.",
+        "discussionPrompt": "Where in your IT department are people still copying and pasting the same facts into four different documents every month?",
+        "audience": "P20",
+        "tags": ["Resume Builder", "Single Source of Truth", "How It Works"],
+    },
+    {
+        "id": "walkthrough-daily-brief",
+        "title": "How My Automated Daily Tech Brief Turns Official Alerts Into a Morning Habit",
+        "source": "Tool Walkthrough · Daily Tech Brief",
+        "url": "https://niccarroll.org/brief.html",
+        "purpose": "Keep technology leaders informed on practical Big Tech, CISA security, and education shifts in five minutes a morning without hunting through dozens of tabs.",
+        "howItFunctions": "A scheduled workflow pulls official RSS and JSON alerts from Google, Microsoft, AWS, OpenAI, CISA, and education publications each morning, ranks practical impact, and publishes one clean page.",
+        "consistentMethod": "Automate your daily information intake on a fixed schedule so you spend your morning thinking and leading people instead of scrolling for updates.",
+        "discussionPrompt": "What is your daily habit for tracking major platform releases and security alerts without letting news take over your morning?",
+        "audience": "P20",
+        "tags": ["Daily Brief", "Automation", "How It Works"],
+    },
+]
 
 # Rotating Reimagining IT / Multi-Hat Executive Leadership themes (never self-promotional)
 LEADERSHIP_THEMES: list[dict[str, str]] = [
@@ -516,6 +609,7 @@ def build_deterministic_drafts(
     today: dt.date,
     top_events: list[dict[str, Any]],
     leadership_item: dict[str, str],
+    tool_item: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
     """Build 4 crisp, short, zero-dash LinkedIn drafts rotating across Nic's pillars."""
     drafts: list[dict[str, Any]] = []
@@ -604,6 +698,27 @@ def build_deterministic_drafts(
             "angle": clean_no_dashes(sec["title"])[:108],
             "post": sec_post,
             "sourceUrl": sec["url"],
+        })
+
+    # 5. How It Works: Tool Walkthrough (Purpose, Function, and Consistency)
+    if tool_item:
+        wt_post = clean_no_dashes(
+            f"Talking about reimagining IT is easy. Showing how the work actually functions and how to repeat it consistently is what helps teams move.\n\n"
+            f"Purpose: {tool_item['purpose']}\n\n"
+            f"How it functions: {tool_item['howItFunctions']}\n\n"
+            f"How to do it consistently: {tool_item['consistentMethod']}\n\n"
+            f"See it live: {tool_item['url'].replace('https://', '')}\n\n"
+            f"{tool_item['discussionPrompt']}\n\n"
+            f"#ReimagineIT #EdTech #TechLeadership"
+        )
+        drafts.append({
+            "id": f"daily-walkthrough-{today.isoformat()}",
+            "pillar": "how-it-works",
+            "pillarName": "How It Works Walkthrough",
+            "audience": tool_item.get("audience", "P20"),
+            "angle": clean_no_dashes(tool_item["title"])[:108],
+            "post": wt_post,
+            "sourceUrl": tool_item["url"],
         })
 
     return drafts
@@ -732,12 +847,31 @@ def main() -> int:
     if len(by_pillar[extra_pillar]) > 1:
         top_events.append(by_pillar[extra_pillar][1])
 
+    # Pick today's rotating Tool Walkthrough (How It Works)
+    tool_item = dict(TOOL_WALKTHROUGHS[day_index % len(TOOL_WALKTHROUGHS)])
+
     # Build daily LinkedIn short post drafts
-    drafts = build_deterministic_drafts(today, top_events, leadership_item)
+    drafts = build_deterministic_drafts(today, top_events, leadership_item, tool_item)
     drafts = maybe_enhance_with_gemini(drafts, top_events, leadership_item)
 
-    # Prepare full searchable alert pool (live alerts + all leadership themes)
+    # Prepare full searchable alert pool (live alerts + leadership themes + tool walkthroughs)
     all_alerts = [{k: v for k, v in it.items() if k != "score"} for it in unique[:36]]
+    for wt in TOOL_WALKTHROUGHS:
+        all_alerts.append({
+            "id": wt["id"],
+            "pillar": "how-it-works",
+            "source": wt["source"],
+            "title": clean_no_dashes(wt["title"]),
+            "url": wt["url"],
+            "published": today.isoformat(),
+            "summary": clean_no_dashes(f"Purpose: {wt['purpose']} How it functions: {wt['howItFunctions']}"),
+            "leaderTakeaway": clean_no_dashes(wt["consistentMethod"]),
+            "discussionPrompt": clean_no_dashes(wt["discussionPrompt"]),
+            "purpose": clean_no_dashes(wt["purpose"]),
+            "howItFunctions": clean_no_dashes(wt["howItFunctions"]),
+            "consistentMethod": clean_no_dashes(wt["consistentMethod"]),
+            "tags": wt["tags"],
+        })
     for lt in LEADERSHIP_THEMES:
         all_alerts.append({
             "id": f"theme-{lt['id']}",
