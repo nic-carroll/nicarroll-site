@@ -269,7 +269,7 @@ def main() -> int:
         missing_only = "--missing-only" in sys.argv
         for idx, ed in enumerate(editions):
             slug = vol_slug(ed)
-            if missing_only and all((OUT_DIR / f).exists() for f in (f"{slug}.html", f"{slug}.pdf", f"og-{slug}.jpg")):
+            if missing_only and all((OUT_DIR / f).exists() for f in (f"{slug}.html", f"{slug}.pdf", f"og-{slug}.jpg", f"poster-{slug}.jpg")):
                 if idx == 0:
                     shutil.copy2(OUT_DIR / f"og-{slug}.jpg", OG_DIR / "installments.jpg")
                 print(f"skip {slug}: assets already exist")
@@ -287,6 +287,18 @@ def main() -> int:
                 f"--print-to-pdf={pdf_out}",
                 f"http://127.0.0.1:{port}/_tmp_render/print-{slug}.html",
             ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+            # 2b. Portrait poster image (used as the on site preview picture)
+            poster_png = tmp_dir / f"poster-{slug}.png"
+            poster_jpg = OUT_DIR / f"poster-{slug}.jpg"
+            subprocess.run([
+                CHROME, "--headless=new", "--no-sandbox", "--disable-gpu",
+                "--window-size=816,1056", "--hide-scrollbars", "--virtual-time-budget=3000",
+                f"--screenshot={poster_png}",
+                f"http://127.0.0.1:{port}/_tmp_render/print-{slug}.html",
+            ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            with Image.open(poster_png) as im:
+                im.convert("RGB").save(poster_jpg, "JPEG", quality=84, optimize=True)
 
             # 3. Write temp OG HTML and capture 1200x630 PNG -> compressed JPG
             og_tmp = tmp_dir / f"og-{slug}.html"

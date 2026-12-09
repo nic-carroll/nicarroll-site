@@ -142,6 +142,8 @@
   .weekly-preview { background: radial-gradient(circle at 50% 25%, #ffffff 0%, var(--paper) 85%); border: 1px solid var(--line); border-radius: var(--shape-l); height: 405px; padding: 16px; overflow: hidden; display: flex; justify-content: center; align-items: flex-start; cursor: pointer; position: relative; box-shadow: inset 0 1px 4px rgba(12,26,46,.06); }
   .weekly-preview-scaler { width: 816px; transform: scale(0.355); transform-origin: top center; pointer-events: none; flex-shrink: 0; transition: transform .22s ease; }
   .weekly-preview:hover .weekly-preview-scaler { transform: scale(0.365) translateY(-4px); }
+  .weekly-preview-img { width: 100%; max-width: 300px; height: auto; display: block; border-radius: 10px; box-shadow: var(--elev-2); transition: transform .22s ease; }
+  .weekly-preview:hover .weekly-preview-img { transform: translateY(-4px); }
   .weekly-preview-badge { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); background: var(--night); color: #fff; font: 600 13px/1 var(--body); padding: 9px 16px; border-radius: 999px; box-shadow: var(--elev-3); white-space: nowrap; border: 1px solid rgba(255,255,255,.16); }
   .weekly-copy { display: flex; flex-direction: column; gap: 14px; }
   .weekly-copy h3 { font: 700 clamp(1.35rem, 2.4vw, 1.85rem)/1.2 var(--display); margin: 0; color: var(--ink); }
@@ -491,6 +493,72 @@
       });
       box.appendChild(btn);
     });
+  }
+
+  function instSlug(ed) {
+    var m = /vol\s*(\d+)/i.exec(String((ed && ed.vol) || ""));
+    return m ? "vol-" + m[1] : "";
+  }
+
+  function renderWeeklyInstallment() {
+    var arr = Array.isArray(data.installmentArchive) ? data.installmentArchive : [];
+    var ed = arr[0] || data.weeklyInstallment;
+    var card = document.getElementById("weekly-card");
+    if (!ed || !card) return;
+    var kit = window.InstallmentsKit;
+    var slug = instSlug(ed);
+
+    document.getElementById("weekly-vol-badge").textContent = (ed.vol || "Weekly Edition") + (ed.editionTag ? " · " + ed.editionTag : "");
+    if (ed.summary) document.getElementById("weekly-summary").textContent = ed.summary;
+    var ul = document.getElementById("weekly-highlights");
+    ul.textContent = "";
+    (ed.highlights || []).slice(0, 3).forEach(function (h) { ul.appendChild(el("li", { text: h })); });
+
+    // Preview picture: prebuilt poster image, with a live rendered poster as the fallback.
+    var mount = document.getElementById("weekly-preview-mount");
+    mount.textContent = "";
+    function liveFallback() {
+      mount.className = "weekly-preview-scaler";
+      if (kit) { kit.injectPosterStyles(); mount.innerHTML = kit.renderPosterHTML(ed); }
+    }
+    if (slug) {
+      mount.className = "";
+      var img = el("img", { class: "weekly-preview-img", src: "installments/poster-" + slug + ".jpg", alt: "InSTALLments " + (ed.vol || "") + " poster", width: "816", height: "1056", decoding: "async" });
+      img.addEventListener("error", liveFallback, { once: true });
+      mount.appendChild(img);
+    } else {
+      liveFallback();
+    }
+
+    var dlg = document.getElementById("weekly-lightbox");
+    function openFull() {
+      if (!kit) { window.location.href = slug ? "installments/" + slug + ".html" : "installments.html"; return; }
+      kit.injectPosterStyles();
+      var html = kit.renderPosterHTML(ed);
+      document.getElementById("weekly-dlg-title").textContent = "InSTALLments " + (ed.vol || "");
+      document.getElementById("weekly-dlg-mount").innerHTML = html;
+      document.getElementById("print-only-poster").innerHTML = html;
+      dlg.showModal();
+    }
+    function download() {
+      if (slug) {
+        var a = el("a", { href: "installments/" + slug + ".pdf", download: "InSTALLments_" + slug + "_NicCarroll.pdf", "data-track-id": "pdf_" + slug, "data-track-label": "InSTALLments " + (ed.vol || "") + " PDF" });
+        document.body.appendChild(a); a.click(); a.remove();
+      } else if (kit) {
+        kit.downloadStandaloneHTML(ed);
+      }
+    }
+    var prev = document.getElementById("weekly-preview");
+    prev.onclick = openFull;
+    prev.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openFull(); } };
+    document.getElementById("btn-weekly-view").onclick = openFull;
+    var dlBtn = document.getElementById("btn-weekly-download");
+    if (slug) dlBtn.textContent = "Download 1 Page PDF";
+    dlBtn.onclick = download;
+    document.getElementById("btn-dlg-print").onclick = function () { window.print(); };
+    var dlgDl = document.getElementById("btn-dlg-dl");
+    if (slug) dlgDl.textContent = "Download PDF";
+    dlgDl.onclick = download;
   }
 
   fetch("brief.json", { cache: "no-cache" })
