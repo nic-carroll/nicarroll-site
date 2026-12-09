@@ -100,7 +100,7 @@
       "url": "https://www.microsoft.com/en-us/security/blog/2026/11/17/security-for-the-agentic-era-powered-by-microsoft-perception/",
       "published": "2026-11-17",
       "summary": "Read about updates to Microsoft Perception and the new Microsoft Security cyber stack to defend against threats, secure agents, and protect your digital estate.\nThe post Security for the agentic era, powered by Microsoft Perception .",
-      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk into plain language for leadership.",
+      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk for leadership.",
       "discussionPrompt": "How does your team decide which weekly security alerts require immediate action versus scheduled maintenance?",
       "tags": [
         "AI and Agents",
@@ -1713,7 +1713,7 @@
       "url": "https://www.microsoft.com/en-us/security/blog/2026/11/17/security-for-the-agentic-era-powered-by-microsoft-perception/",
       "published": "2026-11-17",
       "summary": "Read about updates to Microsoft Perception and the new Microsoft Security cyber stack to defend against threats, secure agents, and protect your digital estate.\nThe post Security for the agentic era, powered by Microsoft Perception .",
-      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk into plain language for leadership.",
+      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk for leadership.",
       "discussionPrompt": "How does your team decide which weekly security alerts require immediate action versus scheduled maintenance?",
       "tags": [
         "AI and Agents",
@@ -1899,7 +1899,7 @@
       "url": "https://www.microsoft.com/en-us/security/blog/2026/12/03/whats-new-in-microsoft-security-december-2026/",
       "published": "2026-12-03",
       "summary": "This month’s In the Loop focuses on their practical implications for security, endpoint, and identity teams.\nThe post What’s new in Microsoft Security: December 2026 appeared first on Microsoft Security Blog .",
-      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk into plain language for leadership.",
+      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk for leadership.",
       "discussionPrompt": "How does your team decide which weekly security alerts require immediate action versus scheduled maintenance?",
       "tags": [
         "Security",
@@ -1914,7 +1914,7 @@
       "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
       "published": "2026-12-01",
       "summary": "Learn how AI assisted attacks accelerated Linux server intrusions, and how defenders can detect, contain, and mitigate similar activity.\nThe post Threat actors use AI assisted framework to target Linux systems appeared first on Microsoft.",
-      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk into plain language for leadership.",
+      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk for leadership.",
       "discussionPrompt": "How does your team decide which weekly security alerts require immediate action versus scheduled maintenance?",
       "tags": [
         "AI and Agents"
@@ -1928,7 +1928,7 @@
       "url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/",
       "published": "2026-11-25",
       "summary": "The AI powered penetration testing framework ARTEX has been abused by threat actors like Storm 0940, Storm 3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon, and Salt Typhoon to accelerate their existing workflows related to network.",
-      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk into plain language for leadership.",
+      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk for leadership.",
       "discussionPrompt": "How does your team decide which weekly security alerts require immediate action versus scheduled maintenance?",
       "tags": [
         "AI and Agents"
@@ -2014,7 +2014,7 @@
       "url": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/",
       "published": "2026-12-03",
       "summary": "Microsoft investigates tampered Q Dir and DesktopOK installers that deployed Python based backdoors, enabling persistent remote access to Windows devices.\nThe post Unpacking the SoftwareOK attack chain: A Python RAT and native backdoor.",
-      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk into plain language for leadership.",
+      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk for leadership.",
       "discussionPrompt": "How does your team decide which weekly security alerts require immediate action versus scheduled maintenance?",
       "tags": [
         "AI and Agents",
@@ -2029,7 +2029,7 @@
       "url": "https://www.microsoft.com/en-us/security/blog/2026/11/29/defending-against-artex-with-microsoft-perception/",
       "published": "2026-11-29",
       "summary": "ARTEX attacks at machine speed. See how Microsoft Perception turns one threat article into exposure checks, detections, and prioritized fixes.\nThe post Defending against ARTEX with Microsoft Perception appeared first on Microsoft Security.",
-      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk into plain language for leadership.",
+      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk for leadership.",
       "discussionPrompt": "How does your team decide which weekly security alerts require immediate action versus scheduled maintenance?",
       "tags": [
         "AI and Agents",
@@ -2044,7 +2044,7 @@
       "url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/microsoft-named-a-leader-in-the-2026-gartner-magic-quadrant-for-email-security/",
       "published": "2026-11-25",
       "summary": "We're honored to share that Microsoft has been named a Leader in the 2026 Gartner® Magic Quadrant™ for Email Security, for the second consecutive year.\nThe post Microsoft named a Leader in the 2026 Gartner® Magic Quadrant™ for Email.",
-      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk into plain language for leadership.",
+      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk for leadership.",
       "discussionPrompt": "How does your team decide which weekly security alerts require immediate action versus scheduled maintenance?",
       "tags": [
         "AI and Agents",
@@ -2059,7 +2059,7 @@
       "url": "https://www.microsoft.com/en-us/security/blog/2026/11/20/microsoft-named-a-leader-in-the-2026-gartner-magic-quadrant-for-siem/",
       "published": "2026-11-20",
       "summary": "We're honored that Microsoft has once again been recognized as a Leader in the 2026 Gartner® Magic Quadrant™ for Security Information and Event Management (SIEM).\nThe post Microsoft named a Leader in the 2026 Gartner® Magic Quadrant™ for.",
-      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk into plain language for leadership.",
+      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk for leadership.",
       "discussionPrompt": "How does your team decide which weekly security alerts require immediate action versus scheduled maintenance?",
       "tags": [
         "AI and Agents",
@@ -2209,7 +2209,7 @@
       "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/microsoft-named-a-leader-in-the-first-ever-gartner-magic-quadrant-for-integrated-security-operations-center-systems/",
       "published": "2026-12-01",
       "summary": "​We’re honored that Microsoft has been named a Leader in the inaugural Gartner® Magic Quadrant™ for Integrated Security Operations Center Systems.\nThe post Microsoft named a Leader in the first ever Gartner® Magic Quadrant™ for Integrated.",
-      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk into plain language for leadership.",
+      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk for leadership.",
       "discussionPrompt": "How does your team decide which weekly security alerts require immediate action versus scheduled maintenance?",
       "tags": [
         "Security"
@@ -2766,7 +2766,7 @@
       "pillarName": "Daily Brief Roundup",
       "audience": "P20",
       "angle": "Daily 3 item executive briefing linking to niccarroll.org/brief.html",
-      "post": "Three practical shifts on my radar today for education and technology leaders (December 9, 2026):\n\n• EdTech Higher Education: Digital Experience in Higher Education: How To Reduce User Friction.\n• Google Cloud Blog: How enterprises are scaling agentic work with Gemini 4 Hydrogen and Neon on Google Cloud.\n• Microsoft Security Blog: Security for the agentic era, powered by Microsoft Perception.\n\nNone of this is hype. Each one touches how IT and security teams protect people, simplify systems, and free up time for real work.\n\nI pulled the plain language takeaways and source links into today's Daily Tech Brief on niccarroll.org/brief.\n\nWhich of these is showing up on your team's agenda this week?\n\n#EdTech #TechLeadership #HigherEdIT",
+      "post": "Three practical shifts on my radar today for education and technology leaders (December 9, 2026):\n\n• EdTech Higher Education: Digital Experience in Higher Education: How To Reduce User Friction.\n• Google Cloud Blog: How enterprises are scaling agentic work with Gemini 4 Hydrogen and Neon on Google Cloud.\n• Microsoft Security Blog: Security for the agentic era, powered by Microsoft Perception.\n\nNone of this is hype. Each one touches how IT and security teams protect people, simplify systems, and free up time for real work.\n\nI pulled the takeaways and source links into today's Daily Tech Brief on niccarroll.org/brief.\n\nWhich of these is showing up on your team's agenda this week?\n\n#EdTech #TechLeadership #HigherEdIT",
       "sourceUrl": "https://niccarroll.org/brief.html"
     },
     {
@@ -2793,7 +2793,7 @@
       "pillarName": "Cybersecurity Alerts",
       "audience": "Higher Ed",
       "angle": "Security for the agentic era, powered by Microsoft Perception",
-      "post": "Good security leadership translates technical alerts into clear decisions without creating panic.\n\nOn the radar from Microsoft Security Blog: Security for the agentic era, powered by Microsoft Perception.\n\nReview whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk into plain language for leadership.\n\nBoards and cabinets do not need a wall of acronyms. They need to know what is exposed, who owns the fix, and when it will be closed.\n\nHow does your team decide which weekly security alerts require immediate action versus scheduled maintenance?\n\n#Cybersecurity #CISO #HigherEd",
+      "post": "Good security leadership translates technical alerts into clear decisions without creating panic.\n\nOn the radar from Microsoft Security Blog: Security for the agentic era, powered by Microsoft Perception.\n\nReview whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk for leadership.\n\nBoards and cabinets do not need a wall of acronyms. They need to know what is exposed, who owns the fix, and when it will be closed.\n\nHow does your team decide which weekly security alerts require immediate action versus scheduled maintenance?\n\n#Cybersecurity #CISO #HigherEd",
       "sourceUrl": "https://www.microsoft.com/en-us/security/blog/2026/11/17/security-for-the-agentic-era-powered-by-microsoft-perception/"
     },
     {

@@ -463,7 +463,7 @@ def derive_takeaway(pillar: str, title: str) -> tuple[str, str]:
     """Generate a practical, non-political leader takeaway and discussion prompt."""
     if pillar == "security":
         return (
-            "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk into plain language for leadership.",
+            "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk for leadership.",
             "How does your team decide which weekly security alerts require immediate action versus scheduled maintenance?",
         )
     if pillar == "edtech":
@@ -627,7 +627,7 @@ def build_deterministic_drafts(
         f"Three practical shifts on my radar today for education and technology leaders ({date_label}):\n\n"
         f"{bullets}\n\n"
         f"None of this is hype. Each one touches how IT and security teams protect people, simplify systems, and free up time for real work.\n\n"
-        f"I pulled the plain language takeaways and source links into today's Daily Tech Brief on niccarroll.org/brief.html.\n\n"
+        f"I pulled the takeaways and source links into today's Daily Tech Brief on niccarroll.org/brief.html.\n\n"
         f"Which of these is showing up on your team's agenda this week?\n\n"
         f"#EdTech #TechLeadership #HigherEdIT"
     )
