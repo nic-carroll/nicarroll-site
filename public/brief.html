@@ -116,6 +116,17 @@
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
   .chip { font: 600 12px/1 var(--body); padding: 5px 10px; border-radius: 999px; background: var(--sky-soft); color: var(--ink); }
 
+  .archive-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 18px; }
+  .ed-card { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--night); border-radius: var(--shape-l); padding: 20px 22px; box-shadow: var(--elev-1); display: grid; gap: 12px; align-content: start; }
+  .ed-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+  .ed-date { font: 700 17px/1.2 var(--display); color: var(--ink); }
+  .ed-sum { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
+  .ed-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; border-top: 1px dashed var(--line); padding-top: 12px; }
+  .ed-list li { display: grid; gap: 3px; font-size: 14.5px; }
+  .ed-list a { font-weight: 700; color: var(--link); text-decoration: none; line-height: 1.3; }
+  .ed-list a:hover { text-decoration: underline; }
+  .ed-list span { color: var(--ink-soft); font-size: 13.5px; line-height: 1.45; }
+
   .cta-band { background: var(--night); color: #fff; border-radius: var(--shape-xl); padding: 36px 32px; display: grid; grid-template-columns: minmax(0, 1.3fr) auto; gap: 24px; align-items: center; box-shadow: var(--elev-2); }
   .cta-band h2 { color: #fff; margin: 0 0 8px; }
   .cta-band p { color: #d6e3f2; margin: 0; max-width: 58ch; }
@@ -166,9 +177,11 @@
       <span class="pill-dark">Edition: <b id="edition-date">Loading</b></span>
       <span class="pill-dark">Today's Focus: <b id="edition-focus">Loading</b></span>
       <span class="pill-dark">Live Feeds: <b id="edition-feeds">0</b></span>
+      <span class="pill-dark">Archive: <b id="edition-archive">Loading</b></span>
     </div>
     <div class="cta">
       <a class="btn fill" href="https://www.linkedin.com/in/nic-carroll/" target="_blank" rel="noopener">Join the Discussion on LinkedIn</a>
+      <a class="btn" href="#archive">Browse 3 Month Archive</a>
       <a class="btn" href="reimagine.html">Explore Reimagine IT</a>
     </div>
   </div>
@@ -210,6 +223,16 @@
       </div>
     </div>
     <div class="alert-list" id="alert-list" role="tabpanel" aria-live="polite"></div>
+  </section>
+
+  <section id="archive" aria-labelledby="archive-heading">
+    <span class="tag">03 · Recent Editions Archive</span>
+    <h2 id="archive-heading">Three Months of Practical Tech Briefs</h2>
+    <p class="intro">Catch up on key shifts from September through December 2026 across Google Workspace, Microsoft Education, CISA security advisories, EDUCAUSE, and open tool walkthroughs.</p>
+    <div class="toolbar">
+      <div class="filter-tabs" role="tablist" aria-label="Filter archive by month" id="month-tabs"></div>
+    </div>
+    <div class="archive-grid" id="archive-grid" role="tabpanel" aria-live="polite"></div>
   </section>
 
   <section class="cta-band" aria-labelledby="cta-heading">
@@ -345,6 +368,68 @@
     if (data) renderAlerts();
   });
 
+  var activeMonth = "all";
+
+  function renderArchive() {
+    var grid = document.getElementById("archive-grid");
+    grid.textContent = "";
+    var editions = (data.archive || []).filter(function (ed) {
+      return activeMonth === "all" || ed.month === activeMonth;
+    });
+    if (!editions.length) {
+      grid.appendChild(el("p", { class: "intro", text: "No archived editions in that month yet." }));
+      return;
+    }
+    editions.forEach(function (ed) {
+      var list = el("ul", { class: "ed-list" }, (ed.items || []).map(function (it) {
+        return el("li", null, [
+          el("a", { href: it.url, target: "_blank", rel: "noopener", text: it.title }),
+          el("span", { text: it.source + " · " + it.takeaway })
+        ]);
+      }));
+      grid.appendChild(el("article", { class: "ed-card" }, [
+        el("div", { class: "ed-head" }, [
+          el("span", { class: "ed-date", text: ed.dateLabel || ed.date }),
+          el("span", { class: "badge" + (ed.focusPillar === "leadership" ? " leadership" : ""), text: pillarLabel(ed.focusPillar || "edtech") })
+        ]),
+        el("p", { class: "ed-sum", text: ed.summary || "" }),
+        list
+      ]));
+    });
+  }
+
+  function initMonthTabs() {
+    var box = document.getElementById("month-tabs");
+    box.textContent = "";
+    var months = ["all"];
+    (data.archive || []).forEach(function (ed) {
+      if (ed.month && months.indexOf(ed.month) < 0) months.push(ed.month);
+    });
+    var btns = months.map(function (m) {
+      return el("button", {
+        type: "button",
+        role: "tab",
+        "data-month": m,
+        "aria-selected": String(m === "all"),
+        text: m === "all" ? "All 3 Months" : m
+      });
+    });
+    function pickMonth(btn) {
+      activeMonth = btn.dataset.month;
+      btns.forEach(function (b) { b.setAttribute("aria-selected", String(b === btn)); });
+      btn.scrollIntoView({ block: "nearest", inline: "nearest" });
+      renderArchive();
+    }
+    btns.forEach(function (btn, idx) {
+      btn.addEventListener("click", function () { pickMonth(btn); });
+      btn.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") { e.preventDefault(); var n = btns[(idx + 1) % btns.length]; n.focus(); pickMonth(n); }
+        if (e.key === "ArrowLeft") { e.preventDefault(); var p = btns[(idx - 1 + btns.length) % btns.length]; p.focus(); pickMonth(p); }
+      });
+      box.appendChild(btn);
+    });
+  }
+
   fetch("brief.json", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error("fetch"); return r.json(); })
     .then(function (json) {
@@ -352,10 +437,13 @@
       document.getElementById("edition-date").textContent = data.dateLabel || data.date;
       document.getElementById("edition-focus").textContent = data.focusName || "EdTech and Leadership";
       document.getElementById("edition-feeds").textContent = String(data.liveSourceCount || 0) + " Active";
+      document.getElementById("edition-archive").textContent = String((data.archive || []).length) + " Editions (Sep to Dec 2026)";
       document.getElementById("focus-heading").textContent = data.focusName || "Daily Focus";
       document.getElementById("focus-desc").textContent = data.focusDescription || "";
       renderTop();
       renderAlerts();
+      initMonthTabs();
+      renderArchive();
     })
     .catch(function () {
       document.getElementById("top-grid").textContent = "Unable to load today's brief right now. Please refresh in a moment.";

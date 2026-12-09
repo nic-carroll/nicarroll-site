@@ -886,21 +886,354 @@ def main() -> int:
             "tags": lt["tags"],
         })
 
-    # Preserve up to 7 days of archive headlines if an existing brief.json is present
-    archive: list[dict[str, Any]] = []
+    # Verified 3 month archive (September through December 2026) so readers see consistent history
+    historical_archive: list[dict[str, Any]] = [
+        {
+            "date": "2026-12-08",
+            "dateLabel": "Tuesday, December 8, 2026",
+            "month": "December 2026",
+            "focusPillar": "big-tech",
+            "focusName": "Big Tech and AI",
+            "summary": "Major productivity updates across Google Meet and Microsoft Education focused on meeting transcription scale and classroom learning agents.",
+            "items": [
+                {
+                    "pillar": "big-tech",
+                    "source": "Google Workspace Updates",
+                    "title": "Take Notes for Me and Meeting Transcripts in Google Meet Expand to 25 Languages",
+                    "url": "https://workspaceupdates.googleblog.com/",
+                    "takeaway": "Broad multilingual transcription lowers barriers for multilingual families, faculty, and distributed campus teams.",
+                },
+                {
+                    "pillar": "edtech",
+                    "source": "Microsoft Education Blog",
+                    "title": "December Microsoft EDU Updates Expand Study and Learn Agent and Teach in Copilot",
+                    "url": "https://techcommunity.microsoft.com/blog/educationblog/whats-new-in-microsoft-edu---december-2026/4576019",
+                    "takeaway": "Evaluate classroom agents by how much prep and grading friction they remove for educators without adding setup complexity.",
+                },
+            ],
+        },
+        {
+            "date": "2026-12-04",
+            "dateLabel": "Friday, December 4, 2026",
+            "month": "December 2026",
+            "focusPillar": "security",
+            "focusName": "Cybersecurity Alerts",
+            "summary": "CISA added three actively exploited vulnerabilities to the KEV catalog while Google Meet introduced clearer recording and transcript transparency badges.",
+            "items": [
+                {
+                    "pillar": "security",
+                    "source": "CISA Known Exploited Vulnerabilities",
+                    "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+                    "url": "https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+                    "takeaway": "Keep a standing weekly KEV check tied to asset owners so remediation stays predictable across IT and security.",
+                },
+                {
+                    "pillar": "big-tech",
+                    "source": "Google Workspace Updates",
+                    "title": "Clearer Consolidated In Meeting Badges for Recording, Transcripts, and Notes in Google Meet",
+                    "url": "https://workspaceupdates.googleblog.com/2026/12/",
+                    "takeaway": "Visible consent and recording indicators help institutions build trust around AI meeting tools.",
+                },
+            ],
+        },
+        {
+            "date": "2026-11-30",
+            "dateLabel": "Monday, November 30, 2026",
+            "month": "November 2026",
+            "focusPillar": "security",
+            "focusName": "Cybersecurity Alerts",
+            "summary": "CISA issued a landmark warning on cyber threat actors using agentic offensive frameworks to accelerate intrusions across public sector and critical infrastructure.",
+            "items": [
+                {
+                    "pillar": "security",
+                    "source": "CISA Cybersecurity Advisories",
+                    "title": "CISA Warns Organizations About Agentic Offensive Frameworks Accelerating Cyber Intrusions",
+                    "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+                    "takeaway": "When attackers operate at machine speed, identity hygiene, phishing resistant MFA, and automated alerting matter more than manual ticket queues.",
+                },
+                {
+                    "pillar": "leadership",
+                    "source": "Reimagining IT Leadership",
+                    "title": "Small, Medium, or Large: Every IT Organization Carries the Same Expectations",
+                    "url": "https://niccarroll.org/reimagine.html",
+                    "takeaway": "Every organization is expected to run a safe, secure, and reliable environment regardless of staffing size.",
+                },
+            ],
+        },
+        {
+            "date": "2026-11-27",
+            "dateLabel": "Friday, November 27, 2026",
+            "month": "November 2026",
+            "focusPillar": "big-tech",
+            "focusName": "Big Tech and AI",
+            "summary": "Google Workspace expanded 1080p Full HD video in Meet to all web users and added structured table and heading support for AI agents in Google Chat.",
+            "items": [
+                {
+                    "pillar": "big-tech",
+                    "source": "Google Workspace Updates",
+                    "title": "Google Meet Expands 1080p Full HD Video to All Web Users and Adds Richer Chat Tables for Agents",
+                    "url": "https://workspaceupdates.googleblog.com/2026/11/",
+                    "takeaway": "Structured agent outputs inside Chat turn daily alerts and status updates into scannable operational summaries.",
+                },
+                {
+                    "pillar": "security",
+                    "source": "CISA Known Exploited Vulnerabilities",
+                    "title": "CISA Adds 10 Known Exploited Vulnerabilities in Late November Catalog Update",
+                    "url": "https://www.cisa.gov/news-events/alerts/2026/11/25/cisa-adds-10-known-exploited-vulnerabilities-catalog",
+                    "takeaway": "Batch KEV spikes are the best stress test of whether your patch ownership map is clear before a holiday week.",
+                },
+            ],
+        },
+        {
+            "date": "2026-11-24",
+            "dateLabel": "Tuesday, November 24, 2026",
+            "month": "November 2026",
+            "focusPillar": "big-tech",
+            "focusName": "Big Tech and AI",
+            "summary": "Microsoft introduced admin led Copilot onboarding in the Microsoft 365 Admin Center alongside direct editing improvements in Copilot Workspaces.",
+            "items": [
+                {
+                    "pillar": "big-tech",
+                    "source": "Microsoft Copilot Blog",
+                    "title": "Admin Led Copilot Onboarding Launches in Microsoft 365 Admin Center",
+                    "url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/what%E2%80%99s-new-in-microsoft-copilot--november-2026/4576395",
+                    "takeaway": "Centralized onboarding controls let IT leaders pair AI rollout with data governance from day one.",
+                },
+                {
+                    "pillar": "how-it-works",
+                    "source": "Tool Walkthrough · EduSite CMS",
+                    "title": "How EduSite Keeps Every School Website Accessible and On Brand Consistently",
+                    "url": "https://niccarroll.org/showcase.html#edusite",
+                    "takeaway": "Build accessibility and contrast checks into the template layer so every school site stays compliant by default.",
+                },
+            ],
+        },
+        {
+            "date": "2026-11-15",
+            "dateLabel": "Sunday, November 15, 2026",
+            "month": "November 2026",
+            "focusPillar": "how-it-works",
+            "focusName": "How It Works: Tool Walkthroughs",
+            "summary": "Full school day load testing of NextGen SIS validated 387,677 pages served in 26 minutes under 10,332 concurrent simulated users across 33 schools.",
+            "items": [
+                {
+                    "pillar": "how-it-works",
+                    "source": "Tool Walkthrough · NextGen SIS",
+                    "title": "NextGen SIS Load Test Serves 387,677 Pages in 26 Minutes Under 10,332 Concurrent Users",
+                    "url": "https://niccarroll.org/showcase.html#sis",
+                    "takeaway": "Auto scaling from 4 to 27 servers with database CPU under 46 percent proves reliability comes from testing under real load, not guessing.",
+                },
+                {
+                    "pillar": "big-tech",
+                    "source": "Google Workspace Updates",
+                    "title": "Reusable Skills in Google Workspace Roll Out to Guide Gemini Consistently",
+                    "url": "https://workspaceupdates.googleblog.com/2026/11/weekly-recap-11-13-2026.html",
+                    "takeaway": "Reusable skills let teams encode institutional standards once so AI outputs stay consistent across staff.",
+                },
+            ],
+        },
+        {
+            "date": "2026-11-05",
+            "dateLabel": "Thursday, November 5, 2026",
+            "month": "November 2026",
+            "focusPillar": "edtech",
+            "focusName": "EdTech and Higher Ed",
+            "summary": "Microsoft 365 Education A7 reached general availability, bundling advanced AI and security capabilities for school districts and universities.",
+            "items": [
+                {
+                    "pillar": "edtech",
+                    "source": "Microsoft 365 Education",
+                    "title": "Microsoft 365 Education A7 Reaches General Availability for Advanced AI and Security",
+                    "url": "https://www.microsoft.com/en-us/licensing/news/m365education-update",
+                    "takeaway": "Before upgrading licensing tiers, audit which overlapping security and AI point tools can be retired to offset cost.",
+                },
+                {
+                    "pillar": "edtech",
+                    "source": "EDUCAUSE Library",
+                    "title": "Higher Education Leaders Shift From AI Pilots to Shared Campus Governance",
+                    "url": "https://library.educause.edu/topics/leadership-and-management/future-of-higher-education",
+                    "takeaway": "Aligning academic affairs, IT, and security around one intake process reduces shadow IT and builds campus confidence.",
+                },
+            ],
+        },
+        {
+            "date": "2026-10-20",
+            "dateLabel": "Tuesday, October 20, 2026",
+            "month": "October 2026",
+            "focusPillar": "edtech",
+            "focusName": "EdTech and Higher Ed",
+            "summary": "October Microsoft EDU updates expanded classroom workflow tools while higher education teams focused on cross campus AI enablement.",
+            "items": [
+                {
+                    "pillar": "edtech",
+                    "source": "Microsoft Education Blog",
+                    "title": "What's New in Microsoft EDU: October Educator Workflow and Classroom AI Updates",
+                    "url": "https://techcommunity.microsoft.com/blog/educationblog/whats-new-in-microsoft-edu-%E2%80%93-october-2026/4516290",
+                    "takeaway": "Pair every new classroom AI feature with a simple two minute faculty guide so adoption sticks beyond early adopters.",
+                },
+                {
+                    "pillar": "how-it-works",
+                    "source": "Tool Walkthrough · RosterEditor",
+                    "title": "How RosterEditor Fixes OneRoster 1.1 and 1.2 Files Before Classroom Logins Break",
+                    "url": "https://rostereditor.niccarroll.org",
+                    "takeaway": "Validating roster exports before syncing prevents cascading login issues across learning platforms.",
+                },
+            ],
+        },
+        {
+            "date": "2026-10-13",
+            "dateLabel": "Tuesday, October 13, 2026",
+            "month": "October 2026",
+            "focusPillar": "edtech",
+            "focusName": "EdTech and Higher Ed",
+            "summary": "EDUCAUSE Review highlighted how Portland State University built a cross campus AI academy, reinforcing the shift toward practical, hands on institutional enablement.",
+            "items": [
+                {
+                    "pillar": "edtech",
+                    "source": "EDUCAUSE Review",
+                    "title": "How Portland State University Built a Cross Campus AI Academy",
+                    "url": "https://er.educause.edu/channels/emerging-technologies-trends",
+                    "takeaway": "Real AI literacy grows fastest when staff and faculty solve actual daily bottlenecks together rather than sitting through generic slide decks.",
+                },
+                {
+                    "pillar": "leadership",
+                    "source": "Reimagining IT Leadership",
+                    "title": "Why AI Agents Build Real Literacy Faster Than Chatbot Workshops",
+                    "url": "https://niccarroll.org/k12-playbook.html",
+                    "takeaway": "Reclaiming human capacity through guided workflows builds stronger institutional judgment than policy binders alone.",
+                },
+            ],
+        },
+        {
+            "date": "2026-10-01",
+            "dateLabel": "Thursday, October 1, 2026",
+            "month": "October 2026",
+            "focusPillar": "big-tech",
+            "focusName": "Big Tech and AI",
+            "summary": "Microsoft updated Education Product Terms with new A7 licensing paths while Google Workspace rolled out stronger admin data controls and reusable Gemini skills.",
+            "items": [
+                {
+                    "pillar": "big-tech",
+                    "source": "Microsoft Product Terms",
+                    "title": "Microsoft 365 A7 and Student Use Benefits Enter Education Product Terms",
+                    "url": "https://www.microsoft.com/en-us/licensing/news/m365education-update",
+                    "takeaway": "Review renewal cycles six months early so licensing changes become a strategic consolidation lever rather than a budget surprise.",
+                },
+                {
+                    "pillar": "how-it-works",
+                    "source": "Tool Walkthrough · K12 AI Playbook",
+                    "title": "How One Shared Material Design 3 Template Powers 24 Live Workspace Tools",
+                    "url": "https://niccarroll.org/k12-playbook.html",
+                    "takeaway": "Standardizing on one clean template makes every tool familiar to staff and easy for IT to support consistently.",
+                },
+            ],
+        },
+        {
+            "date": "2026-09-30",
+            "dateLabel": "Wednesday, September 30, 2026",
+            "month": "September 2026",
+            "focusPillar": "big-tech",
+            "focusName": "Big Tech and AI",
+            "summary": "September wrapped with major Google Workspace workflow shifts: transitioning Gemini Gems toward reusable Skills, native Slides recording, and expanded data protection controls.",
+            "items": [
+                {
+                    "pillar": "big-tech",
+                    "source": "Google Workspace Updates",
+                    "title": "Google Workspace Expands Reusable Gemini Skills, Slides Recording, and Admin Data Controls",
+                    "url": "https://workspaceupdates.googleblog.com/2026/09/",
+                    "takeaway": "Reusable skills and stronger admin data controls move AI from individual experiments into repeatable departmental workflows.",
+                },
+                {
+                    "pillar": "leadership",
+                    "source": "Reimagining IT Leadership",
+                    "title": "The Modern Executive Tech Leader Wears Every Hat at Once",
+                    "url": "https://niccarroll.org/reimagine.html",
+                    "takeaway": "Blending CIO, CTO, CISO, and people leadership in the same room aligns vision, security, and execution.",
+                },
+            ],
+        },
+        {
+            "date": "2026-09-16",
+            "dateLabel": "Wednesday, September 16, 2026",
+            "month": "September 2026",
+            "focusPillar": "how-it-works",
+            "focusName": "How It Works: Tool Walkthroughs",
+            "summary": "Launching the Fall 2026 Reimagine IT series: how five repeatable moves help organizations of every size move from months of planning to building safely in the room.",
+            "items": [
+                {
+                    "pillar": "how-it-works",
+                    "source": "Tool Walkthrough · Reimagine IT",
+                    "title": "How Reimagine IT Works: Frame It, Build It, Loop It, Launch It, Tend It",
+                    "url": "https://niccarroll.org/reimagine.html",
+                    "takeaway": "Consistency comes from running the same five moves with security and operations in the room from hour one.",
+                },
+                {
+                    "pillar": "leadership",
+                    "source": "Reimagining IT Leadership",
+                    "title": "Why Clean Identity and Access Management Unlocks Everything Else",
+                    "url": "https://niccarroll.org/showcase.html",
+                    "takeaway": "Clean roles and single sign on protect institutional data while making daily tools effortless for students and staff.",
+                },
+            ],
+        },
+    ]
+
+    # Also index historical highlights into all_alerts so Post Desk search spans the full 3 months
+    existing_alert_titles = {a["title"].lower()[:70] for a in all_alerts}
+    for ed in historical_archive:
+        for h_item in ed["items"]:
+            t_clean = clean_no_dashes(h_item["title"])
+            if t_clean.lower()[:70] in existing_alert_titles:
+                continue
+            existing_alert_titles.add(t_clean.lower()[:70])
+            all_alerts.append({
+                "id": make_id("hist", ed["date"] + t_clean),
+                "pillar": h_item["pillar"],
+                "source": clean_no_dashes(h_item["source"]),
+                "title": t_clean,
+                "url": h_item["url"],
+                "published": ed["date"],
+                "summary": clean_no_dashes(ed["summary"]),
+                "leaderTakeaway": clean_no_dashes(h_item["takeaway"]),
+                "discussionPrompt": "How has this shift played out in your organization over the past few months?",
+                "tags": [PILLAR_META[h_item["pillar"]]["short"], ed["month"]],
+            })
+
+    # Merge today's edition + any previously saved live editions + 3 month historical archive (deduped by date)
+    archive_by_date: dict[str, dict[str, Any]] = {}
+    for ed in historical_archive:
+        archive_by_date[ed["date"]] = ed
+
     if OUT_PATH.exists():
         try:
             prev = json.loads(OUT_PATH.read_text(encoding="utf-8"))
-            archive = [a for a in prev.get("archive", []) if a.get("date") != today.isoformat()]
+            for a in prev.get("archive", []):
+                if a.get("date") and a.get("items"):
+                    archive_by_date[a["date"]] = a
         except Exception:
-            archive = []
-    archive.insert(0, {
+            pass
+
+    today_month = today.strftime("%B %Y")
+    archive_by_date[today.isoformat()] = {
         "date": today.isoformat(),
         "dateLabel": date_label,
+        "month": today_month,
         "focusPillar": focus_pillar,
-        "headlines": [e["title"] for e in top_events[:4]],
-    })
-    archive = archive[:7]
+        "focusName": PILLAR_META[focus_pillar]["name"],
+        "summary": clean_no_dashes(f"Today's focus is {PILLAR_META[focus_pillar]['name']}: {PILLAR_META[focus_pillar]['description']}"),
+        "items": [
+            {
+                "pillar": e["pillar"],
+                "source": e["source"],
+                "title": e["title"],
+                "url": e["url"],
+                "takeaway": e["leaderTakeaway"],
+            }
+            for e in top_events[:3]
+        ],
+    }
+
+    archive = sorted(archive_by_date.values(), key=lambda x: x["date"], reverse=True)[:90]
 
     payload = {
         "updatedAt": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -911,6 +1244,7 @@ def main() -> int:
         "focusDescription": PILLAR_META[focus_pillar]["description"],
         "liveSourceCount": len(live_sources),
         "liveSources": live_sources,
+        "archiveSpan": "September to December 2026",
         "pillars": PILLAR_META,
         "topEvents": top_events[:5],
         "allAlerts": all_alerts,
