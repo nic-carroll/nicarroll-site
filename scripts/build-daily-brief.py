@@ -801,6 +801,54 @@ WEEKLY_SHORTCUT_TIPS: list[dict[str, Any]] = [
         "text": "Jump straight to a policy term, student name, or setting inside any web page, PDF, or spreadsheet.",
         "footerNote": "On Mac, press Command + F.",
     },
+    {
+        "title": "Paste Clean Text Without Broken Fonts",
+        "keys": ["Ctrl", "Shift", "V"],
+        "text": "Paste copied text so it matches your document font and size automatically instead of bringing messy web styling.",
+        "footerNote": "On Mac, press Command + Shift + V.",
+    },
+    {
+        "title": "Snap Two Windows Side by Side",
+        "keys": ["Win", "Left Arrow"],
+        "text": "Put your gradebook on the left and student work on the right for faster grading and side by side planning.",
+        "footerNote": "Press Win + Right Arrow to dock the second window.",
+    },
+    {
+        "title": "Open Clipboard History Anytime",
+        "keys": ["Win", "V"],
+        "text": "View your recent copied snippets and pin frequently used links, rubric comments, or email replies.",
+        "footerNote": "Click Turn On the first time you press Win + V.",
+    },
+    {
+        "title": "Quick Zoom for Classroom Projectors",
+        "keys": ["Ctrl", "+"],
+        "text": "Make web pages and documents readable from the back row in one second without changing monitor resolution.",
+        "footerNote": "Press Ctrl + 0 to snap back to 100 percent.",
+    },
+    {
+        "title": "Switch Open Apps Without Reaching for the Mouse",
+        "keys": ["Alt", "Tab"],
+        "text": "Flip smoothly between slides, attendance, and notes during live instruction or cabinet presentations.",
+        "footerNote": "On Mac, press Command + Tab.",
+    },
+    {
+        "title": "Jump Straight to the Browser Address Bar",
+        "keys": ["Ctrl", "L"],
+        "text": "Highlight the current URL instantly to copy a link or type a new destination without clicking.",
+        "footerNote": "On Mac, press Command + L.",
+    },
+    {
+        "title": "Open Emoji and Symbol Picker Anywhere",
+        "keys": ["Win", "."],
+        "text": "Insert clear visual checkmarks, arrows, and symbols into student feedback, newsletters, and headings.",
+        "footerNote": "On Mac, press Control + Command + Space.",
+    },
+    {
+        "title": "Force a Clean Browser Refresh",
+        "keys": ["Ctrl", "Shift", "R"],
+        "text": "Reload a page fresh from the server whenever a dashboard, LMS screen, or form looks stuck on old data.",
+        "footerNote": "On Mac, press Command + Shift + R.",
+    },
 ]
 
 WEEKLY_PRACTICAL_TIPS: list[dict[str, Any]] = [
@@ -845,6 +893,86 @@ WEEKLY_PRACTICAL_TIPS: list[dict[str, Any]] = [
             {"icon": "kebab", "label": "The Kebab (Options)", "color": "#1f5f9e"},
         ],
     },
+    {
+        "title": "Three Step AI Prompt Guardrail for Staff",
+        "subtitle": "Get better results while keeping student data private",
+        "bullets": [
+            "Never paste student names, IDs, IEPs, or grades into public AI tools.",
+            "Give the AI a clear role, audience, and format before asking for a draft.",
+            "Always verify facts, dates, and policy references before sharing.",
+        ],
+        "footerNote": "Human review turns a fast draft into a trustworthy resource.",
+    },
+    {
+        "title": "Classroom Audio & Mic Quick Care",
+        "subtitle": "Clear sound boosts focus for every seat in the room",
+        "bullets": [
+            "Dock teacher microphones in the charger at the end of every school day.",
+            "Keep the mic clipped near the collarbone, away from lanyards or badges.",
+            "Test audio levels before morning announcements and video lessons.",
+        ],
+        "footerNote": "Consistent classroom audio lowers vocal strain and lifts engagement.",
+    },
+    {
+        "title": "Make Student Login Faster for Early Grades",
+        "subtitle": "Save 10 minutes of instructional time every morning",
+        "bullets": [
+            "Use ClassLink QuickCards or Clever Badges for K through 2nd grade.",
+            "Laminate badges on a ring or tape them inside student folders.",
+            "Reprint damaged QR cards in seconds from the teacher portal.",
+        ],
+        "footerNote": "Less password troubleshooting means more time teaching.",
+    },
+    {
+        "title": "Tame Tab Overload With Tab Groups",
+        "subtitle": "Organize daily classes, meetings, and admin tools cleanly",
+        "bullets": [
+            "Right click any browser tab and choose Add Tab to New Group.",
+            "Color code groups by class period, committee, or daily workflow.",
+            "Click the group label to collapse tabs when sharing your screen.",
+        ],
+        "footerNote": "Keeps projected screens tidy during lessons and presentations.",
+    },
+    {
+        "title": "Restart Once a Week to Prevent Glitches",
+        "subtitle": "The simplest habit for faster laptops and fewer crashes",
+        "bullets": [
+            "Closing the lid puts a laptop to sleep instead of applying updates.",
+            "Run a full Restart every Friday afternoon before packing up.",
+            "Scheduled restarts clear memory leaks and install critical security patches.",
+        ],
+        "footerNote": "Solves a surprising number of audio, Wi Fi, and camera hiccups.",
+    },
+    {
+        "title": "Check Approved Apps Before Rostering",
+        "subtitle": "Use vetted tools that protect privacy and work on campus",
+        "bullets": [
+            "Search your district or campus approved catalog before trying a new site.",
+            "Confirm 1EdTech or institutional privacy review before creating student accounts.",
+            "Submit new app requests early so IT can review before unit launch.",
+        ],
+        "footerNote": "Vetted software avoids mid semester surprises for teachers and families.",
+    },
+    {
+        "title": "Turn Repetitive Spreadsheets Into Mini Tools",
+        "subtitle": "Save hours each week inside Google Workspace",
+        "bullets": [
+            "Use Google Forms + Sheets to standardize walk throughs and check ins.",
+            "Add data validation dropdowns so entries stay clean and reportable.",
+            "Explore the free K12 AI Playbook templates on NicCarroll.org.",
+        ],
+        "footerNote": "Clean inputs eliminate hours of manual Friday cleanup.",
+    },
+    {
+        "title": "Keep Laptop Cases Sticker Free & Ready",
+        "subtitle": "Protect instructional devices all year long",
+        "bullets": [
+            "Avoid overnight laptop storage in hot or freezing vehicles.",
+            "Keep chargers coiled loosely to prevent frayed power tips.",
+            "Report cracked screens or loose hinges early before testing windows.",
+        ],
+        "footerNote": "Early repairs keep spare device pools healthy for every school.",
+    },
 ]
 
 WEEKLY_SECURITY_HABITS: list[dict[str, Any]] = [
@@ -875,6 +1003,96 @@ WEEKLY_SECURITY_HABITS: list[dict[str, Any]] = [
         ],
         "footerNote": "Five minutes of cleanup prevents lost work all semester.",
     },
+    {
+        "title": "Spot Urgent Gift Card & Payroll Phishing Fast",
+        "bullets": [
+            "Inspect the actual sender address, not just the display name.",
+            "Be skeptical of urgent requests asking you to keep a task confidential.",
+            "Verify any banking or payroll change through a known phone number.",
+        ],
+        "footerNote": "When in doubt, report the email to your security team first.",
+    },
+    {
+        "title": "Protect Screens During Live Presenting",
+        "bullets": [
+            "Close email, chat, and gradebook tabs before plugging into a projector.",
+            "Turn on Do Not Disturb so private popups never flash on screen.",
+            "Share a single browser window instead of your entire desktop.",
+        ],
+        "footerNote": "Prevents accidental FERPA disclosures during class or meetings.",
+    },
+    {
+        "title": "Use Passphrases Instead of Recycled Passwords",
+        "bullets": [
+            "Combine three or four unrelated words for a strong, memorable passphrase.",
+            "Never reuse your institutional password on personal shopping or social sites.",
+            "Use your organization's approved password manager when available.",
+        ],
+        "footerNote": "Unique passphrases stop one outside breach from reaching campus.",
+    },
+    {
+        "title": "Review Shared Drive Links Each Quarter",
+        "bullets": [
+            "Change 'Anyone with the link' back to restricted when collaboration ends.",
+            "Remove departed staff or graduated students from shared folders.",
+            "Never store spreadsheets with sensitive student PII in public folders.",
+        ],
+        "footerNote": "Good folder hygiene keeps private records truly private.",
+    },
+    {
+        "title": "Keep Campus Wi Fi and Guest Networks Separate",
+        "bullets": [
+            "Connect district and university laptops to the secure staff network.",
+            "Place personal phones and visitor devices on the dedicated guest Wi Fi.",
+            "Avoid joining unknown public hotspots without VPN when traveling.",
+        ],
+        "footerNote": "Network segmentation protects core academic and finance systems.",
+    },
+]
+
+CURATED_EDTECH_SPOTLIGHTS: list[dict[str, Any]] = [
+    {
+        "title": "Designing Low Friction Digital Experiences Across Higher Ed Campuses",
+        "source": "EdTech Higher Education",
+        "url": "https://edtechmagazine.com/higher/",
+        "summary": "Universities are simplifying identity, advising, and LMS touchpoints so students spend less time hunting through portals and more time learning.",
+        "leaderTakeaway": "Audit the top five student and faculty workflows this month and remove one unnecessary login or form step.",
+    },
+    {
+        "title": "Why Districts Should Introduce AI to Teachers and Staff Before Students",
+        "source": "EdTech K12",
+        "url": "https://edtechmagazine.com/k12/",
+        "summary": "School districts seeing the strongest AI adoption start by helping teachers reclaim planning and administrative time with clear privacy guardrails.",
+        "leaderTakeaway": "Pair one real staff bottleneck with a guided AI workflow before launching broad student facing initiatives.",
+    },
+    {
+        "title": "Building Accessible Digital Classrooms Ahead of Federal ADA Deadlines",
+        "source": "EDUCAUSE Review",
+        "url": "https://er.educause.edu/",
+        "summary": "Campuses and districts are embedding WCAG 2.1 AA checks directly into web templates, LMS courses, and document workflows.",
+        "leaderTakeaway": "Bake accessibility into templates and publishing workflows so compliance happens by default instead of manual cleanup.",
+    },
+    {
+        "title": "Modernizing Campus Identity and Passwordless MFA for Faculty and Staff",
+        "source": "EDUCAUSE Review",
+        "url": "https://er.educause.edu/",
+        "summary": "Higher education IT teams are pairing phishing resistant MFA with streamlined single sign on to strengthen security without slowing down class starts.",
+        "leaderTakeaway": "Pair every security upgrade with a 60 second visual quick guide so staff adopt it smoothly on day one.",
+    },
+    {
+        "title": "Using Interactive Classroom Audio to Lift Student Engagement and Equity",
+        "source": "EdTech K12",
+        "url": "https://edtechmagazine.com/k12/",
+        "summary": "Districts investing in distributed classroom audio and in house technician support report clearer instruction and lower teacher vocal fatigue.",
+        "leaderTakeaway": "Include classroom audio health in routine school walkthroughs so issues are fixed before teachers lose a lesson.",
+    },
+    {
+        "title": "Practical Data Governance for K12 and Higher Ed AI Builders",
+        "source": "EdTech Higher Education",
+        "url": "https://edtechmagazine.com/higher/",
+        "summary": "Institutions are replacing blanket AI bans with tiered data rules that clearly separate public, internal, and restricted student records.",
+        "leaderTakeaway": "Publish a one page traffic light guide showing staff exactly what data is green, yellow, or red for AI tools.",
+    },
 ]
 
 
@@ -892,7 +1110,7 @@ def build_weekly_installments(
     )
 
     edtech_list = by_pillar.get("edtech") or []
-    best_edtech = edtech_list[0] if edtech_list else FALLBACK_ALERTS[1]
+    best_edtech = edtech_list[0] if edtech_list else CURATED_EDTECH_SPOTLIGHTS[0]
     shortcut_tip = WEEKLY_SHORTCUT_TIPS[iso_week % len(WEEKLY_SHORTCUT_TIPS)]
     practical_tip = WEEKLY_PRACTICAL_TIPS[iso_week % len(WEEKLY_PRACTICAL_TIPS)]
     sec_habit = WEEKLY_SECURITY_HABITS[iso_week % len(WEEKLY_SECURITY_HABITS)]
@@ -926,191 +1144,94 @@ def build_weekly_installments(
             "qrLabel": "",
         }
 
-    current_edition: dict[str, Any] = {
-        "id": f"wk-{iso_year}-w{iso_week:02d}",
-        "weekKey": f"{iso_year}-W{iso_week:02d}",
-        "orgName": "Weekly Tech Brief",
-        "orgSub": "K12 and Higher Ed Technology",
-        "vol": f"Vol {iso_week}, {iso_year}",
-        "editionTag": week_label,
-        "category": "K12 & Higher Ed",
-        "theme": "navy-amber",
-        "leaderName": "Nic Carroll",
-        "leaderRole": "niccarroll.org/brief.html",
-        "summary": clean_no_dashes(
-            f"Best in EdTech: {best_edtech['title']}. Tool Spotlight: {tool_item['title']}. Plus two practical classroom and leadership tech tips."
-        ),
-        "highlights": [
-            clean_no_dashes(f"Best in EdTech: {best_edtech['title']}"),
-            clean_no_dashes(f"How to Use: {tool_item['source'].replace('Tool Walkthrough · ', '')}"),
-            clean_no_dashes(f"Tech Tips: {shortcut_tip['title']} and {practical_tip['title']}"),
-        ],
-        "tiles": [
-            {
-                "id": f"w{iso_week}-edtech",
-                "type": "qr",
-                "kicker": "Best in EdTech This Week",
-                "fullWidth": True,
-                "headingColor": "secondary",
-                "bgStyle": "soft-blue",
-                "title": clean_no_dashes(best_edtech["title"]),
-                "subtitle": clean_no_dashes(f"Spotted in {best_edtech['source']}"),
-                "text": clean_no_dashes(best_edtech["summary"]),
-                "bullets": [clean_no_dashes(f"Practical Takeaway: {best_edtech['leaderTakeaway']}")],
-                "qrUrl": best_edtech["url"],
-                "qrLabel": "Read Source",
-            },
-            {
-                "id": f"w{iso_week}-tool",
-                "type": "qr",
-                "kicker": "Tool Spotlight: How to Use It",
-                "fullWidth": True,
-                "headingColor": "primary",
-                "bgStyle": "white",
-                "title": clean_no_dashes(tool_item["title"]),
-                "subtitle": clean_no_dashes(tool_item["purpose"]),
-                "text": clean_no_dashes(tool_item["howItFunctions"]),
-                "bullets": [clean_no_dashes(f"Try This Week: {tool_item['consistentMethod']}")],
-                "qrUrl": tool_item["url"],
-                "qrLabel": "Open Tool",
-            },
-            {
-                "id": f"w{iso_week}-tip1",
-                "type": "shortcut",
-                "kicker": "Tech Tip #1",
-                "fullWidth": False,
-                "headingColor": "secondary",
-                "bgStyle": "white",
-                "title": clean_no_dashes(shortcut_tip["title"]),
-                "keys": shortcut_tip["keys"],
-                "text": clean_no_dashes(shortcut_tip["text"]),
-                "footerNote": clean_no_dashes(shortcut_tip["footerNote"]),
-            },
-            make_practical_tile(practical_tip, f"w{iso_week}-tip2"),
-            {
-                "id": f"w{iso_week}-sec",
-                "type": "callout",
-                "kicker": "Security & Privacy Habit",
-                "fullWidth": False,
-                "headingColor": "white",
-                "bgStyle": "solid-primary",
-                "title": clean_no_dashes(sec_habit["title"]),
-                "subtitle": "",
-                "text": "",
-                "bullets": [clean_no_dashes(b) for b in sec_habit["bullets"]],
-                "footerNote": clean_no_dashes(sec_habit["footerNote"]),
-            },
-            {
-                "id": f"w{iso_week}-all",
-                "type": "qr",
-                "kicker": "Download & Customize",
-                "fullWidth": False,
-                "headingColor": "accent",
-                "bgStyle": "white",
-                "title": "InSTALLments by NicCarroll.org",
-                "subtitle": "Free one page posters for schools and campuses",
-                "text": "Scan to browse past editions, download print ready PDFs, or customize this poster with your own school or university logo.",
-                "bullets": ["New edition published every week", "Zero login required to download"],
-                "qrUrl": "https://niccarroll.org/installments.html",
-                "qrLabel": "All Editions",
-            },
-        ],
-    }
-
-    # Build 4 curated recent editions so visitors always see a rich archive
-    archive_editions: list[dict[str, Any]] = [current_edition]
-    for offset in range(1, 5):
-        past_date = week_monday - dt.timedelta(days=7 * offset)
-        p_year, p_week, _ = past_date.isocalendar()
-        p_label = (
-            past_date.strftime("Week of %B %-d, %Y")
-            if sys.platform != "win32"
-            else past_date.strftime("Week of %B %d, %Y")
-        )
-        p_tool = TOOL_WALKTHROUGHS[(iso_week - offset) % len(TOOL_WALKTHROUGHS)]
-        p_short = WEEKLY_SHORTCUT_TIPS[(iso_week - offset) % len(WEEKLY_SHORTCUT_TIPS)]
-        p_prac = WEEKLY_PRACTICAL_TIPS[(iso_week - offset) % len(WEEKLY_PRACTICAL_TIPS)]
-        p_sec = WEEKLY_SECURITY_HABITS[(iso_week - offset) % len(WEEKLY_SECURITY_HABITS)]
-        p_edtech = edtech_list[offset % len(edtech_list)] if edtech_list else FALLBACK_ALERTS[1]
-        themes_cycle = ["district-green", "campus-blue", "cyber-slate", "navy-amber"]
-        cats_cycle = ["Classroom Tools", "Higher Ed", "Security & Privacy", "K12 & Higher Ed"]
-
-        archive_editions.append({
-            "id": f"wk-{p_year}-w{p_week:02d}",
-            "weekKey": f"{p_year}-W{p_week:02d}",
+    def build_edition_obj(
+        ed_year: int,
+        ed_week: int,
+        ed_label: str,
+        category: str,
+        theme_id: str,
+        edtech_story: dict[str, Any],
+        tool_walk: dict[str, Any],
+        short_tip: dict[str, Any],
+        prac_tip: dict[str, Any],
+        sec_tip: dict[str, Any],
+    ) -> dict[str, Any]:
+        return {
+            "id": f"wk-{ed_year}-w{ed_week:02d}",
+            "weekKey": f"{ed_year}-W{ed_week:02d}",
             "orgName": "Weekly Tech Brief",
             "orgSub": "K12 and Higher Ed Technology",
-            "vol": f"Vol {p_week}, {p_year}",
-            "editionTag": p_label,
-            "category": cats_cycle[(offset - 1) % len(cats_cycle)],
-            "theme": themes_cycle[(offset - 1) % len(themes_cycle)],
+            "vol": f"Vol {ed_week}, {ed_year}",
+            "editionTag": ed_label,
+            "category": category,
+            "theme": theme_id,
             "leaderName": "Nic Carroll",
-            "leaderRole": "niccarroll.org/installments",
+            "leaderRole": "NicCarroll.org",
             "summary": clean_no_dashes(
-                f"Best in EdTech: {p_edtech['title']}. Tool Spotlight: {p_tool['title']}."
+                f"Best in EdTech: {edtech_story['title']}. Tool Spotlight: {tool_walk['title']}. Plus two practical classroom and leadership tech tips."
             ),
             "highlights": [
-                clean_no_dashes(f"Best in EdTech: {p_edtech['title']}"),
-                clean_no_dashes(f"How to Use: {p_tool['source'].replace('Tool Walkthrough · ', '')}"),
-                clean_no_dashes(f"Tech Tips: {p_short['title']} and {p_prac['title']}"),
+                clean_no_dashes(f"Best in EdTech: {edtech_story['title']}"),
+                clean_no_dashes(f"How to Use: {tool_walk['source'].replace('Tool Walkthrough · ', '')}"),
+                clean_no_dashes(f"Tech Tips: {short_tip['title']} and {prac_tip['title']}"),
             ],
             "tiles": [
                 {
-                    "id": f"w{p_week}-edtech",
+                    "id": f"w{ed_week}-edtech",
                     "type": "qr",
                     "kicker": "Best in EdTech This Week",
                     "fullWidth": True,
                     "headingColor": "secondary",
                     "bgStyle": "soft-blue",
-                    "title": clean_no_dashes(p_edtech["title"]),
-                    "subtitle": clean_no_dashes(f"Spotted in {p_edtech['source']}"),
-                    "text": clean_no_dashes(p_edtech["summary"]),
-                    "bullets": [clean_no_dashes(f"Practical Takeaway: {p_edtech['leaderTakeaway']}")],
-                    "qrUrl": p_edtech["url"],
+                    "title": clean_no_dashes(edtech_story["title"]),
+                    "subtitle": clean_no_dashes(f"Spotted in {edtech_story['source']}"),
+                    "text": clean_no_dashes(edtech_story["summary"]),
+                    "bullets": [clean_no_dashes(f"Practical Takeaway: {edtech_story['leaderTakeaway']}")],
+                    "qrUrl": edtech_story["url"],
                     "qrLabel": "Read Source",
                 },
                 {
-                    "id": f"w{p_week}-tool",
+                    "id": f"w{ed_week}-tool",
                     "type": "qr",
                     "kicker": "Tool Spotlight: How to Use It",
                     "fullWidth": True,
                     "headingColor": "primary",
                     "bgStyle": "white",
-                    "title": clean_no_dashes(p_tool["title"]),
-                    "subtitle": clean_no_dashes(p_tool["purpose"]),
-                    "text": clean_no_dashes(p_tool["howItFunctions"]),
-                    "bullets": [clean_no_dashes(f"Try This Week: {p_tool['consistentMethod']}")],
-                    "qrUrl": p_tool["url"],
+                    "title": clean_no_dashes(tool_walk["title"]),
+                    "subtitle": clean_no_dashes(tool_walk["purpose"]),
+                    "text": clean_no_dashes(tool_walk["howItFunctions"]),
+                    "bullets": [clean_no_dashes(f"Try This Week: {tool_walk['consistentMethod']}")],
+                    "qrUrl": tool_walk["url"],
                     "qrLabel": "Open Tool",
                 },
                 {
-                    "id": f"w{p_week}-tip1",
+                    "id": f"w{ed_week}-tip1",
                     "type": "shortcut",
                     "kicker": "Tech Tip #1",
                     "fullWidth": False,
                     "headingColor": "secondary",
                     "bgStyle": "white",
-                    "title": clean_no_dashes(p_short["title"]),
-                    "keys": p_short["keys"],
-                    "text": clean_no_dashes(p_short["text"]),
-                    "footerNote": clean_no_dashes(p_short["footerNote"]),
+                    "title": clean_no_dashes(short_tip["title"]),
+                    "keys": short_tip["keys"],
+                    "text": clean_no_dashes(short_tip["text"]),
+                    "footerNote": clean_no_dashes(short_tip["footerNote"]),
                 },
-                make_practical_tile(p_prac, f"w{p_week}-tip2"),
+                make_practical_tile(prac_tip, f"w{ed_week}-tip2"),
                 {
-                    "id": f"w{p_week}-sec",
+                    "id": f"w{ed_week}-sec",
                     "type": "callout",
                     "kicker": "Security & Privacy Habit",
                     "fullWidth": False,
                     "headingColor": "white",
                     "bgStyle": "solid-primary",
-                    "title": clean_no_dashes(p_sec["title"]),
+                    "title": clean_no_dashes(sec_tip["title"]),
                     "subtitle": "",
                     "text": "",
-                    "bullets": [clean_no_dashes(b) for b in p_sec["bullets"]],
-                    "footerNote": clean_no_dashes(p_sec["footerNote"]),
+                    "bullets": [clean_no_dashes(b) for b in sec_tip["bullets"]],
+                    "footerNote": clean_no_dashes(sec_tip["footerNote"]),
                 },
                 {
-                    "id": f"w{p_week}-all",
+                    "id": f"w{ed_week}-all",
                     "type": "qr",
                     "kicker": "Download & Customize",
                     "fullWidth": False,
@@ -1124,7 +1245,45 @@ def build_weekly_installments(
                     "qrLabel": "All Editions",
                 },
             ],
-        })
+        }
+
+    current_edition = build_edition_obj(
+        iso_year, iso_week, week_label, "K12 & Higher Ed", "navy-amber",
+        best_edtech, tool_item, shortcut_tip, practical_tip, sec_habit
+    )
+
+    # Build 11 additional weekly volumes (12 total volumes = full 3 month showcase archive)
+    archive_editions: list[dict[str, Any]] = [current_edition]
+    combined_edtech = list(edtech_list) + [c for c in CURATED_EDTECH_SPOTLIGHTS if c["title"] not in {e["title"] for e in edtech_list}]
+    themes_cycle = ["district-green", "campus-blue", "cyber-slate", "navy-amber"]
+    cats_cycle = ["Classroom Tools", "Higher Ed", "Security & Privacy", "K12 & Higher Ed"]
+
+    for offset in range(1, 12):
+        past_date = week_monday - dt.timedelta(days=7 * offset)
+        p_year, p_week, _ = past_date.isocalendar()
+        p_label = (
+            past_date.strftime("Week of %B %-d, %Y")
+            if sys.platform != "win32"
+            else past_date.strftime("Week of %B %d, %Y")
+        )
+        p_tool = TOOL_WALKTHROUGHS[(iso_week - offset) % len(TOOL_WALKTHROUGHS)]
+        p_short = WEEKLY_SHORTCUT_TIPS[(iso_week - offset) % len(WEEKLY_SHORTCUT_TIPS)]
+        p_prac = WEEKLY_PRACTICAL_TIPS[(iso_week - offset) % len(WEEKLY_PRACTICAL_TIPS)]
+        p_sec = WEEKLY_SECURITY_HABITS[(iso_week - offset) % len(WEEKLY_SECURITY_HABITS)]
+        p_edtech = combined_edtech[offset % len(combined_edtech)]
+
+        archive_editions.append(build_edition_obj(
+            p_year,
+            p_week,
+            p_label,
+            cats_cycle[(offset - 1) % len(cats_cycle)],
+            themes_cycle[(offset - 1) % len(themes_cycle)],
+            p_edtech,
+            p_tool,
+            p_short,
+            p_prac,
+            p_sec,
+        ))
 
     return current_edition, archive_editions
 
