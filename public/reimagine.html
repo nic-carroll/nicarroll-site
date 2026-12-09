@@ -79,13 +79,14 @@
   .map-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; align-items: baseline; margin-bottom: 22px; }
   .map-head h3 { font: 700 24px/1.2 var(--display); color: var(--ink); margin: 0; }
   .map-head p { margin: 0; color: var(--ink-soft); font-size: 16px; max-width: 72ch; flex-basis: 100%; }
-  .flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px; counter-reset: mv; }
-  .node { position: relative; background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--link); border-radius: var(--shape-m, 12px); padding: 16px 16px 18px; display: grid; gap: 8px; align-content: start; }
+  .flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: auto auto auto auto 1fr; gap: 8px 22px; counter-reset: mv; }
+  .node { position: relative; background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--link); border-radius: var(--shape-m, 12px); padding: 16px 16px 18px; grid-row: span 5; display: grid; grid-template-rows: auto auto auto auto 1fr; grid-template-rows: subgrid; row-gap: 8px; align-content: start; }
   .node:not(:last-child)::after { content: ""; position: absolute; right: -17px; top: 26px; width: 9px; height: 9px; border-top: 2px solid var(--link); border-right: 2px solid var(--link); transform: rotate(45deg); }
   .node .k { font: 700 11.5px/1 var(--body); color: var(--accent-ink); letter-spacing: .08em; text-transform: uppercase; }
   .node h4 { font: 700 21px/1.1 var(--display); color: var(--ink); margin: 0; }
   .node .walk { font-size: 13.5px; line-height: 1.4; color: var(--ink-soft); margin: 0; } .node .walk b { color: var(--ink); font-weight: 600; }
-  .node .time { justify-self: start; font: 700 11.5px/1 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--on-accent); background: var(--accent-fill); border-radius: 999px; padding: 6px 11px; }
+  .node .time { justify-self: start; align-self: start; font: 700 11.5px/1.2 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--on-accent); background: var(--accent-fill); border-radius: 999px; padding: 6px 11px; }
+  .node .body { display: grid; gap: 8px; align-content: start; }
   .node .did { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink); }
   .node.quiet { background: var(--md-surface-low, #f6f8fb); border-top-color: #b7c2d0; }
   .node.quiet .did { color: var(--ink-soft); }
@@ -110,7 +111,7 @@
   .roles .card { padding: 20px 22px; } .roles .card h3 { font-size: 18px; margin-bottom: 4px; } .roles .card p { font-size: 15px; }
   .pull { margin: 20px 0 0; padding: 20px 24px; border-left: 4px solid var(--accent-fill); background: var(--surface); border-radius: 0 var(--shape-l, 16px) var(--shape-l, 16px) 0; box-shadow: var(--elev-1); color: var(--ink); font: 600 19px/1.45 var(--display); }
   .note { color: var(--ink-soft); font-size: 14.5px; margin: 14px 0 0; }
-  @media (max-width: 1000px) { .flow { grid-template-columns: 1fr; gap: 14px; } .node:not(:last-child)::after { right: auto; left: 24px; top: auto; bottom: -11px; transform: rotate(135deg); } .facts, .roles, .vs { grid-template-columns: 1fr; } .stagger div { grid-template-columns: 120px repeat(6, 1fr); } }
+  @media (max-width: 1000px) { .flow { grid-template-columns: 1fr; grid-template-rows: none; gap: 14px; } .node { grid-row: auto; grid-template-rows: none; } .node:not(:last-child)::after { right: auto; left: 24px; top: auto; bottom: -11px; transform: rotate(135deg); } .facts, .roles, .vs { grid-template-columns: 1fr; } .stagger div { grid-template-columns: 120px repeat(6, 1fr); } }
 
   .concept { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 18px; align-items: stretch; }
   .concept .stage { background: var(--night); border-radius: var(--shape-xl, 28px); display: grid; place-items: center; padding: 34px; gap: 18px; text-align: center; box-shadow: var(--elev-2); }
@@ -285,7 +286,7 @@
     document.querySelectorAll("#tabs button").forEach((b, i) => { b.setAttribute("aria-selected", i === n); b.tabIndex = i === n ? 0 : -1; });
     $("ex-title").textContent = e.title; $("ex-sit").textContent = e.sit;
     $("flow").innerHTML = MOVES.map((m, i) => { const s = e.steps[i];
-      return `<li class="node${s.quiet ? " quiet" : ""}"><span class="k">0${i + 1} · ${m[0]}</span><h4>${m[1]}</h4><p class="walk">Walk out with: <b>${m[2]}</b></p><span class="time">${esc(s.time)}</span><p class="did">${esc(s.text)}</p>${s.block ? `<p class="block"><b>${esc(s.block[0])}</b>${esc(s.block[1])}</p>` : ""}</li>`; }).join("");
+      return `<li class="node${s.quiet ? " quiet" : ""}"><span class="k">0${i + 1} · ${m[0]}</span><h4>${m[1]}</h4><p class="walk">Walk out with: <b>${m[2]}</b></p><span class="time">${esc(s.time)}</span><div class="body"><p class="did">${esc(s.text)}</p>${s.block ? `<p class="block"><b>${esc(s.block[0])}</b>${esc(s.block[1])}</p>` : ""}</div></li>`; }).join("");
     $("extra").innerHTML = e.stagger ? `<div class="stagger" role="img" aria-label="Build it days are staggered: housing on Monday, onboarding on Wednesday, research the following Monday"><div class="hd"><span>Build it days</span>${["Mon", "Tue", "Wed", "Thu", "Fri", "Mon"].map(d => `<i>${d}</i>`).join("")}</div>${e.stagger.map(r => `<div><span>${esc(r[0])}</span>${[0, 1, 2, 3, 4, 5].map(d => `<i class="${d === r[1] ? "b" : ""}">${d === r[1] ? "build" : ""}</i>`).join("")}</div>`).join("")}</div>` : "";
     $("ex-room").innerHTML = e.room.map(r => `<li>${esc(r)}</li>`).join(""); $("ex-rec").textContent = e.rec; $("ex-res").textContent = e.res; };
   $("tabs").innerHTML = EX.map((e, i) => `<button type="button" role="tab" aria-controls="panel" data-i="${i}"><small>${esc(e.pace)}</small>${esc(e.tab)}</button>`).join("");
