@@ -681,7 +681,7 @@ def build_deterministic_drafts(
             "sourceUrl": big_tech["url"],
         })
 
-    # 4. Cybersecurity Alert in Plain Language
+    # 4. Cybersecurity Alert
     sec = next((e for e in top_events if e["pillar"] == "security"), None)
     if sec:
         sec_post = clean_no_dashes(
