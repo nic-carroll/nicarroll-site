@@ -465,9 +465,14 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
     toast._t = setTimeout(function () { s.classList.remove("show"); }, 2400);
   }
 
+  // Short links for LinkedIn: niccarroll.org/brief.html becomes niccarroll.org/brief (the site serves both).
+  function shortLinks(text) {
+    return String(text || "").replace(/(niccarroll\.org(?:\/[A-Za-z0-9_-]+)+)\.html\b/gi, "$1");
+  }
+
   function cleanNoDashes(text) {
     if (!text) return "";
-    var s = String(text)
+    var s = shortLinks(text)
       .replace(/[ \t]*[\u2014\u2013\u2012\u2015][ \t]*/g, ", ")
       .replace(/[ \t]+-[ \t]+/g, ", ");
     var lines = s.split(/\r?\n/).map(function (ln) {
@@ -1102,7 +1107,7 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
 
       function updateWeekly() {
         var picks = wPool.filter(function (x) { return weeklyIds.indexOf(x.id) >= 0; });
-        var lines = picks.map(function (it, i) { return (i + 1) + ". " + it.source + ": " + it.title + "."; });
+        var lines = picks.map(function (it, i) { return "• " + it.source + ": " + it.title + "."; });
         $("weekly-preview").value = cleanNoDashes(
           "Top 3 stories and practical ideas from my week in EdTech, security, and IT leadership:\n\n" +
           (lines.length ? lines.join("\n") : "Check 3 items above to generate your weekly highlight.") + "\n\n" +
@@ -1147,7 +1152,7 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
       var picks = mPool.filter(function (x) { return monthlyIds.indexOf(x.id) >= 0; });
       var lines = picks.map(function (it, i) {
         var statNote = it.count > 0 ? " (" + it.count + " " + (it.kind === "Download" ? "downloads" : "clicks") + ")" : "";
-        return (i + 1) + ". " + it.label + statNote + ".";
+        return "• " + it.label + statNote + ".";
       });
       var monthName = new Date().toLocaleDateString(undefined, { month: "long", year: "numeric" });
       $("monthly-preview").value = cleanNoDashes(
@@ -1301,7 +1306,7 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
     if (m) return "vol-" + m[1];
     return String((ed && ed.id) || "edition").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
   }
-  function instShareUrl(ed) { return "https://niccarroll.org/installments/" + instSlug(ed) + ".html"; }
+  function instShareUrl(ed) { return "https://niccarroll.org/installments/" + instSlug(ed); }
   // LinkedIn's post box caches each exact link, so posts use a dated link that is always fresh to LinkedIn.
   function instPostUrl(ed) {
     var d = new Date();
@@ -1317,7 +1322,7 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
       .replace(/New weekly one pager is up: InSTALLments by NicCarroll\.org \(([^)]*)\)\./gi, "New weekly InSTALLment ($1) is up.")
       .replace(/InSTALLments by NicCarroll\.org/gi, "InSTALLments")
       .replace(/(^|[^\/\w.])(?:www\.)?niccarroll\.org(?!\/installments\/vol-)(\/[^\s]*)?/gi, "$1")
-      .replace(/https:\/\/niccarroll\.org\/installments\/vol-\d+\.html(\?[^\s]*)?/g, function () { return instPostUrl(ed); });
+      .replace(/https:\/\/niccarroll\.org\/installments\/vol-\d+(\.html)?(\?[^\s]*)?/g, function () { return instPostUrl(ed); });
   }
 
   function buildInstallmentPost(ed) {
@@ -1325,7 +1330,7 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
       return stripBareDomains(instCfg.customText[ed.id], ed);
     }
     var hl = ed.highlights || [];
-    var lines = hl.map(function (h, i) { return (i + 1) + ". " + cleanNoDashes(h) + "."; }).join("\n");
+    var lines = hl.map(function (h, i) { return "• " + cleanNoDashes(h) + "."; }).join("\n");
     return stripBareDomains(cleanNoDashes(
       "New weekly InSTALLment (" + (ed.vol || "Weekly Edition") + ") is up.\n\n" +
       "Built for staff workrooms, lounges, and campus IT boards so people pick up one practical idea in under 60 seconds:\n\n" +

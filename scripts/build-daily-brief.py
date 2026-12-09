@@ -374,6 +374,8 @@ def clean_no_dashes(text: str) -> str:
         return ""
     s = html.unescape(str(text))
     s = re.sub(r"<[^>]+>", " ", s)
+    # Short links for LinkedIn: niccarroll.org/brief.html becomes niccarroll.org/brief (the site serves both)
+    s = re.sub(r"(niccarroll\.org(?:/[A-Za-z0-9_-]+)+)\.html\b", r"\1", s, flags=re.I)
     s = re.sub(r"[ \t]*[\u2014\u2013\u2012\u2015][ \t]*", ", ", s)
     s = re.sub(r"[ \t]+-[ \t]+", ", ", s)
     lines = []
@@ -618,8 +620,8 @@ def build_deterministic_drafts(
     # 1. Daily 3-Event Roundup Post (links naturally to niccarroll.org/brief.html)
     picks = [e for e in top_events if e["pillar"] != "leadership"][:3]
     bullets = "\n".join(
-        f"{idx + 1}. {e['source']}: {e['title']}."
-        for idx, e in enumerate(picks)
+        f"• {e['source']}: {e['title']}."
+        for e in picks
     )
     roundup_post = clean_no_dashes(
         f"Three practical shifts on my radar today for education and technology leaders ({date_label}):\n\n"
