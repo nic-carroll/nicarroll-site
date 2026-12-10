@@ -1,65 +1,65 @@
 {
-  "updatedAt": "2026-12-09T02:59:00Z",
+  "updatedAt": "2026-12-10T01:37:52Z",
   "window": "Last 30 Days",
   "source": "niccarroll.org anonymous click and download counters (zero cookies, zero visitor IDs)",
   "topDownloads": [
     {
-      "id": "Reimagine_IT_Guide_Nic_Carroll.pdf",
-      "label": "Reimagine IT Guide (PDF)",
-      "url": "https://niccarroll.org/assets/Reimagine_IT_Guide_Nic_Carroll.pdf",
-      "count": 0
-    },
-    {
-      "id": "Nic_Carroll_Resume.pdf",
-      "label": "Nic Carroll Resume (PDF)",
-      "url": "https://niccarroll.org/Nic_Carroll_Resume.pdf",
-      "count": 0
-    },
-    {
-      "id": "k12_playbook_kit",
-      "label": "K12 AI Playbook Templates and Directions",
-      "url": "https://niccarroll.org/k12-playbook.html",
-      "count": 0
+      "id": "pdf_vol_50",
+      "label": "Pdf Vol 50",
+      "url": "",
+      "count": 1
     }
   ],
   "topClicks": [
     {
-      "id": "reimagine_html",
-      "label": "Reimagine IT: Five Repeatable Moves",
-      "url": "https://niccarroll.org/reimagine.html",
-      "count": 0
-    },
-    {
-      "id": "showcase_html",
-      "label": "Tool Showcase: NextGen SIS, EduSite, RosterEditor",
-      "url": "https://niccarroll.org/showcase.html",
-      "count": 0
-    },
-    {
-      "id": "brief_html",
-      "label": "Daily Tech Brief",
-      "url": "https://niccarroll.org/brief.html",
-      "count": 0
+      "id": "showcase_html_eagleaudit",
+      "label": "Showcase Html Eagleaudit",
+      "url": "",
+      "count": 1
     }
   ],
   "topPages": [
     {
       "id": "home",
-      "label": "Nic Carroll Home",
-      "url": "https://niccarroll.org/",
-      "count": 0
+      "label": "Home",
+      "url": "",
+      "count": 10
+    },
+    {
+      "id": "installments_vol_50_html",
+      "label": "Installments Vol 50 Html",
+      "url": "",
+      "count": 7
     },
     {
       "id": "brief_html",
-      "label": "Daily Tech Brief",
-      "url": "https://niccarroll.org/brief.html",
-      "count": 0
+      "label": "Brief Html",
+      "url": "",
+      "count": 6
     },
     {
-      "id": "reimagine_html",
-      "label": "Reimagine IT",
-      "url": "https://niccarroll.org/reimagine.html",
-      "count": 0
+      "id": "security_html",
+      "label": "Security Html",
+      "url": "",
+      "count": 2
+    },
+    {
+      "id": "showcase_html",
+      "label": "Showcase Html",
+      "url": "",
+      "count": 2
+    },
+    {
+      "id": "k12_playbook_html",
+      "label": "K12 Playbook Html",
+      "url": "",
+      "count": 2
+    },
+    {
+      "id": "installments_html",
+      "label": "Installments Html",
+      "url": "",
+      "count": 2
     }
   ]
 }
