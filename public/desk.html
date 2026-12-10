@@ -473,6 +473,7 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
   function cleanNoDashes(text) {
     if (!text) return "";
     var s = shortLinks(text)
+      .replace(/\u2800/g, "")
       .replace(/[ \t]*[\u2014\u2013\u2012\u2015][ \t]*/g, ", ")
       .replace(/[ \t]+-[ \t]+/g, ", ");
     var lines = s.split(/\r?\n/).map(function (ln) {
@@ -484,6 +485,19 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
       }).join(" ").replace(/[ \t]+/g, " ").replace(/,\s*,/g, ",");
     });
     return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  }
+
+  // LinkedIn's composer drops completely empty lines on paste, collapsing paragraphs together.
+  // Placing a Braille Pattern Blank (U+2800) on interior blank lines preserves paragraph spacing
+  // across LinkedIn desktop web, mobile web, and iOS/Android apps.
+  function formatForLinkedIn(text) {
+    var clean = cleanNoDashes(text);
+    if (!clean) return "";
+    var lines = clean.split("\n");
+    return lines.map(function (ln, idx) {
+      if (ln === "" && idx > 0 && idx < lines.length - 1) return "\u2800";
+      return ln;
+    }).join("\n");
   }
 
   function hasDashIssue(text) {
@@ -513,14 +527,14 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
   }
 
-  async function copyText(text) {
-    var clean = cleanNoDashes(text);
+  async function copyText(text, opts) {
+    var payload = (opts && opts.linkedin) ? formatForLinkedIn(text) : cleanNoDashes(text);
     try {
-      await navigator.clipboard.writeText(clean);
+      await navigator.clipboard.writeText(payload);
       return true;
     } catch (e) {
       var ta = document.createElement("textarea");
-      ta.value = clean;
+      ta.value = payload;
       ta.style.position = "fixed";
       ta.style.opacity = "0";
       document.body.appendChild(ta);
@@ -531,6 +545,21 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
       return ok;
     }
   }
+
+  // Also preserve paragraph spacing if the user manually selects text in a post editor and presses Cmd+C / Ctrl+C.
+  document.addEventListener("copy", function (e) {
+    var active = document.activeElement;
+    if (!active || active.tagName !== "TEXTAREA" || !active.classList.contains("editor")) return;
+    var start = active.selectionStart;
+    var end = active.selectionEnd;
+    if (typeof start !== "number" || typeof end !== "number" || end <= start) return;
+    var selected = active.value.slice(start, end);
+    if (selected.indexOf("\n\n") < 0) return;
+    if (e.clipboardData && e.clipboardData.setData) {
+      e.preventDefault();
+      e.clipboardData.setData("text/plain", formatForLinkedIn(selected));
+    }
+  });
 
   function wordCount(text) {
     var m = (text || "").trim().match(/\S+/g);
@@ -707,8 +736,8 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
         it.post = cleanNoDashes(it.post);
         ta.value = it.post;
         saveState();
-        var ok = await copyText(it.post);
-        toast(ok ? "Copied clean post to clipboard" : "Select text to copy");
+        var ok = await copyText(it.post, { linkedin: true });
+        toast(ok ? "Copied LinkedIn ready post to clipboard" : "Select text to copy");
       } }, ["Copy Post"]));
       acts.push(el("a", { class: "btn", href: "https://www.linkedin.com/feed/?shareActive=true", target: "_blank", rel: "noopener" }, ["Open LinkedIn"]));
       if (it.status !== "posted") {
@@ -968,8 +997,8 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
     $("ru-stats").textContent = e.target.value.length + " characters · " + wordCount(e.target.value) + " words";
   });
   $("ru-copy").addEventListener("click", async function () {
-    var ok = await copyText($("ru-preview").value);
-    toast(ok ? "Copied daily update to clipboard" : "Select text to copy");
+    var ok = await copyText($("ru-preview").value, { linkedin: true });
+    toast(ok ? "Copied LinkedIn ready daily update" : "Select text to copy");
   });
   $("ru-save").addEventListener("click", function () {
     var txt = cleanNoDashes($("ru-preview").value);
@@ -1189,8 +1218,8 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
   }
 
   $("weekly-copy").addEventListener("click", async function () {
-    var ok = await copyText($("weekly-preview").value);
-    toast(ok ? "Copied Weekly Top 3 post" : "Select text to copy");
+    var ok = await copyText($("weekly-preview").value, { linkedin: true });
+    toast(ok ? "Copied LinkedIn ready Weekly Top 3 post" : "Select text to copy");
   });
   $("weekly-save").addEventListener("click", function () {
     state.items.unshift({
@@ -1212,8 +1241,8 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
     toast("Added Weekly Top 3 to Approved queue");
   });
   $("monthly-copy").addEventListener("click", async function () {
-    var ok = await copyText($("monthly-preview").value);
-    toast(ok ? "Copied Monthly Top 2 post" : "Select text to copy");
+    var ok = await copyText($("monthly-preview").value, { linkedin: true });
+    toast(ok ? "Copied LinkedIn ready Monthly Top 2 post" : "Select text to copy");
   });
   $("monthly-save").addEventListener("click", function () {
     state.items.unshift({
@@ -1389,8 +1418,8 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
           ta.value = clean;
           instCfg.customText[ed.id] = clean;
           saveInstCfg();
-          var ok = await copyText(clean);
-          toast(ok ? "Copied " + ed.vol + " post" : "Select text to copy");
+          var ok = await copyText(clean, { linkedin: true });
+          toast(ok ? "Copied LinkedIn ready " + ed.vol + " post" : "Select text to copy");
         } }, ["Copy Post"]),
         el("a", { class: "btn", href: "installments/" + instSlug(ed) + ".html", target: "_blank", rel: "noopener" }, ["Open Poster Page"]),
         el("a", { class: "btn", href: instPdfPath(ed), download: "InSTALLments_" + instSlug(ed) + "_NicCarroll.pdf" }, ["Download PDF"]),
