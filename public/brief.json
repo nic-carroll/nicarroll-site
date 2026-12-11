@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-10T01:37:27Z",
-  "date": "2026-12-10",
-  "dateLabel": "Thursday, December 10, 2026",
-  "focusPillar": "big-tech",
-  "focusName": "Big Tech and AI",
-  "focusDescription": "Platform shifts and AI releases from major technology companies that change how teams build and work.",
+  "updatedAt": "2026-12-11T04:32:48Z",
+  "date": "2026-12-11",
+  "dateLabel": "Friday, December 11, 2026",
+  "focusPillar": "leadership",
+  "focusName": "Reimagining IT Leadership",
+  "focusDescription": "Leading people and wearing the CIO, CTO, CISO, and innovation hats in one unified executive role.",
   "liveSourceCount": 10,
   "liveSources": [
     "Google Workspace Updates",
@@ -63,62 +63,64 @@
       ]
     },
     {
-      "id": "lead-teams-big-vision",
+      "id": "lead-identity-is-foundation",
       "pillar": "leadership",
       "source": "Reimagining IT Leadership",
-      "title": "Small, Medium, or Large: Every IT Organization Carries the Same Expectations",
+      "title": "Why Clean Identity and Access Management Unlocks Everything Else",
       "url": "https://niccarroll.org/showcase.html",
-      "published": "2026-12-10",
-      "summary": "Small, medium, and large organizations all have to do the same core work and meet the same expectations to build a safe, secure, and reliable technology environment. The difference is staffing, and leadership clarity is what bridges the gap either way.",
-      "leaderTakeaway": "Whether you lead a large division or a stretched team, focus on removing repetitive friction, aligning people around clear standards, and automating routine checks so your staff can focus on security and reliability.",
-      "discussionPrompt": "What part of keeping a safe, secure, and reliable environment feels hardest to scale at your organization's current size?",
+      "published": "2026-12-11",
+      "summary": "Every new AI tool, portal, and classroom platform depends on knowing who someone is and what they should access. Without clean rostering and role based access, even the best software creates friction and risk.",
+      "leaderTakeaway": "Invest in identity hygiene before buying the next shiny platform. Clean roles protect data and make single sign on invisible for students and staff.",
+      "discussionPrompt": "Where does identity or access friction slow your students and staff down the most today?",
       "tags": [
-        "People Leadership",
-        "Reliability",
-        "Strategy"
+        "IAM",
+        "SSO",
+        "Architecture"
       ]
     },
     {
-      "id": "aws-whats-new-amazonrdsfororaclenowsupport",
+      "id": "google-cloud-whatsnewwithgoogledatacloud",
       "pillar": "big-tech",
-      "source": "AWS What's New",
-      "title": "Amazon RDS for Oracle now supports October 2026 Release Update and Supplemental Patch Bundle",
-      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/rds-oracle-oct-2026-ru-spb/",
-      "published": "2026-12-08",
-      "summary": "Amazon Relational Database Service (Amazon RDS) for Oracle now supports the Oracle October 2026 Release Update (RU) for Oracle Database versions 19c, 21c, and 26ai, and the corresponding Supplemental Patch Bundle (SPB) for Oracle Database.",
+      "source": "Google Cloud Blog",
+      "title": "What’s new with Google Data Cloud",
+      "url": "https://cloud.google.com/blog/products/data-analytics/whats-new-with-google-data-cloud/",
+      "published": "2026-12-10",
+      "summary": "December 7, December 11\n\nAutomating CI/CD and AgentOps for BigQuery data agents : A new AgentOps blueprint shows how to bring DevOps rigor to no code BigQuery data agents built with Conversational Analytics (GA).",
+      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
+      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
+      "tags": [
+        "AI and Agents",
+        "Cloud"
+      ]
+    },
+    {
+      "id": "kev-cve2026136858",
+      "pillar": "security",
+      "source": "CISA Known Exploited Vulnerabilities",
+      "title": "JetBrains TeamCity: JetBrains TeamCity Authorization Bypass Through User Controlled Key Vulnerability (CVE 2026 136858)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-12-10",
+      "summary": "JetBrains TeamCity On Premises contains an authorization bypass through user controlled key vulnerability in build agent registration that allows an unauthenticated remote attacker to impersonate and take over an authorized build agent.",
+      "leaderTakeaway": "Confirm whether JetBrains TeamCity runs anywhere on your network and verify remediation before the CISA due date.",
+      "discussionPrompt": "How do you keep active vulnerability tracking clear and calm for non technical executives?",
+      "tags": [
+        "CISA KEV",
+        "Security",
+        "Patching"
+      ]
+    },
+    {
+      "id": "google-cloud-buildandquerylookerfromantig",
+      "pillar": "big-tech",
+      "source": "Google Cloud Blog",
+      "title": "Build and query Looker from Antigravity",
+      "url": "https://cloud.google.com/blog/products/business-intelligence/build-and-query-looker-from-antigravity-with-new-plugin/",
+      "published": "2026-12-10",
+      "summary": "Many data teams want to use AI agents to answer business questions, build dashboards, and maintain LookML projects. Without a connection to Looker's semantic layer, an agent has to guess table schemas and write raw SQL directly against the.",
       "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
       "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
       "tags": [
         "AI and Agents"
-      ]
-    },
-    {
-      "id": "msrc-security-securityfortheagenticerapowe",
-      "pillar": "security",
-      "source": "Microsoft Security Blog",
-      "title": "Security for the agentic era, powered by Microsoft Perception",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/11/17/security-for-the-agentic-era-powered-by-microsoft-perception/",
-      "published": "2026-11-17",
-      "summary": "Read about updates to Microsoft Perception and the new Microsoft Security cyber stack to defend against threats, secure agents, and protect your digital estate.\nThe post Security for the agentic era, powered by Microsoft Perception .",
-      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk for leadership.",
-      "discussionPrompt": "How does your team decide which weekly security alerts require immediate action versus scheduled maintenance?",
-      "tags": [
-        "AI and Agents",
-        "Security"
-      ]
-    },
-    {
-      "id": "google-workspace-viewstudentinformationsystem",
-      "pillar": "big-tech",
-      "source": "Google Workspace Updates",
-      "title": "View Student Information System assignment grades in Google Classroom analytics",
-      "url": "http://workspaceupdates.googleblog.com/2026/12/view-student-information-system-assignment-grades-in-Google-Classroom-analytics.html",
-      "published": "2026-12-07",
-      "summary": "Building on existing OneRoster Student Information System (SIS) integrations in Google Classroom, which let educators import class rosters, co teachers, grading categories, and grading periods, as well as export grades, Classroom can now.",
-      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
-      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
-      "tags": [
-        "K12"
       ]
     }
   ],
@@ -133,10 +135,10 @@
     "theme": "navy-amber",
     "leaderName": "Nic Carroll",
     "leaderRole": "NicCarroll.org",
-    "summary": "Best in EdTech: Digital Experience in Higher Education: How To Reduce User Friction. Tool Spotlight: How RosterEditor Fixes OneRoster Files Before Classroom Logins Break. Plus two practical classroom and leadership tech tips.",
+    "summary": "Best in EdTech: Digital Experience in Higher Education: How To Reduce User Friction. Tool Spotlight: How One Structured File Powers Seven Consistent Career Documents. Plus two practical classroom and leadership tech tips.",
     "highlights": [
       "Best in EdTech: Digital Experience in Higher Education: How To Reduce User Friction",
-      "How to Use: RosterEditor",
+      "How to Use: Resume Builder",
       "Tech Tips: Reopen an Accidentally Closed Tab and Faster Tech Support in Three Details"
     ],
     "tiles": [
@@ -163,13 +165,13 @@
         "fullWidth": true,
         "headingColor": "primary",
         "bgStyle": "white",
-        "title": "How RosterEditor Fixes OneRoster Files Before Classroom Logins Break",
-        "subtitle": "Let IT teams inspect, validate, and clean OneRoster 1.1 and 1.2 files immediately without waiting on support tickets.",
-        "text": "Loads standard OneRoster CSV bundles directly in the browser, flags missing links or schema mismatches, lets staff fix records visually, and exports clean, validated files ready for sync.",
+        "title": "How One Structured File Powers Seven Consistent Career Documents",
+        "subtitle": "Eliminate version drift by separating career facts from visual layout so updates happen once and stay accurate everywhere.",
+        "text": "Reads one structured JSON source of truth and renders seven clean resume styles plus a full portfolio site, keeping every date, credential, and metric aligned automatically.",
         "bullets": [
-          "Try This Week: Run every roster export through a repeatable validation check before pushing to identity and learning platforms so sync errors never reach teachers on Monday morning."
+          "Try This Week: Apply the single source of truth pattern to your IT documentation, service catalogs, and board reports: update the data once and let templates render every view consistently."
         ],
-        "qrUrl": "https://rostereditor.niccarroll.org",
+        "qrUrl": "https://niccarroll.org/showcase.html#resume-builder",
         "qrLabel": "Open Tool"
       },
       {
@@ -255,10 +257,10 @@
       "theme": "navy-amber",
       "leaderName": "Nic Carroll",
       "leaderRole": "NicCarroll.org",
-      "summary": "Best in EdTech: Digital Experience in Higher Education: How To Reduce User Friction. Tool Spotlight: How RosterEditor Fixes OneRoster Files Before Classroom Logins Break. Plus two practical classroom and leadership tech tips.",
+      "summary": "Best in EdTech: Digital Experience in Higher Education: How To Reduce User Friction. Tool Spotlight: How One Structured File Powers Seven Consistent Career Documents. Plus two practical classroom and leadership tech tips.",
       "highlights": [
         "Best in EdTech: Digital Experience in Higher Education: How To Reduce User Friction",
-        "How to Use: RosterEditor",
+        "How to Use: Resume Builder",
         "Tech Tips: Reopen an Accidentally Closed Tab and Faster Tech Support in Three Details"
       ],
       "tiles": [
@@ -285,13 +287,13 @@
           "fullWidth": true,
           "headingColor": "primary",
           "bgStyle": "white",
-          "title": "How RosterEditor Fixes OneRoster Files Before Classroom Logins Break",
-          "subtitle": "Let IT teams inspect, validate, and clean OneRoster 1.1 and 1.2 files immediately without waiting on support tickets.",
-          "text": "Loads standard OneRoster CSV bundles directly in the browser, flags missing links or schema mismatches, lets staff fix records visually, and exports clean, validated files ready for sync.",
+          "title": "How One Structured File Powers Seven Consistent Career Documents",
+          "subtitle": "Eliminate version drift by separating career facts from visual layout so updates happen once and stay accurate everywhere.",
+          "text": "Reads one structured JSON source of truth and renders seven clean resume styles plus a full portfolio site, keeping every date, credential, and metric aligned automatically.",
           "bullets": [
-            "Try This Week: Run every roster export through a repeatable validation check before pushing to identity and learning platforms so sync errors never reach teachers on Monday morning."
+            "Try This Week: Apply the single source of truth pattern to your IT documentation, service catalogs, and board reports: update the data once and let templates render every view consistently."
           ],
-          "qrUrl": "https://rostereditor.niccarroll.org",
+          "qrUrl": "https://niccarroll.org/showcase.html#resume-builder",
           "qrLabel": "Open Tool"
         },
         {
@@ -978,9 +980,9 @@
       "theme": "campus-blue",
       "leaderName": "Nic Carroll",
       "leaderRole": "NicCarroll.org",
-      "summary": "Best in EdTech: When Teachers and Students Work With AI, More Friction Is Better. Tool Spotlight: How NextGen SIS Stays Fast and Reliable Under Real School Day Load. Plus two practical classroom and leadership tech tips.",
+      "summary": "Best in EdTech: 5 Questions for Avoiding Mistakes in Campus Multicloud Environments. Tool Spotlight: How NextGen SIS Stays Fast and Reliable Under Real School Day Load. Plus two practical classroom and leadership tech tips.",
       "highlights": [
-        "Best in EdTech: When Teachers and Students Work With AI, More Friction Is Better",
+        "Best in EdTech: 5 Questions for Avoiding Mistakes in Campus Multicloud Environments",
         "How to Use: NextGen SIS",
         "Tech Tips: Switch Open Apps Without Reaching for the Mouse and Restart Once a Week to Prevent Glitches"
       ],
@@ -992,13 +994,13 @@
           "fullWidth": true,
           "headingColor": "secondary",
           "bgStyle": "soft-blue",
-          "title": "When Teachers and Students Work With AI, More Friction Is Better",
-          "subtitle": "Spotted in EdTech K12",
-          "text": "When generative artificial intelligence was first discussed in my district (and we realized it wasn’t going away), we were told to just play around with it. So that’s what I did. I didn't use specific prompt formulas.",
+          "title": "5 Questions for Avoiding Mistakes in Campus Multicloud Environments",
+          "subtitle": "Spotted in EdTech Higher Education",
+          "text": "Many colleges and universities don’t choose multicloud; they arrive at multicloud. Maybe a campus merger brought Amazon Web Services (AWS) workloads into a Microsoft Azure shop.",
           "bullets": [
             "Practical Takeaway: Look past the feature announcement and ask how this changes daily work for teachers, faculty, students, and support staff."
           ],
-          "qrUrl": "https://edtechmagazine.com/k12/article/2026/12/when-teachers-and-students-work-ai-more-friction-better",
+          "qrUrl": "https://edtechmagazine.com/higher/article/2026/12/5-questions-avoiding-mistakes-campus-multicloud-environments",
           "qrLabel": "Read Source"
         },
         {
@@ -1098,9 +1100,9 @@
       "theme": "cyber-slate",
       "leaderName": "Nic Carroll",
       "leaderRole": "NicCarroll.org",
-      "summary": "Best in EdTech: Are Your University Security Operations as Strong as Your Stack?. Tool Spotlight: How the K12 AI Playbook Functions: 24 Live Tools Built on Google Workspace. Plus two practical classroom and leadership tech tips.",
+      "summary": "Best in EdTech: When Teachers and Students Work With AI, More Friction Is Better. Tool Spotlight: How the K12 AI Playbook Functions: 24 Live Tools Built on Google Workspace. Plus two practical classroom and leadership tech tips.",
       "highlights": [
-        "Best in EdTech: Are Your University Security Operations as Strong as Your Stack?",
+        "Best in EdTech: When Teachers and Students Work With AI, More Friction Is Better",
         "How to Use: K12 AI Playbook",
         "Tech Tips: Quick Zoom for Classroom Projectors and Tame Tab Overload With Tab Groups"
       ],
@@ -1112,13 +1114,13 @@
           "fullWidth": true,
           "headingColor": "secondary",
           "bgStyle": "soft-blue",
-          "title": "Are Your University Security Operations as Strong as Your Stack?",
-          "subtitle": "Spotted in EdTech Higher Education",
-          "text": "Modern university security operations centers (SOCs) are often well equipped and outfitted with the latest technology. Multiple screens show dashboards from security information and event management (SIEM) consoles, extended detection and.",
+          "title": "When Teachers and Students Work With AI, More Friction Is Better",
+          "subtitle": "Spotted in EdTech K12",
+          "text": "When generative artificial intelligence was first discussed in my district (and we realized it wasn’t going away), we were told to just play around with it. So that’s what I did. I didn't use specific prompt formulas.",
           "bullets": [
             "Practical Takeaway: Look past the feature announcement and ask how this changes daily work for teachers, faculty, students, and support staff."
           ],
-          "qrUrl": "https://edtechmagazine.com/higher/article/2026/11/are-your-university-security-operations-strong-your-stack",
+          "qrUrl": "https://edtechmagazine.com/k12/article/2026/12/when-teachers-and-students-work-ai-more-friction-better",
           "qrLabel": "Read Source"
         },
         {
@@ -1218,9 +1220,9 @@
       "theme": "navy-amber",
       "leaderName": "Nic Carroll",
       "leaderRole": "NicCarroll.org",
-      "summary": "Best in EdTech: Ohio State and Microsoft Partner To Support Healthcare Career Development. Tool Spotlight: How Reimagine IT Works: Five Repeatable Moves for Any IT Project. Plus two practical classroom and leadership tech tips.",
+      "summary": "Best in EdTech: Are Your University Security Operations as Strong as Your Stack?. Tool Spotlight: How Reimagine IT Works: Five Repeatable Moves for Any IT Project. Plus two practical classroom and leadership tech tips.",
       "highlights": [
-        "Best in EdTech: Ohio State and Microsoft Partner To Support Healthcare Career Development",
+        "Best in EdTech: Are Your University Security Operations as Strong as Your Stack?",
         "How to Use: Reimagine IT",
         "Tech Tips: Open Clipboard History Anytime and Make Student Login Faster for Early Grades"
       ],
@@ -1232,13 +1234,13 @@
           "fullWidth": true,
           "headingColor": "secondary",
           "bgStyle": "soft-blue",
-          "title": "Ohio State and Microsoft Partner To Support Healthcare Career Development",
+          "title": "Are Your University Security Operations as Strong as Your Stack?",
           "subtitle": "Spotted in EdTech Higher Education",
-          "text": "The Ohio State University announced a five year partnership with Microsoft that aims to accelerate scientific discovery, strengthen patient care and support healthcare workers.",
+          "text": "Modern university security operations centers (SOCs) are often well equipped and outfitted with the latest technology. Multiple screens show dashboards from security information and event management (SIEM) consoles, extended detection and.",
           "bullets": [
             "Practical Takeaway: Look past the feature announcement and ask how this changes daily work for teachers, faculty, students, and support staff."
           ],
-          "qrUrl": "https://edtechmagazine.com/higher/article/2026/11/ohio-state-and-microsoft-partner-support-healthcare-career-development",
+          "qrUrl": "https://edtechmagazine.com/higher/article/2026/11/are-your-university-security-operations-strong-your-stack",
           "qrLabel": "Read Source"
         },
         {
@@ -1338,9 +1340,9 @@
       "theme": "district-green",
       "leaderName": "Nic Carroll",
       "leaderRole": "NicCarroll.org",
-      "summary": "Best in EdTech: University Hackathon Aims To Foster AI Skills Among IT Staff. Tool Spotlight: How My Automated Daily Tech Brief Turns Official Alerts Into a Morning Habit. Plus two practical classroom and leadership tech tips.",
+      "summary": "Best in EdTech: Ohio State and Microsoft Partner To Support Healthcare Career Development. Tool Spotlight: How My Automated Daily Tech Brief Turns Official Alerts Into a Morning Habit. Plus two practical classroom and leadership tech tips.",
       "highlights": [
-        "Best in EdTech: University Hackathon Aims To Foster AI Skills Among IT Staff",
+        "Best in EdTech: Ohio State and Microsoft Partner To Support Healthcare Career Development",
         "How to Use: Daily Tech Brief",
         "Tech Tips: Snap Two Windows Side by Side and Classroom Audio & Mic Quick Care"
       ],
@@ -1352,13 +1354,13 @@
           "fullWidth": true,
           "headingColor": "secondary",
           "bgStyle": "soft-blue",
-          "title": "University Hackathon Aims To Foster AI Skills Among IT Staff",
+          "title": "Ohio State and Microsoft Partner To Support Healthcare Career Development",
           "subtitle": "Spotted in EdTech Higher Education",
-          "text": "At the University of Chicago, artificial intelligence tools, policies and training opportunities have been rolling out across campus.",
+          "text": "The Ohio State University announced a five year partnership with Microsoft that aims to accelerate scientific discovery, strengthen patient care and support healthcare workers.",
           "bullets": [
             "Practical Takeaway: Look past the feature announcement and ask how this changes daily work for teachers, faculty, students, and support staff."
           ],
-          "qrUrl": "https://edtechmagazine.com/higher/article/2026/11/university-hackathon-aims-foster-ai-skills-among-it-staff",
+          "qrUrl": "https://edtechmagazine.com/higher/article/2026/11/ohio-state-and-microsoft-partner-support-healthcare-career-development",
           "qrLabel": "Read Source"
         },
         {
@@ -1704,18 +1706,82 @@
   ],
   "allAlerts": [
     {
-      "id": "msrc-security-securityfortheagenticerapowe",
-      "pillar": "security",
-      "source": "Microsoft Security Blog",
-      "title": "Security for the agentic era, powered by Microsoft Perception",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/11/17/security-for-the-agentic-era-powered-by-microsoft-perception/",
-      "published": "2026-11-17",
-      "summary": "Read about updates to Microsoft Perception and the new Microsoft Security cyber stack to defend against threats, secure agents, and protect your digital estate.\nThe post Security for the agentic era, powered by Microsoft Perception .",
-      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk for leadership.",
-      "discussionPrompt": "How does your team decide which weekly security alerts require immediate action versus scheduled maintenance?",
+      "id": "google-cloud-whatsnewwithgoogledatacloud",
+      "pillar": "big-tech",
+      "source": "Google Cloud Blog",
+      "title": "What’s new with Google Data Cloud",
+      "url": "https://cloud.google.com/blog/products/data-analytics/whats-new-with-google-data-cloud/",
+      "published": "2026-12-10",
+      "summary": "December 7, December 11\n\nAutomating CI/CD and AgentOps for BigQuery data agents : A new AgentOps blueprint shows how to bring DevOps rigor to no code BigQuery data agents built with Conversational Analytics (GA).",
+      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
+      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
       "tags": [
         "AI and Agents",
-        "Security"
+        "Cloud"
+      ]
+    },
+    {
+      "id": "kev-cve2026136858",
+      "pillar": "security",
+      "source": "CISA Known Exploited Vulnerabilities",
+      "title": "JetBrains TeamCity: JetBrains TeamCity Authorization Bypass Through User Controlled Key Vulnerability (CVE 2026 136858)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-12-10",
+      "summary": "JetBrains TeamCity On Premises contains an authorization bypass through user controlled key vulnerability in build agent registration that allows an unauthenticated remote attacker to impersonate and take over an authorized build agent.",
+      "leaderTakeaway": "Confirm whether JetBrains TeamCity runs anywhere on your network and verify remediation before the CISA due date.",
+      "discussionPrompt": "How do you keep active vulnerability tracking clear and calm for non technical executives?",
+      "tags": [
+        "CISA KEV",
+        "Security",
+        "Patching"
+      ]
+    },
+    {
+      "id": "kev-cve2026147577",
+      "pillar": "security",
+      "source": "CISA Known Exploited Vulnerabilities",
+      "title": "Fortinet FortiAnalyzer and FortiManager: Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability (CVE 2026 147577)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-12-10",
+      "summary": "Fortinet FortiAnalyzer and FortiManager contain an improper authentication vulnerability that allows an unauthenticated attacker to execute administrative commands on the affected device via crafted HTTP or HTTPS requests.",
+      "leaderTakeaway": "Confirm whether Fortinet FortiAnalyzer and FortiManager runs anywhere on your network and verify remediation before the CISA due date.",
+      "discussionPrompt": "How do you keep active vulnerability tracking clear and calm for non technical executives?",
+      "tags": [
+        "CISA KEV",
+        "Security",
+        "Patching"
+      ]
+    },
+    {
+      "id": "kev-cve20260342",
+      "pillar": "security",
+      "source": "CISA Known Exploited Vulnerabilities",
+      "title": "Palo Alto Networks PAN OS: Palo Alto PAN OS Improper Verification of Cryptographic Signature Vulnerability (CVE 2026 0342)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-12-10",
+      "summary": "Palo Alto Networks PAN OS contains an improper verification of cryptographic signature vulnerability in SAML authentication that allows an unauthenticated attacker to cause a denial of service or cause the affected firewall to make.",
+      "leaderTakeaway": "Confirm whether Palo Alto Networks PAN OS runs anywhere on your network and verify remediation before the CISA due date.",
+      "discussionPrompt": "How do you keep active vulnerability tracking clear and calm for non technical executives?",
+      "tags": [
+        "CISA KEV",
+        "Security",
+        "Patching"
+      ]
+    },
+    {
+      "id": "kev-cve2026105519",
+      "pillar": "security",
+      "source": "CISA Known Exploited Vulnerabilities",
+      "title": "Microsoft Windows: Microsoft Windows Improper Resolution of Path Equivalence Vulnerability (CVE 2026 105519)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-12-10",
+      "summary": "Microsoft Windows Internet Information Services (IIS) contains an improper resolution of path equivalence vulnerability that allows an unauthenticated attacker to execute code over a network.",
+      "leaderTakeaway": "Confirm whether Microsoft Windows runs anywhere on your network and verify remediation before the CISA due date.",
+      "discussionPrompt": "How do you keep active vulnerability tracking clear and calm for non technical executives?",
+      "tags": [
+        "CISA KEV",
+        "Security",
+        "Patching"
       ]
     },
     {
@@ -1743,70 +1809,6 @@
       "published": "2026-12-09",
       "summary": "Linux Kernel contains a race condition in the BPF reuseport mechanism due to improper synchronization when a cBPF program is detached while existing readers may still access it.",
       "leaderTakeaway": "Confirm whether Linux Kernel runs anywhere on your network and verify remediation before the CISA due date.",
-      "discussionPrompt": "How do you keep active vulnerability tracking clear and calm for non technical executives?",
-      "tags": [
-        "CISA KEV",
-        "Security",
-        "Patching"
-      ]
-    },
-    {
-      "id": "kev-cve2026142748",
-      "pillar": "security",
-      "source": "CISA Known Exploited Vulnerabilities",
-      "title": "Microsoft .NET Framework: Microsoft .NET Framework Code Injection Vulnerability (CVE 2026 142748)",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published": "2026-12-09",
-      "summary": "Microsoft .NET Framework contains a code injection vulnerability in the ASP.NET dynamic compilation pipeline that allows an unauthenticated attacker to execute arbitrary code via a specially crafted HTTP request path processed by an.",
-      "leaderTakeaway": "Confirm whether Microsoft .NET Framework runs anywhere on your network and verify remediation before the CISA due date.",
-      "discussionPrompt": "How do you keep active vulnerability tracking clear and calm for non technical executives?",
-      "tags": [
-        "CISA KEV",
-        "Security",
-        "Patching"
-      ]
-    },
-    {
-      "id": "kev-cve2026145717",
-      "pillar": "security",
-      "source": "CISA Known Exploited Vulnerabilities",
-      "title": "F5 BIG IP APM: F5 BIG IP APM Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') Vulnerability (CVE 2026 145717)",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published": "2026-12-09",
-      "summary": "F5 BIG IP Access Policy Manager (APM) contains an improper neutralization of directives in dynamically evaluated code vulnerability when APM is provisioned and a Virtual Desktop Infrastructure (VDI) profile is configured.",
-      "leaderTakeaway": "Confirm whether F5 BIG IP APM runs anywhere on your network and verify remediation before the CISA due date.",
-      "discussionPrompt": "How do you keep active vulnerability tracking clear and calm for non technical executives?",
-      "tags": [
-        "CISA KEV",
-        "Security",
-        "Patching"
-      ]
-    },
-    {
-      "id": "kev-cve2026144435",
-      "pillar": "security",
-      "source": "CISA Known Exploited Vulnerabilities",
-      "title": "F5 AI Guardrails and Red Team: F5 AI Guardrails and Red Team Server Side Request Forgery Vulnerability (CVE 2026 144435)",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published": "2026-12-09",
-      "summary": "F5 AI Guardrails and F5 AI Red Team contains a server side request forgery vulnerability. When configured with the non default CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL setting enabled, an authenticated attacker with high level.",
-      "leaderTakeaway": "Confirm whether F5 AI Guardrails and Red Team runs anywhere on your network and verify remediation before the CISA due date.",
-      "discussionPrompt": "How do you keep active vulnerability tracking clear and calm for non technical executives?",
-      "tags": [
-        "CISA KEV",
-        "Security",
-        "Patching"
-      ]
-    },
-    {
-      "id": "kev-cve2026131530",
-      "pillar": "security",
-      "source": "CISA Known Exploited Vulnerabilities",
-      "title": "Cisco Secure Email Gateway: Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability (CVE 2026 131530)",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published": "2026-12-09",
-      "summary": "Cisco AsyncOS Software for Cisco Secure Email Gateway contains an improper neutralization of directives in dynamically evaluated code vulnerability in the Anti Spam engine's email header parsing logic.",
-      "leaderTakeaway": "Confirm whether Cisco Secure Email Gateway runs anywhere on your network and verify remediation before the CISA due date.",
       "discussionPrompt": "How do you keep active vulnerability tracking clear and calm for non technical executives?",
       "tags": [
         "CISA KEV",
@@ -1904,6 +1906,79 @@
       ]
     },
     {
+      "id": "google-cloud-buildandquerylookerfromantig",
+      "pillar": "big-tech",
+      "source": "Google Cloud Blog",
+      "title": "Build and query Looker from Antigravity",
+      "url": "https://cloud.google.com/blog/products/business-intelligence/build-and-query-looker-from-antigravity-with-new-plugin/",
+      "published": "2026-12-10",
+      "summary": "Many data teams want to use AI agents to answer business questions, build dashboards, and maintain LookML projects. Without a connection to Looker's semantic layer, an agent has to guess table schemas and write raw SQL directly against the.",
+      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
+      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
+      "tags": [
+        "AI and Agents"
+      ]
+    },
+    {
+      "id": "aws-whats-new-awsquickisnowavailableinthes",
+      "pillar": "big-tech",
+      "source": "AWS What's New",
+      "title": "AWS Quick is now available in the South America (São Paulo) Region",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-available-in-south-america-sao-paulo-region/",
+      "published": "2026-12-10",
+      "summary": "You can now use AWS Quick in the South America (São Paulo) Region. In this Region, business teams now get chat, research, agents, and spaces, alongside the dashboards already available there.\nAsk questions across your business data and.",
+      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
+      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
+      "tags": [
+        "AI and Agents",
+        "Cloud"
+      ]
+    },
+    {
+      "id": "aws-whats-new-awsquickisnowavailableinthea",
+      "pillar": "big-tech",
+      "source": "AWS What's New",
+      "title": "AWS Quick is now available in the Asia Pacific (Mumbai) Region",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-asia-pacific-mumbai-region/",
+      "published": "2026-12-10",
+      "summary": "You can now use AWS Quick in the Asia Pacific (Mumbai) Region. In this Region, business teams now get chat, research, agents, and spaces, alongside the dashboards already available there.\nAsk questions across your business data and.",
+      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
+      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
+      "tags": [
+        "AI and Agents",
+        "Cloud"
+      ]
+    },
+    {
+      "id": "aws-whats-new-awsquickisnowavailableinthee",
+      "pillar": "big-tech",
+      "source": "AWS What's New",
+      "title": "AWS Quick is now available in the Europe (Paris) Region",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-available-europe-paris-region/",
+      "published": "2026-12-10",
+      "summary": "You can now use AWS Quick in the Europe (Paris) Region. In this Region, business teams now get chat, research, agents, and spaces, alongside the dashboards already available there.\nAsk questions across your business data and connected.",
+      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
+      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
+      "tags": [
+        "AI and Agents",
+        "Cloud"
+      ]
+    },
+    {
+      "id": "aws-whats-new-amazonneptuneannouncesneptun",
+      "pillar": "big-tech",
+      "source": "AWS What's New",
+      "title": "Amazon Neptune announces NeptuneMemory, open source persistent memory for AI agents",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/neptunememory-amazon-neptune/",
+      "published": "2026-12-10",
+      "summary": "Today we are announcing the release of NeptuneMemory, an open source, graph based memory system that gives AI agents long term memory across sessions, teams, and projects. Most agents start every session from nothing.",
+      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
+      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
+      "tags": [
+        "AI and Agents"
+      ]
+    },
+    {
       "id": "edtech-higher-highereducationcybersecurity",
       "pillar": "edtech",
       "source": "EdTech Higher Education",
@@ -1916,20 +1991,6 @@
       "tags": [
         "Security",
         "Higher Ed"
-      ]
-    },
-    {
-      "id": "aws-whats-new-amazonrdsfororaclenowsupport",
-      "pillar": "big-tech",
-      "source": "AWS What's New",
-      "title": "Amazon RDS for Oracle now supports October 2026 Release Update and Supplemental Patch Bundle",
-      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/rds-oracle-oct-2026-ru-spb/",
-      "published": "2026-12-08",
-      "summary": "Amazon Relational Database Service (Amazon RDS) for Oracle now supports the Oracle October 2026 Release Update (RU) for Oracle Database versions 19c, 21c, and 26ai, and the corresponding Supplemental Patch Bundle (SPB) for Oracle Database.",
-      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
-      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
-      "tags": [
-        "AI and Agents"
       ]
     },
     {
@@ -1991,19 +2052,17 @@
       ]
     },
     {
-      "id": "cisa-advisories-siemensmendixruntime",
+      "id": "cisa-advisories-criticalvulnerabilityimpacti",
       "pillar": "security",
       "source": "CISA Cybersecurity Advisories",
-      "title": "Siemens Mendix Runtime",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-09",
-      "published": "2026-12-08",
-      "summary": "View CSAF\nSummary\nThe products listed below contain a session management vulnerability that could allow a deactivated user to continue using an existing session to access and modify data within their previously granted permissions.",
+      "title": "Critical Vulnerability Impacting ASP.NET and .NET Framework Requires Immediate Patching",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerability-impacting-aspnet-and-net-framework-requires-immediate-patching",
+      "published": "2026-12-10",
+      "summary": "Purpose\nCISA strongly urges organizations to patch a critical vulnerability affecting ASP.NET on Microsoft .NET Framework hosted on Internet Information Services (IIS).",
       "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk for leadership.",
       "discussionPrompt": "How does your team decide which weekly security alerts require immediate action versus scheduled maintenance?",
       "tags": [
-        "AI and Agents",
-        "Security",
-        "Identity"
+        "Security"
       ]
     },
     {
@@ -2067,6 +2126,77 @@
       ]
     },
     {
+      "id": "google-cloud-securingtheagenticsupplychai",
+      "pillar": "big-tech",
+      "source": "Google Cloud Blog",
+      "title": "Securing the agentic supply chain with VirusTotal and Wiz",
+      "url": "https://cloud.google.com/blog/products/identity-security/securing-the-ai-supply-chain-with-virustotal-and-wiz/",
+      "published": "2026-12-10",
+      "summary": "As agents perform more autonomous tasks, their instructions and skills can create an unmonitored blind spot in software supply chains.",
+      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
+      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
+      "tags": [
+        "AI and Agents"
+      ]
+    },
+    {
+      "id": "google-cloud-howtochoosetherightarchitect",
+      "pillar": "big-tech",
+      "source": "Google Cloud Blog",
+      "title": "How to choose the right architecture for your AI agents",
+      "url": "https://cloud.google.com/blog/topics/ai-infrastructure/choose-the-right-topology-for-ai-agents/",
+      "published": "2026-12-10",
+      "summary": "For almost every team, moving AI agents from prototypes to production workloads exposes the same operational headaches: You need repeatable environments with the right repos and tools ready to go.",
+      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
+      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
+      "tags": [
+        "AI and Agents"
+      ]
+    },
+    {
+      "id": "google-cloud-howtomakeyouragenticworkload",
+      "pillar": "big-tech",
+      "source": "Google Cloud Blog",
+      "title": "How to make your agentic workloads in BigQuery cost effective with fluid scaling",
+      "url": "https://cloud.google.com/blog/products/data-analytics/bigquery-fluid-scaling/",
+      "published": "2026-12-10",
+      "summary": "From day one, we built BigQuery to deliver serverless analytics that scales from a single query on a few megabytes of data to multi petabyte enterprise workloads with thousands of users, without re architecting your platform, sizing.",
+      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
+      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
+      "tags": [
+        "AI and Agents"
+      ]
+    },
+    {
+      "id": "aws-whats-new-amazonsesintroducesautonomou",
+      "pillar": "big-tech",
+      "source": "AWS What's New",
+      "title": "Amazon SES introduces Autonomous Replies to enable AI powered email conversations",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ses-autonomous-replies/",
+      "published": "2026-12-10",
+      "summary": "Amazon Simple Email Service (Amazon SES) today announces Autonomous Replies, a new capability that enables businesses to transform email communications into intelligent, two way conversations powered by their AI agents.",
+      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
+      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
+      "tags": [
+        "AI and Agents"
+      ]
+    },
+    {
+      "id": "edtech-higher-5questionsforavoidingmistake",
+      "pillar": "edtech",
+      "source": "EdTech Higher Education",
+      "title": "5 Questions for Avoiding Mistakes in Campus Multicloud Environments",
+      "url": "https://edtechmagazine.com/higher/article/2026/12/5-questions-avoiding-mistakes-campus-multicloud-environments",
+      "published": "2026-12-10",
+      "summary": "Many colleges and universities don’t choose multicloud; they arrive at multicloud. Maybe a campus merger brought Amazon Web Services (AWS) workloads into a Microsoft Azure shop.",
+      "leaderTakeaway": "Look past the feature announcement and ask how this changes daily work for teachers, faculty, students, and support staff.",
+      "discussionPrompt": "Does this shift actually reduce friction in classrooms and offices, or does it add another layer to manage?",
+      "tags": [
+        "Cloud",
+        "Higher Ed"
+      ]
+    },
+    {
       "id": "google-workspace-viewgemininotebookusagemetri",
       "pillar": "big-tech",
       "source": "Google Workspace Updates",
@@ -2112,145 +2242,12 @@
       ]
     },
     {
-      "id": "google-workspace-sheetscanvasisnowavailablein",
-      "pillar": "big-tech",
-      "source": "Google Workspace Updates",
-      "title": "Sheets canvas is now available in 28 additional languages",
-      "url": "http://workspaceupdates.googleblog.com/2026/12/sheets-canvas-is-now-available-in-28-additional-languages.html",
-      "published": "2026-12-07",
-      "summary": "Earlier this year, we introduced Sheets canvas , a Gemini powered capability that turns your spreadsheet data into custom, interactive mini apps using simple natural language prompts.",
-      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
-      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
-      "tags": [
-        "AI and Agents"
-      ]
-    },
-    {
-      "id": "edtech-k12-whenteachersandstudentsworkw",
-      "pillar": "edtech",
-      "source": "EdTech K12",
-      "title": "When Teachers and Students Work With AI, More Friction Is Better",
-      "url": "https://edtechmagazine.com/k12/article/2026/12/when-teachers-and-students-work-ai-more-friction-better",
-      "published": "2026-12-03",
-      "summary": "When generative artificial intelligence was first discussed in my district (and we realized it wasn’t going away), we were told to just play around with it. So that’s what I did. I didn't use specific prompt formulas.",
-      "leaderTakeaway": "Look past the feature announcement and ask how this changes daily work for teachers, faculty, students, and support staff.",
-      "discussionPrompt": "Does this shift actually reduce friction in classrooms and offices, or does it add another layer to manage?",
-      "tags": [
-        "AI and Agents",
-        "K12"
-      ]
-    },
-    {
-      "id": "edtech-higher-areyouruniversitysecurityope",
-      "pillar": "edtech",
-      "source": "EdTech Higher Education",
-      "title": "Are Your University Security Operations as Strong as Your Stack?",
-      "url": "https://edtechmagazine.com/higher/article/2026/11/are-your-university-security-operations-strong-your-stack",
-      "published": "2026-11-25",
-      "summary": "Modern university security operations centers (SOCs) are often well equipped and outfitted with the latest technology. Multiple screens show dashboards from security information and event management (SIEM) consoles, extended detection and.",
-      "leaderTakeaway": "Look past the feature announcement and ask how this changes daily work for teachers, faculty, students, and support staff.",
-      "discussionPrompt": "Does this shift actually reduce friction in classrooms and offices, or does it add another layer to manage?",
-      "tags": [
-        "Security",
-        "Higher Ed"
-      ]
-    },
-    {
-      "id": "edtech-higher-ohiostateandmicrosoftpartner",
-      "pillar": "edtech",
-      "source": "EdTech Higher Education",
-      "title": "Ohio State and Microsoft Partner To Support Healthcare Career Development",
-      "url": "https://edtechmagazine.com/higher/article/2026/11/ohio-state-and-microsoft-partner-support-healthcare-career-development",
-      "published": "2026-11-24",
-      "summary": "The Ohio State University announced a five year partnership with Microsoft that aims to accelerate scientific discovery, strengthen patient care and support healthcare workers.",
-      "leaderTakeaway": "Look past the feature announcement and ask how this changes daily work for teachers, faculty, students, and support staff.",
-      "discussionPrompt": "Does this shift actually reduce friction in classrooms and offices, or does it add another layer to manage?",
-      "tags": [
-        "AI and Agents",
-        "Higher Ed"
-      ]
-    },
-    {
-      "id": "edtech-higher-universityhackathonaimstofos",
-      "pillar": "edtech",
-      "source": "EdTech Higher Education",
-      "title": "University Hackathon Aims To Foster AI Skills Among IT Staff",
-      "url": "https://edtechmagazine.com/higher/article/2026/11/university-hackathon-aims-foster-ai-skills-among-it-staff",
-      "published": "2026-11-19",
-      "summary": "At the University of Chicago, artificial intelligence tools, policies and training opportunities have been rolling out across campus.",
-      "leaderTakeaway": "Look past the feature announcement and ask how this changes daily work for teachers, faculty, students, and support staff.",
-      "discussionPrompt": "Does this shift actually reduce friction in classrooms and offices, or does it add another layer to manage?",
-      "tags": [
-        "AI and Agents",
-        "Higher Ed"
-      ]
-    },
-    {
-      "id": "microsoft-blog-scalingaivaluewithoutlosingc",
-      "pillar": "big-tech",
-      "source": "Microsoft Official Blog",
-      "title": "Scaling AI value without losing control: Lessons from Frontier Firms",
-      "url": "https://blogs.microsoft.com/blog/2026/11/12/scaling-ai-value-without-losing-control-lessons-from-frontier-firms/",
-      "published": "2026-11-12",
-      "summary": "Results are widespread. Value at scale is not, and that gap is what this year’s research from IDC, commissioned by Microsoft, set out to explain.",
-      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
-      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
-      "tags": [
-        "AI and Agents",
-        "Identity"
-      ]
-    },
-    {
-      "id": "cisa-advisories-siemensmendixoidcprovider",
-      "pillar": "security",
-      "source": "CISA Cybersecurity Advisories",
-      "title": "Siemens Mendix OIDC Provider",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-08",
-      "published": "2026-12-08",
-      "summary": "View CSAF\nSummary\nMendix OIDC Provider contains a token verification vulnerability that could allow an remote attack to hijack an Account.",
-      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk for leadership.",
-      "discussionPrompt": "How does your team decide which weekly security alerts require immediate action versus scheduled maintenance?",
-      "tags": [
-        "AI and Agents",
-        "Security"
-      ]
-    },
-    {
-      "id": "cisa-advisories-schneiderelectricoraclejavas",
-      "pillar": "security",
-      "source": "CISA Cybersecurity Advisories",
-      "title": "Schneider Electric Oracle Java SE and OpenJDK",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-04",
-      "published": "2026-12-08",
-      "summary": "View CSAF\nSummary\nSchneider Electric is aware of a vulnerability (Java4Shell) affecting certain versions of the Java Runtime Environment, including Oracle Java SE and OpenJDK based distributions.",
-      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk for leadership.",
-      "discussionPrompt": "How does your team decide which weekly security alerts require immediate action versus scheduled maintenance?",
-      "tags": [
-        "AI and Agents",
-        "Security"
-      ]
-    },
-    {
-      "id": "cisa-advisories-siemensdesigoccsiveillanceco",
-      "pillar": "security",
-      "source": "CISA Cybersecurity Advisories",
-      "title": "Siemens Desigo CC, Siveillance Control",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-05",
-      "published": "2026-12-08",
-      "summary": "View CSAF\nSummary\nOn November 17, 2026, the OpenJDK project released security updates addressing a critical vulnerability in the hardware accelerated Base64 decoder in the OpenJDK HotSpot JVM, commonly referred to as \"Java4Shell\" (tracked.",
-      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk for leadership.",
-      "discussionPrompt": "How does your team decide which weekly security alerts require immediate action versus scheduled maintenance?",
-      "tags": [
-        "Security"
-      ]
-    },
-    {
       "id": "walkthrough-reimagine-it",
       "pillar": "how-it-works",
       "source": "Tool Walkthrough · Reimagine IT",
       "title": "How Reimagine IT Works: Five Repeatable Moves for Any IT Project",
       "url": "https://niccarroll.org/reimagine.html",
-      "published": "2026-12-10",
+      "published": "2026-12-11",
       "summary": "Purpose: Replace months of siloed planning with a governed, repeatable project loop that works for an app, a process, or a campus initiative. How it functions: Every project follows the exact same five moves: Frame it, Build it, Loop it, Launch it, and Tend it. The project owner, security, and operations sit in the room from hour one so guardrails are built in rather than bolted on.",
       "leaderTakeaway": "Pick one recurring bottleneck this week, put the decision makers in one room for 60 minutes, frame the end goal, and leave with a working first draft instead of another meeting invite.",
       "discussionPrompt": "What is one project in your queue right now that would move faster if you ran a repeatable five step loop with security and operations in the room from day one?",
@@ -2269,7 +2266,7 @@
       "source": "Tool Walkthrough · K12 AI Playbook",
       "title": "How the K12 AI Playbook Functions: 24 Live Tools Built on Google Workspace",
       "url": "https://niccarroll.org/k12-playbook.html",
-      "published": "2026-12-10",
+      "published": "2026-12-11",
       "summary": "Purpose: Help educators and district staff build safe, practical operational tools inside Google Workspace without waiting years for custom vendor software. How it functions: Each tool shares one clean Material Design 3 Light template backed by Google Sheets and Apps Script, with built in Georgia standards lookup, offline first saving, and zero external API keys required.",
       "leaderTakeaway": "Standardize on one shared template and one copy and deploy guide (niccarroll.org/k12-directions) so every new tool looks, saves, and backs up the exact same way.",
       "discussionPrompt": "If your staff had one shared, governed template for building simple Google Sheets backed tools, which spreadsheet headache would disappear first?",
@@ -2288,7 +2285,7 @@
       "source": "Tool Walkthrough · NextGen SIS",
       "title": "How NextGen SIS Stays Fast and Reliable Under Real School Day Load",
       "url": "https://niccarroll.org/showcase.html#sis",
-      "published": "2026-12-10",
+      "published": "2026-12-11",
       "summary": "Purpose: Demonstrate how a district self hosted student information system can keep full data ownership while meeting enterprise reliability expectations. How it functions: Runs as a containerized web app with shared cached district reports, paginated state reporting checks, and single query teacher home pages. Load tested with 42 machines simulating 10,332 concurrent users and 387,677 pages served in 26 minutes.",
       "leaderTakeaway": "Build automated nightly quality checks and real load testing into your release rhythm so performance and reliability are measured every week, not guessed on the first day of school.",
       "discussionPrompt": "How does your team test whether mission critical campus systems will hold up on the busiest morning of the semester before users hit them?",
@@ -2307,7 +2304,7 @@
       "source": "Tool Walkthrough · EduSite CMS",
       "title": "How EduSite Keeps Every School Website Accessible and On Brand Consistently",
       "url": "https://niccarroll.org/showcase.html#edusite",
-      "published": "2026-12-10",
+      "published": "2026-12-11",
       "summary": "Purpose: Give districts one accessible Section 508 and 504 website platform so every school site stays compliant without duplicating design work. How it functions: Separates content from design through an uploadable district brand package. Colors, contrast ratios, typography, and accessible layouts are enforced automatically across every school page.",
       "leaderTakeaway": "Lock accessibility and brand contrast into the template layer and test it automatically before publishing, so compliance happens by default instead of through manual audits.",
       "discussionPrompt": "Where does website accessibility or brand drift usually creep in across your schools or departments?",
@@ -2326,7 +2323,7 @@
       "source": "Tool Walkthrough · RosterEditor",
       "title": "How RosterEditor Fixes OneRoster Files Before Classroom Logins Break",
       "url": "https://rostereditor.niccarroll.org",
-      "published": "2026-12-10",
+      "published": "2026-12-11",
       "summary": "Purpose: Let IT teams inspect, validate, and clean OneRoster 1.1 and 1.2 files immediately without waiting on support tickets. How it functions: Loads standard OneRoster CSV bundles directly in the browser, flags missing links or schema mismatches, lets staff fix records visually, and exports clean, validated files ready for sync.",
       "leaderTakeaway": "Run every roster export through a repeatable validation check before pushing to identity and learning platforms so sync errors never reach teachers on Monday morning.",
       "discussionPrompt": "How much time does your team spend each semester chasing down broken roster syncs and missing class enrollments?",
@@ -2345,7 +2342,7 @@
       "source": "Tool Walkthrough · Resume Builder",
       "title": "How One Structured File Powers Seven Consistent Career Documents",
       "url": "https://niccarroll.org/showcase.html#resume-builder",
-      "published": "2026-12-10",
+      "published": "2026-12-11",
       "summary": "Purpose: Eliminate version drift by separating career facts from visual layout so updates happen once and stay accurate everywhere. How it functions: Reads one structured JSON source of truth and renders seven clean resume styles plus a full portfolio site, keeping every date, credential, and metric aligned automatically.",
       "leaderTakeaway": "Apply the single source of truth pattern to your IT documentation, service catalogs, and board reports: update the data once and let templates render every view consistently.",
       "discussionPrompt": "Where in your IT department are people still copying and pasting the same facts into four different documents every month?",
@@ -2364,7 +2361,7 @@
       "source": "Tool Walkthrough · Daily Tech Brief",
       "title": "How My Automated Daily Tech Brief Turns Official Alerts Into a Morning Habit",
       "url": "https://niccarroll.org/brief.html",
-      "published": "2026-12-10",
+      "published": "2026-12-11",
       "summary": "Purpose: Keep technology leaders informed on practical Big Tech, CISA security, and education shifts in five minutes a morning without hunting through dozens of tabs. How it functions: A scheduled workflow pulls official RSS and JSON alerts from Google, Microsoft, AWS, OpenAI, CISA, and education publications each morning, ranks practical impact, and publishes one clean page.",
       "leaderTakeaway": "Automate your daily information intake on a fixed schedule so you spend your morning thinking and leading people instead of scrolling for updates.",
       "discussionPrompt": "What is your daily habit for tracking major platform releases and security alerts without letting news take over your morning?",
@@ -2383,7 +2380,7 @@
       "source": "Reimagining IT Leadership",
       "title": "The Modern Executive Tech Leader Wears Every Hat at Once",
       "url": "https://niccarroll.org/reimagine.html",
-      "published": "2026-12-10",
+      "published": "2026-12-11",
       "summary": "In one morning, an executive technology leader shifts from security risk, to instructional impact, to infrastructure budget, to coaching staff through change. The role is no longer managing tickets. It is unifying leadership, technology, innovation, and security around people.",
       "leaderTakeaway": "Stop treating CIO, CTO, and CISO thinking as separate silos. The strongest decisions happen when vision, architecture, and risk sit in the same room from minute one.",
       "discussionPrompt": "Which hat is hardest to balance in your meetings right now: innovation, security, budget, or people leadership?",
@@ -2400,7 +2397,7 @@
       "source": "Reimagining IT Leadership",
       "title": "Why AI Agents Build Real Literacy Faster Than Chatbot Workshops",
       "url": "https://niccarroll.org/k12-playbook.html",
-      "published": "2026-12-10",
+      "published": "2026-12-11",
       "summary": "Many institutions spend a year running AI literacy slide decks before letting staff solve a real bottleneck. When teams build practical workflows and agents around actual daily work, literacy grows organically because people see what works and where guardrails belong.",
       "leaderTakeaway": "Reclaim human capacity first. Pair domain experts with clear security guardrails and build one real workflow together instead of writing another policy binder.",
       "discussionPrompt": "Have you seen better adoption from broad AI literacy training, or from helping teams solve one real operational headache first?",
@@ -2416,7 +2413,7 @@
       "source": "Reimagining IT Leadership",
       "title": "Reimagining Project Delivery: From Months of Planning to Building in the Room",
       "url": "https://niccarroll.org/reimagine.html",
-      "published": "2026-12-10",
+      "published": "2026-12-11",
       "summary": "Traditional IT projects spend months scoping behind closed doors before users ever touch a screen. Putting the project owner, security, and operations in the same room turns months of handoffs into short, governed build loops.",
       "leaderTakeaway": "Speed does not require cutting corners. Security and accessibility move faster when experts build them in from hour one rather than bolting them on at launch.",
       "discussionPrompt": "What is one recurring campus or district project that takes months today only because the right decision makers are not in the room together?",
@@ -2432,7 +2429,7 @@
       "source": "Reimagining IT Leadership",
       "title": "Security as an Enabler of Teaching and Innovation, Not the Department of No",
       "url": "https://niccarroll.org/security.html",
-      "published": "2026-12-10",
+      "published": "2026-12-11",
       "summary": "When security teams only show up at the end of a project with a checklist, innovation slows to a crawl and shadow IT grows. When security leaders partner early with faculty, staff, and builders, campuses get safer systems and faster progress.",
       "leaderTakeaway": "Measure security leadership by how safely you help the institution move forward, not by how many requests you block.",
       "discussionPrompt": "How does your team bring security into new technology conversations early enough to say yes safely?",
@@ -2448,7 +2445,7 @@
       "source": "Reimagining IT Leadership",
       "title": "Small, Medium, or Large: Every IT Organization Carries the Same Expectations",
       "url": "https://niccarroll.org/showcase.html",
-      "published": "2026-12-10",
+      "published": "2026-12-11",
       "summary": "Small, medium, and large organizations all have to do the same core work and meet the same expectations to build a safe, secure, and reliable technology environment. The difference is staffing, and leadership clarity is what bridges the gap either way.",
       "leaderTakeaway": "Whether you lead a large division or a stretched team, focus on removing repetitive friction, aligning people around clear standards, and automating routine checks so your staff can focus on security and reliability.",
       "discussionPrompt": "What part of keeping a safe, secure, and reliable environment feels hardest to scale at your organization's current size?",
@@ -2464,7 +2461,7 @@
       "source": "Reimagining IT Leadership",
       "title": "Why Clean Identity and Access Management Unlocks Everything Else",
       "url": "https://niccarroll.org/showcase.html",
-      "published": "2026-12-10",
+      "published": "2026-12-11",
       "summary": "Every new AI tool, portal, and classroom platform depends on knowing who someone is and what they should access. Without clean rostering and role based access, even the best software creates friction and risk.",
       "leaderTakeaway": "Invest in identity hygiene before buying the next shiny platform. Clean roles protect data and make single sign on invisible for students and staff.",
       "discussionPrompt": "Where does identity or access friction slow your students and staff down the most today?",
@@ -2762,52 +2759,83 @@
   ],
   "dailyDrafts": [
     {
-      "id": "daily-roundup-2026-12-10",
+      "id": "daily-roundup-2026-12-11",
       "pillar": "edtech",
       "pillarName": "Daily Brief Roundup",
       "audience": "P20",
       "angle": "Daily 3 item executive briefing linking to niccarroll.org/brief.html",
-      "post": "Three practical shifts on my radar today for education and technology leaders (December 10, 2026):\n\n• EdTech Higher Education: Digital Experience in Higher Education: How To Reduce User Friction.\n• AWS What's New: Amazon RDS for Oracle now supports October 2026 Release Update and Supplemental Patch Bundle.\n• Microsoft Security Blog: Security for the agentic era, powered by Microsoft Perception.\n\nNone of this is hype. Each one touches how IT and security teams protect people, simplify systems, and free up time for real work.\n\nI pulled the takeaways and source links into today's Daily Tech Brief on niccarroll.org/brief.\n\nWhich of these is showing up on your team's agenda this week?\n\n#EdTech #TechLeadership #HigherEdIT",
+      "post": "Three practical shifts on my radar today for education and technology leaders (December 11, 2026):\n\n• EdTech Higher Education: Digital Experience in Higher Education: How To Reduce User Friction.\n• Google Cloud Blog: What’s new with Google Data Cloud.\n• CISA Known Exploited Vulnerabilities: JetBrains TeamCity: JetBrains TeamCity Authorization Bypass Through User Controlled Key Vulnerability (CVE 2026 136858).\n\nNone of this is hype. Each one touches how IT and security teams protect people, simplify systems, and free up time for real work.\n\nI pulled the takeaways and source links into today's Daily Tech Brief on niccarroll.org/brief.\n\nWhich of these is showing up on your team's agenda this week?\n\n#EdTech #TechLeadership #HigherEdIT",
       "sourceUrl": "https://niccarroll.org/brief.html"
     },
     {
-      "id": "daily-leadership-2026-12-10",
+      "id": "daily-leadership-2026-12-11",
       "pillar": "leadership",
       "pillarName": "Reimagining IT Leadership",
       "audience": "P20",
-      "angle": "Small, Medium, or Large: Every IT Organization Carries the Same Expectations",
-      "post": "Being an executive technology leader today is rarely about wearing one title.\n\nSmall, medium, and large organizations all have to do the same core work and meet the same expectations to build a safe, secure, and reliable technology environment. The difference is staffing, and leadership clarity is what bridges the gap either way.\n\nWhether you lead a large division or a stretched team, focus on removing repetitive friction, aligning people around clear standards, and automating routine checks so your staff can focus on security and reliability.\n\nThis is why I focus so much on reimagining what IT can be. It is not about chasing another tool. It is about leading people and blending vision, technology, innovation, and security into one clear direction.\n\nWhat part of keeping a safe, secure, and reliable environment feels hardest to scale at your organization's current size?\n\n#TechLeadership #CIO #CISO",
+      "angle": "Why Clean Identity and Access Management Unlocks Everything Else",
+      "post": "Being an executive technology leader today is rarely about wearing one title.\n\nEvery new AI tool, portal, and classroom platform depends on knowing who someone is and what they should access. Without clean rostering and role based access, even the best software creates friction and risk.\n\nInvest in identity hygiene before buying the next shiny platform. Clean roles protect data and make single sign on invisible for students and staff.\n\nThis is why I focus so much on reimagining what IT can be. It is not about chasing another tool. It is about leading people and blending vision, technology, innovation, and security into one clear direction.\n\nWhere does identity or access friction slow your students and staff down the most today?\n\n#TechLeadership #CIO #CISO",
       "sourceUrl": "https://niccarroll.org/showcase.html"
     },
     {
-      "id": "daily-bigtech-2026-12-10",
+      "id": "daily-bigtech-2026-12-11",
       "pillar": "big-tech",
       "pillarName": "Big Tech and AI",
       "audience": "P20",
-      "angle": "Amazon RDS for Oracle now supports October 2026 Release Update and Supplemental Patch Bundle",
-      "post": "Big tech announcements are loud. The leadership question is simple: does this give people time back?\n\nAWS What's New just highlighted: Amazon RDS for Oracle now supports October 2026 Release Update and Supplemental Patch Bundle.\n\nEvaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.\n\nThe real win is not adopting every new feature on day one. It is choosing the few updates that remove repetitive friction for staff and students.\n\nIf your team adopted this capability next quarter, which manual workflow would you retire first?\n\n#EdTech #AIinEducation #ITLeadership",
-      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/rds-oracle-oct-2026-ru-spb/"
+      "angle": "What’s new with Google Data Cloud",
+      "post": "Big tech announcements are loud. The leadership question is simple: does this give people time back?\n\nGoogle Cloud Blog just highlighted: What’s new with Google Data Cloud.\n\nEvaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.\n\nThe real win is not adopting every new feature on day one. It is choosing the few updates that remove repetitive friction for staff and students.\n\nIf your team adopted this capability next quarter, which manual workflow would you retire first?\n\n#EdTech #AIinEducation #ITLeadership",
+      "sourceUrl": "https://cloud.google.com/blog/products/data-analytics/whats-new-with-google-data-cloud/"
     },
     {
-      "id": "daily-security-2026-12-10",
+      "id": "daily-security-2026-12-11",
       "pillar": "security",
       "pillarName": "Cybersecurity Alerts",
       "audience": "Higher Ed",
-      "angle": "Security for the agentic era, powered by Microsoft Perception",
-      "post": "Good security leadership translates technical alerts into clear decisions without creating panic.\n\nOn the radar from Microsoft Security Blog: Security for the agentic era, powered by Microsoft Perception.\n\nReview whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk for leadership.\n\nBoards and cabinets do not need a wall of acronyms. They need to know what is exposed, who owns the fix, and when it will be closed.\n\nHow does your team decide which weekly security alerts require immediate action versus scheduled maintenance?\n\n#Cybersecurity #CISO #HigherEd",
-      "sourceUrl": "https://www.microsoft.com/en-us/security/blog/2026/11/17/security-for-the-agentic-era-powered-by-microsoft-perception/"
+      "angle": "JetBrains TeamCity: JetBrains TeamCity Authorization Bypass Through User Controlled Key Vulnerability (CVE 2",
+      "post": "Good security leadership translates technical alerts into clear decisions without creating panic.\n\nOn the radar from CISA Known Exploited Vulnerabilities: JetBrains TeamCity: JetBrains TeamCity Authorization Bypass Through User Controlled Key Vulnerability (CVE 2026 136858).\n\nConfirm whether JetBrains TeamCity runs anywhere on your network and verify remediation before the CISA due date.\n\nBoards and cabinets do not need a wall of acronyms. They need to know what is exposed, who owns the fix, and when it will be closed.\n\nHow do you keep active vulnerability tracking clear and calm for non technical executives?\n\n#Cybersecurity #CISO #HigherEd",
+      "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
     },
     {
-      "id": "daily-walkthrough-2026-12-10",
+      "id": "daily-walkthrough-2026-12-11",
       "pillar": "how-it-works",
       "pillarName": "How It Works Walkthrough",
-      "audience": "K12",
-      "angle": "How RosterEditor Fixes OneRoster Files Before Classroom Logins Break",
-      "post": "Talking about reimagining IT is easy. Showing how the work actually functions and how to repeat it consistently is what helps teams move.\n\nPurpose: Let IT teams inspect, validate, and clean OneRoster 1.1 and 1.2 files immediately without waiting on support tickets.\n\nHow it functions: Loads standard OneRoster CSV bundles directly in the browser, flags missing links or schema mismatches, lets staff fix records visually, and exports clean, validated files ready for sync.\n\nHow to do it consistently: Run every roster export through a repeatable validation check before pushing to identity and learning platforms so sync errors never reach teachers on Monday morning.\n\nSee it live: rostereditor.niccarroll.org\n\nHow much time does your team spend each semester chasing down broken roster syncs and missing class enrollments?\n\n#ReimagineIT #EdTech #TechLeadership",
-      "sourceUrl": "https://rostereditor.niccarroll.org"
+      "audience": "P20",
+      "angle": "How One Structured File Powers Seven Consistent Career Documents",
+      "post": "Talking about reimagining IT is easy. Showing how the work actually functions and how to repeat it consistently is what helps teams move.\n\nPurpose: Eliminate version drift by separating career facts from visual layout so updates happen once and stay accurate everywhere.\n\nHow it functions: Reads one structured JSON source of truth and renders seven clean resume styles plus a full portfolio site, keeping every date, credential, and metric aligned automatically.\n\nHow to do it consistently: Apply the single source of truth pattern to your IT documentation, service catalogs, and board reports: update the data once and let templates render every view consistently.\n\nSee it live: niccarroll.org/showcase#resume-builder\n\nWhere in your IT department are people still copying and pasting the same facts into four different documents every month?\n\n#ReimagineIT #EdTech #TechLeadership",
+      "sourceUrl": "https://niccarroll.org/showcase.html#resume-builder"
     }
   ],
   "archive": [
+    {
+      "date": "2026-12-11",
+      "dateLabel": "Friday, December 11, 2026",
+      "month": "December 2026",
+      "focusPillar": "leadership",
+      "focusName": "Reimagining IT Leadership",
+      "summary": "Today's focus is Reimagining IT Leadership: Leading people and wearing the CIO, CTO, CISO, and innovation hats in one unified executive role.",
+      "items": [
+        {
+          "pillar": "edtech",
+          "source": "EdTech Higher Education",
+          "title": "Digital Experience in Higher Education: How To Reduce User Friction",
+          "url": "https://edtechmagazine.com/higher/article/2026/12/digital-experience-higher-education-how-reduce-user-friction",
+          "takeaway": "Look past the feature announcement and ask how this changes daily work for teachers, faculty, students, and support staff."
+        },
+        {
+          "pillar": "leadership",
+          "source": "Reimagining IT Leadership",
+          "title": "Why Clean Identity and Access Management Unlocks Everything Else",
+          "url": "https://niccarroll.org/showcase.html",
+          "takeaway": "Invest in identity hygiene before buying the next shiny platform. Clean roles protect data and make single sign on invisible for students and staff."
+        },
+        {
+          "pillar": "big-tech",
+          "source": "Google Cloud Blog",
+          "title": "What’s new with Google Data Cloud",
+          "url": "https://cloud.google.com/blog/products/data-analytics/whats-new-with-google-data-cloud/",
+          "takeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear."
+        }
+      ]
+    },
     {
       "date": "2026-12-10",
       "dateLabel": "Thursday, December 10, 2026",
