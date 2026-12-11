@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In K12, We Say We Protect Student Data. Who Is Asking Us to Prove It? · Nic Carroll</title>
+<meta name="description" content="After more than 20 years in K12 technology, not once was I asked to prove we protect student data. Why this conversation must start in our local communities, in our states, and across the nation.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nic Carroll">
+<meta property="og:title" content="In K12, We Say We Protect Student Data. Who Is Asking Us to Prove It?">
+<meta property="og:description" content="The money gets checked. The data rarely does. Why this conversation must start in our local communities, in our states, and across the nation.">
+<meta property="og:url" content="https://niccarroll.org/k12-data-proof">
+<meta property="og:image" content="https://niccarroll.org/assets/og/k12-data-proof.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="In K12, We Say We Protect Student Data. Who Is Asking Us to Prove It? by Nic Carroll">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="In K12, We Say We Protect Student Data. Who Is Asking Us to Prove It?">
+<meta name="twitter:description" content="The money gets checked. The data rarely does. Why this conversation must start in our local communities, in our states, and across the nation.">
+<meta name="twitter:image" content="https://niccarroll.org/assets/og/k12-data-proof.jpg">
+<link rel="canonical" href="https://niccarroll.org/k12-data-proof">
+<link rel="icon" href="brand/favicon.ico" sizes="32x32"><link rel="icon" href="brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="brand/icon-180.png">
+<link rel="stylesheet" href="schemes.css">
+<script src="schemes.js?v=20261208"></script>
+<script src="resume-modal.js?v=20261208b" defer></script>
+<link rel="stylesheet" href="phone.css">
+<script src="phone.js" defer></script>
+<style>
+  @font-face { font-family: "Bricolage"; src: url("fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 200 800; font-display: swap; }
+  @font-face { font-family: "Public Sans"; src: url("fonts/public-sans-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 100 900; font-display: swap; }
+  :root { --surface: #ffffff; --ink: #0f1c2e; --ink-soft: #4d5b6e; --line: #d9e0e9; --display: "Bricolage", "Arial Narrow", sans-serif; --body: "Public Sans", system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 18px/1.75 var(--body); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: min(1180px, 100% - 48px); margin-inline: auto; }
+  .skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; z-index: 99; background: #fff; color: #000; padding: 8px 12px; border-radius: 8px; }
+  .nav { position: fixed; inset: 0 0 auto; z-index: 40; background: color-mix(in srgb, var(--night) 92%, transparent); backdrop-filter: blur(10px); box-shadow: 0 1px 0 rgba(255,255,255,.08); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .mark { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font: 700 18px var(--display); white-space: nowrap; }
+  .mark small { font: 500 15px var(--body); color: #b4c4d8; }
+  .nav nav { display: flex; gap: 4px; align-items: center; margin-left: auto; }
+  .nav nav > a, .menu > summary { color: #dbe7f5; text-decoration: none; font: 500 15px/1 var(--body); padding: 10px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap; list-style: none; }
+  .menu > summary::-webkit-details-marker { display: none; }
+  .menu > summary::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-3px) rotate(45deg); transition: transform .15s; }
+  .menu[open] > summary::after { transform: translateY(1px) rotate(225deg); }
+  .nav nav > a:hover, .menu > summary:hover, .menu[open] > summary { color: #fff; background: rgba(255,255,255,.1); }
+  .menu { position: relative; }
+  .menu:nth-of-type(n+2) > div { left: auto; right: 0; }
+  .menu > div { position: absolute; top: 46px; left: 0; background: #fff; border-radius: 16px; padding: 8px; min-width: 300px; display: grid; gap: 2px; box-shadow: var(--elev-4); z-index: 60; }
+  .menu > div a { display: grid; gap: 2px; padding: 10px 12px; border-radius: 10px; text-decoration: none; color: #0f1c2e; background: none; }
+  .menu > div a:hover { background: var(--sky-soft); }
+  .menu > div b { font: 600 15.5px/1.2 var(--body); } .menu > div span { font-size: 13.5px; color: #4d5b6e; }
+  .follow { display: inline-flex; align-items: center; gap: 7px; margin-left: 8px; padding: 9px 15px 9px 12px; border-radius: 999px; border: 1.5px solid var(--amber); color: #fff; text-decoration: none; font: 600 15px/1 var(--body); white-space: nowrap; transition: background .15s, color .15s; }
+  .follow svg { width: 16px; height: 16px; color: var(--amber); } .follow i { font-style: normal; }
+  .follow:hover { background: var(--accent-fill); color: var(--on-accent); border-color: transparent; } .follow:hover svg { color: inherit; }
+  @media (max-width: 1120px) { .follow i { display: none; } } @media (max-width: 900px) { .follow { margin-left: auto; } .follow i { display: inline; } } @media (max-width: 420px) { .follow i { display: none; } }
+  .nav nav > a.nav-cta { background: var(--accent-fill); color: var(--on-accent); font-weight: 600; margin-left: 6px; }
+  .nav nav > a.nav-cta:hover { background: var(--accent-fill-hover); color: var(--on-accent); }
+  .mark .logo { width: 40px; height: 40px; flex: none; } .mark .logo .lp { stroke: var(--amber); } .mark .logo .nn { stroke: #fff; }
+
+  header.hero {
+    background: linear-gradient(155deg, var(--night) 0%, var(--night-2) 60%, var(--night-3) 100%);
+    color: #fff;
+    padding: 132px 0 68px;
+  }
+  .hero-inner { max-width: 820px; }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: var(--shape-pill, 999px);
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.18);
+    color: var(--amber);
+    font: 700 12.5px/1 var(--body);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  header.hero h1 {
+    margin: 0 0 20px;
+    font: 700 clamp(34px, 5vw, 54px)/1.08 var(--display);
+    letter-spacing: -.02em;
+    color: #fff;
+  }
+  header.hero h1 em { font-style: normal; color: var(--amber); }
+  .hero-lede {
+    margin: 0 0 28px;
+    font: 400 clamp(18px, 2.2vw, 21px)/1.55 var(--body);
+    color: #d6e2f0;
+    max-width: 680px;
+  }
+  .byline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    font: 500 15px/1.4 var(--body);
+    color: var(--sky);
+  }
+  .byline strong { color: #fff; font-weight: 600; }
+
+  main { padding: 48px 0 88px; }
+  .article-shell {
+    max-width: 820px;
+    margin-inline: auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--shape-l, 16px);
+    box-shadow: var(--elev-1);
+    padding: clamp(28px, 5vw, 56px);
+  }
+  .article-shell p { margin: 0 0 20px; color: var(--ink); }
+  .article-shell p.standout {
+    font: 700 22px/1.35 var(--display);
+    color: var(--night);
+    letter-spacing: -.01em;
+  }
+  .article-shell h2 {
+    margin: 44px 0 16px;
+    font: 700 clamp(24px, 3vw, 30px)/1.2 var(--display);
+    letter-spacing: -.015em;
+    color: var(--ink);
+  }
+  .article-shell h2:first-child { margin-top: 0; }
+  .callout {
+    margin: 26px 0;
+    padding: 22px 24px;
+    border-radius: var(--shape-m, 12px);
+    background: var(--paper);
+    border-left: 4px solid var(--accent-fill);
+  }
+  .callout-label {
+    display: block;
+    font: 700 12px/1 var(--body);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    margin-bottom: 10px;
+  }
+  .callout ul { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
+  .callout li { color: var(--ink); }
+
+  .levels {
+    list-style: none;
+    margin: 24px 0 32px;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+  }
+  .levels li {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--shape-m, 12px);
+    padding: 22px 24px;
+  }
+  .level-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .level-num {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: var(--night);
+    color: var(--amber);
+    font: 700 15px/1 var(--display);
+    flex: none;
+  }
+  .levels h3 {
+    margin: 0;
+    font: 700 21px/1.2 var(--display);
+    color: var(--ink);
+  }
+  .levels p { margin: 0 0 12px; }
+  .levels p:last-child { margin-bottom: 0; }
+  .questions {
+    margin: 12px 0;
+    padding: 14px 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--shape-s, 8px);
+    display: grid;
+    gap: 8px;
+    font-weight: 500;
+  }
+
+  .closing-box {
+    margin-top: 40px;
+    padding: 28px;
+    border-radius: var(--shape-l, 16px);
+    background: linear-gradient(155deg, var(--night) 0%, var(--night-2) 100%);
+    color: #fff;
+  }
+  .closing-box h2 {
+    margin: 0 0 12px;
+    color: #fff;
+  }
+  .closing-box p { color: #d6e2f0; margin: 0 0 18px; }
+  .closing-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: var(--shape-pill, 999px);
+    background: var(--accent-fill);
+    color: var(--on-accent);
+    text-decoration: none;
+    font: 600 15.5px/1 var(--body);
+  }
+  .btn-primary:hover { background: var(--accent-fill-hover); }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: var(--shape-pill, 999px);
+    border: 1.5px solid rgba(255,255,255,.32);
+    color: #fff;
+    text-decoration: none;
+    font: 600 15.5px/1 var(--body);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,.1); }
+  .note {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 14.5px;
+    color: var(--ink-soft);
+  }
+
+  footer { background: var(--night); color: #b4c4d8; padding: 28px 0; font-size: 14.5px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
+  footer a { color: var(--amber); text-decoration: none; font-weight: 600; }
+  footer a:hover { text-decoration: underline; }
+  @media (max-width: 900px) { .nav nav { display: none; } .mark small { display: none; } header.hero { padding: 108px 0 48px; } main { padding: 28px 0 64px; } }
+</style>
+<script src="titlecase.js" defer></script>
+<script src="track.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to Content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="mark" href="/"><svg class="logo" viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(8 12) scale(.86)" fill="none" stroke-linecap="round"><path class="lp" transform="translate(2 2)" stroke-width="5" d="M104 22 C70 6 22 40 14 88 C11 108 30 112 48 104 C66 96 80 84 90 70"/><path class="nn" transform="translate(6 8) scale(.9)" stroke-width="7" stroke-linejoin="miter" stroke-miterlimit="12" d="M20 88 C40 76 56 52 64 24 L58 94 C64 62 80 32 100 10"/></g></svg><span>Nic Carroll<small>, Ed.S., CISSP, CETL</small></span></a>
+    <nav aria-label="Site">
+      <details class="menu"><summary>About</summary><div>
+        <a href="/#approach"><b>How I Lead</b><span>The principles behind every team</span></a>
+        <a href="/#experience"><b>Experience</b><span>CIO, CTO, and CISO roles</span></a>
+        <a href="/#credentials"><b>Credentials</b><span>Education, certifications, boards</span></a>
+        <a href="reimagine.html"><b>Reimagine IT</b><span>A new way to build products and projects</span></a>
+        <a href="brand.html"><b>Brand</b><span>Logos, colors, and downloads</span></a>
+      </div></details>
+      <a href="index.html?resume=all" data-resume="all" aria-haspopup="dialog">Resume</a>
+      <details class="menu"><summary>Work</summary><div>
+        <a href="brief.html"><b>Daily Tech Brief</b><span>Top daily shifts in EdTech, security, and IT leadership</span></a>
+        <a href="/#agents"><b>AI Agents, Jobs, and Skills</b><span>The library behind the work</span></a>
+        <a href="k12-directions.html"><b>K12 Click by Click Directions</b><span>Build with free Gemini, step by step</span></a>
+        <a href="k12-playbook.html"><b>K12 AI Playbook</b><span>School staff build their own tools in Gemini</span></a>
+        <a href="showcase.html"><b>Tool Showcase</b><span>Real screens from the tools I built</span></a>
+        <a href="/#building"><b>Things I'm Building</b><span>Every product and prototype</span></a>
+        <a href="/#cases"><b>Case Studies</b><span>The challenge, what I did, what changed</span></a>
+        <a href="security.html"><b>Security</b><span>How I protect what I build</span></a>
+      </div></details>
+      <a class="nav-cta" href="/#contact">Contact</a>
+    </nav>
+    <a class="follow" href="https://www.linkedin.com/in/nic-carroll/" target="_blank" rel="noopener me" aria-label="Follow Nic Carroll on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span>Follow <i>on LinkedIn</i></span></a>
+  </div>
+</header>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-inner">
+      <span class="eyebrow">Essay · K12 Cybersecurity &amp; Student Privacy</span>
+      <h1>In K12, We Say We Protect Student Data. <em>Who Is Asking Us to Prove It?</em></h1>
+      <p class="hero-lede">There is a conversation this country needs to have about our schools, and we are not having it.</p>
+      <div class="byline">
+        <strong>Nic Carroll, Ed.S., CISSP, CETL</strong>
+        <span>4 Minute Read</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <article class="article-shell">
+    <p>There is a conversation this country needs to have about our schools.</p>
+    <p class="standout">We are not having it.</p>
+    <p>I have real heartburn about this, and I believe we are at a critical point.</p>
+    <p>I spent more than 20 years working in K12 schools. Today I work in higher education, where I can see the whole path a student takes, from the early grades through college.</p>
+    <p>Stepping outside K12 has shown me something I couldn't fully see from the inside.</p>
+
+    <h2>Nobody Ever Asked Us to Prove It</h2>
+    <p>In all my years working in school technology, not once was I asked to prove that we were protecting the information we said we were protecting.</p>
+    <p class="standout">Not once.</p>
+    <p>No one required an audit to show that we kept the data of our students, teachers, and staff safe.</p>
+    <p>There was no state rule requiring one, and no auditor ever came in to check.</p>
+    <p>We signed agreements saying we had checked ourselves. That was the end of it.</p>
+    <p>Most people working in school technology have never been through a real security audit. Very few states require one.</p>
+
+    <h2>The Money Gets Checked. The Data Rarely Does.</h2>
+    <p>School districts know what an audit is when it comes to money. Outside auditors review the finances.</p>
+    <p>People who have worked in federally funded programs have some idea of what an audit feels like, because they've been through one.</p>
+    <p>But one of the most important and most vulnerable parts of almost any school district is its technology department.</p>
+    <p>It's the backbone that carries the district's information. And it is the part that has rarely had to show its work.</p>
+
+    <h2>What Proof Actually Looks Like</h2>
+    <p>When a school fills out a self assessment, it is grading its own paper. It's easy to answer "yes."</p>
+    <div class="callout">
+      <span class="callout-label">What a Real Audit Requires</span>
+      <ul>
+        <li>Auditors sit down and interview you.</li>
+        <li>They ask for evidence and compare it against a published set of security standards.</li>
+        <li>They pick items at random to check whether what you told them matches what is really happening, across the board.</li>
+      </ul>
+    </div>
+    <p>That is the difference between saying it and proving it. Most school districts have only ever had to say it.</p>
+
+    <h2>Running Computers Is Not the Same as Protecting Data</h2>
+    <p>This is not a criticism of the people who work in school technology. I was one of them, and I'm not saying they can't do this work.</p>
+    <p>But an IT person and an information security person are not the same thing. Some of the skills overlap, but the point of view is different.</p>
+    <p>One keeps the systems running. The other asks who can get to the data, where it goes, and whether we can prove it's protected.</p>
+    <p>Most school districts don't have anyone on staff right now who truly understands privacy, security, and compliance, meaning following the rules and being able to show it.</p>
+    <p>Districts that haven't hired dedicated information security staff simply don't have the skills or the time.</p>
+    <p>That isn't anyone's fault. It's a capacity problem: too few people with too much to do.</p>
+
+    <h2>A Signed Agreement Is Not Protection</h2>
+    <p>Schools work with many outside companies, and those companies sign privacy agreements. That's a good start.</p>
+    <p>But beyond the signature, very few people in a district really understand what the privacy and security requirements should be.</p>
+    <p>Now think about how much information moves every day. It goes from schools to the district office, and from the district out to companies and organizations across the country.</p>
+    <p>I understand the balance. Schools have to run, and teachers need good tools to teach. I'm not arguing against that. But when you add it all up, most of our nation is probably exposed.</p>
+    <p>Good organizations are working hard to train and support school districts, and that work matters. We talk a good talk, and we use the right words: protection, breach, incident.</p>
+    <p>But most districts have never had to truly prove that they do what they say they do.</p>
+
+    <h2>Where This Needs to Start</h2>
+    <p>This conversation has to happen at three levels, starting closest to home.</p>
+    <ol class="levels">
+      <li>
+        <div class="level-head"><span class="level-num">01</span><h3>In Our Local Communities</h3></div>
+        <p>School boards, superintendents, and parents can start by asking two simple questions:</p>
+        <div class="questions">
+          <div>Has our district ever been audited on how it protects student and staff data?</div>
+          <div>Whose job on our staff is information security?</div>
+        </div>
+        <p>If the answer is "no one," that's where the conversation begins.</p>
+      </li>
+      <li>
+        <div class="level-head"><span class="level-num">02</span><h3>In Our States</h3></div>
+        <p>States should require schools to be audited on their technology, their data, and how that data is connected.</p>
+        <p>That means a real audit, with interviews, evidence, and random checks, not a self assessment. States should also help districts build the information security staff they need.</p>
+      </li>
+      <li>
+        <div class="level-head"><span class="level-num">03</span><h3>Across the Nation</h3></div>
+        <p>Student data doesn't stay inside one district or one state. It moves across the country every day.</p>
+        <p>That makes this a national issue, and it deserves a national conversation. Right now, we are not having it.</p>
+      </li>
+    </ol>
+
+    <h2>They Deserve Proof</h2>
+    <p>Never before has it been more important for schools to prove they do what they say they do.</p>
+    <p>Our students, teachers, and staff deserve more than a signature on a form.</p>
+    <p class="standout">They deserve proof.</p>
+
+    <div class="closing-box">
+      <h2>Join the Conversation</h2>
+      <p>If you work in a school or a district, I'd like to hear from you. Has anyone ever asked you to prove it?</p>
+      <div class="closing-actions">
+        <a class="btn-primary" href="https://www.linkedin.com/in/nic-carroll/" target="_blank" rel="noopener">Discuss on LinkedIn</a>
+        <a class="btn-ghost" href="/security.html">See How I Protect What I Build</a>
+      </div>
+    </div>
+
+    <p class="note">These views are my own.</p>
+  </article>
+</main>
+
+<footer><div class="wrap"><span>Nic Carroll, Ed.S., CISSP, CETL</span><a href="/">Back to the Main Site</a><span>Designed and built by Nic Carroll</span></div></footer>
+</body>
+</html>
