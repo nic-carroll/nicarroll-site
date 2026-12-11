@@ -1677,6 +1677,35 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
     toast("Reset all 12 volumes for a fresh cycle");
   });
 
+  function seedK12ProofSeries() {
+    if (state.k12ProofSeeded) return;
+    var existing = {};
+    state.items.forEach(function (i) { existing[i.id] = true; });
+    var parts = [
+      { id: "k12-proof-p3", elId: "kit-k12-p3", angle: "Part 3 of 3 (Day 3 Morning): Local, State, National Call to Action" },
+      { id: "k12-proof-p2", elId: "kit-k12-p2", angle: "Part 2 of 3 (Day 2 Morning): Running Computers vs. Protecting Data" },
+      { id: "k12-proof-p1", elId: "kit-k12-p1", angle: "Part 1 of 3 (Day 1 Morning): In K12, We Say We Protect Student Data" }
+    ];
+    var now = Date.now();
+    parts.forEach(function (p, idx) {
+      var box = $(p.elId);
+      if (!box || existing[p.id]) return;
+      state.items.unshift({
+        id: p.id,
+        pillar: "security",
+        pillarName: "K12 Student Data Series",
+        audience: "P20",
+        angle: p.angle,
+        post: box.textContent.trim(),
+        sourceUrl: "https://niccarroll.org/k12-data-proof",
+        status: "draft",
+        at: now + idx
+      });
+    });
+    state.k12ProofSeeded = true;
+    saveState();
+  }
+
   loadState();
   loadInstCfg();
   Promise.all([
@@ -1690,6 +1719,7 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
       $("m-focus").textContent = brief.focusName || "EdTech and Leadership";
       $("m-count").textContent = String((brief.allAlerts || []).length);
       importDailyDrafts(false);
+      seedK12ProofSeries();
       renderQueue();
       renderInstallments();
       renderAlerts();
@@ -1697,6 +1727,7 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
       renderStatsAndCadence();
     })
     .catch(function () {
+      seedK12ProofSeries();
       renderQueue();
       toast("Could not load brief.json");
     });
