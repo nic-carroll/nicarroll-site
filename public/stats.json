@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T04:33:11Z",
+  "updatedAt": "2026-12-12T04:23:55Z",
   "window": "Last 30 Days",
   "source": "niccarroll.org anonymous click and download counters (zero cookies, zero visitor IDs)",
   "topDownloads": [
@@ -12,6 +12,12 @@
   ],
   "topClicks": [
     {
+      "id": "security_html",
+      "label": "Security Html",
+      "url": "",
+      "count": 1
+    },
+    {
       "id": "showcase_html_eagleaudit",
       "label": "Showcase Html Eagleaudit",
       "url": "",
@@ -23,19 +29,31 @@
       "id": "home",
       "label": "Home",
       "url": "",
-      "count": 15
+      "count": 16
     },
     {
       "id": "installments_vol_50_html",
       "label": "Installments Vol 50 Html",
       "url": "",
-      "count": 9
+      "count": 11
     },
     {
       "id": "brief_html",
       "label": "Brief Html",
       "url": "",
-      "count": 9
+      "count": 10
+    },
+    {
+      "id": "k12_data_proof",
+      "label": "K12 Data Proof",
+      "url": "",
+      "count": 5
+    },
+    {
+      "id": "installments_html",
+      "label": "Installments Html",
+      "url": "",
+      "count": 4
     },
     {
       "id": "k12_playbook_html",
@@ -44,8 +62,8 @@
       "count": 4
     },
     {
-      "id": "installments_html",
-      "label": "Installments Html",
+      "id": "showcase_html",
+      "label": "Showcase Html",
       "url": "",
       "count": 3
     },
@@ -53,89 +71,77 @@
       "id": "security_html",
       "label": "Security Html",
       "url": "",
+      "count": 3
+    },
+    {
+      "id": "installments_vol_39_html",
+      "label": "Installments Vol 39 Html",
+      "url": "",
       "count": 2
     },
     {
-      "id": "showcase_html",
-      "label": "Showcase Html",
+      "id": "installments_vol_40_html",
+      "label": "Installments Vol 40 Html",
+      "url": "",
+      "count": 2
+    },
+    {
+      "id": "installments_vol_42_html",
+      "label": "Installments Vol 42 Html",
+      "url": "",
+      "count": 2
+    },
+    {
+      "id": "installments_vol_43_html",
+      "label": "Installments Vol 43 Html",
+      "url": "",
+      "count": 2
+    },
+    {
+      "id": "installments_vol_44_html",
+      "label": "Installments Vol 44 Html",
+      "url": "",
+      "count": 2
+    },
+    {
+      "id": "installments_vol_45_html",
+      "label": "Installments Vol 45 Html",
+      "url": "",
+      "count": 2
+    },
+    {
+      "id": "installments_vol_46_html",
+      "label": "Installments Vol 46 Html",
+      "url": "",
+      "count": 2
+    },
+    {
+      "id": "installments_vol_47_html",
+      "label": "Installments Vol 47 Html",
+      "url": "",
+      "count": 2
+    },
+    {
+      "id": "installments_vol_48_html",
+      "label": "Installments Vol 48 Html",
+      "url": "",
+      "count": 2
+    },
+    {
+      "id": "installments_vol_49_html",
+      "label": "Installments Vol 49 Html",
+      "url": "",
+      "count": 2
+    },
+    {
+      "id": "reimagine_html",
+      "label": "Reimagine Html",
       "url": "",
       "count": 2
     },
     {
       "id": "brief",
       "label": "Brief",
-      "url": "",
-      "count": 1
-    },
-    {
-      "id": "installments_vol_39_html",
-      "label": "Installments Vol 39 Html",
-      "url": "",
-      "count": 1
-    },
-    {
-      "id": "installments_vol_40_html",
-      "label": "Installments Vol 40 Html",
-      "url": "",
-      "count": 1
-    },
-    {
-      "id": "installments_vol_41_html",
-      "label": "Installments Vol 41 Html",
-      "url": "",
-      "count": 1
-    },
-    {
-      "id": "installments_vol_42_html",
-      "label": "Installments Vol 42 Html",
-      "url": "",
-      "count": 1
-    },
-    {
-      "id": "installments_vol_43_html",
-      "label": "Installments Vol 43 Html",
-      "url": "",
-      "count": 1
-    },
-    {
-      "id": "installments_vol_44_html",
-      "label": "Installments Vol 44 Html",
-      "url": "",
-      "count": 1
-    },
-    {
-      "id": "installments_vol_45_html",
-      "label": "Installments Vol 45 Html",
-      "url": "",
-      "count": 1
-    },
-    {
-      "id": "installments_vol_46_html",
-      "label": "Installments Vol 46 Html",
-      "url": "",
-      "count": 1
-    },
-    {
-      "id": "installments_vol_47_html",
-      "label": "Installments Vol 47 Html",
-      "url": "",
-      "count": 1
-    },
-    {
-      "id": "installments_vol_48_html",
-      "label": "Installments Vol 48 Html",
-      "url": "",
-      "count": 1
-    },
-    {
-      "id": "installments_vol_49_html",
-      "label": "Installments Vol 49 Html",
-      "url": "",
-      "count": 1
-    },
-    {
-      "id": "reimagine_html",
-      "label": "Reimagine Html",
       "url": "",
       "count": 1
     }
