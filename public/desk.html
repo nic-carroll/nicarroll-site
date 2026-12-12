@@ -287,6 +287,58 @@
     <section class="panel" id="p-showcase" role="tabpanel" aria-labelledby="t-showcase" hidden>
       <div class="stack">
         <div class="card">
+          <h2>Featured Post: Reimagine IT Framework (Agent Loops + Human Decisions)</h2>
+          <p class="muted">Ready to post in the next couple of days (best window: 7:00 to 8:00 AM Eastern). Drop the first comment right after posting so the link reaches people without throttling feed distribution. Framework page: <a href="/reimagine.html" target="_blank" rel="noopener">niccarroll.org/reimagine.html</a></p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0">
+            <button type="button" class="btn accent sm" data-copy="kit-reimagine-post">Copy LinkedIn Post</button>
+            <button type="button" class="btn sm" data-copy="kit-reimagine-comment">Copy First Comment</button>
+            <a class="btn sm" href="/reimagine.html" target="_blank" rel="noopener">Open Framework Page</a>
+            <a class="btn sm" href="https://www.linkedin.com/feed/?shareActive=true" target="_blank" rel="noopener">Open LinkedIn</a>
+          </div>
+          <div class="kit-box" id="kit-reimagine-post">Most teams do not have an AI problem. They have a life cycle problem.
+
+We still spend months writing requirements, holding status meetings, and bolting security on at the very end, then wonder why new tools feel slow.
+
+That is why I built Reimagine IT: a plain English framework that works across technology, AI, project management, and product teams.
+
+Five moves. One continuous cycle:
+1. Frame It: gather real signals and rank priorities
+2. Build It: draft working options instead of long specs
+3. Loop It: refine in short bursts with experts in the room
+4. Launch It: verify, approve, and ship safely
+5. Tend It: measure real outcomes and feed lessons back to step one
+
+The shift is not asking a chatbot one question at a time. It is building small, repeatable agent loops with six simple pieces:
+
+Trigger: a schedule or event starts the run
+Skill: plain English instructions the agent follows
+Maker: the first agent that does the work
+Checker: a second agent that tests the work against your rules
+Gate: clear pass or fail criteria, never a vague maybe
+State: shared memory so each run learns from the last
+
+And here is the part that matters most:
+
+Human decision. Never a loop.
+
+Agents can gather tickets, rank backlogs, draft three prototypes, and flag regressions on day one.
+
+People still pick the direction, set data and security boundaries, weigh real tradeoffs, approve every launch, and judge whether life actually got better for the user.
+
+I just mapped the entire framework out visually, broken down by Technology, AI, Project Management, and Product, along with six starter agent prompts you can copy and use today.
+
+Where is the one place in your workflow where an agent loop would give your team hours back every week, and where do you insist a human stays in charge?
+
+(Full interactive map and starter agent prompts in the first comment. These views are my own.)
+
+#ITLeadership #AIAgents #ProductManagement #ProjectManagement #EdTech #CIO #CISO</div>
+          <h3 style="margin-top:14px">First Comment (Drop Right After Posting)</h3>
+          <div class="kit-box" id="kit-reimagine-comment">Explore the full interactive Reimagine IT Framework map, see how it applies across Technology, AI, Project Management, and Product, and copy the six starter agent prompts here:
+
+https://niccarroll.org/reimagine.html</div>
+        </div>
+
+        <div class="card">
           <h2>3 Part Series: In K12, We Say We Protect Student Data. Who Is Asking Us to Prove It?</h2>
           <p class="muted">Post one part each morning across three consecutive days (7:00 to 8:00 AM Eastern). Attach the matching graphic and drop the full essay link in the first comment right after posting. Full essay: <a href="/k12-data-proof" target="_blank" rel="noopener">niccarroll.org/k12-data-proof</a></p>
 
@@ -1706,6 +1758,28 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
     saveState();
   }
 
+  function seedReimaginePost() {
+    if (state.reimagineSeeded) return;
+    var existing = {};
+    state.items.forEach(function (i) { existing[i.id] = true; });
+    var box = $("kit-reimagine-post");
+    if (box && !existing["reimagine-it-framework"]) {
+      state.items.unshift({
+        id: "reimagine-it-framework",
+        pillar: "leadership",
+        pillarName: "Reimagine IT Framework",
+        audience: "P20",
+        angle: "Featured Post (Next Couple of Days): Agent Loops + Human Decisions Across Tech, AI, Projects, and Product",
+        post: box.textContent.trim(),
+        sourceUrl: "https://niccarroll.org/reimagine.html",
+        status: "draft",
+        at: Date.now()
+      });
+    }
+    state.reimagineSeeded = true;
+    saveState();
+  }
+
   loadState();
   loadInstCfg();
   Promise.all([
@@ -1720,6 +1794,7 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
       $("m-count").textContent = String((brief.allAlerts || []).length);
       importDailyDrafts(false);
       seedK12ProofSeries();
+      seedReimaginePost();
       renderQueue();
       renderInstallments();
       renderAlerts();
@@ -1728,6 +1803,7 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
     })
     .catch(function () {
       seedK12ProofSeries();
+      seedReimaginePost();
       renderQueue();
       toast("Could not load brief.json");
     });
