@@ -356,16 +356,23 @@ Can you prove your IT environment is safe, secure, and reliable, and can your le
 (Full national size breakdown and essay in the first comment. These views are my own.)
 
 #Cybersecurity #K12 #HigherEd #ZeroTrust #NIST #CISControls #CISO #CIO #USCongress #WhiteHouse #GeorgiaEducation #GeorgiaTech #EdTech #InformationSecurity</div>
-          <h3 style="margin-top:14px">First Comment + People &amp; Offices to Tag on LinkedIn</h3>
-          <p class="muted">When you paste this comment on LinkedIn, type <b>@</b> before each name or organization so LinkedIn links their official profile or page.</p>
-          <div class="kit-box" id="kit-controls-comment">Read the full essay with official NCES size breakdowns across all 13,318 U.S. public school districts and 3,762 degree granting colleges and universities:
+          <h3 style="margin-top:14px">First Comment + Verified LinkedIn Accounts &amp; Hashtags to Reach Policy and Tech Leaders</h3>
+          <p class="muted">When you paste this comment on LinkedIn, type <b>@</b> before each name or official page so LinkedIn links their real account. Tagging both current and incoming Georgia leadership plus federal offices maximizes reach.</p>
+          <div class="kit-box" id="kit-controls-comment">Read the full essay with official NCES size breakdowns (13,318 school districts and 3,762 colleges) and 2025 to 2026 national breach data:
 
 https://niccarroll.org/can-you-prove-it
 
-Tag in post or comment:
-@The White House @U.S. Congress @CISA @U.S. Department of Education
-@Senator Jon Ossoff @Senator Raphael Warnock @Georgia Congressional Delegation
-@Georgia Technology Authority @Georgia Department of Education @University System of Georgia</div>
+Federal Executive &amp; Agencies (type @ on LinkedIn):
+@The White House @U.S. Congress @Cybersecurity and Infrastructure Security Agency @U.S. Department of Education @National Institute of Standards and Technology (NIST)
+
+Georgia U.S. Senators &amp; Area Representatives (type @ on LinkedIn):
+@Senator Jon Ossoff @Senator Raphael Warnock @Rep. Rick Allen @Jim Kingston
+
+Georgia State Leadership &amp; Tech/Education Agencies (type @ on LinkedIn):
+@Governor Brian Kemp @Keisha Lance Bottoms @Josh McLaurin @State of Georgia @Georgia General Assembly @Georgia Technology Authority @Georgia Department of Education @University System of Georgia @Technical College System of Georgia @Georgia Cyber Innovation &amp; Training Center
+
+Hashtag Pack:
+#Cybersecurity #K12 #HigherEd #ZeroTrust #NIST #CISControls #CISO #CIO #USCongress #WhiteHouse #GAPol #GeorgiaPolitics #GeorgiaEducation #GeorgiaTech #EdTech #InformationSecurity</div>
         </div>
 
         <div class="card">
@@ -385,7 +392,27 @@ If we expect continuous checks for learning, why do we accept less for the syste
 
 (Full essay and national size breakdown in the first comment. These views are my own.)
 
-#EdTech #K12 #HigherEd #Cybersecurity #BusinessContinuity #ZeroTrust #CISO #CIO #GeorgiaEducation #USCongress</div>
+#EdTech #K12 #HigherEd #Cybersecurity #BusinessContinuity #ZeroTrust #CISO #CIO #GeorgiaEducation #GAPol #USCongress</div>
+        </div>
+
+        <div class="card">
+          <h2>Weekend Post 3 (Short, No Scroll): The Cost of Independent Validation vs. The Cost of Breaches</h2>
+          <p class="muted">Leads with the 2025 to 2026 verified breach numbers (3,322 U.S. compromises, 11,600+ K12 incidents, 6,505 districts in PowerSchool, $2.26M average education ransomware recovery) and pushes for an independent validating body. Links to <a href="/can-you-prove-it" target="_blank" rel="noopener">niccarroll.org/can-you-prove-it</a></p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0">
+            <button type="button" class="btn accent sm" data-copy="kit-breach-cost-post">Copy Short Post</button>
+            <button type="button" class="btn sm" data-copy="kit-controls-comment">Copy First Comment + Tags</button>
+            <a class="btn sm" href="/can-you-prove-it" target="_blank" rel="noopener">Open Full Essay</a>
+            <a class="btn sm" href="https://www.linkedin.com/feed/?shareActive=true" target="_blank" rel="noopener">Open LinkedIn</a>
+          </div>
+          <div class="kit-box" id="kit-breach-cost-post">3,322 U.S. data compromises in 2025, more than 11,600 K12 incidents escalated in a single school year, 6,505 districts hit in PowerSchool alone, and $2.26 million to recover from an average education ransomware attack. In complete transparency, I am pessimistic about how many schools or colleges today could prove, at the snap of a finger, that their IT environment is safe, secure, and reliable.
+
+Yes, requiring an independent validating body to audit K12 and higher education carries a cost. That cost is far smaller than continued outages, closed classrooms, and exposed student and community records.
+
+It is time for state and national leaders to require real, independent proof.
+
+(Full data, NCES breakdowns, and essay in the first comment. These views are my own.)
+
+#Cybersecurity #K12 #HigherEd #CISO #CIO #ZeroTrust #USCongress #WhiteHouse #GAPol #GeorgiaPolitics #GeorgiaEducation #EdTech</div>
         </div>
 
         <div class="card">
@@ -1831,7 +1858,7 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
   }
 
   function seedControlsProofPost() {
-    if (state.controlsProofSeededV5) return;
+    if (state.controlsProofSeededV6) return;
     var box = $("kit-controls-post");
     if (box) {
       var found = state.items.find(function (i) { return i.id === "controls-zero-trust-nist"; });
@@ -1867,7 +1894,21 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
         at: Date.now() + 2
       });
     }
-    state.controlsProofSeededV5 = true;
+    var costBox = $("kit-breach-cost-post");
+    if (costBox && !state.items.some(function (i) { return i.id === "breach-cost-independent-body"; })) {
+      state.items.unshift({
+        id: "breach-cost-independent-body",
+        pillar: "security",
+        pillarName: "Independent Validation and Breach Cost",
+        audience: "P20",
+        angle: "Weekend Post 3 (Short, No Scroll): The Cost of Independent Validation vs. The Cost of Breaches",
+        post: costBox.textContent.trim(),
+        sourceUrl: "https://niccarroll.org/can-you-prove-it",
+        status: "draft",
+        at: Date.now() + 3
+      });
+    }
+    state.controlsProofSeededV6 = true;
     saveState();
   }
 
