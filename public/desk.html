@@ -408,7 +408,7 @@ If we expect continuous checks for learning, why do we accept less for the syste
 
 Yes, requiring an independent validating body to audit K12 and higher education carries a cost. That cost is far smaller than continued outages, closed classrooms, and exposed student and community records.
 
-It is time for state and national leaders to require real, independent proof.
+Over the next few weeks, I will be sharing practical steps organizations can take to increase their maturity and what it truly looks like to build an audit trail that proves your IT environment is safe, secure, and reliable.
 
 (Full data, NCES breakdowns, and essay in the first comment. These views are my own.)
 
@@ -1858,7 +1858,7 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
   }
 
   function seedControlsProofPost() {
-    if (state.controlsProofSeededV6) return;
+    if (state.controlsProofSeededV7) return;
     var box = $("kit-controls-post");
     if (box) {
       var found = state.items.find(function (i) { return i.id === "controls-zero-trust-nist"; });
@@ -1895,20 +1895,25 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
       });
     }
     var costBox = $("kit-breach-cost-post");
-    if (costBox && !state.items.some(function (i) { return i.id === "breach-cost-independent-body"; })) {
-      state.items.unshift({
-        id: "breach-cost-independent-body",
-        pillar: "security",
-        pillarName: "Independent Validation and Breach Cost",
-        audience: "P20",
-        angle: "Weekend Post 3 (Short, No Scroll): The Cost of Independent Validation vs. The Cost of Breaches",
-        post: costBox.textContent.trim(),
-        sourceUrl: "https://niccarroll.org/can-you-prove-it",
-        status: "draft",
-        at: Date.now() + 3
-      });
+    if (costBox) {
+      var foundCost = state.items.find(function (i) { return i.id === "breach-cost-independent-body"; });
+      if (foundCost) {
+        foundCost.post = costBox.textContent.trim();
+      } else {
+        state.items.unshift({
+          id: "breach-cost-independent-body",
+          pillar: "security",
+          pillarName: "Independent Validation and Breach Cost",
+          audience: "P20",
+          angle: "Weekend Post 3 (Short, No Scroll): The Cost of Independent Validation vs. The Cost of Breaches",
+          post: costBox.textContent.trim(),
+          sourceUrl: "https://niccarroll.org/can-you-prove-it",
+          status: "draft",
+          at: Date.now() + 3
+        });
+      }
     }
-    state.controlsProofSeededV6 = true;
+    state.controlsProofSeededV7 = true;
     saveState();
   }
 
