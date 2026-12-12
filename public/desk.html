@@ -339,57 +339,33 @@ https://niccarroll.org/reimagine.html</div>
         </div>
 
         <div class="card">
-          <h2>Featured Post: Privacy, Infrastructure, and Security Controls Are One and the Same</h2>
-          <p class="muted">Ready to post as a follow up to the K12 Student Data Proof series or standalone CISO leadership post (best window: 7:00 to 8:00 AM Eastern). Focuses on third party human validation, daily to yearly internal checks, Zero Trust, and NIST SP 800 171. Related essay: <a href="/k12-data-proof" target="_blank" rel="noopener">niccarroll.org/k12-data-proof</a></p>
+          <h2>Weekend Post (Short, No Scroll): Can You Prove Your Security Controls Work?</h2>
+          <p class="muted">Short format designed so readers get the full urgency in the first two sentences without scrolling. Full essay with national NCES K12 and university size breakdowns: <a href="/can-you-prove-it" target="_blank" rel="noopener">niccarroll.org/can-you-prove-it</a></p>
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0">
-            <button type="button" class="btn accent sm" data-copy="kit-controls-post">Copy LinkedIn Post</button>
-            <button type="button" class="btn sm" data-copy="kit-controls-comment">Copy First Comment</button>
-            <a class="btn sm" href="/k12-data-proof" target="_blank" rel="noopener">Open Student Data Essay</a>
+            <button type="button" class="btn accent sm" data-copy="kit-controls-post">Copy Short Post</button>
+            <button type="button" class="btn sm" data-copy="kit-controls-comment">Copy First Comment + Tags</button>
+            <a class="btn sm" href="/can-you-prove-it" target="_blank" rel="noopener">Open Full Essay</a>
             <a class="btn sm" href="https://www.linkedin.com/feed/?shareActive=true" target="_blank" rel="noopener">Open LinkedIn</a>
           </div>
-          <div class="kit-box" id="kit-controls-post">Privacy, infrastructure, and security controls are no longer separate conversations.
+          <div class="kit-box" id="kit-controls-post">Privacy, infrastructure, and security controls are one and the same, and across America's 13,318 school districts and 3,762 colleges, almost nobody is being asked to prove theirs actually work. If you cannot verify your controls through an independent third party audit, it does not matter what is written in your privacy agreement.
 
-They are one and the same.
+24/7 monitoring and AI speed are essential today, but dashboards are not an audit. Leaders must verify daily to yearly internal checks against real standards like the 110 controls of NIST SP 800 171, backed by an outside human in the loop.
 
-If you cannot prove your security controls are set up and working, it does not really matter what is written inside your privacy agreement.
+Can your organization prove it, and can your leaders look at a control and confirm it works?
 
-Just because laws exist does not mean organizations are doing what they say they do. That is the message that has to change.
+(Full national size breakdown and essay in the first comment. These views are my own.)
 
-When I talk about real accountability in K12 and higher education, I am talking about an independent third party coming in and validating the environment, the same way outside auditors verify finances and site compliance.
+#Cybersecurity #K12 #HigherEd #ZeroTrust #NIST #CISO #CIO #USCongress #WhiteHouse #GeorgiaEducation #GeorgiaTech #EdTech #InformationSecurity</div>
+          <h3 style="margin-top:14px">First Comment + People &amp; Offices to Tag on LinkedIn</h3>
+          <p class="muted">When you paste this comment on LinkedIn, type <b>@</b> before each name or organization so LinkedIn links their official profile or page.</p>
+          <div class="kit-box" id="kit-controls-comment">Read the full essay with official NCES size breakdowns across all 13,318 U.S. public school districts and 3,762 degree granting colleges and universities:
 
-Especially in the age of AI, organizations building products and deploying tools must validate them against a real standard.
+https://niccarroll.org/can-you-prove-it
 
-We should automate our monitoring, yes.
-
-But we still need a human in the loop from an independent third party who is not part of our environment. Real proof means showing your work to someone outside your own building.
-
-National standards will keep evolving. So every leader has to answer a practical question:
-
-What do your internal checks actually look like right now, under constant change and scale?
-Daily.
-Weekly.
-Monthly.
-Quarterly.
-Yearly.
-
-If national security agencies struggle to keep their own environments locked down, why would any school district or university think it is immune?
-
-Zero Trust starts by locking everything down and opening only what is truly needed. You cannot get there on promises. You only get there with real controls in place.
-
-Government policy can create the urgency and give us a consistent standard. After that, it comes down to doing the work we say we do so families, students, and staff can actually trust that our environment is safe, secure, and reliable.
-
-Two honest questions for technology and security leaders today:
-
-1. How many organizations can actually prove they meet or exceed the 110 controls of NIST SP 800 171?
-2. How many leaders can look directly at a control presented by their own team and validate: "Yes, that control is built and working correctly"?
-
-(Related K12 student data essay in the comments. These views are my own.)
-
-#Cybersecurity #CISO #ZeroTrust #NIST #K12 #HigherEd #InformationSecurity #ITLeadership</div>
-          <h3 style="margin-top:14px">First Comment (Drop Right After Posting)</h3>
-          <div class="kit-box" id="kit-controls-comment">Read the full K12 student data accountability essay on why saying we protect data is not the same as proving it:
-
-https://niccarroll.org/k12-data-proof</div>
+Tag in post or comment:
+@The White House @U.S. Congress @CISA @U.S. Department of Education
+@Senator Jon Ossoff @Senator Raphael Warnock @Georgia Congressional Delegation
+@Georgia Technology Authority @Georgia Department of Education @University System of Georgia</div>
         </div>
 
         <div class="card">
@@ -1835,24 +1811,29 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
   }
 
   function seedControlsProofPost() {
-    if (state.controlsProofSeeded) return;
-    var existing = {};
-    state.items.forEach(function (i) { existing[i.id] = true; });
+    if (state.controlsProofSeededV2) return;
     var box = $("kit-controls-post");
-    if (box && !existing["controls-zero-trust-nist"]) {
-      state.items.unshift({
-        id: "controls-zero-trust-nist",
-        pillar: "security",
-        pillarName: "Security Controls and Zero Trust",
-        audience: "P20",
-        angle: "Featured Post: Privacy, Infrastructure, Third Party Validation, Zero Trust, and NIST SP 800 171",
-        post: box.textContent.trim(),
-        sourceUrl: "https://niccarroll.org/k12-data-proof",
-        status: "draft",
-        at: Date.now() + 1
-      });
+    if (box) {
+      var found = state.items.find(function (i) { return i.id === "controls-zero-trust-nist"; });
+      if (found) {
+        found.post = box.textContent.trim();
+        found.sourceUrl = "https://niccarroll.org/can-you-prove-it";
+        found.angle = "Weekend Short Post (No Scroll): Can You Prove Your Security Controls Work?";
+      } else {
+        state.items.unshift({
+          id: "controls-zero-trust-nist",
+          pillar: "security",
+          pillarName: "Security Controls and Zero Trust",
+          audience: "P20",
+          angle: "Weekend Short Post (No Scroll): Can You Prove Your Security Controls Work?",
+          post: box.textContent.trim(),
+          sourceUrl: "https://niccarroll.org/can-you-prove-it",
+          status: "draft",
+          at: Date.now() + 1
+        });
+      }
     }
-    state.controlsProofSeeded = true;
+    state.controlsProofSeededV2 = true;
     saveState();
   }
 

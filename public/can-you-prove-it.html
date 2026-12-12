@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can You Prove It? Security Controls, Audits, and Scale in K12 and Higher Education · Nic Carroll</title>
+<meta name="description" content="Privacy, infrastructure, and security controls are one and the same. Why K12 school districts and colleges across every size tier must move from self assessments to third party validation, Zero Trust, and NIST SP 800 171.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nic Carroll">
+<meta property="og:title" content="Can You Prove It? Security Controls, Audits, and Scale in K12 and Higher Education">
+<meta property="og:description" content="Privacy, infrastructure, and security controls are one and the same. A look at national K12 and higher education scale, third party audits, Zero Trust, and NIST SP 800 171.">
+<meta property="og:url" content="https://niccarroll.org/can-you-prove-it">
+<meta property="og:image" content="https://niccarroll.org/assets/og/k12-data-proof.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Can You Prove It? Security Controls and Audits in K12 and Higher Education by Nic Carroll">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Can You Prove It? Security Controls, Audits, and Scale in K12 and Higher Education">
+<meta name="twitter:description" content="Privacy, infrastructure, and security controls are one and the same. Why K12 and higher education must move from self assessments to independent validation.">
+<meta name="twitter:image" content="https://niccarroll.org/assets/og/k12-data-proof.jpg">
+<link rel="canonical" href="https://niccarroll.org/can-you-prove-it">
+<link rel="icon" href="brand/favicon.ico" sizes="32x32"><link rel="icon" href="brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="brand/icon-180.png">
+<link rel="stylesheet" href="schemes.css">
+<script src="schemes.js?v=20261208"></script>
+<script src="resume-modal.js?v=20261208b" defer></script>
+<link rel="stylesheet" href="phone.css">
+<script src="phone.js" defer></script>
+<style>
+  @font-face { font-family: "Bricolage"; src: url("fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 200 800; font-display: swap; }
+  @font-face { font-family: "Public Sans"; src: url("fonts/public-sans-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 100 900; font-display: swap; }
+  :root { --surface: #ffffff; --ink: #0f1c2e; --ink-soft: #4d5b6e; --line: #d9e0e9; --display: "Bricolage", "Arial Narrow", sans-serif; --body: "Public Sans", system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 18px/1.75 var(--body); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: min(1180px, 100% - 48px); margin-inline: auto; }
+  .skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; z-index: 99; background: #fff; color: #000; padding: 8px 12px; border-radius: 8px; }
+  .nav { position: fixed; inset: 0 0 auto; z-index: 40; background: color-mix(in srgb, var(--night) 92%, transparent); backdrop-filter: blur(10px); box-shadow: 0 1px 0 rgba(255,255,255,.08); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .mark { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font: 700 18px var(--display); white-space: nowrap; }
+  .mark small { font: 500 15px var(--body); color: #b4c4d8; }
+  .nav nav { display: flex; gap: 4px; align-items: center; margin-left: auto; }
+  .nav nav > a, .menu > summary { color: #dbe7f5; text-decoration: none; font: 500 15px/1 var(--body); padding: 10px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap; list-style: none; }
+  .menu > summary::-webkit-details-marker { display: none; }
+  .menu > summary::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-3px) rotate(45deg); transition: transform .15s; }
+  .menu[open] > summary::after { transform: translateY(1px) rotate(225deg); }
+  .nav nav > a:hover, .menu > summary:hover, .menu[open] > summary { color: #fff; background: rgba(255,255,255,.1); }
+  .menu { position: relative; }
+  .menu:nth-of-type(n+2) > div { left: auto; right: 0; }
+  .menu > div { position: absolute; top: 46px; left: 0; background: #fff; border-radius: 16px; padding: 8px; min-width: 300px; display: grid; gap: 2px; box-shadow: var(--elev-4); z-index: 60; }
+  .menu > div a { display: grid; gap: 2px; padding: 10px 12px; border-radius: 10px; text-decoration: none; color: #0f1c2e; background: none; }
+  .menu > div a:hover { background: var(--sky-soft); }
+  .menu > div b { font: 600 15.5px/1.2 var(--body); } .menu > div span { font-size: 13.5px; color: #4d5b6e; }
+  .follow { display: inline-flex; align-items: center; gap: 7px; margin-left: 8px; padding: 9px 15px 9px 12px; border-radius: 999px; border: 1.5px solid var(--amber); color: #fff; text-decoration: none; font: 600 15px/1 var(--body); white-space: nowrap; transition: background .15s, color .15s; }
+  .follow svg { width: 16px; height: 16px; color: var(--amber); } .follow i { font-style: normal; }
+  .follow:hover { background: var(--accent-fill); color: var(--on-accent); border-color: transparent; } .follow:hover svg { color: inherit; }
+  @media (max-width: 1120px) { .follow i { display: none; } } @media (max-width: 900px) { .follow { margin-left: auto; } .follow i { display: inline; } } @media (max-width: 420px) { .follow i { display: none; } }
+  .nav nav > a.nav-cta { background: var(--accent-fill); color: var(--on-accent); font-weight: 600; margin-left: 6px; }
+  .nav nav > a.nav-cta:hover { background: var(--accent-fill-hover); color: var(--on-accent); }
+  .mark .logo { width: 40px; height: 40px; flex: none; } .mark .logo .lp { stroke: var(--amber); } .mark .logo .nn { stroke: #fff; }
+
+  header.hero {
+    background: linear-gradient(155deg, var(--night) 0%, var(--night-2) 60%, var(--night-3) 100%);
+    color: #fff;
+    padding: 132px 0 68px;
+  }
+  .hero-inner { max-width: 840px; }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: var(--shape-pill, 999px);
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.18);
+    color: var(--amber);
+    font: 700 12.5px/1 var(--body);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  header.hero h1 {
+    margin: 0 0 20px;
+    font: 700 clamp(34px, 5vw, 54px)/1.08 var(--display);
+    letter-spacing: -.02em;
+    color: #fff;
+  }
+  header.hero h1 em { font-style: normal; color: var(--amber); }
+  .hero-lede {
+    margin: 0 0 28px;
+    font: 400 clamp(18px, 2.2vw, 21px)/1.55 var(--body);
+    color: #d6e2f0;
+    max-width: 700px;
+  }
+  .byline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    font: 500 15px/1.4 var(--body);
+    color: var(--sky);
+  }
+  .byline strong { color: #fff; font-weight: 600; }
+
+  main { padding: 48px 0 88px; }
+  .article-shell {
+    max-width: 860px;
+    margin-inline: auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--shape-l, 16px);
+    box-shadow: var(--elev-1);
+    padding: clamp(28px, 5vw, 56px);
+  }
+  .article-shell p { margin: 0 0 20px; color: var(--ink); }
+  .article-shell p.standout {
+    font: 700 22px/1.35 var(--display);
+    color: var(--night);
+    letter-spacing: -.01em;
+  }
+  .article-shell h2 {
+    margin: 44px 0 16px;
+    font: 700 clamp(24px, 3vw, 30px)/1.2 var(--display);
+    letter-spacing: -.015em;
+    color: var(--ink);
+  }
+  .article-shell h2:first-child { margin-top: 0; }
+  .article-shell h3 {
+    margin: 28px 0 10px;
+    font: 700 20px/1.25 var(--display);
+    color: var(--ink);
+  }
+
+  .callout {
+    margin: 26px 0;
+    padding: 22px 24px;
+    border-radius: var(--shape-m, 12px);
+    background: var(--paper);
+    border-left: 4px solid var(--accent-fill);
+  }
+  .callout-label {
+    display: block;
+    font: 700 12px/1 var(--body);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    margin-bottom: 10px;
+  }
+  .callout ul { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
+  .callout li { color: var(--ink); }
+
+  .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin: 24px 0;
+  }
+  .stat-tile {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--link);
+    border-radius: var(--shape-m, 12px);
+    padding: 16px;
+  }
+  .stat-tile b {
+    display: block;
+    font: 700 28px/1.1 var(--display);
+    color: var(--night);
+    margin-bottom: 4px;
+  }
+  .stat-tile span {
+    display: block;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--ink-soft);
+  }
+
+  .table-wrap {
+    margin: 18px 0 26px;
+    border: 1px solid var(--line);
+    border-radius: var(--shape-m, 12px);
+    overflow-x: auto;
+    background: var(--surface);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15.5px;
+    line-height: 1.45;
+  }
+  thead th {
+    background: var(--night);
+    color: #fff;
+    text-align: left;
+    padding: 13px 14px;
+    font: 700 12.5px/1.2 var(--body);
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  thead th.num, tbody td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tbody td {
+    padding: 12px 14px;
+    border-top: 1px solid var(--line);
+    color: var(--ink);
+  }
+  tbody tr:nth-child(even) { background: var(--md-surface-low, #f6f8fb); }
+  tbody tr.total-row td {
+    background: var(--sky-soft);
+    font-weight: 700;
+    color: var(--night);
+    border-top: 2px solid var(--link);
+  }
+  .table-note {
+    margin: -14px 0 26px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+
+  .cadence-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 10px;
+    margin: 22px 0 26px;
+  }
+  .cadence-item {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent-fill);
+    border-radius: var(--shape-m, 12px);
+    padding: 14px;
+  }
+  .cadence-item b {
+    display: block;
+    font: 700 13px/1.2 var(--body);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    margin-bottom: 6px;
+  }
+  .cadence-item span {
+    display: block;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  .closing-box {
+    margin-top: 40px;
+    padding: 28px;
+    border-radius: var(--shape-l, 16px);
+    background: linear-gradient(155deg, var(--night) 0%, var(--night-2) 100%);
+    color: #fff;
+  }
+  .closing-box h2 { margin: 0 0 12px; color: #fff; }
+  .closing-box p { color: #d6e2f0; margin: 0 0 18px; }
+  .closing-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: var(--shape-pill, 999px);
+    background: var(--accent-fill);
+    color: var(--on-accent);
+    text-decoration: none;
+    font: 600 15.5px/1 var(--body);
+  }
+  .btn-primary:hover { background: var(--accent-fill-hover); }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: var(--shape-pill, 999px);
+    border: 1.5px solid rgba(255,255,255,.32);
+    color: #fff;
+    text-decoration: none;
+    font: 600 15.5px/1 var(--body);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,.1); }
+  .note {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 14.5px;
+    color: var(--ink-soft);
+  }
+
+  footer { background: var(--night); color: #b4c4d8; padding: 28px 0; font-size: 14.5px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
+  footer a { color: var(--amber); text-decoration: none; font-weight: 600; }
+  footer a:hover { text-decoration: underline; }
+  @media (max-width: 900px) { .nav nav { display: none; } .mark small { display: none; } header.hero { padding: 108px 0 48px; } main { padding: 28px 0 64px; } }
+</style>
+<script src="titlecase.js" defer></script>
+<script src="track.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to Content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="mark" href="/"><svg class="logo" viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(8 12) scale(.86)" fill="none" stroke-linecap="round"><path class="lp" transform="translate(2 2)" stroke-width="5" d="M104 22 C70 6 22 40 14 88 C11 108 30 112 48 104 C66 96 80 84 90 70"/><path class="nn" transform="translate(6 8) scale(.9)" stroke-width="7" stroke-linejoin="miter" stroke-miterlimit="12" d="M20 88 C40 76 56 52 64 24 L58 94 C64 62 80 32 100 10"/></g></svg><span>Nic Carroll<small>, Ed.S., CISSP, CETL</small></span></a>
+    <nav aria-label="Site">
+      <details class="menu"><summary>About</summary><div>
+        <a href="/#approach"><b>How I Lead</b><span>The principles behind every team</span></a>
+        <a href="/#experience"><b>Experience</b><span>CIO, CTO, and CISO roles</span></a>
+        <a href="/#credentials"><b>Credentials</b><span>Education, certifications, boards</span></a>
+        <a href="brand.html"><b>Brand</b><span>Logos, colors, and downloads</span></a>
+      </div></details>
+      <a href="index.html?resume=all" data-resume="all" aria-haspopup="dialog">Resume</a>
+      <details class="menu"><summary>Work</summary><div>
+        <a href="reimagine.html"><b>Reimagine IT Framework</b><span>Agent loops and human decisions across tech, AI, projects, and product</span></a>
+        <a href="brief.html"><b>Daily Tech Brief</b><span>Top daily shifts in EdTech, security, and IT leadership</span></a>
+        <a href="/#agents"><b>AI Agents, Jobs, and Skills</b><span>The library behind the work</span></a>
+        <a href="k12-directions.html"><b>K12 Click by Click Directions</b><span>Build with free Gemini, step by step</span></a>
+        <a href="k12-playbook.html"><b>K12 AI Playbook</b><span>School staff build their own tools in Gemini</span></a>
+        <a href="showcase.html"><b>Tool Showcase</b><span>Real screens from the tools I built</span></a>
+        <a href="/#building"><b>Things I'm Building</b><span>Every product and prototype</span></a>
+        <a href="/#cases"><b>Case Studies</b><span>The challenge, what I did, what changed</span></a>
+        <a href="security.html"><b>Security</b><span>How I protect what I build</span></a>
+      </div></details>
+      <a class="nav-cta" href="/#contact">Contact</a>
+    </nav>
+    <a class="follow" href="https://www.linkedin.com/in/nic-carroll/" target="_blank" rel="noopener me" aria-label="Follow Nic Carroll on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span>Follow <i>on LinkedIn</i></span></a>
+  </div>
+</header>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-inner">
+      <span class="eyebrow">Essay · P20 Cybersecurity, Audits &amp; Zero Trust</span>
+      <h1>Privacy, Infrastructure, and Security Controls Are One and the Same. <em>Can You Prove Yours Work?</em></h1>
+      <p class="hero-lede">Across K12 and higher education, signed privacy agreements and vendor dashboards have replaced independent proof. Here is what the national numbers show, and why we cannot afford to wait.</p>
+      <div class="byline">
+        <strong>Nic Carroll, Ed.S., CISSP, CETL</strong>
+        <span>6 Minute Read</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <article class="article-shell">
+    <p>Privacy, infrastructure, and security controls are no longer separate conversations.</p>
+    <p class="standout">In practice, they are one and the same.</p>
+    <p>If you cannot prove that your security controls are set up and working, it does not really matter what is written inside your privacy agreement. Across K12 school districts and higher education institutions nationwide, this is no longer a theoretical policy debate. It is an urgent operational necessity.</p>
+    <p>Too many CIOs, CISOs, and CTOs charged with protecting student data, research systems, and public infrastructure have never gone through an independent third party audit of their environment. They have never been handed an objective, outside assessment of their true maturity. Without consistent outside validation, it is very hard to look a community in the eye and say our schools and campuses are safe, secure, and reliable.</p>
+
+    <h2>Monitoring Tools and AI Assist Us. They Do Not Audit Us.</h2>
+    <p>Modern security tools matter. Looking at Microsoft Defender alerts, reviewing a Google SOC console, or relying on a 24/7 security operations center to watch the network when staff clock out is essential today. No school district or university can afford to run unmonitored overnight. You cannot unplug your network at 5 PM and turn it back on in the morning.</p>
+    <p>The age of AI has also given defenders speed we have never had before. We can detect threats, analyze logs, and remediate issues at a pace that finally competes with offensive attackers.</p>
+    <p>Yet a monitoring dashboard, a vendor pitch, or an AI summary is still not proof. Automation helps us run the environment, and AI helps us inspect it faster, but we still need a human in the loop from an independent third party who is not part of our building. Real proof means validating what you do to someone who has no incentive to grade your paper gently.</p>
+
+    <h2>You Can No Longer Separate Being Technical From Being a Leader</h2>
+    <p>For years, organizations accepted a gap between technical operations and executive leadership. That gap is no longer survivable.</p>
+    <p>To stand in front of a school board, a university board, or a government oversight body and say your environment is protected, leaders must understand their environment at a real operational level. You have to know enough to look at what your team presents, and what your AI tools report, and verify that they are actually checking the right things.</p>
+    <div class="callout">
+      <span class="callout-label">Two Questions Every Leader Should Answer</span>
+      <ul>
+        <li>Can your organization actually prove that it meets or exceeds the 110 controls of NIST SP 800 171?</li>
+        <li>Can you look directly at a control presented by your own team and validate: "Yes, that control is configured and working correctly"?</li>
+      </ul>
+    </div>
+    <p>Checking a compliance box is easy. Sitting through a real audit takes time. Meeting with your team to verify evidence takes time. Validating what your AI claims it checked takes discipline. That is the real work of protecting an institution.</p>
+
+    <h2>Look at the National Scale Across K12 and Higher Education</h2>
+    <p>When we talk about national cybersecurity maturity, we have to look at the actual landscape of American education. Most districts and colleges are not giant enterprises with deep security benches, yet massive numbers of students sit inside both the largest systems and thousands of smaller ones.</p>
+
+    <div class="stat-strip">
+      <div class="stat-tile"><b>13,318</b><span>Regular U.S. public school districts (46.4M students)</span></div>
+      <div class="stat-tile"><b>266</b><span>Extra large districts (25,000+ students) holding 34.3% of all K12 students</span></div>
+      <div class="stat-tile"><b>3,762</b><span>U.S. degree granting colleges and universities</span></div>
+      <div class="stat-tile"><b>196</b><span>Extra large universities (20,000+ students) holding 38% of all college students</span></div>
+    </div>
+
+    <h3>U.S. Public School Districts by Enrollment Size</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Size Tier</th>
+            <th>Enrollment Range</th>
+            <th class="num">Districts</th>
+            <th class="num">% of Districts</th>
+            <th class="num">Students</th>
+            <th class="num">% of Students</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Extra Large</td><td>25,000 or more</td><td class="num">266</td><td class="num">2.0%</td><td class="num">15,917,377</td><td class="num">34.3%</td></tr>
+          <tr><td>Large</td><td>10,000 to 24,999</td><td class="num">610</td><td class="num">4.6%</td><td class="num">9,291,454</td><td class="num">20.0%</td></tr>
+          <tr><td>Medium</td><td>2,500 to 9,999</td><td class="num">2,850</td><td class="num">21.4%</td><td class="num">13,420,673</td><td class="num">28.9%</td></tr>
+          <tr><td>Small</td><td>1,000 to 2,499</td><td class="num">3,185</td><td class="num">23.9%</td><td class="num">5,110,369</td><td class="num">11.0%</td></tr>
+          <tr><td>Extra Small</td><td>Under 1,000</td><td class="num">6,290</td><td class="num">47.2%</td><td class="num">2,655,417</td><td class="num">5.7%</td></tr>
+          <tr><td>Size Not Reported</td><td>Zero or suppressed</td><td class="num">117</td><td class="num">0.9%</td><td class="num">Not reported</td><td class="num">Not reported</td></tr>
+          <tr class="total-row"><td>Total Regular Districts</td><td>All U.S. districts</td><td class="num">13,318</td><td class="num">100.0%</td><td class="num">46,395,290</td><td class="num">100.0%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Source: U.S. Department of Education, National Center for Education Statistics (NCES), Digest of Education Statistics 2022, Table 214.20 (School Year 2021 to 2022). Medium combines 5,000 to 9,999 (996 districts) and 2,500 to 4,999 (1,854 districts). Extra Small combines 600 to 999 (1,810), 300 to 599 (1,922), and 1 to 299 (2,558).</p>
+
+    <h3>U.S. Degree Granting Colleges and Universities by Enrollment Size</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Size Tier</th>
+            <th>Enrollment Range</th>
+            <th class="num">Institutions</th>
+            <th class="num">% of Institutions</th>
+            <th class="num">% of All Students</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Extra Large</td><td>20,000 or more</td><td class="num">196</td><td class="num">5%</td><td class="num">38%</td></tr>
+          <tr><td>Large</td><td>5,000 to 19,999</td><td class="num">762</td><td class="num">20%</td><td class="num">40%</td></tr>
+          <tr><td>Medium</td><td>1,000 to 4,999</td><td class="num">1,463</td><td class="num">39%</td><td class="num">19%</td></tr>
+          <tr><td>Small and Extra Small</td><td>Under 1,000</td><td class="num">1,341</td><td class="num">36%</td><td class="num">3%</td></tr>
+          <tr class="total-row"><td>Total Degree Granting</td><td>All U.S. colleges and universities</td><td class="num">3,762</td><td class="num">100%</td><td class="num">100%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Source: U.S. Department of Education, National Center for Education Statistics (NCES), Integrated Postsecondary Education Data System (IPEDS), Digest of Education Statistics 2022, Table 317.40 (Fall 2021).</p>
+
+    <p>I have lived across this scale firsthand. I have worked inside a school district of 180,000 students. I have led technology inside a district of 29,000 students and a district of 24,000 students, right around the top 300 largest school districts in the nation. Today I serve inside a public university of roughly 34,000 students.</p>
+    <p>Across every size tier I have been part of, the same uncomfortable question keeps coming back: should anyone feel confident that we actually do what we say we do?</p>
+
+    <h2>Zero Trust and a Real Audit Cadence</h2>
+    <p>If national security agencies struggle to keep their own environments locked down, why would any school district or university assume it is immune?</p>
+    <p>Zero Trust starts by locking systems down by default and opening only what is truly needed. You cannot achieve Zero Trust with policy statements alone. You only achieve it when the underlying controls are built, verified, and continuously tested.</p>
+    <p>Government policy and national standards can create the urgency and give education a consistent benchmark. After that, every institution needs a real verification rhythm internally and an independent third party externally.</p>
+
+    <div class="cadence-grid">
+      <div class="cadence-item"><b>Daily</b><span>24/7 monitoring, alert triage, and privileged access checks</span></div>
+      <div class="cadence-item"><b>Weekly</b><span>Vulnerability remediation, patching verification, and drift reviews</span></div>
+      <div class="cadence-item"><b>Monthly</b><span>Department and division control sampling and account audits</span></div>
+      <div class="cadence-item"><b>Quarterly</b><span>Districtwide or university wide posture, vendor, and access reviews</span></div>
+      <div class="cadence-item"><b>Yearly</b><span>Independent third party audit mapped to a published national standard</span></div>
+    </div>
+
+    <h2>Respect the Back of the House</h2>
+    <p>For far too long, organizations have treated the technology and security side of the house as an afterthought. That side of the house is the backbone of the entire institution. Its job is to protect every student, every educator, every researcher, and every dollar of public trust.</p>
+    <p>Just because laws exist does not mean organizations do what they say they do. That is the message that has to change. We need qualified people, consistent standards, continuous internal checks, and independent third party validation.</p>
+    <p class="standout">Can you prove it?</p>
+
+    <div class="closing-box">
+      <h2>Join the National Conversation</h2>
+      <p>Whether you lead a 500 student rural district, a top 300 school system, or a major university, what does independent validation look like in your environment today?</p>
+      <div class="closing-actions">
+        <a class="btn-primary" href="https://www.linkedin.com/in/nic-carroll/" target="_blank" rel="noopener">Discuss on LinkedIn</a>
+        <a class="btn-ghost" href="/k12-data-proof">Read the K12 Student Data Essay</a>
+        <a class="btn-ghost" href="/reimagine.html">Explore Reimagine IT</a>
+      </div>
+    </div>
+
+    <p class="note">These views are my own.</p>
+  </article>
+</main>
+
+<footer><div class="wrap"><span>Nic Carroll, Ed.S., CISSP, CETL</span><a href="/">Back to the Main Site</a><span>Designed and built by Nic Carroll</span></div></footer>
+</body>
+</html>
