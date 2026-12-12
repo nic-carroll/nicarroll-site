@@ -349,13 +349,13 @@ https://niccarroll.org/reimagine.html</div>
           </div>
           <div class="kit-box" id="kit-controls-post">Privacy, infrastructure, and security controls are one and the same, and across America's 13,318 school districts and 3,762 colleges, almost nobody is being asked to prove theirs actually work. If you cannot verify your controls through an independent third party audit, it does not matter what is written in your privacy agreement.
 
-24/7 monitoring and AI speed are essential today, but dashboards are not an audit. Leaders must verify daily to yearly internal checks against real standards like the 110 controls of NIST SP 800 171, backed by an outside human in the loop.
+24/7 monitoring and AI speed are essential today, but dashboards are not an audit. Leaders must verify daily to yearly internal checks against real national security, privacy, and AI standards like NIST SP 800 171, NIST CSF, CIS Controls, ISO 27001, and the NIST AI Risk Management Framework, backed by an outside human in the loop.
 
 Can your organization prove it, and can your leaders look at a control and confirm it works?
 
 (Full national size breakdown and essay in the first comment. These views are my own.)
 
-#Cybersecurity #K12 #HigherEd #ZeroTrust #NIST #CISO #CIO #USCongress #WhiteHouse #GeorgiaEducation #GeorgiaTech #EdTech #InformationSecurity</div>
+#Cybersecurity #K12 #HigherEd #ZeroTrust #NIST #CISControls #CISO #CIO #USCongress #WhiteHouse #GeorgiaEducation #GeorgiaTech #EdTech #InformationSecurity</div>
           <h3 style="margin-top:14px">First Comment + People &amp; Offices to Tag on LinkedIn</h3>
           <p class="muted">When you paste this comment on LinkedIn, type <b>@</b> before each name or organization so LinkedIn links their official profile or page.</p>
           <div class="kit-box" id="kit-controls-comment">Read the full essay with official NCES size breakdowns across all 13,318 U.S. public school districts and 3,762 degree granting colleges and universities:
@@ -1811,7 +1811,7 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
   }
 
   function seedControlsProofPost() {
-    if (state.controlsProofSeededV2) return;
+    if (state.controlsProofSeededV3) return;
     var box = $("kit-controls-post");
     if (box) {
       var found = state.items.find(function (i) { return i.id === "controls-zero-trust-nist"; });
@@ -1833,7 +1833,7 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
         });
       }
     }
-    state.controlsProofSeededV2 = true;
+    state.controlsProofSeededV3 = true;
     saveState();
   }
 
