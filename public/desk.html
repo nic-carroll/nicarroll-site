@@ -347,11 +347,11 @@ https://niccarroll.org/reimagine.html</div>
             <a class="btn sm" href="/can-you-prove-it" target="_blank" rel="noopener">Open Full Essay</a>
             <a class="btn sm" href="https://www.linkedin.com/feed/?shareActive=true" target="_blank" rel="noopener">Open LinkedIn</a>
           </div>
-          <div class="kit-box" id="kit-controls-post">Privacy, infrastructure, and security controls are one and the same, and across America's 13,318 school districts and 3,762 colleges, almost nobody is being asked to prove theirs actually work. If you cannot verify your controls through an independent third party audit, it does not matter what is written in your privacy agreement.
+          <div class="kit-box" id="kit-controls-post">IT infrastructure, privacy, and security controls are one and the same, and across America's 13,318 school districts and 3,762 colleges, almost nobody is being asked to prove their IT environment is safe, secure, and reliable. If you cannot verify your controls through an independent third party audit, it does not matter what is written in your privacy agreement.
 
 24/7 monitoring and AI speed are essential today, but dashboards are not an audit. Leaders must verify daily to yearly internal checks against real national security, privacy, and AI standards like NIST SP 800 171, NIST CSF, CIS Controls, ISO 27001, and the NIST AI Risk Management Framework, backed by an outside human in the loop.
 
-Can your organization prove it, and can your leaders look at a control and confirm it works?
+Can you prove your IT environment is safe, secure, and reliable, and can your leaders look at a control and confirm it works?
 
 (Full national size breakdown and essay in the first comment. These views are my own.)
 
@@ -1831,21 +1831,21 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
   }
 
   function seedControlsProofPost() {
-    if (state.controlsProofSeededV4) return;
+    if (state.controlsProofSeededV5) return;
     var box = $("kit-controls-post");
     if (box) {
       var found = state.items.find(function (i) { return i.id === "controls-zero-trust-nist"; });
       if (found) {
         found.post = box.textContent.trim();
         found.sourceUrl = "https://niccarroll.org/can-you-prove-it";
-        found.angle = "Weekend Post 1 (Short, No Scroll): Can You Prove Your Security Controls Work?";
+        found.angle = "Weekend Post 1 (Short, No Scroll): Can You Prove Your IT Environment Is Safe, Secure, and Reliable?";
       } else {
         state.items.unshift({
           id: "controls-zero-trust-nist",
           pillar: "security",
           pillarName: "Security Controls and Zero Trust",
           audience: "P20",
-          angle: "Weekend Post 1 (Short, No Scroll): Can You Prove Your Security Controls Work?",
+          angle: "Weekend Post 1 (Short, No Scroll): Can You Prove Your IT Environment Is Safe, Secure, and Reliable?",
           post: box.textContent.trim(),
           sourceUrl: "https://niccarroll.org/can-you-prove-it",
           status: "draft",
@@ -1867,7 +1867,7 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
         at: Date.now() + 2
       });
     }
-    state.controlsProofSeededV4 = true;
+    state.controlsProofSeededV5 = true;
     saveState();
   }
 
