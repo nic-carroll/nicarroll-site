@@ -1,6 +1,11 @@
 User-agent: *
 Allow: /
+Disallow: /desk
 Disallow: /desk.html
+Disallow: /login
+Disallow: /login.html
+Disallow: /auth/
+Disallow: /api/
 Disallow: /guide.html
 
 Sitemap: https://niccarroll.org/sitemap.xml
