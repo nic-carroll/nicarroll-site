@@ -369,6 +369,26 @@ Tag in post or comment:
         </div>
 
         <div class="card">
+          <h2>Weekend Post 2 (Short, No Scroll): One Test Does Not Measure a Student. One Snapshot Does Not Secure a School.</h2>
+          <p class="muted">Companion short post using the veteran educator analogy to connect continuous classroom assessment with continuous, auditable security controls, instructional continuity, and disaster recovery. Links to <a href="/can-you-prove-it" target="_blank" rel="noopener">niccarroll.org/can-you-prove-it</a></p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0">
+            <button type="button" class="btn accent sm" data-copy="kit-educator-audit-post">Copy Short Post</button>
+            <button type="button" class="btn sm" data-copy="kit-controls-comment">Copy First Comment + Tags</button>
+            <a class="btn sm" href="/can-you-prove-it" target="_blank" rel="noopener">Open Full Essay</a>
+            <a class="btn sm" href="https://www.linkedin.com/feed/?shareActive=true" target="_blank" rel="noopener">Open LinkedIn</a>
+          </div>
+          <div class="kit-box" id="kit-educator-audit-post">As a veteran educator, I find it ironic: we agree that one test at one point in time does not measure a student, yet we still treat school and university cybersecurity like a once a year checkbox. Continuous, auditable checks are the only way to protect students, faculty, families, and community dollars.
+
+The attack surface no longer stops at the server room. It touches every classroom and digital tool, and verified controls are what make instructional continuity, business continuity, and rapid disaster recovery actually work.
+
+If we expect continuous checks for learning, why do we accept less for the systems protecting everyone in our schools?
+
+(Full essay and national size breakdown in the first comment. These views are my own.)
+
+#EdTech #K12 #HigherEd #Cybersecurity #BusinessContinuity #ZeroTrust #CISO #CIO #GeorgiaEducation #USCongress</div>
+        </div>
+
+        <div class="card">
           <h2>3 Part Series: In K12, We Say We Protect Student Data. Who Is Asking Us to Prove It?</h2>
           <p class="muted">Post one part each morning across three consecutive days (7:00 to 8:00 AM Eastern). Attach the matching graphic and drop the full essay link in the first comment right after posting. Full essay: <a href="/k12-data-proof" target="_blank" rel="noopener">niccarroll.org/k12-data-proof</a></p>
 
@@ -1811,21 +1831,21 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
   }
 
   function seedControlsProofPost() {
-    if (state.controlsProofSeededV3) return;
+    if (state.controlsProofSeededV4) return;
     var box = $("kit-controls-post");
     if (box) {
       var found = state.items.find(function (i) { return i.id === "controls-zero-trust-nist"; });
       if (found) {
         found.post = box.textContent.trim();
         found.sourceUrl = "https://niccarroll.org/can-you-prove-it";
-        found.angle = "Weekend Short Post (No Scroll): Can You Prove Your Security Controls Work?";
+        found.angle = "Weekend Post 1 (Short, No Scroll): Can You Prove Your Security Controls Work?";
       } else {
         state.items.unshift({
           id: "controls-zero-trust-nist",
           pillar: "security",
           pillarName: "Security Controls and Zero Trust",
           audience: "P20",
-          angle: "Weekend Short Post (No Scroll): Can You Prove Your Security Controls Work?",
+          angle: "Weekend Post 1 (Short, No Scroll): Can You Prove Your Security Controls Work?",
           post: box.textContent.trim(),
           sourceUrl: "https://niccarroll.org/can-you-prove-it",
           status: "draft",
@@ -1833,7 +1853,21 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
         });
       }
     }
-    state.controlsProofSeededV3 = true;
+    var eduBox = $("kit-educator-audit-post");
+    if (eduBox && !state.items.some(function (i) { return i.id === "educator-continuous-checks"; })) {
+      state.items.unshift({
+        id: "educator-continuous-checks",
+        pillar: "security",
+        pillarName: "Security Controls and Continuity",
+        audience: "P20",
+        angle: "Weekend Post 2 (Short, No Scroll): One Test Does Not Measure a Student. One Snapshot Does Not Secure a School.",
+        post: eduBox.textContent.trim(),
+        sourceUrl: "https://niccarroll.org/can-you-prove-it",
+        status: "draft",
+        at: Date.now() + 2
+      });
+    }
+    state.controlsProofSeededV4 = true;
     saveState();
   }
 
