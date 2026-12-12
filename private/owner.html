@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Owner Workspace · Nic Carroll</title>
+<link rel="icon" href="brand/favicon.ico" sizes="32x32"><link rel="icon" href="brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="brand/icon-180.png">
+<link rel="stylesheet" href="schemes.css">
+<script src="schemes.js?v=20261208"></script>
+<style>
+  @font-face { font-family: "Bricolage"; src: url("fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 200 800; font-display: swap; }
+  @font-face { font-family: "Public Sans"; src: url("fonts/public-sans-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 100 900; font-display: swap; }
+  :root { --surface: #ffffff; --ink: #0f1c2e; --ink-soft: #4d5b6e; --line: #d9e0e9; --display: "Bricolage", "Arial Narrow", sans-serif; --body: "Public Sans", system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16.5px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+  .wrap { width: min(1040px, 100% - 40px); margin-inline: auto; }
+  header.top {
+    background: linear-gradient(155deg, var(--night) 0%, var(--night-2) 100%);
+    color: #fff;
+    padding: 26px 0 34px;
+  }
+  .top-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+  .brand { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; font: 700 18px/1 var(--display); }
+  .brand svg { width: 38px; height: 38px; flex: none; }
+  .brand .lp { stroke: var(--amber); }
+  .brand .nn { stroke: #fff; }
+  .top-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .pill-btn {
+    display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 999px;
+    border: 1.5px solid rgba(255,255,255,.28); color: #fff; text-decoration: none; font: 600 14px/1 var(--body);
+  }
+  .pill-btn:hover { background: rgba(255,255,255,.12); }
+  .pill-btn.accent { background: var(--accent-fill); color: var(--on-accent); border-color: transparent; }
+  .pill-btn.accent:hover { background: var(--accent-fill-hover); }
+  header.top h1 { margin: 22px 0 6px; font: 700 clamp(28px, 4vw, 40px)/1.1 var(--display); color: #fff; }
+  header.top p { margin: 0; color: #d6e2f0; font-size: 16px; }
+  .who { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); font: 600 13px/1 var(--body); color: var(--amber); }
+
+  main { padding: 36px 0 72px; display: grid; gap: 32px; }
+  section h2 { margin: 0 0 14px; font: 700 22px/1.2 var(--display); color: var(--ink); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+  .tile {
+    display: grid; gap: 8px; align-content: start;
+    background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--link);
+    border-radius: var(--shape-l, 16px); padding: 20px 22px; text-decoration: none; color: inherit;
+    box-shadow: var(--elev-1); transition: transform .15s, box-shadow .15s, border-color .15s;
+  }
+  .tile.primary { border-top-color: var(--accent-fill); }
+  .tile:hover { transform: translateY(-2px); box-shadow: var(--elev-2); border-color: var(--link); }
+  .tile small { font: 700 11.5px/1 var(--body); letter-spacing: .09em; text-transform: uppercase; color: var(--accent-ink); }
+  .tile b { font: 700 20px/1.2 var(--display); color: var(--ink); }
+  .tile span { font-size: 14.5px; line-height: 1.45; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="top-row">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(8 12) scale(.86)" fill="none" stroke-linecap="round"><path class="lp" transform="translate(2 2)" stroke-width="5" d="M104 22 C70 6 22 40 14 88 C11 108 30 112 48 104 C66 96 80 84 90 70"/><path class="nn" transform="translate(6 8) scale(.9)" stroke-width="7" stroke-linejoin="miter" stroke-miterlimit="12" d="M20 88 C40 76 56 52 64 24 L58 94 C64 62 80 32 100 10"/></g></svg>
+        <span>Nic Carroll · Owner Workspace</span>
+      </a>
+      <div class="top-actions">
+        <a class="pill-btn accent" href="/desk">Open Post Desk</a>
+        <a class="pill-btn" href="/">Public Site</a>
+        <form method="post" action="/auth/logout" style="margin:0"><button type="submit" class="pill-btn" style="background:transparent;cursor:pointer">Sign Out</button></form>
+      </div>
+    </div>
+    <h1>Table of Contents</h1>
+    <p>Everything you control in one place. Visible only after Google SSO verification.</p>
+    <span class="who" id="who">Verified Owner Session</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>Private Publishing &amp; LinkedIn Tools</h2>
+    <div class="grid">
+      <a class="tile primary" href="/desk">
+        <small>Daily Queue &amp; Approvals</small>
+        <b>Post Desk</b>
+        <span>Review daily drafts, approve posts, manage InSTALLments, and track clicks.</span>
+      </a>
+      <a class="tile primary" href="/desk#launchpad">
+        <small>Big Essay Push</small>
+        <b>Strategic LinkedIn Launchpad</b>
+        <span>4 day posting schedule, live clipboard tracker, Posted checkboxes, and Georgia/federal @ tag directory.</span>
+      </a>
+      <a class="tile" href="/guide.html">
+        <small>Reference</small>
+        <b>Post Desk How to Use Guide</b>
+        <span>Step by step operating rhythm for your publishing workflow.</span>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Flagship Pages &amp; Active Campaigns</h2>
+    <div class="grid">
+      <a class="tile" href="/can-you-prove-it">
+        <small>Essay · Active Push</small>
+        <b>IT Infrastructure, Privacy &amp; Controls</b>
+        <span>Full national NCES size tables, 2025 to 2026 breach data, NIST/CIS/AI frameworks, and audit cadence.</span>
+      </a>
+      <a class="tile" href="/reimagine.html">
+        <small>Framework · Work Menu</small>
+        <b>Reimagine IT Framework</b>
+        <span>Visual agentic loop map, Technology/AI/PM/Product tabs, starter agent prompts, and human gates.</span>
+      </a>
+      <a class="tile" href="/k12-data-proof">
+        <small>Essay · Companion</small>
+        <b>K12 Student Data Proof</b>
+        <span>In K12, We Say We Protect Student Data. Who Is Asking Us to Prove It?</span>
+      </a>
+      <a class="tile" href="/brief.html">
+        <small>Daily Feed</small>
+        <b>Daily Tech Brief</b>
+        <span>Top daily shifts in EdTech, security, and IT leadership.</span>
+      </a>
+      <a class="tile" href="/installments.html">
+        <small>Series</small>
+        <b>InSTALLments</b>
+        <span>12 volume leadership and technology series.</span>
+      </a>
+      <a class="tile" href="/security.html">
+        <small>Trust</small>
+        <b>Security Page</b>
+        <span>How niccarroll.org and your tools are protected.</span>
+      </a>
+    </div>
+  </section>
+</main>
+<script>
+fetch("/api/auth/status", { cache: "no-store" })
+  .then(r => r.json())
+  .then(s => {
+    if (!s.authenticated) { location.replace("/login"); return; }
+    const el = document.getElementById("who");
+    if (el && s.email) el.textContent = "Signed in via Google SSO: " + s.email;
+  })
+  .catch(() => {});
+</script>
+</body>
+</html>

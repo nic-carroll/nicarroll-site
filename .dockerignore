@@ -1,0 +1,10 @@
+.git
+.github
+brand-package
+resume-pdf
+scripts
+nginx.conf
+*.sh
+README.md
+CLAUDE.md
+cloudbuild.yaml

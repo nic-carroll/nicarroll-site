@@ -40,9 +40,9 @@
     save(st);
   }
 
-  // Record anonymous page view count for top level pages (excluding private desk.html)
+  // Record anonymous page view count for public indexable pages
   var path = (location.pathname || "/").replace(/\/index\.html$/, "/") || "/";
-  if (path !== "/desk.html") {
+  if (!document.querySelector('meta[name="robots"][content*="noindex"]')) {
     ping("page", path === "/" ? "home" : path.replace(/^\//, ""), document.title || path, path);
   }
 

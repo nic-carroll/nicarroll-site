@@ -25,7 +25,7 @@
     -webkit-font-smoothing: antialiased;
   }
   .card {
-    width: min(460px, 100%);
+    width: min(400px, 100%);
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--shape-xl, 28px);
@@ -35,7 +35,7 @@
   .card-head {
     background: linear-gradient(155deg, var(--night) 0%, var(--night-2) 100%);
     color: #fff;
-    padding: 30px 28px 26px;
+    padding: 28px 26px 24px;
     display: grid;
     gap: 12px;
   }
@@ -47,49 +47,26 @@
     color: #fff;
     font: 700 18px/1 var(--display);
   }
-  .brand-row svg { width: 38px; height: 38px; flex: none; }
+  .brand-row svg { width: 36px; height: 36px; flex: none; }
   .brand-row .lp { stroke: var(--amber); }
   .brand-row .nn { stroke: #fff; }
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    width: max-content;
-    padding: 5px 11px;
-    border-radius: 999px;
-    background: rgba(255,255,255,.08);
-    border: 1px solid rgba(255,255,255,.18);
-    color: var(--amber);
-    font: 700 11.5px/1 var(--body);
-    letter-spacing: .1em;
-    text-transform: uppercase;
-  }
   .card-head h1 {
     margin: 0;
-    font: 700 28px/1.15 var(--display);
+    font: 700 26px/1.15 var(--display);
     color: #fff;
   }
-  .card-head p {
-    margin: 0;
-    font-size: 15px;
-    color: #d6e2f0;
-  }
   .card-body {
-    padding: 28px;
+    padding: 26px;
     display: grid;
-    gap: 18px;
+    gap: 16px;
   }
   .msg {
-    padding: 13px 15px;
+    padding: 12px 14px;
     border-radius: var(--shape-m, 12px);
-    font-size: 14.5px;
-    line-height: 1.5;
-    background: var(--sky-soft);
-    border-left: 4px solid var(--link);
-    color: var(--ink);
-  }
-  .msg.warn {
+    font-size: 14px;
+    line-height: 1.45;
     background: #fef3c7;
-    border-left-color: var(--accent-ink);
+    border-left: 4px solid var(--accent-ink);
     color: #5c3d00;
   }
   .msg[hidden] { display: none; }
@@ -112,19 +89,6 @@
   }
   .google-btn:hover { background: var(--night-3); transform: translateY(-1px); }
   .google-btn svg { width: 20px; height: 20px; flex: none; }
-  .tools-list {
-    margin: 0;
-    padding: 14px 16px;
-    list-style: none;
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: var(--shape-m, 12px);
-    display: grid;
-    gap: 8px;
-    font-size: 14px;
-    color: var(--ink-soft);
-  }
-  .tools-list li strong { color: var(--ink); }
   .back-link {
     text-align: center;
     font-size: 14px;
@@ -142,53 +106,33 @@
       <svg viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(8 12) scale(.86)" fill="none" stroke-linecap="round"><path class="lp" transform="translate(2 2)" stroke-width="5" d="M104 22 C70 6 22 40 14 88 C11 108 30 112 48 104 C66 96 80 84 90 70"/><path class="nn" transform="translate(6 8) scale(.9)" stroke-width="7" stroke-linejoin="miter" stroke-miterlimit="12" d="M20 88 C40 76 56 52 64 24 L58 94 C64 62 80 32 100 10"/></g></svg>
       <span>Nic Carroll</span>
     </a>
-    <span class="badge">Google SSO Required</span>
-    <h1>Owner Workspace</h1>
-    <p>Sign in with your verified Google account to open Post Desk, LinkedIn campaign kits, and private publishing tools.</p>
+    <h1>Owner Login</h1>
   </div>
   <div class="card-body">
-    <div class="msg warn" id="msg" hidden role="alert"></div>
+    <div class="msg" id="msg" hidden role="alert"></div>
     <a class="google-btn" id="google-btn" href="/auth/google">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M21.35 11.1h-9.18v2.92h5.27c-.23 1.48-1.71 4.35-5.27 4.35-3.17 0-5.76-2.62-5.76-5.87s2.59-5.87 5.76-5.87c1.81 0 3.02.77 3.71 1.43l2.53-2.44C16.79 4.1 14.69 3.2 12.17 3.2 7.12 3.2 3.04 7.28 3.04 12.5s4.08 9.3 9.13 9.3c5.27 0 8.76-3.7 8.76-8.91 0-.6-.06-1.05-.14-1.79z"/></svg>
       <span>Sign In With Google</span>
     </a>
-    <ul class="tools-list">
-      <li><strong>Post Desk:</strong> Daily LinkedIn queue, approval workflow, and campaign tracker</li>
-      <li><strong>LinkedIn Showcase Kit:</strong> One click copy posts, first comments, and tag packs</li>
-      <li><strong>Zero Trust Access:</strong> Verified server side against the owner allowlist only</li>
-    </ul>
     <a class="back-link" href="/">Return to niccarroll.org</a>
   </div>
 </main>
 <script>
 (() => {
-  const params = new URLSearchParams(location.search);
-  const err = params.get("err");
+  const err = new URLSearchParams(location.search).get("err");
   const msg = document.getElementById("msg");
-  const btn = document.getElementById("google-btn");
   const messages = {
-    unauthorized: "That Google account is not authorized for this workspace. Sign in with the owner account.",
-    state: "Your sign in session expired or could not be verified. Please try again.",
-    token: "Google sign in could not be completed. Please try again.",
-    verify: "Could not verify your Google identity token. Please try again.",
-    server: "A temporary sign in error occurred. Please try again.",
-    unconfigured: "Google SSO is locked in fail closed mode until GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, and SESSION_SECRET are set on Cloud Run."
+    unauthorized: "Access is restricted to the site owner.",
+    state: "Sign in session expired. Please try again.",
+    token: "Sign in could not be completed. Please try again.",
+    verify: "Sign in could not be verified. Please try again.",
+    server: "Sign in is temporarily unavailable.",
+    unconfigured: "Sign in is temporarily unavailable."
   };
   if (err && messages[err]) {
     msg.textContent = messages[err];
     msg.hidden = false;
   }
-  fetch("/api/auth/status", { cache: "no-store" })
-    .then(r => r.json())
-    .then(s => {
-      if (s.authenticated) { location.replace("/desk"); return; }
-      if (!s.configured) {
-        msg.textContent = messages.unconfigured;
-        msg.hidden = false;
-        btn.style.opacity = "0.6";
-      }
-    })
-    .catch(() => {});
 })();
 </script>
 </body>

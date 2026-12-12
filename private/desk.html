@@ -140,8 +140,9 @@
         <a class="btn-top" href="guide.html">How to Use</a>
         <a class="btn-top" href="brief.html">Daily Tech Brief</a>
         <a class="btn-top" href="installments.html">InSTALLments</a>
+        <a class="btn-top" href="/owner">Owner Hub</a>
         <a class="btn-top fill" href="https://www.linkedin.com/feed/?shareActive=true" target="_blank" rel="noopener">Open LinkedIn</a>
-        <a class="btn-top" href="/auth/logout">Sign Out</a>
+        <form method="post" action="/auth/logout" style="margin:0;display:inline-flex"><button type="submit" class="btn-top" style="background:transparent;cursor:pointer">Sign Out</button></form>
       </div>
     </div>
     <div class="meta-bar">
@@ -2037,6 +2038,10 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
         el.textContent = label + " (" + now + ")";
       }
     });
+    if (location.hash === "#launchpad") {
+      var kitTab = $("t-showcase");
+      if (kitTab) kitTab.click();
+    }
   })();
 })();
 </script>
