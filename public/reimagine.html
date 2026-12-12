@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reimagine IT · Nic Carroll</title>
-<meta name="description" content="Reimagine IT is the project life cycle Nic Carroll designed: Frame it, Build it, Loop it, Launch it, Tend it. See the workflow mapped for four example projects.">
+<meta name="description" content="Reimagine IT is the project and product life cycle Nic Carroll designed: Frame It, Build It, Loop It, Launch It, Tend It. See how agent loops and human decisions work across technology, AI, project management, and product teams.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nic Carroll">
 <meta property="og:title" content="Reimagine IT · Nic Carroll">
-<meta property="og:description" content="Reimagine IT is the project life cycle Nic Carroll designed: Frame it, Build it, Loop it, Launch it, Tend it. See the workflow mapped for four example projects.">
+<meta property="og:description" content="Reimagine IT is the project and product life cycle Nic Carroll designed: Frame It, Build It, Loop It, Launch It, Tend It. See how agent loops and human decisions work across technology, AI, project management, and product teams.">
 <meta property="og:url" content="https://niccarroll.org/reimagine.html">
 <meta property="og:image" content="https://niccarroll.org/assets/og/reimagine.jpg">
 <meta property="og:image:width" content="1200">
@@ -135,8 +135,112 @@
   .ask { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
   main .ask .card ul li { padding-left: 34px; }
   main .ask .card ul li::before { content: "?"; background: var(--sky-soft); color: var(--accent-ink); font-weight: 800; }
+  /* Visual Framework Map (Agentic Loops + Human Decisions) */
+  .arch-map { background: var(--surface); border: 1px solid var(--line); border-radius: var(--shape-xl, 28px); padding: 28px; box-shadow: var(--elev-2); display: grid; gap: 18px; }
+  .arch-legend { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--line); font: 600 13px/1.2 var(--body); }
+  .arch-legend span { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); color: var(--ink); }
+  .arch-legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+  .arch-legend i.ag { background: var(--link); }
+  .arch-legend i.ck { background: var(--accent-ink); }
+  .arch-legend i.hu { background: var(--night); box-shadow: inset 0 0 0 2px var(--amber); }
+  .arch-legend i.lp { background: var(--accent-fill); }
+
+  .stage-band { background: var(--paper); border: 1px solid var(--line); border-left: 5px solid var(--link); border-radius: var(--shape-l, 16px); padding: 20px 22px; display: grid; gap: 14px; }
+  .stage-band.stage-check { border-left-color: var(--accent-ink); }
+  .stage-band.stage-human { background: var(--night); border: 2px solid var(--amber); border-left-width: 6px; color: #fff; box-shadow: var(--elev-2); }
+  .stage-band.stage-human .stage-k { color: var(--amber); }
+  .stage-band.stage-human h3 { color: #fff; }
+  .stage-band.stage-human p { color: #d6e2f0; }
+  .stage-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+  .stage-k { font: 700 12px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--link); }
+  .stage-band h3 { font: 700 22px/1.2 var(--display); color: var(--ink); margin: 4px 0 0; }
+  .stage-band > p { margin: 0; color: var(--ink-soft); font-size: 15.5px; max-width: 72ch; }
+  .stage-badge { font: 700 11.5px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; padding: 6px 11px; border-radius: 999px; background: var(--sky-soft); color: var(--ink); }
+  .stage-band.stage-human .stage-badge { background: var(--accent-fill); color: var(--on-accent); }
+
+  .sig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+  .sig-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--shape-m, 12px); padding: 12px 14px; display: grid; gap: 3px; }
+  .sig-item b { font: 700 14.5px/1.25 var(--body); color: var(--ink); }
+  .sig-item span { font-size: 13.5px; line-height: 1.4; color: var(--ink-soft); }
+
+  .pipe-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .pipe-pill { background: var(--surface); border: 1.5px solid var(--line); border-radius: 999px; padding: 9px 15px; font: 600 14.5px/1.2 var(--body); color: var(--ink); }
+  .pipe-pill.accent { border-color: var(--link); background: var(--sky-soft); }
+  .pipe-arrow { color: var(--link); font-weight: 800; font-size: 16px; user-select: none; }
+
+  .stage-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .stage-col { background: var(--surface); border: 1px solid var(--line); border-radius: var(--shape-m, 12px); padding: 15px 16px; display: grid; gap: 6px; align-content: start; }
+  .stage-col.human-gate { border: 1.5px solid var(--night); background: var(--md-surface-low, #f6f8fb); }
+  .stage-col small { font: 700 11px/1 var(--body); letter-spacing: .09em; text-transform: uppercase; color: var(--accent-ink); }
+  .stage-col b { font: 700 17px/1.2 var(--display); color: var(--ink); }
+  .stage-col p { margin: 0; font-size: 14.5px; line-height: 1.45; color: var(--ink-soft); }
+
+  .stage-arrow { display: grid; place-items: center; color: var(--link); font: 700 13px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; gap: 4px; margin: -6px 0; }
+  .stage-arrow span { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: var(--sky-soft); color: var(--link); }
+
+  .six-pieces { background: var(--md-surface-low, #f6f8fb); border: 1.5px solid var(--line); border-radius: var(--shape-l, 16px); padding: 20px 22px; display: grid; gap: 14px; }
+  .six-pieces h3 { font: 700 20px/1.2 var(--display); color: var(--ink); margin: 0; }
+  .six-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+  .six-card { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent-fill); border-radius: var(--shape-m, 12px); padding: 12px; display: grid; gap: 4px; align-content: start; }
+  .six-card b { font: 700 12.5px/1.2 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--accent-ink); }
+  .six-card span { font-size: 13.5px; line-height: 1.4; color: var(--ink); }
+
+  /* Domain Switcher Tabs (Modern Web Guidance single-row scrollable + non-color indicator) */
+  .domain-tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 10px; margin: 0 0 22px; padding-bottom: 4px; scroll-snap-type: inline proximity; scrollbar-width: thin; }
+  .domain-tabs button { position: relative; flex: 1 0 185px; scroll-snap-align: start; text-align: left; background: var(--surface); border: 1.5px solid var(--line); color: var(--ink); border-radius: var(--shape-l, 16px); padding: 14px 18px 16px; cursor: pointer; font: 700 16.5px/1.2 var(--body); display: grid; gap: 4px; box-shadow: var(--elev-1); transition: transform .15s, border-color .15s, box-shadow .15s; }
+  .domain-tabs button small { font: 700 11.5px/1 var(--body); color: var(--accent-ink); letter-spacing: .08em; text-transform: uppercase; }
+  .domain-tabs button:hover { transform: translateY(-2px); border-color: var(--link); box-shadow: var(--elev-2); }
+  .domain-tabs button[aria-selected="true"] { background: var(--night); border-color: var(--night); color: #fff; box-shadow: var(--elev-2); }
+  .domain-tabs button[aria-selected="true"] small { color: var(--amber); }
+  .domain-tabs button[aria-selected="true"]::after { content: ""; position: absolute; inset: auto 14px 0; border-block-end: 4px solid var(--accent-fill); border-radius: 4px 4px 0 0; }
+
+  .domain-flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: auto auto 1fr 1fr; gap: 8px 18px; }
+  .domain-node { position: relative; background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--link); border-radius: var(--shape-m, 12px); padding: 15px 15px 16px; grid-row: span 4; display: grid; grid-template-rows: auto auto 1fr 1fr; grid-template-rows: subgrid; row-gap: 10px; align-content: start; }
+  .domain-node:not(:last-child)::after { content: ""; position: absolute; right: -14px; top: 24px; width: 8px; height: 8px; border-top: 2px solid var(--link); border-right: 2px solid var(--link); transform: rotate(45deg); }
+  .domain-node .k { font: 700 11.5px/1 var(--body); color: var(--accent-ink); letter-spacing: .08em; text-transform: uppercase; }
+  .domain-node h4 { font: 700 20px/1.15 var(--display); color: var(--ink); margin: 0; }
+  .domain-box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 11px; font-size: 14px; line-height: 1.45; color: var(--ink); display: grid; gap: 4px; align-content: start; }
+  .domain-box.human { border-color: var(--night); background: var(--sky-soft); }
+  .domain-box b { font: 700 11px/1.2 var(--body); letter-spacing: .07em; text-transform: uppercase; color: var(--link); }
+  .domain-box.human b { color: var(--night); }
+
+  /* Agent Recipe Cards */
+  .steps-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 26px; }
+  .steps-4 .card { padding: 20px; }
+  .steps-4 .num { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--night); color: var(--amber); font: 700 16px/1 var(--display); margin-bottom: 12px; }
+  .agent-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+  .agent-card { display: grid; gap: 12px; align-content: start; }
+  .agent-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+  .agent-meta span { font: 700 11px/1 var(--body); letter-spacing: .07em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: var(--sky-soft); color: var(--ink); }
+  .agent-meta span.move { background: var(--night); color: var(--amber); }
+  .agent-spec { display: grid; gap: 8px; font-size: 14.5px; line-height: 1.45; color: var(--ink-soft); }
+  .agent-spec div { padding: 9px 12px; border-radius: 10px; background: var(--paper); border: 1px solid var(--line); }
+  .agent-spec div.gate { background: var(--sky-soft); border-color: var(--link); color: var(--ink); }
+  .agent-spec strong { color: var(--ink); font-weight: 700; }
+  .copy-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 2px; }
+  .copy-btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 999px; border: 1.5px solid var(--link); background: var(--surface); color: var(--link); font: 600 13.5px/1 var(--body); cursor: pointer; transition: background .15s, color .15s; }
+  .copy-btn:hover { background: var(--link); color: #fff; }
+  .copy-btn[data-copied="true"] { background: var(--night); border-color: var(--night); color: var(--amber); }
+  .copy-hint { font-size: 12.5px; color: var(--ink-soft); }
+
+  /* Human in the Loop Cards */
+  .human-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 22px; }
+  .human-card { border-top: 4px solid var(--night); }
+  .human-card .k { background: var(--night); color: var(--amber); }
+
+  @media (max-width: 1040px) {
+    .six-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .domain-flow { grid-template-columns: 1fr; grid-template-rows: none; gap: 14px; }
+    .domain-node { grid-row: auto; grid-template-rows: none; }
+    .domain-node:not(:last-child)::after { right: auto; left: 22px; top: auto; bottom: -10px; transform: rotate(135deg); }
+  }
+  @media (max-width: 640px) {
+    .six-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .arch-map { padding: 18px; }
+    .stage-band { padding: 16px; }
+  }
   @media (max-width: 900px) { .nav nav { display: none; } .mark small { display: none; } .hero-grid, .concept { grid-template-columns: 1fr; } header.hero { padding-top: 112px; } }
-  @media (prefers-reduced-motion: reduce) { .concept .stage img.m { animation: none; } .cursor { animation: none; } .tabs button, .assets a { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .concept .stage img.m { animation: none; } .cursor { animation: none; } .tabs button, .domain-tabs button, .assets a, .copy-btn { transition: none; } }
   @media (max-width: 380px) { header.hero h1, header.hero .lede { overflow-wrap: anywhere; } .prompt { max-width: 100%; white-space: normal; } }
 </style>
 <link rel="stylesheet" href="term.css">
@@ -176,10 +280,10 @@
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
-      <p class="prompt">Project Life Cycle</p>
+      <p class="prompt">Project and Product Life Cycle</p>
       <h1>Reimagine IT. <em>Build It Together, Now.</em></h1>
-      <p class="lede">A project life cycle I designed to replace months of planning with a real draft in the room. It works for an app, a process, or any project, and fits a day, a week, or a month.</p>
-      <div class="cta"><a class="btn fill" href="#map">See the Workflow Map</a><a class="btn" href="assets/Reimagine_IT_Guide_Nic_Carroll.pdf">Read the Guide (PDF)</a></div>
+      <p class="lede">A plain English framework I designed to replace months of planning with a real draft in the room. Simple agent loops handle the heavy lifting while people make every key decision across technology, AI, project management, and product teams.</p>
+      <div class="cta"><a class="btn fill" href="#framework-map">See the Framework Map</a><a class="btn" href="#domains">Apply to Your Team</a><a class="btn" href="assets/Reimagine_IT_Guide_Nic_Carroll.pdf">Read the Guide (PDF)</a></div>
     </div>
     <div class="term" aria-label="The five moves of Reimagine IT">
       <div class="term-bar"><i></i><i></i><i></i><span>Reimagine: The Five Moves</span></div>
@@ -191,15 +295,167 @@
   <section id="shift">
     <span class="tag">01 · The Shift</span>
     <h2>From Planning for Months to Building in the Room</h2>
-    <p class="intro">Speed comes from who is in the room and when the guardrails are set, so the work moves fast without cutting a corner.</p>
+    <p class="intro">Speed comes from who is in the room, what automated loops handle behind the scenes, and when the guardrails are set, so the work moves fast without cutting a corner.</p>
     <div class="vs">
-      <div class="card old"><span class="k">The Old Way</span><h3>Plan for Months, Then Build</h3><p>Scope for weeks, build behind closed doors, deliver once, and hope it fits. Every change pulls the whole team back together.</p></div>
-      <div class="card new"><span class="k">The New Way</span><h3>Build It Together, Now</h3><p>Frame the end game, build a real draft in the room, refine in short loops, and launch in days or weeks. Changes are small and fast.</p></div>
+      <div class="card old"><span class="k">The Old Way</span><h3>Plan for Months, Then Build</h3><p>Scope for weeks, build behind closed doors, deliver once, and hope it fits. People spend their time chasing updates and formatting reports instead of solving the real problem.</p></div>
+      <div class="card new"><span class="k">The New Way</span><h3>Agents Run Loops. People Make Calls.</h3><p>Frame the end game, let agent loops gather signals and draft real options, refine together in short loops, launch safely, and measure what happened so every release feeds the next cycle.</p></div>
     </div>
   </section>
 
+  <section id="framework-map">
+    <span class="tag">02 · The Full Framework Map</span>
+    <h2>How Agent Loops Fit Inside Reimagine IT</h2>
+    <p class="intro">Every move in Reimagine IT pairs fast, repeatable agent loops with clear human decision points. Agents gather signals, draft options, and check rules. Your team chooses the direction and owns the outcome.</p>
+    <div class="arch-map" aria-label="Visual map of Reimagine IT with agent loops and human decision gates">
+      <div class="arch-legend" aria-label="Map legend">
+        <span><i class="ag" aria-hidden="true"></i> Run by Agent Loops</span>
+        <span><i class="ck" aria-hidden="true"></i> Checked by a Second Agent</span>
+        <span><i class="hu" aria-hidden="true"></i> Human Decision, Never a Loop</span>
+        <span><i class="lp" aria-hidden="true"></i> Every Release Feeds Step 1</span>
+      </div>
+
+      <div class="stage-band">
+        <div class="stage-head">
+          <div><span class="stage-k">01 · Frame It</span><h3>Loops Gather Every Signal on a Schedule, Then Rank Priorities</h3></div>
+          <span class="stage-badge">Maker + Checker Loop</span>
+        </div>
+        <p>Instead of waiting for a quarterly meeting to discover what is broken, small scheduled agents collect real evidence every week and rank what matters most.</p>
+        <div class="sig-grid">
+          <div class="sig-item"><b>Feedback Digest</b><span>Support tickets, user interviews, and frontline requests</span></div>
+          <div class="sig-item"><b>Metric Anomaly Flag</b><span>A number, error rate, or wait time suddenly moved</span></div>
+          <div class="sig-item"><b>Onboarding Friction</b><span>Exact spots where new staff or users stall</span></div>
+          <div class="sig-item"><b>Peer and Market Brief</b><span>What similar organizations or tools just shipped</span></div>
+          <div class="sig-item"><b>Request Patterns</b><span>Repeating questions and workarounds across offices</span></div>
+          <div class="sig-item"><b>User Call List</b><span>Who changed behavior or stopped using a tool</span></div>
+        </div>
+        <div class="pipe-row" aria-label="Backlog ranking and checking flow">
+          <span class="pipe-pill">Maker Agent Ranks the Backlog</span>
+          <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+          <span class="pipe-pill accent">Checker Agent Tests Against Your Strategy</span>
+          <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+          <span class="pipe-pill">Fail? Rerun Automatically</span>
+        </div>
+      </div>
+
+      <div class="stage-arrow" aria-hidden="true"><span>&darr; Top Ranked Problems Enter Build It</span></div>
+
+      <div class="stage-band stage-check">
+        <div class="stage-head">
+          <div><span class="stage-k">02 · Build It</span><h3>Loops Draft Working Options, Then Cut to the Best Two</h3></div>
+          <span class="stage-badge">Show, Do Not Spec</span>
+        </div>
+        <p>Rather than arguing over a long document, agent loops turn the framed goal into real clickable drafts and test them against your rules before the team picks a path.</p>
+        <div class="pipe-row" aria-label="Prototyping and filtering flow">
+          <span class="pipe-pill">Build 3 to 5 Working Drafts</span>
+          <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+          <span class="pipe-pill accent">Synthetic User, Policy, and Access Review</span>
+          <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+          <span class="pipe-pill">Cut to Top 2 Options</span>
+        </div>
+      </div>
+
+      <div class="stage-arrow" aria-hidden="true"><span>&darr; Ready for Leadership and the Room</span></div>
+
+      <div class="stage-band stage-human">
+        <div class="stage-head">
+          <div><span class="stage-k">Gate A · Human Decision · Never a Loop</span><h3>Your Team Picks One Direction</h3></div>
+          <span class="stage-badge">Human in the Loop</span>
+        </div>
+        <p>No agent chooses what your organization commits to. Your project owner, product lead, and experts review the top options, set data and security boundaries, and pick the path. A thinking partner agent stays in the room to ask one sharp question: what breaks if we are wrong?</p>
+      </div>
+
+      <div class="stage-arrow" aria-hidden="true"><span>&darr; Chosen Option Moves to Delivery</span></div>
+
+      <div class="stage-band">
+        <div class="stage-head">
+          <div><span class="stage-k">03 Loop It · 04 Launch It · 05 Tend It</span><h3>Loops Build, Ship, and Measure While People Approve</h3></div>
+          <span class="stage-badge">Continuous Delivery Loop</span>
+        </div>
+        <div class="stage-cols">
+          <div class="stage-col">
+            <small>03 · Loop It · Owner + Agents</small>
+            <b>Shape the Slice</b>
+            <p>Refine the draft in short bursts. A spec drift agent pings the build team the moment a goal or requirement changes so nobody builds the wrong thing.</p>
+          </div>
+          <div class="stage-col">
+            <small>04 · Launch It · Builders + Agents</small>
+            <b>Build, Check, and Ship</b>
+            <p>Nightly tests, security scans, and bug triage run on a schedule. A real engineer or owner approves every merge and decides when to launch.</p>
+          </div>
+          <div class="stage-col human-gate">
+            <small>05 · Tend It · Gate B · Outcome Review</small>
+            <b>Measure and Feed Step 1</b>
+            <p>A quality watchdog flags any regression the day it ships. Your team reviews real outcomes, and every lesson feeds straight back into 01 Frame It.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="six-pieces">
+        <h3>Every Agent Loop Above Has the Same 6 Simple Pieces</h3>
+        <div class="six-grid">
+          <div class="six-card"><b>1. Trigger</b><span>A schedule or an event that starts the run</span></div>
+          <div class="six-card"><b>2. Skill</b><span>The plain English instructions file the agent follows</span></div>
+          <div class="six-card"><b>3. Maker</b><span>The first agent that does the actual work</span></div>
+          <div class="six-card"><b>4. Checker</b><span>A second agent that reviews against your rules</span></div>
+          <div class="six-card"><b>5. Gate</b><span>Clear pass or fail criteria, never a vague maybe</span></div>
+          <div class="six-card"><b>6. State</b><span>Shared memory so each run learns from the last</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="domains">
+    <span class="tag">03 · One Framework, Four Domains</span>
+    <h2>How Reimagine IT Applies Across Your Organization</h2>
+    <p class="intro">The "IT" in Reimagine IT means more than information technology. Switch tabs to see how the exact same five moves, agent loops, and human decisions work in plain language across technology, AI, project management, and product teams.</p>
+    <div class="domain-tabs" role="tablist" aria-label="Framework domains" id="domain-tabs"></div>
+    <div class="map" id="domain-panel" role="tabpanel" aria-live="polite">
+      <div class="map-head"><h3 id="dom-title"></h3><p id="dom-sub"></p></div>
+      <ol class="domain-flow" id="dom-flow"></ol>
+      <p class="loopback"><b>Every Domain Follows One Rule:</b> Agents run the repeatable loop, and people own every judgment call.</p>
+    </div>
+    <div class="facts">
+      <div class="card"><span class="k">Agents to Add First</span><ul class="chips" id="dom-agents"></ul></div>
+      <div class="card"><span class="k">Old Habit Replaced</span><p id="dom-trap"></p></div>
+      <div class="card res"><span class="k">Most Important Human Gate</span><p id="dom-human"></p></div>
+    </div>
+  </section>
+
+  <section id="agents-guide">
+    <span class="tag">04 · Adding and Creating Agents</span>
+    <h2>How to Build Agents That Run These Loops</h2>
+    <p class="intro">You do not need a complicated platform to start. An agent loop is just a clear job description in plain English, paired with a second agent that checks the work before a person ever sees it.</p>
+    <div class="steps-4">
+      <div class="card"><span class="num">1</span><h3>Write the Skill in Plain English</h3><p>Start with a short markdown file that explains the goal, what files to read, what rules apply, and what a good result looks like.</p></div>
+      <div class="card"><span class="num">2</span><h3>Split Maker and Checker</h3><p>Never ask one prompt to grade its own work. Give a second agent your strategy or security rules and tell it to reject weak drafts.</p></div>
+      <div class="card"><span class="num">3</span><h3>Require Pass or Fail Gates</h3><p>Avoid vague feedback. Define exact checks so the loop either passes cleanly or reruns automatically until it meets the bar.</p></div>
+      <div class="card"><span class="num">4</span><h3>Keep State in One Folder</h3><p>Save every run summary, decision, and fix in a shared folder. That gives your agents memory and gives auditors a clean trail.</p></div>
+    </div>
+    <h3 class="sub-h">Six Practical Agents You Can Create Today</h3>
+    <p class="intro">Each example below shows what triggers the agent, what the maker builds, what the checker verifies, and where a person makes the final call. Click any button to copy a ready to use starter prompt.</p>
+    <div class="agent-grid" id="agent-grid"></div>
+  </section>
+
+  <section id="human-loop">
+    <span class="tag">05 · Human in the Loop</span>
+    <h2>Where People Matter Most</h2>
+    <p class="intro">Agents make teams faster, but speed in the wrong direction only creates waste faster. These five moments stay with real people, every time, never delegated to an automated loop.</p>
+    <div class="human-grid">
+      <div class="card human-card"><span class="k">01 · Direction</span><h3>Choosing the Problem</h3><p>Agents can count tickets and rank patterns. Only humans know which problem aligns with mission, timing, and people.</p></div>
+      <div class="card human-card"><span class="k">02 · Trust</span><h3>Setting Data Boundaries</h3><p>Humans decide what information a tool may touch, who gets access, and what privacy or security risk is acceptable.</p></div>
+      <div class="card human-card"><span class="k">03 · Judgment</span><h3>Weighing Tradeoffs</h3><p>When two options both work, humans weigh trust, culture, budget, and real impact while a thinking partner agent tests assumptions.</p></div>
+      <div class="card human-card"><span class="k">04 · Release</span><h3>Approving the Launch</h3><p>Agents can run every test and draft the announcement. A named human signs off on merges and decides who gets access first.</p></div>
+      <div class="card human-card"><span class="k">05 · Outcomes</span><h3>Judging Real Impact</h3><p>Dashboards show what moved. Humans talk with users after launch and decide whether to tune, expand, or retire the tool.</p></div>
+    </div>
+    <div class="vs">
+      <div class="card old"><span class="k">Let Agent Loops Handle</span><h3>Repeatable Speed and Checks</h3><ul><li>Gathering tickets, notes, and metrics on a weekly schedule</li><li>Drafting initial rankings, options, and clickable prototypes</li><li>Checking drafts against written security, policy, and accessibility rules</li><li>Spotting spec drift, broken links, and nightly test regressions</li><li>Logging decisions, change notes, and summaries into the project folder</li></ul></div>
+      <div class="card new"><span class="k">Keep With Humans Always</span><h3>Ownership, Ethics, and Decisions</h3><ul><li>Naming the end game in one sentence everyone agrees on</li><li>Approving what data a system may read, store, or share</li><li>Choosing the winning option and asking what breaks if we are wrong</li><li>Approving production merges, access changes, and public launches</li><li>Deciding which project waits when experts are stretched too thin</li></ul></div>
+    </div>
+    <p class="pull">Agents do the preparation and the checking. People own the judgment, the guardrails, and the promise to the user.</p>
+  </section>
+
   <section id="map">
-    <span class="tag">02 · Workflow Map</span>
+    <span class="tag">06 · Workflow Map</span>
     <h2>One Cycle, Four Example Projects</h2>
     <p class="intro">Pick an example to see how the same five moves carry a one day project, a blocked project, three projects at once, and a finished product.</p>
     <div class="tabs" role="tablist" aria-label="Example projects" id="tabs"></div>
@@ -218,7 +474,7 @@
   </section>
 
   <section id="room">
-    <span class="tag">03 · Who Is in the Room</span>
+    <span class="tag">07 · Who Is in the Room</span>
     <h2>Experts Build It In, Not Bolt It On</h2>
     <p class="intro">Every project brings one person from each area it touches who can decide and act on the spot. What leaves the room is ready to trust.</p>
     <div class="roles">
@@ -230,24 +486,24 @@
       <div class="card"><h3>Program Partner</h3><p>Brings the real process and often becomes the owner.</p></div>
       <div class="card"><h3>Development Partner</h3><p>Brings the development team into the room to review the build and finish what AI cannot.</p></div>
       <div class="card"><h3>Applications Partner</h3><p>Connects to core systems and supports it after launch.</p></div>
-      <div class="card"><h3>UX Design Partner</h3><p>Shapes layout, language, and accessibility during Build it.</p></div>
+      <div class="card"><h3>UX Design Partner</h3><p>Shapes layout, language, and accessibility during Build It.</p></div>
       <div class="card"><h3>Communications</h3><p>Writes the launch message in the words users use.</p></div>
     </div>
     <p class="pull">The owner builds. The experts check. If you cannot see it or use it, it is not done.</p>
   </section>
 
   <section id="safe">
-    <span class="tag">04 · Safe by Design</span>
+    <span class="tag">08 · Safe by Design</span>
     <h2>Moving Fast Without Moving Recklessly</h2>
     <p class="intro">Guardrails are set once, up front, so no project waits on approvals to start.</p>
     <div class="grid">
-      <div class="card"><span class="k">Guardrails</span><ul><li>Work happens only in organization approved AI tools</li><li>Access uses organization accounts, so only the right people get in</li><li>The room decides up front what information the project may use</li><li>Experts review during Build it and Loop it, not after launch</li><li>Every project has one named owner and a backup</li></ul></div>
-      <div class="card"><span class="k">Running Several at Once</span><ul><li>Stagger Build it so each expert sits in one build at a time</li><li>Name a backup for every partner role</li><li>Keep one shared list with one row per project</li><li>Let automated checks carry the routine</li><li>When an expert is in too many rooms, leadership decides which project waits</li></ul></div>
+      <div class="card"><span class="k">Guardrails</span><ul><li>Work happens only in organization approved AI tools</li><li>Access uses organization accounts, so only the right people get in</li><li>The room decides up front what information the project may use</li><li>Experts review during Build It and Loop It, not after launch</li><li>Every project has one named owner and a backup</li></ul></div>
+      <div class="card"><span class="k">Running Several at Once</span><ul><li>Stagger Build It so each expert sits in one build at a time</li><li>Name a backup for every partner role</li><li>Keep one shared list with one row per project</li><li>Let automated checks carry the routine</li><li>When an expert is in too many rooms, leadership decides which project waits</li></ul></div>
     </div>
   </section>
 
   <section id="concept">
-    <span class="tag">05 · The Concept and Its Brand</span>
+    <span class="tag">09 · The Concept and Its Brand</span>
     <h2>One Idea, Easy to Remember</h2>
     <p class="intro">A way of working only spreads if people can say it, draw it, and recognize it. Reimagine IT has a name, a five word chant, and a mark that shows the loop.</p>
     <div class="concept">
@@ -256,22 +512,22 @@
     </div>
     <ul class="rules" aria-label="Rules of the room"><li>If you cannot see it or use it, it is not done</li><li>Right people, short time</li><li>Show, do not spec</li><li>The owner builds. The experts check.</li><li>Change is cheap, so change often</li></ul>
     <h3 class="sub-h">Download the Mark</h3>
-    <p class="intro" style="margin-bottom:0">A concept mark I drew for this page. The amber point is Frame it, where every cycle starts and returns.</p>
+    <p class="intro" style="margin-bottom:0">A concept mark I drew for this page. The amber point is Frame It, where every cycle starts and returns.</p>
     <div class="assets"><a href="assets/reimagine/reimagine-it-lockup-navy.svg" download><span class="d"><img src="assets/reimagine/reimagine-it-lockup-navy.svg" alt="Reimagine IT lockup, navy"></span>Lockup, Navy · SVG</a><a href="assets/reimagine/reimagine-it-lockup-light.svg" download><span class="l"><img src="assets/reimagine/reimagine-it-lockup-light.svg" alt="Reimagine IT lockup, light"></span>Lockup, Light · SVG</a><a href="assets/reimagine/reimagine-it-mark-navy-tile.svg" download><span class="l"><img src="assets/reimagine/reimagine-it-mark-navy-tile.svg" alt="Reimagine IT mark, navy tile"></span>Mark, Navy Tile · SVG</a><a href="assets/reimagine/reimagine-it-mark-on-dark.svg" download><span class="d"><img src="assets/reimagine/reimagine-it-mark-on-dark.svg" alt="Reimagine IT mark, on dark"></span>Mark, On Dark · SVG</a><a href="assets/reimagine/reimagine-it-mark-on-light.svg" download><span class="l"><img src="assets/reimagine/reimagine-it-mark-on-light.svg" alt="Reimagine IT mark, on light"></span>Mark, On Light · SVG</a></div>
   </section>
 
   <section id="ask">
-    <span class="tag">06 · Start the Conversation</span>
+    <span class="tag">10 · Start the Conversation</span>
     <h2>Questions That Open the Room</h2>
     <p class="intro">For the person leading the room. Ask, then let them answer.</p>
-    <div class="ask"><div class="card"><span class="k">Frame It</span><ul><li>What problem costs your team the most hours each week?</li><li>Can you say it in one sentence someone outside your office would understand?</li></ul></div><div class="card"><span class="k">Build It</span><ul><li>What would you want to see or use by the end of Build it?</li><li>Who needs to be in the room to finish this project safely?</li></ul></div><div class="card"><span class="k">Loop It</span><ul><li>What is the fastest way to get feedback back into the work?</li><li>What is good enough for version one?</li></ul></div><div class="card"><span class="k">Launch It</span><ul><li>Should this launch to a test group first, or to everyone?</li><li>Who needs to hear about it, and in whose words?</li></ul></div><div class="card"><span class="k">Tend It</span><ul><li>If a change took 30 minutes, what would you ask for first?</li><li>Who owns the result when the owner is out?</li></ul></div><div class="card"><span class="k">Your Role</span><ul><li>Which part of your job is a gate today, and could it become a guardrail?</li><li>What do you know that a builder cannot learn without you?</li></ul></div><div class="card"><span class="k">The Future</span><ul><li>Six months from now, what should take a day instead of a semester?</li><li>What will you do with the hours these tools give back?</li></ul></div><div class="card"><span class="k">The Habit</span><ul><li>Which of our steps reduce real risk, and which exist only because we have always done them?</li><li>What would you need to see to trust work built by someone without tech in their title?</li></ul></div></div>
+    <div class="ask"><div class="card"><span class="k">Frame It</span><ul><li>What problem costs your team the most hours each week?</li><li>Can you say it in one sentence someone outside your office would understand?</li></ul></div><div class="card"><span class="k">Build It</span><ul><li>What would you want to see or use by the end of Build It?</li><li>Who needs to be in the room to finish this project safely?</li></ul></div><div class="card"><span class="k">Loop It</span><ul><li>What is the fastest way to get feedback back into the work?</li><li>What is good enough for version one?</li></ul></div><div class="card"><span class="k">Launch It</span><ul><li>Should this launch to a test group first, or to everyone?</li><li>Who needs to hear about it, and in whose words?</li></ul></div><div class="card"><span class="k">Tend It</span><ul><li>If a change took 30 minutes, what would you ask for first?</li><li>Who owns the result when the owner is out?</li></ul></div><div class="card"><span class="k">Your Role</span><ul><li>Which part of your job is a gate today, and could it become a guardrail?</li><li>What do you know that a builder cannot learn without you?</li></ul></div><div class="card"><span class="k">The Future</span><ul><li>Six months from now, what should take a day instead of a semester?</li><li>What will you do with the hours these tools give back?</li></ul></div><div class="card"><span class="k">The Habit</span><ul><li>Which of our steps reduce real risk, and which exist only because we have always done them?</li><li>What would you need to see to trust work built by someone without tech in their title?</li></ul></div></div>
   </section>
 
   <section>
     <div class="report">
-      <span class="tag">07 · Bring It to Your Team</span>
+      <span class="tag">11 · Bring It to Your Team</span>
       <h2>A Life Cycle Any Team Can Run</h2>
-      <p>Reimagine IT gives a team one shared end game, a draft people can touch on day one, a record that answers an audit in minutes, and a product that keeps improving after launch. I designed it, wrote the guide, and lead the change that goes with it.</p>
+      <p>Reimagine IT gives a team one shared end game, agent loops that carry the routine, a draft people can touch on day one, human gates where judgment matters most, and a product that keeps improving after launch. I designed it, wrote the guide, and lead the change that goes with it.</p>
       <p><a href="/#contact">Talk With Me About It</a> &nbsp; <a href="assets/Reimagine_IT_Guide_Nic_Carroll.pdf">Read the Guide (PDF)</a> &nbsp; <a href="/#cases">See My Case Studies</a></p>
     </div>
   </section>
@@ -281,20 +537,227 @@
 (() => {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const MOVES = [["frame", "Frame It", "A shared end game"], ["build", "Build It", "A tangible first draft"], ["loop", "Loop It", "A version ready for real people"], ["launch", "Launch It", "A live result in test or production"], ["tend", "Tend It", "A result that keeps getting better"]];
-  const EX = [{"tab": "Transcript Questions", "pace": "A one day project", "title": "A One Day Project: Transcript Questions", "sit": "A registrar's office answers hundreds of emails each term asking the same transcript questions. An associate registrar submits the need and leadership picks it.", "steps": [{"time": "45 minutes", "text": "End game: students get transcript answers and submit a request in one place without sending an email. The room decides the form may collect only name, student ID, and request type."}, {"time": "Until midafternoon", "text": "AI drafts the form and the answers from the ten most common emails. The access partner sets up sign in. Applications connects the form to the existing request queue."}, {"time": "One hour", "text": "Five staff members try it and the room fixes a dozen wording problems."}, {"time": "Next morning", "text": "Launches to one college as a test group."}, {"time": "Ongoing", "text": "Small changes happen fast. When the need changes, the owner frames it again.", "quiet": true}], "room": ["Project Owner", "Project Manager", "Program Partner", "IAM and Security Partner", "Applications Partner", "Development Partner", "UX Design Partner"], "rec": "The Project Manager saves the end game, the data decision, each draft, the loop notes, the test group, and the launch message to the shared folder as the day goes. Nobody writes a separate status report.", "res": "If an auditor or an open records request asks about this project a year later, the folder answers in minutes."}, {"tab": "A Room Gets Stuck", "pace": "A four week build", "title": "A Four Week Build: A Room Gets Stuck", "sit": "A financial aid office is building a portal that tells students when their award changes. In week two the room hits a block that no one in it can approve.", "steps": [{"time": "Start", "text": "End game: a portal that tells students when their award changes."}, {"time": "Week two", "text": "The Applications partner learns the portal needs a data feed from an outside vendor, and the current contract does not allow that use of the data.", "block": ["BLOCK RAISED THE SAME DAY", "The Project Manager tells leadership in two sentences what is blocked and the decision needed, with two options. Leadership answers the next day: launch without the feed and start the contract change through purchasing and legal."]}, {"time": "Keeps moving", "text": "The room keeps building everything it can: layout, student messages, and access."}, {"time": "On schedule", "text": "The portal launches without the feed."}, {"time": "After the contract change", "text": "The feed is added once the contract change is signed."}], "room": ["Project Owner", "Project Manager", "Applications Partner", "Development Partner", "IAM and Security Partner", "User Partner", "Communications"], "rec": "The block, the options, the decision, who made it, and the date go in the shared folder. The shared list shows the project waiting on leadership for one day only.", "res": "The project loses one day instead of two weeks, and the decision trail is in the folder."}, {"tab": "Three Projects at Once", "pace": "One, two, and four weeks", "title": "Three Projects at Once: Shared Experts", "sit": "Leadership approves three projects in the same month: a one week housing check in app, a two week onboarding checklist, and a four week research data request process. All three need the same access partner, and two need the same UX partner.", "steps": [{"time": "Same month", "text": "Each project has its own owner and one person from every area it touches who can make decisions. Shared partners each have a named backup."}, {"time": "Staggered days", "text": "Housing builds on Monday, onboarding on Wednesday, and research the following Monday, so no expert is in two build rooms on the same day."}, {"time": "Overlap is fine", "text": "The backup access partner covers the housing loops. Automated checks for access, security, and accessibility run on every build, so shared partners join only when a check raises a decision."}, {"time": "When each is ready", "text": "All three projects move forward in the same month."}, {"time": "Ongoing", "text": "Tend it needs far less expert time, so the partners are free for the next room.", "quiet": true}], "stagger": [["Housing check in", 0], ["Onboarding checklist", 2], ["Research data requests", 5]], "room": ["Three Project Owners", "Project Manager", "Shared IAM and Security Partner", "Shared UX Design Partner", "Named Backups", "Area Partners"], "rec": "One shared list shows each project's owner, end game, current move, partners, and backups, so anyone can see who is committed where.", "res": "Three projects move in one month without burning out the experts. If the load is still too heavy, leadership decides which project waits."}, {"tab": "Complete, Then Tend", "pace": "After launch", "title": "The Finish Line: Complete, Then Tend", "sit": "An onboarding checklist launches to everyone and meets the end game set in Frame it. The project ends, and the product keeps improving.", "steps": [{"time": "The finish line", "text": "The end game set here is how the team knows the project is done.", "quiet": true}, {"time": "Done", "text": "The draft was built in the room with the experts.", "quiet": true}, {"time": "Done", "text": "Short loops got it ready for real people.", "quiet": true}, {"time": "Complete", "text": "The Project Manager confirms four things: the end game is met, people are using it, support is handed to Applications, and every open item is closed or moved to Tend it. Leadership recognizes the team."}, {"time": "A set rhythm", "text": "The Program Partner and the Applications Partner ask three questions: Is it working? Is it current? What needs to change? Each update goes out as a short note, and the right partner reviews any change that touches their area."}], "room": ["Project Manager", "Program Partner", "Applications Partner", "Leadership"], "rec": "Every change is logged in the change catalog: what changed, why, who made it, when, and who was told. The catalog sits in the project folder next to the original records.", "res": "The project has a clear finish line, the product stays current, and its full history is in one place."}];
+
+  const DOMAINS = [
+    {
+      tab: "Technology",
+      kicker: "Systems, Security, IAM",
+      title: "Technology: Infrastructure, Security, and Core Systems",
+      sub: "Replace slow ticket queues and after the fact reviews with scheduled system checks, safe starter architectures, and clear engineering sign off.",
+      steps: [
+        { agent: "Scans incident logs, access requests, and uptime alerts to highlight the top recurring bottlenecks.", human: "IT and security leads pick which system gap gets a room and set the data rules." },
+        { agent: "Drafts two architecture or configuration options and checks each one against security and access standards.", human: "Architects and IAM partners pick the safest path and set sign in boundaries." },
+        { agent: "Runs automated vulnerability, permission, and accessibility checks on every update.", human: "Engineers review flagged exceptions and finish integrations that need human care." },
+        { agent: "Generates deployment checklists, rollback plans, and plain English release notes.", human: "Lead engineer approves the merge and authorizes the maintenance window or rollout." },
+        { agent: "Watches logs, latency, and permission drift daily and opens a clear alert on any regression.", human: "System owner reviews monthly health and frames the next upgrade cycle." }
+      ],
+      agents: ["Ticket Pattern Digest", "Security Policy Checker", "Access Drift Monitor", "Release Checklist Builder"],
+      trap: "Bolt on security reviews at the very end of a project that stall launches for weeks.",
+      human: "Only a named security or engineering owner approves data access, identity changes, and production cutovers."
+    },
+    {
+      tab: "AI",
+      kicker: "Tools, Agents, Automation",
+      title: "AI: Building Practical Tools and Agent Workflows",
+      sub: "Move past one off chat prompts to reliable, audited agent loops built in approved tools with clear maker and checker separation.",
+      steps: [
+        { agent: "Collects repetitive staff tasks and estimates weekly hours saved if automated safely.", human: "Team chooses one high value workflow and confirms what data the AI may never see." },
+        { agent: "Builds three starter skill files or tool drafts and tests them against sample edge cases.", human: "Owner tests the live drafts and uses a thinking partner agent to ask what breaks if it hallucinates." },
+        { agent: "Checker agent grades outputs against accuracy, tone, and privacy rules and reruns failures.", human: "Subject matter experts inspect real outputs and tune the plain English skill instructions." },
+        { agent: "Packages the approved skill, usage guide, and guardrails for a pilot group.", human: "Owner approves the pilot roster and verifies human review steps are built into the workflow." },
+        { agent: "Tracks prompt drift, model updates, and user corrections after launch.", human: "Program partner decides when a workflow is ready for wider rollout or needs reframing." }
+      ],
+      agents: ["Workflow Opportunity Finder", "Skill File Drafter", "Hallucination and Policy Checker", "Prompt Drift Watchdog"],
+      trap: "Letting one AI prompt generate and approve its own output without a second check or human accountability.",
+      human: "People define the rules, verify accuracy on edge cases, and remain accountable for every external action."
+    },
+    {
+      tab: "Project Management",
+      kicker: "Scope, Delivery, Unblocking",
+      title: "Project Management: Faster Rooms, Cleaner Records",
+      sub: "Free project managers from chasing status spreadsheets so they can protect focus, clear blockers fast, and keep leadership aligned.",
+      steps: [
+        { agent: "Turns incoming requests into one sentence end games and checks for overlap with active projects.", human: "Sponsor and PM approve the scope, pick who sits in the room, and set the timebox." },
+        { agent: "Captures live notes, decisions, and action lists during Build It without extra meetings.", human: "PM keeps the room focused on a real draft instead of endless requirements debates." },
+        { agent: "Flags schedule slips, missing owners, or scope drift the same day they appear.", human: "PM escalates real blockers in two sentences with two options so leadership decides in a day." },
+        { agent: "Drafts the launch checklist, support handoff notes, and user facing communications.", human: "PM confirms the end game is met, support is handed off, and the team is recognized." },
+        { agent: "Maintains the change catalog in the shared folder so audit or records requests take minutes.", human: "Leadership reviews capacity across all projects and decides which new request waits." }
+      ],
+      agents: ["Intake and Overlap Checker", "Live Room Scribe", "Same Day Blocker Alerter", "Audit Trail Logger"],
+      trap: "Spending weeks writing status decks and requirements documents that nobody reads once building starts.",
+      human: "The PM and leadership own priority tradeoffs, escalation calls, and the official finish line."
+    },
+    {
+      tab: "Product",
+      kicker: "Signals, Options, Outcomes",
+      title: "Product: From Scattered Feedback to Measured Outcomes",
+      sub: "Run continuous discovery and delivery loops so product teams spend less time sorting noise and more time making smart bets for users.",
+      steps: [
+        { agent: "Gathers feedback digests, onboarding friction, and metric flags on a schedule, then ranks the backlog.", human: "Product lead reviews the strategy check and confirms which user problem matters most right now." },
+        { agent: "Builds multiple clickable prototypes and runs synthetic user reviews to narrow down to the top two.", human: "Product lead picks one option after a thinking partner loop challenges every assumption." },
+        { agent: "Keeps specs synced with engineering and alerts builders the moment a user need shifts.", human: "Product and UX partners test with real people and decide what is good enough for version one." },
+        { agent: "Runs nightly evaluations, bug triage, and release readiness checks before shipping.", human: "Product lead and engineer approve the release and choose test group or full launch." },
+        { agent: "Quality watchdog flags any drop in adoption or rise in errors on the day it ships.", human: "Team holds Gate B outcome review to decide what worked and feed lessons into Step 1." }
+      ],
+      agents: ["Weekly Signal Digest", "Backlog Maker and Strategy Checker", "Prototype Option Builder", "Day One Quality Watchdog"],
+      trap: "Building the first idea that enters the room without testing options or measuring whether it helped users.",
+      human: "Gate A (picking the bet) and Gate B (judging real user outcomes) are always human decisions, never a loop."
+    }
+  ];
+
+  const AGENTS = [
+    {
+      move: "01 · Frame It",
+      trigger: "Weekly Schedule",
+      title: "Signal Digest Agent",
+      desc: "Reads support tickets, user notes, and weekly metrics to surface the top five problems in plain English.",
+      maker: "Groups recurring pain points, counts frequency, and quotes real user words.",
+      checker: "Verifies every point links to real evidence and removes vague guesses.",
+      human: "Leader decides which single problem deserves a Build It room this week.",
+      prompt: "Role: Signal Digest Agent (Maker and Checker).\nTrigger: Run every Monday at 7 AM.\nInput: Weekly support tickets, user feedback notes, and key metric changes.\nMaker Task: Group the top 5 recurring problems in plain English. Include frequency, who is affected, and one sentence stating the end game if fixed.\nChecker Task: Verify every item cites real source entries. Reject and rerun if any claim lacks evidence or uses jargon.\nHuman Gate: Present the top 5 list to the team lead to choose one priority."
+    },
+    {
+      move: "01 · Frame It",
+      trigger: "New Request Event",
+      title: "Backlog Ranker and Strategy Checker",
+      desc: "Scores incoming ideas against team capacity and tests the ranking against your written strategy.",
+      maker: "Ranks every request by user impact, time saved, and rough effort.",
+      checker: "Compares the ranking against your goals document and reruns on mismatch.",
+      human: "Leadership approves the final order and decides what waits.",
+      prompt: "Role: Backlog Ranker and Strategy Checker.\nTrigger: When a new project or feature request is added.\nMaker Task: Score the request on user impact, hours saved, and effort, then place it in the ranked backlog.\nChecker Task: Compare the new order against our written strategy goals. Pass only if every top item directly supports a stated goal; otherwise fail and rerun.\nHuman Gate: Leadership reviews and approves the ranked queue."
+    },
+    {
+      move: "02 · Build It",
+      trigger: "After Frame It",
+      title: "Option Builder and Rule Critic",
+      desc: "Turns one clear end game into three working drafts, then narrows them down to the strongest two.",
+      maker: "Generates three distinct clickable or usable drafts in hours.",
+      checker: "Tests each draft for plain language, accessibility, and privacy rules, cutting the weakest option.",
+      human: "Project owner and experts test the top two and choose one direction.",
+      prompt: "Role: Option Builder and Rule Critic.\nTrigger: Immediately after the end game is written in Frame It.\nMaker Task: Build 3 distinct working prototypes that solve the stated end game in different ways.\nChecker Task: Test all 3 drafts against plain language, accessibility, and our approved data rules. Cut the weakest option and explain why the top 2 remain.\nHuman Gate: The room reviews the top 2 live drafts and selects one."
+    },
+    {
+      move: "Gate A · Decision",
+      trigger: "Before Major Choice",
+      title: "Thinking Partner Agent",
+      desc: "Challenges the team before a big commitment by asking what breaks if the chosen path is wrong.",
+      maker: "Lists hidden assumptions, edge cases, adoption risks, and who might be left out.",
+      checker: "Removes filler warnings so only concrete, actionable risks reach the room.",
+      human: "People weigh the risks and make the final call. The agent never votes.",
+      prompt: "Role: Thinking Partner Agent.\nTrigger: Before the team commits to a winning option at Gate A.\nMaker Task: Ask what breaks if our chosen option is wrong. List the top 5 hidden assumptions, security or privacy edge cases, and user adoption risks in plain English.\nChecker Task: Remove generic warnings. Keep only specific risks tied to this exact project.\nHuman Gate: Humans discuss the risks and make the final decision."
+    },
+    {
+      move: "03 Loop · 04 Launch",
+      trigger: "On Every Change",
+      title: "Spec Drift and Readiness Watchdog",
+      desc: "Catches quiet mismatches between what users asked for and what is being built before launch day.",
+      maker: "Compares the latest build against the framed end game and runs nightly checks.",
+      checker: "Flags security, access, wording, or broken workflow issues with pass or fail results.",
+      human: "Engineer approves merges and the owner approves test group or full launch.",
+      prompt: "Role: Spec Drift and Readiness Watchdog.\nTrigger: On every update and nightly before launch.\nMaker Task: Compare the current build against the framed end game and launch checklist.\nChecker Task: Run pass or fail checks for security, sign in access, accessibility, and plain language. Flag any drift from the original goal immediately.\nHuman Gate: Engineer approves code merges and the owner signs off on launch."
+    },
+    {
+      move: "05 · Tend It",
+      trigger: "Daily After Launch",
+      title: "Outcome and Regression Monitor",
+      desc: "Watches live usage and errors starting on day one so small problems get fixed before users give up.",
+      maker: "Tracks adoption, error spikes, and new support questions after release.",
+      checker: "Filters out normal daily noise so only real regressions trigger an alert.",
+      human: "Program partner holds the outcome review and feeds lessons back into Frame It.",
+      prompt: "Role: Outcome and Regression Monitor.\nTrigger: Daily after launch and before each Tend It check in.\nMaker Task: Summarize active usage, error spikes, and new user questions since release.\nChecker Task: Filter out normal fluctuations. Flag only confirmed regressions or clear drop offs in plain English.\nHuman Gate: Program partner and owner run Gate B outcome review and decide the next cycle."
+    }
+  ];
+
+  const EX = [{"tab": "Transcript Questions", "pace": "A one day project", "title": "A One Day Project: Transcript Questions", "sit": "A registrar's office answers hundreds of emails each term asking the same transcript questions. An associate registrar submits the need and leadership picks it.", "steps": [{"time": "45 minutes", "text": "End game: students get transcript answers and submit a request in one place without sending an email. The room decides the form may collect only name, student ID, and request type."}, {"time": "Until midafternoon", "text": "AI drafts the form and the answers from the ten most common emails. The access partner sets up sign in. Applications connects the form to the existing request queue."}, {"time": "One hour", "text": "Five staff members try it and the room fixes a dozen wording problems."}, {"time": "Next morning", "text": "Launches to one college as a test group."}, {"time": "Ongoing", "text": "Small changes happen fast. When the need changes, the owner frames it again.", "quiet": true}], "room": ["Project Owner", "Project Manager", "Program Partner", "IAM and Security Partner", "Applications Partner", "Development Partner", "UX Design Partner"], "rec": "The Project Manager saves the end game, the data decision, each draft, the loop notes, the test group, and the launch message to the shared folder as the day goes. Nobody writes a separate status report.", "res": "If an auditor or an open records request asks about this project a year later, the folder answers in minutes."}, {"tab": "A Room Gets Stuck", "pace": "A four week build", "title": "A Four Week Build: A Room Gets Stuck", "sit": "A financial aid office is building a portal that tells students when their award changes. In week two the room hits a block that no one in it can approve.", "steps": [{"time": "Start", "text": "End game: a portal that tells students when their award changes."}, {"time": "Week two", "text": "The Applications partner learns the portal needs a data feed from an outside vendor, and the current contract does not allow that use of the data.", "block": ["BLOCK RAISED THE SAME DAY", "The Project Manager tells leadership in two sentences what is blocked and the decision needed, with two options. Leadership answers the next day: launch without the feed and start the contract change through purchasing and legal."]}, {"time": "Keeps moving", "text": "The room keeps building everything it can: layout, student messages, and access."}, {"time": "On schedule", "text": "The portal launches without the feed."}, {"time": "After the contract change", "text": "The feed is added once the contract change is signed."}], "room": ["Project Owner", "Project Manager", "Applications Partner", "Development Partner", "IAM and Security Partner", "User Partner", "Communications"], "rec": "The block, the options, the decision, who made it, and the date go in the shared folder. The shared list shows the project waiting on leadership for one day only.", "res": "The project loses one day instead of two weeks, and the decision trail is in the folder."}, {"tab": "Three Projects at Once", "pace": "One, two, and four weeks", "title": "Three Projects at Once: Shared Experts", "sit": "Leadership approves three projects in the same month: a one week housing check in app, a two week onboarding checklist, and a four week research data request process. All three need the same access partner, and two need the same UX partner.", "steps": [{"time": "Same month", "text": "Each project has its own owner and one person from every area it touches who can make decisions. Shared partners each have a named backup."}, {"time": "Staggered days", "text": "Housing builds on Monday, onboarding on Wednesday, and research the following Monday, so no expert is in two build rooms on the same day."}, {"time": "Overlap is fine", "text": "The backup access partner covers the housing loops. Automated checks for access, security, and accessibility run on every build, so shared partners join only when a check raises a decision."}, {"time": "When each is ready", "text": "All three projects move forward in the same month."}, {"time": "Ongoing", "text": "Tend It needs far less expert time, so the partners are free for the next room.", "quiet": true}], "stagger": [["Housing check in", 0], ["Onboarding checklist", 2], ["Research data requests", 5]], "room": ["Three Project Owners", "Project Manager", "Shared IAM and Security Partner", "Shared UX Design Partner", "Named Backups", "Area Partners"], "rec": "One shared list shows each project's owner, end game, current move, partners, and backups, so anyone can see who is committed where.", "res": "Three projects move in one month without burning out the experts. If the load is still too heavy, leadership decides which project waits."}, {"tab": "Complete, Then Tend", "pace": "After launch", "title": "The Finish Line: Complete, Then Tend", "sit": "An onboarding checklist launches to everyone and meets the end game set in Frame It. The project ends, and the product keeps improving.", "steps": [{"time": "The finish line", "text": "The end game set here is how the team knows the project is done.", "quiet": true}, {"time": "Done", "text": "The draft was built in the room with the experts.", "quiet": true}, {"time": "Done", "text": "Short loops got it ready for real people.", "quiet": true}, {"time": "Complete", "text": "The Project Manager confirms four things: the end game is met, people are using it, support is handed to Applications, and every open item is closed or moved to Tend It. Leadership recognizes the team."}, {"time": "A set rhythm", "text": "The Program Partner and the Applications Partner ask three questions: Is it working? Is it current? What needs to change? Each update goes out as a short note, and the right partner reviews any change that touches their area."}], "room": ["Project Manager", "Program Partner", "Applications Partner", "Leadership"], "rec": "Every change is logged in the change catalog: what changed, why, who made it, when, and who was told. The catalog sits in the project folder next to the original records.", "res": "The project has a clear finish line, the product stays current, and its full history is in one place."}];
+
   const $ = id => document.getElementById(id);
+
+  /* Domain Switcher (Section 03) */
+  const showDomain = n => {
+    const d = DOMAINS[n];
+    document.querySelectorAll("#domain-tabs button").forEach((b, i) => {
+      b.setAttribute("aria-selected", String(i === n));
+      b.tabIndex = i === n ? 0 : -1;
+      if (i === n && b.scrollIntoView) b.scrollIntoView({ block: "nearest", inline: "nearest" });
+    });
+    $("dom-title").textContent = d.title;
+    $("dom-sub").textContent = d.sub;
+    $("dom-flow").innerHTML = MOVES.map((m, i) => {
+      const s = d.steps[i];
+      return `<li class="domain-node"><span class="k">0${i + 1} · ${m[0]}</span><h4>${m[1]}</h4><div class="domain-box"><b>Agent Loop</b><span>${esc(s.agent)}</span></div><div class="domain-box human"><b>Human Decision</b><span>${esc(s.human)}</span></div></li>`;
+    }).join("");
+    $("dom-agents").innerHTML = d.agents.map(a => `<li>${esc(a)}</li>`).join("");
+    $("dom-trap").textContent = d.trap;
+    $("dom-human").textContent = d.human;
+  };
+  $("domain-tabs").innerHTML = DOMAINS.map((d, i) => `<button type="button" role="tab" id="dom-tab-${i}" data-i="${i}"><small>${esc(d.kicker)}</small>${esc(d.tab)}</button>`).join("");
+  $("domain-tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) showDomain(+b.dataset.i); });
+  $("domain-tabs").addEventListener("keydown", e => {
+    const bs = [...document.querySelectorAll("#domain-tabs button")];
+    const cur = bs.findIndex(b => b.getAttribute("aria-selected") === "true");
+    let next = -1;
+    if (e.key === "ArrowRight") next = (cur + 1) % bs.length;
+    else if (e.key === "ArrowLeft") next = (cur - 1 + bs.length) % bs.length;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = bs.length - 1;
+    if (next < 0) return;
+    e.preventDefault();
+    showDomain(next);
+    bs[next].focus();
+  });
+  showDomain(0);
+
+  /* Agent Recipe Cards (Section 04) */
+  $("agent-grid").innerHTML = AGENTS.map((a, i) => `
+    <article class="card agent-card">
+      <div class="agent-meta"><span class="move">${esc(a.move)}</span><span>Trigger: ${esc(a.trigger)}</span></div>
+      <h3>${esc(a.title)}</h3>
+      <p>${esc(a.desc)}</p>
+      <div class="agent-spec">
+        <div><strong>Maker:</strong> ${esc(a.maker)}</div>
+        <div><strong>Checker:</strong> ${esc(a.checker)}</div>
+        <div class="gate"><strong>Human Gate:</strong> ${esc(a.human)}</div>
+      </div>
+      <div class="copy-row">
+        <button type="button" class="copy-btn" data-copy="${i}">Copy Starter Prompt</button>
+        <span class="copy-hint" aria-live="polite"></span>
+      </div>
+    </article>`).join("");
+  $("agent-grid").addEventListener("click", async e => {
+    const btn = e.target.closest("button[data-copy]");
+    if (!btn) return;
+    const item = AGENTS[+btn.dataset.copy];
+    const hint = btn.parentElement.querySelector(".copy-hint");
+    try {
+      await navigator.clipboard.writeText(item.prompt);
+      btn.dataset.copied = "true";
+      btn.textContent = "Prompt Copied";
+      if (hint) hint.textContent = "Paste into your approved AI tool";
+    } catch {
+      if (hint) hint.textContent = "Copy blocked by browser";
+    }
+    setTimeout(() => {
+      delete btn.dataset.copied;
+      btn.textContent = "Copy Starter Prompt";
+      if (hint) hint.textContent = "";
+    }, 2400);
+  });
+
+  /* Four Example Projects (Section 06) */
   const show = n => { const e = EX[n];
-    document.querySelectorAll("#tabs button").forEach((b, i) => { b.setAttribute("aria-selected", i === n); b.tabIndex = i === n ? 0 : -1; });
+    document.querySelectorAll("#tabs button").forEach((b, i) => { b.setAttribute("aria-selected", String(i === n)); b.tabIndex = i === n ? 0 : -1; });
     $("ex-title").textContent = e.title; $("ex-sit").textContent = e.sit;
     $("flow").innerHTML = MOVES.map((m, i) => { const s = e.steps[i];
       return `<li class="node${s.quiet ? " quiet" : ""}"><span class="k">0${i + 1} · ${m[0]}</span><h4>${m[1]}</h4><p class="walk">Walk out with: <b>${m[2]}</b></p><span class="time">${esc(s.time)}</span><div class="body"><p class="did">${esc(s.text)}</p>${s.block ? `<p class="block"><b>${esc(s.block[0])}</b>${esc(s.block[1])}</p>` : ""}</div></li>`; }).join("");
-    $("extra").innerHTML = e.stagger ? `<div class="stagger" role="img" aria-label="Build it days are staggered: housing on Monday, onboarding on Wednesday, research the following Monday"><div class="hd"><span>Build it days</span>${["Mon", "Tue", "Wed", "Thu", "Fri", "Mon"].map(d => `<i>${d}</i>`).join("")}</div>${e.stagger.map(r => `<div><span>${esc(r[0])}</span>${[0, 1, 2, 3, 4, 5].map(d => `<i class="${d === r[1] ? "b" : ""}">${d === r[1] ? "build" : ""}</i>`).join("")}</div>`).join("")}</div>` : "";
+    $("extra").innerHTML = e.stagger ? `<div class="stagger" role="img" aria-label="Build It days are staggered: housing on Monday, onboarding on Wednesday, research the following Monday"><div class="hd"><span>Build It days</span>${["Mon", "Tue", "Wed", "Thu", "Fri", "Mon"].map(d => `<i>${d}</i>`).join("")}</div>${e.stagger.map(r => `<div><span>${esc(r[0])}</span>${[0, 1, 2, 3, 4, 5].map(d => `<i class="${d === r[1] ? "b" : ""}">${d === r[1] ? "build" : ""}</i>`).join("")}</div>`).join("")}</div>` : "";
     $("ex-room").innerHTML = e.room.map(r => `<li>${esc(r)}</li>`).join(""); $("ex-rec").textContent = e.rec; $("ex-res").textContent = e.res; };
-  $("tabs").innerHTML = EX.map((e, i) => `<button type="button" role="tab" aria-controls="panel" data-i="${i}"><small>${esc(e.pace)}</small>${esc(e.tab)}</button>`).join("");
+  $("tabs").innerHTML = EX.map((e, i) => `<button type="button" role="tab" data-i="${i}"><small>${esc(e.pace)}</small>${esc(e.tab)}</button>`).join("");
   $("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(+b.dataset.i); });
   $("tabs").addEventListener("keydown", e => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return; const bs = [...document.querySelectorAll("#tabs button")]; const n = (bs.findIndex(b => b.getAttribute("aria-selected") === "true") + d + bs.length) % bs.length; show(n); bs[n].focus(); });
   show(0);
-  const lines = ['<span class="c">$ reimagine --project "an app, a process, or any project"</span>', '', '<span class="ok">[ 01 ]</span> <span class="w">frame </span>  set the end game          <span class="c">an hour or less</span>', '<span class="ok">[ 02 ]</span> <span class="w">build </span>  plan and build together   <span class="c">hours to a day</span>', '<span class="ok">[ 03 ]</span> <span class="w">loop  </span>  refine in short bursts    <span class="c">days to weeks</span>', '<span class="ok">[ 04 ]</span> <span class="w">launch</span>  test group or everyone    <span class="c">when it is ready</span>', '<span class="ok">[ 05 ]</span> <span class="w">tend  </span>  improve continuously      <span class="c">ongoing</span>', '', '<span class="a">[ loop ]</span> <span class="w">tend leads back to frame</span>', '<span class="c">$</span> '];
+
+  /* Hero Terminal */
+  const lines = ['<span class="c">$ reimagine "technology, AI, project, or product"</span>', '', '<span class="ok">[ 01 ]</span> <span class="w">frame </span>  gather signals, rank goals  <span class="c">agent + lead</span>', '<span class="ok">[ 02 ]</span> <span class="w">build </span>  draft options, cut to two   <span class="c">agent + room</span>', '<span class="a">[ gate ]</span> <span class="w">decide</span>  human picks the direction   <span class="a">never a loop</span>', '<span class="ok">[ 03 ]</span> <span class="w">loop  </span>  refine and check together   <span class="c">owner + experts</span>', '<span class="ok">[ 04 ]</span> <span class="w">launch</span>  verify and approve release  <span class="c">human sign off</span>', '<span class="ok">[ 05 ]</span> <span class="w">tend  </span>  measure, feed back to 01    <span class="c">outcome review</span>', '', '<span class="c">$</span> '];
   const el = $("term"), html = n => lines.slice(0, n).join("\n") + '<span class="cursor"></span>';
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.innerHTML = html(lines.length); return; }
   let n = 1; el.innerHTML = html(1); const t = setInterval(() => { n++; el.innerHTML = html(n); if (n >= lines.length) clearInterval(t); }, 240);
