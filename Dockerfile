@@ -1,5 +1,5 @@
 # Lightweight Node 22 Alpine container serving public static pages and Google SSO protected owner tools
-FROM node:22-alpine
+FROM node:26-alpine
 WORKDIR /app
 COPY server.mjs ./
 COPY public/ ./public/
