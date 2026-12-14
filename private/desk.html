@@ -869,15 +869,26 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
     }
   }
 
-  // Also preserve paragraph spacing if the user manually selects text in a post editor and presses Cmd+C / Ctrl+C.
+  // Also preserve paragraph spacing if the user manually selects text in a post editor or kit box and presses Cmd+C / Ctrl+C.
   document.addEventListener("copy", function (e) {
+    var selected = "";
     var active = document.activeElement;
-    if (!active || active.tagName !== "TEXTAREA" || !active.classList.contains("editor")) return;
-    var start = active.selectionStart;
-    var end = active.selectionEnd;
-    if (typeof start !== "number" || typeof end !== "number" || end <= start) return;
-    var selected = active.value.slice(start, end);
-    if (selected.indexOf("\n\n") < 0) return;
+    if (active && active.tagName === "TEXTAREA" && active.classList.contains("editor")) {
+      var start = active.selectionStart;
+      var end = active.selectionEnd;
+      if (typeof start === "number" && typeof end === "number" && end > start) {
+        selected = active.value.slice(start, end);
+      }
+    } else if (window.getSelection) {
+      var sel = window.getSelection();
+      if (sel && !sel.isCollapsed && sel.anchorNode) {
+        var el = sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement;
+        if (el && el.closest && el.closest(".kit-box")) {
+          selected = sel.toString();
+        }
+      }
+    }
+    if (!selected || !/\r?\n\s*\r?\n/.test(selected)) return;
     if (e.clipboardData && e.clipboardData.setData) {
       e.preventDefault();
       e.clipboardData.setData("text/plain", formatForLinkedIn(selected));
@@ -1349,8 +1360,8 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
     b.addEventListener("click", async function () {
       var target = $(b.dataset.copy);
       if (!target) return;
-      var ok = await copyText(target.textContent);
-      toast(ok ? "Copied to clipboard" : "Select text to copy");
+      var ok = await copyText(target.textContent, { linkedin: true });
+      toast(ok ? "Copied for LinkedIn (spacing preserved)" : "Select text to copy");
     });
   });
 
