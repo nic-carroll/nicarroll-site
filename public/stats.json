@@ -1,8 +1,14 @@
 {
-  "updatedAt": "2026-12-14T02:34:45Z",
+  "updatedAt": "2026-12-15T08:49:58Z",
   "window": "Last 30 Days",
   "source": "niccarroll.org anonymous click and download counters (zero cookies, zero visitor IDs)",
   "topDownloads": [
+    {
+      "id": "nic_carroll_brand_package_zip",
+      "label": "Nic Carroll Brand Package Zip",
+      "url": "",
+      "count": 1
+    },
     {
       "id": "pdf_vol_50",
       "label": "Pdf Vol 50",
@@ -11,6 +17,12 @@
     }
   ],
   "topClicks": [
+    {
+      "id": "reimagine_html",
+      "label": "Reimagine Html",
+      "url": "",
+      "count": 1
+    },
     {
       "id": "security_html",
       "label": "Security Html",
@@ -29,13 +41,13 @@
       "id": "home",
       "label": "Home",
       "url": "",
-      "count": 27
+      "count": 34
     },
     {
       "id": "brief_html",
       "label": "Brief Html",
       "url": "",
-      "count": 15
+      "count": 18
     },
     {
       "id": "installments_vol_50_html",
@@ -47,19 +59,25 @@
       "id": "k12_data_proof",
       "label": "K12 Data Proof",
       "url": "",
+      "count": 10
+    },
+    {
+      "id": "can_you_prove_it",
+      "label": "Can You Prove It",
+      "url": "",
       "count": 9
     },
     {
       "id": "k12_playbook_html",
       "label": "K12 Playbook Html",
       "url": "",
-      "count": 6
+      "count": 7
     },
     {
-      "id": "can_you_prove_it",
-      "label": "Can You Prove It",
+      "id": "reimagine_html",
+      "label": "Reimagine Html",
       "url": "",
-      "count": 6
+      "count": 4
     },
     {
       "id": "showcase_html",
@@ -80,10 +98,10 @@
       "count": 4
     },
     {
-      "id": "reimagine_html",
-      "label": "Reimagine Html",
+      "id": "brand_html",
+      "label": "Brand Html",
       "url": "",
-      "count": 3
+      "count": 2
     },
     {
       "id": "installments_vol_39_html",
@@ -136,12 +154,6 @@
     {
       "id": "installments_vol_48_html",
       "label": "Installments Vol 48 Html",
-      "url": "",
-      "count": 2
-    },
-    {
-      "id": "installments_vol_49_html",
-      "label": "Installments Vol 49 Html",
       "url": "",
       "count": 2
     }
