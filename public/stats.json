@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T05:07:28Z",
+  "updatedAt": "2026-12-16T20:22:57Z",
   "window": "Last 30 Days",
   "source": "niccarroll.org anonymous click and download counters (zero cookies, zero visitor IDs)",
   "topDownloads": [
@@ -41,7 +41,7 @@
       "id": "home",
       "label": "Home",
       "url": "",
-      "count": 37
+      "count": 41
     },
     {
       "id": "brief_html",
@@ -50,14 +50,14 @@
       "count": 18
     },
     {
-      "id": "can_you_prove_it",
-      "label": "Can You Prove It",
-      "url": "",
-      "count": 11
-    },
-    {
       "id": "installments_vol_50_html",
       "label": "Installments Vol 50 Html",
+      "url": "",
+      "count": 12
+    },
+    {
+      "id": "can_you_prove_it",
+      "label": "Can You Prove It",
       "url": "",
       "count": 11
     },
