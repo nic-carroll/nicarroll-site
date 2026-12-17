@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T20:22:57Z",
+  "updatedAt": "2026-12-17T17:16:29Z",
   "window": "Last 30 Days",
   "source": "niccarroll.org anonymous click and download counters (zero cookies, zero visitor IDs)",
   "topDownloads": [
@@ -41,13 +41,19 @@
       "id": "home",
       "label": "Home",
       "url": "",
-      "count": 41
+      "count": 59
     },
     {
       "id": "brief_html",
       "label": "Brief Html",
       "url": "",
       "count": 18
+    },
+    {
+      "id": "k12_data_proof",
+      "label": "K12 Data Proof",
+      "url": "",
+      "count": 12
     },
     {
       "id": "installments_vol_50_html",
@@ -60,12 +66,6 @@
       "label": "Can You Prove It",
       "url": "",
       "count": 11
-    },
-    {
-      "id": "k12_data_proof",
-      "label": "K12 Data Proof",
-      "url": "",
-      "count": 10
     },
     {
       "id": "k12_playbook_html",
