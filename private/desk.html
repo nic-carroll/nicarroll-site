@@ -400,6 +400,30 @@ https://niccarroll.org/reimagine.html</div>
         </div>
 
         <div class="card">
+          <h2>Essay Post (Direct Link, No Comment Needed): Fact, Myth, and Risk Tolerance</h2>
+          <p class="muted">Single copy and paste post with a catchy hook, cliffhanger stop, 7 minute read time, and direct link in the post body. Full essay: <a href="/fact-vs-myth-cloud-privacy" target="_blank" rel="noopener">niccarroll.org/fact-vs-myth-cloud-privacy</a></p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0">
+            <button type="button" class="btn accent sm" data-copy="kit-cloud-privacy-post">Copy Post</button>
+            <a class="btn sm" href="/fact-vs-myth-cloud-privacy" target="_blank" rel="noopener">Open Full Essay</a>
+            <a class="btn sm" href="https://www.linkedin.com/feed/?shareActive=true" target="_blank" rel="noopener">Open LinkedIn</a>
+          </div>
+          <div class="kit-box" id="kit-cloud-privacy-post">Fact, Myth, and Risk Tolerance: Rethinking the Microsoft and Google Privacy Debate
+
+"Google can see everything you do, while our Microsoft license keeps our data private."
+
+How many times have you heard a version of that line in an IT meeting? Most of the time, it is not a compliance rule. It is a vendor preference dressed up as security...
+
+When IT gatekeepers stay behind the screen and block compliant tools out of myth or habit, we do not make schools or organizations safer. We just strip away the agility our employees and students need.
+
+Read the full source cited essay (7 minute read) and decide for yourself:
+https://niccarroll.org/fact-vs-myth-cloud-privacy
+
+(Views are my own and shared strictly so leaders can explore primary enterprise agreements for themselves.)
+
+#Cybersecurity #DataPrivacy #ITLeadership #CloudSecurity #EdTech #K12 #HigherEd #CISO #CIO</div>
+        </div>
+
+        <div class="card">
           <h2>Weekend Post (Short, No Scroll): Can You Prove Your Security Controls Work?</h2>
           <p class="muted">Short format designed so readers get the full urgency in the first two sentences without scrolling. Full essay with national NCES K12 and university size breakdowns: <a href="/can-you-prove-it" target="_blank" rel="noopener">niccarroll.org/can-you-prove-it</a></p>
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0">
@@ -1990,6 +2014,33 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
     saveState();
   }
 
+  function seedCloudPrivacyEssayPost() {
+    if (state.cloudPrivacyEssaySeededV1) return;
+    var box = $("kit-cloud-privacy-post");
+    if (box) {
+      var found = state.items.find(function (i) { return i.id === "fact-vs-myth-cloud-privacy-essay"; });
+      if (found) {
+        found.post = box.textContent.trim();
+        found.sourceUrl = "https://niccarroll.org/fact-vs-myth-cloud-privacy";
+        found.angle = "Essay Post (Direct Link, 7 Minute Read): Fact, Myth, and Risk Tolerance";
+      } else {
+        state.items.unshift({
+          id: "fact-vs-myth-cloud-privacy-essay",
+          pillar: "security",
+          pillarName: "Cloud Privacy, Audits, and Risk Tolerance",
+          audience: "P20",
+          angle: "Essay Post (Direct Link, 7 Minute Read): Fact, Myth, and Risk Tolerance",
+          post: box.textContent.trim(),
+          sourceUrl: "https://niccarroll.org/fact-vs-myth-cloud-privacy",
+          status: "draft",
+          at: Date.now() + 4
+        });
+      }
+    }
+    state.cloudPrivacyEssaySeededV1 = true;
+    saveState();
+  }
+
   loadState();
   loadInstCfg();
   Promise.all([
@@ -2006,6 +2057,7 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
       seedK12ProofSeries();
       seedReimaginePost();
       seedControlsProofPost();
+      seedCloudPrivacyEssayPost();
       renderQueue();
       renderInstallments();
       renderAlerts();
