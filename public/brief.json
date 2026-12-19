@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-18T16:51:56Z",
-  "date": "2026-12-18",
-  "dateLabel": "Friday, December 18, 2026",
-  "focusPillar": "big-tech",
-  "focusName": "Big Tech and AI",
-  "focusDescription": "Platform shifts and AI releases from major technology companies that change how teams build and work.",
+  "updatedAt": "2026-12-19T15:57:55Z",
+  "date": "2026-12-19",
+  "dateLabel": "Saturday, December 19, 2026",
+  "focusPillar": "leadership",
+  "focusName": "Reimagining IT Leadership",
+  "focusDescription": "Leading people and wearing the CIO, CTO, CISO, and innovation hats in one unified executive role.",
   "liveSourceCount": 10,
   "liveSources": [
     "Google Workspace Updates",
@@ -64,36 +64,34 @@
       ]
     },
     {
-      "id": "lead-multi-hat-leader",
+      "id": "lead-agents-over-chatbots",
       "pillar": "leadership",
       "source": "Reimagining IT Leadership",
-      "title": "The Modern Executive Tech Leader Wears Every Hat at Once",
-      "url": "https://niccarroll.org/reimagine.html",
-      "published": "2026-12-18",
-      "summary": "In one morning, an executive technology leader shifts from security risk, to instructional impact, to infrastructure budget, to coaching staff through change. The role is no longer managing tickets. It is unifying leadership, technology, innovation, and security around people.",
-      "leaderTakeaway": "Stop treating CIO, CTO, and CISO thinking as separate silos. The strongest decisions happen when vision, architecture, and risk sit in the same room from minute one.",
-      "discussionPrompt": "Which hat is hardest to balance in your meetings right now: innovation, security, budget, or people leadership?",
+      "title": "Why AI Agents Build Real Literacy Faster Than Chatbot Workshops",
+      "url": "https://niccarroll.org/k12-playbook.html",
+      "published": "2026-12-19",
+      "summary": "Many institutions spend a year running AI literacy slide decks before letting staff solve a real bottleneck. When teams build practical workflows and agents around actual daily work, literacy grows organically because people see what works and where guardrails belong.",
+      "leaderTakeaway": "Reclaim human capacity first. Pair domain experts with clear security guardrails and build one real workflow together instead of writing another policy binder.",
+      "discussionPrompt": "Have you seen better adoption from broad AI literacy training, or from helping teams solve one real operational headache first?",
       "tags": [
-        "Executive Leadership",
-        "CIO",
-        "CISO",
-        "People First"
+        "AI Agents",
+        "Human Capacity",
+        "EdTech"
       ]
     },
     {
-      "id": "google-workspace-bringingthegeminiagentandnew",
+      "id": "google-workspace-newworkspacemcpandcliupdates",
       "pillar": "big-tech",
       "source": "Google Workspace Updates",
-      "title": "Bringing the Gemini agent and new admin controls to Google Workspace Business plans",
-      "url": "http://workspaceupdates.googleblog.com/2026/12/bringing-gemini-agent-and-new-admin-controls-to-Google-Workspace-Business-plans.html",
-      "published": "2026-12-17",
-      "summary": "We’re now including Gemini for business , Google’s AI assistant and agent for multi step work with business privacy and admin controls, in eligible Google Workspace Business plans.",
+      "title": "New Workspace MCP and CLI updates and Workspace Studio approval controls",
+      "url": "http://workspaceupdates.googleblog.com/2026/12/new-workspace-mcp-and-cli-updates-and-workspace-studio-approval-controls.html",
+      "published": "2026-12-18",
+      "summary": "We’re expanding the Google Workspace Model Context Protocol (MCP) toolset and Workspace CLI commands across Google Tasks and Chat, and giving users new visibility and control in Workspace Studio over third party AI agents using MCP and.",
       "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
       "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
       "tags": [
         "AI and Agents",
-        "Cloud",
-        "Governance"
+        "Cloud"
       ]
     },
     {
@@ -140,10 +138,10 @@
     "theme": "navy-amber",
     "leaderName": "Nic Carroll",
     "leaderRole": "NicCarroll.org",
-    "summary": "Best in EdTech: How K, 12 Districts Can Master High Density Wi Fi Deployment for Modern Learning. Tool Spotlight: How One Structured File Powers Seven Consistent Career Documents. Plus two practical classroom and leadership tech tips.",
+    "summary": "Best in EdTech: How K, 12 Districts Can Master High Density Wi Fi Deployment for Modern Learning. Tool Spotlight: How My Automated Daily Tech Brief Turns Official Alerts Into a Morning Habit. Plus two practical classroom and leadership tech tips.",
     "highlights": [
       "Best in EdTech: How K, 12 Districts Can Master High Density Wi Fi Deployment for Modern Learning",
-      "How to Use: Resume Builder",
+      "How to Use: Daily Tech Brief",
       "Tech Tips: Find Anything on a Page Instantly and Know Your Everyday Menu Icons"
     ],
     "tiles": [
@@ -170,13 +168,13 @@
         "fullWidth": true,
         "headingColor": "primary",
         "bgStyle": "white",
-        "title": "How One Structured File Powers Seven Consistent Career Documents",
-        "subtitle": "Eliminate version drift by separating career facts from visual layout so updates happen once and stay accurate everywhere.",
-        "text": "Reads one structured JSON source of truth and renders seven clean resume styles plus a full portfolio site, keeping every date, credential, and metric aligned automatically.",
+        "title": "How My Automated Daily Tech Brief Turns Official Alerts Into a Morning Habit",
+        "subtitle": "Keep technology leaders informed on practical Big Tech, CISA security, and education shifts in five minutes a morning without hunting through dozens of tabs.",
+        "text": "A scheduled workflow pulls official RSS and JSON alerts from Google, Microsoft, AWS, OpenAI, CISA, and education publications each morning, ranks practical impact, and publishes one clean page.",
         "bullets": [
-          "Try This Week: Apply the single source of truth pattern to your IT documentation, service catalogs, and board reports: update the data once and let templates render every view consistently."
+          "Try This Week: Automate your daily information intake on a fixed schedule so you spend your morning thinking and leading people instead of scrolling for updates."
         ],
-        "qrUrl": "https://niccarroll.org/showcase.html#resume-builder",
+        "qrUrl": "https://niccarroll.org/brief.html",
         "qrLabel": "Open Tool"
       },
       {
@@ -274,10 +272,10 @@
       "theme": "navy-amber",
       "leaderName": "Nic Carroll",
       "leaderRole": "NicCarroll.org",
-      "summary": "Best in EdTech: How K, 12 Districts Can Master High Density Wi Fi Deployment for Modern Learning. Tool Spotlight: How One Structured File Powers Seven Consistent Career Documents. Plus two practical classroom and leadership tech tips.",
+      "summary": "Best in EdTech: How K, 12 Districts Can Master High Density Wi Fi Deployment for Modern Learning. Tool Spotlight: How My Automated Daily Tech Brief Turns Official Alerts Into a Morning Habit. Plus two practical classroom and leadership tech tips.",
       "highlights": [
         "Best in EdTech: How K, 12 Districts Can Master High Density Wi Fi Deployment for Modern Learning",
-        "How to Use: Resume Builder",
+        "How to Use: Daily Tech Brief",
         "Tech Tips: Find Anything on a Page Instantly and Know Your Everyday Menu Icons"
       ],
       "tiles": [
@@ -304,13 +302,13 @@
           "fullWidth": true,
           "headingColor": "primary",
           "bgStyle": "white",
-          "title": "How One Structured File Powers Seven Consistent Career Documents",
-          "subtitle": "Eliminate version drift by separating career facts from visual layout so updates happen once and stay accurate everywhere.",
-          "text": "Reads one structured JSON source of truth and renders seven clean resume styles plus a full portfolio site, keeping every date, credential, and metric aligned automatically.",
+          "title": "How My Automated Daily Tech Brief Turns Official Alerts Into a Morning Habit",
+          "subtitle": "Keep technology leaders informed on practical Big Tech, CISA security, and education shifts in five minutes a morning without hunting through dozens of tabs.",
+          "text": "A scheduled workflow pulls official RSS and JSON alerts from Google, Microsoft, AWS, OpenAI, CISA, and education publications each morning, ranks practical impact, and publishes one clean page.",
           "bullets": [
-            "Try This Week: Apply the single source of truth pattern to your IT documentation, service catalogs, and board reports: update the data once and let templates render every view consistently."
+            "Try This Week: Automate your daily information intake on a fixed schedule so you spend your morning thinking and leading people instead of scrolling for updates."
           ],
-          "qrUrl": "https://niccarroll.org/showcase.html#resume-builder",
+          "qrUrl": "https://niccarroll.org/brief.html",
           "qrLabel": "Open Tool"
         },
         {
@@ -1739,99 +1737,98 @@
       ]
     },
     {
-      "id": "google-workspace-bringingthegeminiagentandnew",
+      "id": "kev-cve2026152070",
+      "pillar": "security",
+      "source": "CISA Known Exploited Vulnerabilities",
+      "title": "Acronis Acronis Backup: Acronis Backup Improper Authorization Vulnerability (CVE 2026 152070)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-12-18",
+      "summary": "Acronis Backup plugin for cPanel & WHM contains an improper authorization vulnerability in the system log collectioon that allows for local privilege escalation.",
+      "leaderTakeaway": "Confirm whether Acronis Acronis Backup runs anywhere on your network and verify remediation before the CISA due date.",
+      "discussionPrompt": "How do you keep active vulnerability tracking clear and calm for non technical executives?",
+      "tags": [
+        "CISA KEV",
+        "Security",
+        "Patching"
+      ]
+    },
+    {
+      "id": "kev-cve2026152079",
+      "pillar": "security",
+      "source": "CISA Known Exploited Vulnerabilities",
+      "title": "Acronis Acronis Backup: Acronis Backup OS Command Injection Vulnerability (CVE 2026 152079)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-12-18",
+      "summary": "Acronis Backup plugin for cPanel & WHM contains an OS command injection vulnerability that allows for local privilege escalation.",
+      "leaderTakeaway": "Confirm whether Acronis Acronis Backup runs anywhere on your network and verify remediation before the CISA due date.",
+      "discussionPrompt": "How do you keep active vulnerability tracking clear and calm for non technical executives?",
+      "tags": [
+        "CISA KEV",
+        "Security",
+        "Patching"
+      ]
+    },
+    {
+      "id": "kev-cve2026146888",
+      "pillar": "security",
+      "source": "CISA Known Exploited Vulnerabilities",
+      "title": "Mitel MiCollab: Mitel MiCollab OS Command Injection Vulnerability (CVE 2026 146888)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-12-18",
+      "summary": "Mitel MiCollab contains an OS command injection vulnerability that could allow an unauthenticated remote attacker to execute arbitrary commands on the affected system due to insufficient validation of attacker controlled input.",
+      "leaderTakeaway": "Confirm whether Mitel MiCollab runs anywhere on your network and verify remediation before the CISA due date.",
+      "discussionPrompt": "How do you keep active vulnerability tracking clear and calm for non technical executives?",
+      "tags": [
+        "CISA KEV",
+        "Security",
+        "Patching"
+      ]
+    },
+    {
+      "id": "kev-cve2026146879",
+      "pillar": "security",
+      "source": "CISA Known Exploited Vulnerabilities",
+      "title": "Mitel MiCollab: Mitel MiCollab Use of Hard coded Credentials Vulnerability (CVE 2026 146879)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-12-18",
+      "summary": "Mitel MiCollab contains a use of hard coded credentials vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated remote attacker to gain unauthorized access to conferencing functionality.",
+      "leaderTakeaway": "Confirm whether Mitel MiCollab runs anywhere on your network and verify remediation before the CISA due date.",
+      "discussionPrompt": "How do you keep active vulnerability tracking clear and calm for non technical executives?",
+      "tags": [
+        "CISA KEV",
+        "Security",
+        "Patching"
+      ]
+    },
+    {
+      "id": "kev-cve2026146868",
+      "pillar": "security",
+      "source": "CISA Known Exploited Vulnerabilities",
+      "title": "Mitel MiCollab and MiVoice: Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability (CVE 2026 146868)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-12-18",
+      "summary": "Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) contain an unrestricted upload of file with dangerous type vulnerability in the MiCollab Client Service component that could allow an authenticated remote attacker to.",
+      "leaderTakeaway": "Confirm whether Mitel MiCollab and MiVoice runs anywhere on your network and verify remediation before the CISA due date.",
+      "discussionPrompt": "How do you keep active vulnerability tracking clear and calm for non technical executives?",
+      "tags": [
+        "CISA KEV",
+        "Security",
+        "Patching"
+      ]
+    },
+    {
+      "id": "google-workspace-newworkspacemcpandcliupdates",
       "pillar": "big-tech",
       "source": "Google Workspace Updates",
-      "title": "Bringing the Gemini agent and new admin controls to Google Workspace Business plans",
-      "url": "http://workspaceupdates.googleblog.com/2026/12/bringing-gemini-agent-and-new-admin-controls-to-Google-Workspace-Business-plans.html",
-      "published": "2026-12-17",
-      "summary": "We’re now including Gemini for business , Google’s AI assistant and agent for multi step work with business privacy and admin controls, in eligible Google Workspace Business plans.",
+      "title": "New Workspace MCP and CLI updates and Workspace Studio approval controls",
+      "url": "http://workspaceupdates.googleblog.com/2026/12/new-workspace-mcp-and-cli-updates-and-workspace-studio-approval-controls.html",
+      "published": "2026-12-18",
+      "summary": "We’re expanding the Google Workspace Model Context Protocol (MCP) toolset and Workspace CLI commands across Google Tasks and Chat, and giving users new visibility and control in Workspace Studio over third party AI agents using MCP and.",
       "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
       "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
       "tags": [
         "AI and Agents",
-        "Cloud",
-        "Governance"
-      ]
-    },
-    {
-      "id": "kev-cve2026151754",
-      "pillar": "security",
-      "source": "CISA Known Exploited Vulnerabilities",
-      "title": "Barracuda Networks Email Security Gateway (ESG): Barracuda Email Security Gateway OS Command Injection Vulnerability (CVE 2026 151754)",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published": "2026-12-17",
-      "summary": "Barracuda Email Security Gateway (ESG) contains an OS command injection vulnerability that allows an unauthenticated remote attacker with access to the web interface to execute arbitrary operating system commands.",
-      "leaderTakeaway": "Confirm whether Barracuda Networks Email Security Gateway (ESG) runs anywhere on your network and verify remediation before the CISA due date.",
-      "discussionPrompt": "How do you keep active vulnerability tracking clear and calm for non technical executives?",
-      "tags": [
-        "CISA KEV",
-        "Security",
-        "Patching"
-      ]
-    },
-    {
-      "id": "kev-cve2026154269",
-      "pillar": "security",
-      "source": "CISA Known Exploited Vulnerabilities",
-      "title": "Drupal Core: Drupal Core Missing Authorization Vulnerability (CVE 2026 154269)",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published": "2026-12-17",
-      "summary": "Drupal Core contains a missing authorization vulnerability in the JSON:API component that does not sufficiently enforce access restrictions on certain data and values.",
-      "leaderTakeaway": "Confirm whether Drupal Core runs anywhere on your network and verify remediation before the CISA due date.",
-      "discussionPrompt": "How do you keep active vulnerability tracking clear and calm for non technical executives?",
-      "tags": [
-        "CISA KEV",
-        "Security",
-        "Patching"
-      ]
-    },
-    {
-      "id": "kev-cve2026133146",
-      "pillar": "security",
-      "source": "CISA Known Exploited Vulnerabilities",
-      "title": "Ping Identity PingAM: Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability (CVE 2026 133146)",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published": "2026-12-17",
-      "summary": "Ping Identity PingAM contains an incomplete list of disallowed inputs vulnerability that could allow an attacker to register a username matching a reserved identity and gain temporary, unintended elevated access.",
-      "leaderTakeaway": "Confirm whether Ping Identity PingAM runs anywhere on your network and verify remediation before the CISA due date.",
-      "discussionPrompt": "How do you keep active vulnerability tracking clear and calm for non technical executives?",
-      "tags": [
-        "CISA KEV",
-        "Security",
-        "Patching"
-      ]
-    },
-    {
-      "id": "kev-cve202232793",
-      "pillar": "security",
-      "source": "CISA Known Exploited Vulnerabilities",
-      "title": "Apple Multiple Products: Apple Multiple Products Out of Bounds Write Vulnerability (CVE 2022 32793)",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published": "2026-12-16",
-      "summary": "Apple iOS, iPadOS, macOS, tvOS, and watchOS contain an out of bounds write vulnerability in the GPU Drivers component that may allow an application to disclose kernel memory.",
-      "leaderTakeaway": "Confirm whether Apple Multiple Products runs anywhere on your network and verify remediation before the CISA due date.",
-      "discussionPrompt": "How do you keep active vulnerability tracking clear and calm for non technical executives?",
-      "tags": [
-        "CISA KEV",
-        "Security",
-        "Patching"
-      ]
-    },
-    {
-      "id": "kev-cve20243157",
-      "pillar": "security",
-      "source": "CISA Known Exploited Vulnerabilities",
-      "title": "Google Chromium: Google Chromium Out of Bounds Write Vulnerability (CVE 2024 3157)",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published": "2026-12-16",
-      "summary": "Google Chromium contains an out of bounds write vulnerability in the Compositing component that may allow a remote attacker who has compromised the GPU process to potentially perform a sandbox escape via specific UI gestures.",
-      "leaderTakeaway": "Confirm whether Google Chromium runs anywhere on your network and verify remediation before the CISA due date.",
-      "discussionPrompt": "How do you keep active vulnerability tracking clear and calm for non technical executives?",
-      "tags": [
-        "CISA KEV",
-        "Security",
-        "Patching"
+        "Cloud"
       ]
     },
     {
@@ -1896,32 +1893,47 @@
       ]
     },
     {
-      "id": "msrc-security-whatsnewinmicrosoftsecurityd",
-      "pillar": "security",
-      "source": "Microsoft Security Blog",
-      "title": "What’s new in Microsoft Security: December 2026",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/03/whats-new-in-microsoft-security-december-2026/",
-      "published": "2026-12-03",
-      "summary": "This month’s In the Loop focuses on their practical implications for security, endpoint, and identity teams.\nThe post What’s new in Microsoft Security: December 2026 appeared first on Microsoft Security Blog .",
-      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk for leadership.",
-      "discussionPrompt": "How does your team decide which weekly security alerts require immediate action versus scheduled maintenance?",
+      "id": "google-workspace-findandorganizeyouraiagentsi",
+      "pillar": "big-tech",
+      "source": "Google Workspace Updates",
+      "title": "Find and organize your AI agents in the new Agents section in Google Chat",
+      "url": "http://workspaceupdates.googleblog.com/2026/12/find-and-organize-your-ai-agents-in-new-Agents-section-in-Google-Chat.html",
+      "published": "2026-12-18",
+      "summary": "Agents are becoming an essential part of how teams and individuals get work done. To make them easier to find and use, we’ve added a dedicated Agents section to the conversation list in Google Chat on desktop, Android, and iOS.",
+      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
+      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
       "tags": [
-        "Security",
-        "Identity"
+        "AI and Agents"
       ]
     },
     {
-      "id": "google-cloud-from24hoursto6secondssupport",
+      "id": "google-cloud-reduceyouraispendandaccelera",
       "pillar": "big-tech",
       "source": "Google Cloud Blog",
-      "title": "From 24 hours to 6 seconds: Support agents with ADK and Cloud SQL",
-      "url": "https://cloud.google.com/blog/topics/developers-practitioners/from-24-hours-to-6-seconds-support-agents-with-adk-and-cloud-sql/",
-      "published": "2026-12-17",
-      "summary": "You can eliminate knowledge latency during critical incident response by using event driven Markdown ingestion, transactional PostgreSQL vector indexing, and the Agent Development Kit (ADK) for Python.",
+      "title": "Reduce your AI spend and accelerate coding agent development with Spanner Graph",
+      "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner/",
+      "published": "2026-12-18",
+      "summary": "As AI coding agents become more central to software development, enterprise teams scaling them across large codebases face rising token costs. AI agents aren’t always spending tokens to do valuable work.",
       "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
       "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
       "tags": [
         "AI and Agents",
+        "Identity"
+      ]
+    },
+    {
+      "id": "aws-whats-new-awscontroltoweraft1250addsaw",
+      "pillar": "big-tech",
+      "source": "AWS What's New",
+      "title": "AWS Control Tower AFT 1.25.0 adds AWS European Sovereign Cloud and security controls",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-control-tower-aft/",
+      "published": "2026-12-18",
+      "summary": "AWS Control Tower Account Factory for Terraform (AFT) is now available in the AWS European Sovereign Cloud. AFT is an AWS solution that automates account provisioning and customization in AWS Control Tower environments using.",
+      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
+      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
+      "tags": [
+        "AI and Agents",
+        "Security",
         "Cloud"
       ]
     },
@@ -1942,20 +1954,6 @@
       ]
     },
     {
-      "id": "google-workspace-aiagentsingooglechatnowsuppo",
-      "pillar": "big-tech",
-      "source": "Google Workspace Updates",
-      "title": "AI agents in Google Chat now support message streaming and sessions for an improved experience",
-      "url": "http://workspaceupdates.googleblog.com/2026/12/ai-agents-in-google-chat-now-support-message-streaming-and-sessions-for-an-improved-experience.html",
-      "published": "2026-12-16",
-      "summary": "With enhancements to the Google Chat API, developers can now build AI agents in Google Chat using real time message streaming and conversation sessions to provide responsive, multi turn agent experiences across web, Android, and iOS.",
-      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
-      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
-      "tags": [
-        "AI and Agents"
-      ]
-    },
-    {
       "id": "edtech-k12-schoolsafetyplanningmovingfr",
       "pillar": "edtech",
       "source": "EdTech K12",
@@ -1969,36 +1967,6 @@
         "AI and Agents",
         "Security",
         "K12"
-      ]
-    },
-    {
-      "id": "google-workspace-simplifyandmanagegoogleantig",
-      "pillar": "big-tech",
-      "source": "Google Workspace Updates",
-      "title": "Simplify and manage Google Antigravity usage for Google Workspace accounts and explore Google AI in the new AI discovery hub",
-      "url": "http://workspaceupdates.googleblog.com/2026/12/simplify-and-manage-google-antigravity-usage-for-Google-Workspace-accounts-and-explore-Google-AI-in-the-new-AI-discovery-hub.html",
-      "published": "2026-12-15",
-      "summary": "Eligible Google Workspace customers can now enable their teams to use Google Antigravity with their existing Workspace accounts with no separate Google Cloud project required.",
-      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
-      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
-      "tags": [
-        "AI and Agents",
-        "Cloud"
-      ]
-    },
-    {
-      "id": "google-workspace-morecontroloverworkspacestud",
-      "pillar": "big-tech",
-      "source": "Google Workspace Updates",
-      "title": "More control over Workspace Studio flows with per step approvals, custom Gmail label triggers, and webhook headers",
-      "url": "http://workspaceupdates.googleblog.com/2026/12/more-control-over-workspace-studio-flows-with-per-step-approvals-custom-Gmail-label-triggers-and-webhook-headers.html",
-      "published": "2026-12-14",
-      "summary": "We’re introducing several updates in Google Workspace Studio to give flow creators finer control over how automations are triggered, reviewed, and connected to external services: Per step approval controls (“My approval required”): You can.",
-      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
-      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
-      "tags": [
-        "AI and Agents",
-        "Cloud"
       ]
     },
     {
@@ -2059,63 +2027,61 @@
       ]
     },
     {
-      "id": "msrc-security-unpackingthesoftwareokattack",
-      "pillar": "security",
-      "source": "Microsoft Security Blog",
-      "title": "Unpacking the SoftwareOK attack chain: A Python RAT and native backdoor",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/",
-      "published": "2026-12-03",
-      "summary": "Microsoft investigates tampered Q Dir and DesktopOK installers that deployed Python based backdoors, enabling persistent remote access to Windows devices.\nThe post Unpacking the SoftwareOK attack chain: A Python RAT and native backdoor.",
-      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk for leadership.",
-      "discussionPrompt": "How does your team decide which weekly security alerts require immediate action versus scheduled maintenance?",
-      "tags": [
-        "AI and Agents",
-        "Identity"
-      ]
-    },
-    {
-      "id": "aws-whats-new-amazonmwaaprovisionedenviron",
+      "id": "google-cloud-lookerbringsgovernedbusiness",
       "pillar": "big-tech",
-      "source": "AWS What's New",
-      "title": "Amazon MWAA Provisioned environments now available in AWS GovCloud (US)",
-      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-mwaa-provisioned-aws-govcloud/",
-      "published": "2026-12-17",
-      "summary": "Amazon Managed Workflows for Apache Airflow (Amazon MWAA) Provisioned environments are now available in AWS GovCloud (US East) and AWS GovCloud (US West), joining Amazon MWAA Serverless, which is already available in both Regions.",
-      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
-      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
-      "tags": [
-        "AI and Agents",
-        "Cloud"
-      ]
-    },
-    {
-      "id": "google-workspace-expandednestedfilteringacros",
-      "pillar": "big-tech",
-      "source": "Google Workspace Updates",
-      "title": "Expanded nested filtering across Google Workspace log events in the Admin console",
-      "url": "http://workspaceupdates.googleblog.com/2026/12/expanded-nested-filtering-across-google-Workspace-log-events-in-the-Admin-console.html",
-      "published": "2026-12-15",
-      "summary": "Earlier this year, we introduced expanded event fields in Workspace audit logs and nested log filtering for Gmail and Google Drive .",
-      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
-      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
-      "tags": [
-        "AI and Agents",
-        "Cloud",
-        "Governance"
-      ]
-    },
-    {
-      "id": "openai-news-aiuseisacceleratingsoisthega",
-      "pillar": "big-tech",
-      "source": "OpenAI News",
-      "title": "AI use is accelerating. So is the gap between companies.",
-      "url": "https://openai.com/index/enterprise-ai-in-2027",
-      "published": "2026-12-15",
-      "summary": "Enterprise AI use more than doubled in 2026, and agents spread across industries. See how frontier firms work with AI and how to prepare for agentic enterprises in 2027.",
+      "source": "Google Cloud Blog",
+      "title": "Looker brings governed business metrics to the Data agent in ChatGPT Work",
+      "url": "https://cloud.google.com/blog/products/business-intelligence/looker-governed-metrics-for-the-data-agent-in-chatgpt-work/",
+      "published": "2026-12-18",
+      "summary": "Today, we’re introducing the Looker plugin for the Data agent in ChatGPT Work . The plugin connects ChatGPT Work directly to the Looker semantic layer, so your teams can ask business questions in plain language and build interactive charts.",
       "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
       "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
       "tags": [
         "AI and Agents"
+      ]
+    },
+    {
+      "id": "google-cloud-theyearingooglecloud2026",
+      "pillar": "big-tech",
+      "source": "Google Cloud Blog",
+      "title": "The year in Google Cloud, 2026",
+      "url": "https://cloud.google.com/blog/products/gcp/the-year-in-google-cloud-2026/",
+      "published": "2026-12-18",
+      "summary": "In a year that moved as fast as 2026, it is easy to forget what shipped last quarter, let alone back in January. To help you catch up, we’re recapping the top product launches, technical deep dives, thought leadership and customer stories.",
+      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
+      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
+      "tags": [
+        "Cloud"
+      ]
+    },
+    {
+      "id": "aws-whats-new-amazonauroradsqlnowsupportst",
+      "pillar": "big-tech",
+      "source": "AWS What's New",
+      "title": "Amazon Aurora DSQL now supports three active multi Region cluster peering",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-three-active-multi-region-cluster-peering/",
+      "published": "2026-12-18",
+      "summary": "Amazon Aurora DSQL now supports three active multi Region cluster peering. Each of the three peered Regions has its own endpoint and a full copy of your data, and applications in all three Regions read and write to one strongly consistent.",
+      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
+      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
+      "tags": [
+        "Big Tech and AI"
+      ]
+    },
+    {
+      "id": "aws-whats-new-amazonec2g7instancesnowavail",
+      "pillar": "big-tech",
+      "source": "AWS What's New",
+      "title": "Amazon EC2 G7 instances now available in additional Regions",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-g7-additional-regions/",
+      "published": "2026-12-18",
+      "summary": "Amazon Elastic Compute Cloud (Amazon EC2) G7 instances powered by NVIDIA RTX PRO 4500 Blackwell Server Edition GPUs are now available in AWS Israel (Tel Aviv), Asia Pacific (Seoul, Tokyo) and Canada (Central) Regions.",
+      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
+      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
+      "tags": [
+        "AI and Agents",
+        "Identity",
+        "Cloud"
       ]
     },
     {
@@ -2210,6 +2176,50 @@
       ]
     },
     {
+      "id": "google-cloud-codebehindtheairgapshipatclo",
+      "pillar": "big-tech",
+      "source": "Google Cloud Blog",
+      "title": "Code behind the air gap, ship at cloud speed: High side DevX with Google Antigravity on Google Distributed Cloud",
+      "url": "https://cloud.google.com/blog/topics/hybrid-cloud/high-side-devx-with-antigravity-on-google-distributed-cloud/",
+      "published": "",
+      "summary": "Update from Google Cloud Blog covering practical platform and operational changes.",
+      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
+      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
+      "tags": [
+        "AI and Agents",
+        "Cloud"
+      ]
+    },
+    {
+      "id": "google-cloud-buildinthecloudshipbehindthe",
+      "pillar": "big-tech",
+      "source": "Google Cloud Blog",
+      "title": "Build in the cloud, ship behind the air gap: Cloud speed DevX with GDC Sandbox",
+      "url": "https://cloud.google.com/blog/topics/hybrid-cloud/develop-for-behind-the-air-gap-with-gdc-sandbox/",
+      "published": "",
+      "summary": "Update from Google Cloud Blog covering practical platform and operational changes.",
+      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
+      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
+      "tags": [
+        "AI and Agents",
+        "Cloud"
+      ]
+    },
+    {
+      "id": "msrc-security-acceleratingthetransitiontos",
+      "pillar": "security",
+      "source": "Microsoft Security Blog",
+      "title": "Accelerating the transition to stronger cryptography",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/",
+      "published": "2026-12-18",
+      "summary": "The move to post quantum cryptography will be one of the most consequential security transitions our industry has faced.\nThe post Accelerating the transition to stronger cryptography appeared first on Microsoft Security Blog .",
+      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk for leadership.",
+      "discussionPrompt": "How does your team decide which weekly security alerts require immediate action versus scheduled maintenance?",
+      "tags": [
+        "Security"
+      ]
+    },
+    {
       "id": "cisa-advisories-cisaaddsthreeknownexploitedv",
       "pillar": "security",
       "source": "CISA Cybersecurity Advisories",
@@ -2253,27 +2263,12 @@
       ]
     },
     {
-      "id": "msrc-security-shadowwraithfrostymorphrever",
-      "pillar": "security",
-      "source": "Microsoft Security Blog",
-      "title": "ShadowWraith & FrostyMorph: Reverse engineering Secret Blizzard’s .NET arsenal",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/",
-      "published": "2026-12-11",
-      "summary": "To support their objective of gaining long term access to target systems for intelligence collection, Russian state actor Secret Blizzard extensively uses sophisticated custom .NET based espionage frameworks that incorporate modular.",
-      "leaderTakeaway": "Review whether this product or pattern exists in your environment, confirm patch ownership, and translate the risk for leadership.",
-      "discussionPrompt": "How does your team decide which weekly security alerts require immediate action versus scheduled maintenance?",
-      "tags": [
-        "AI and Agents",
-        "Identity"
-      ]
-    },
-    {
       "id": "walkthrough-reimagine-it",
       "pillar": "how-it-works",
       "source": "Tool Walkthrough · Reimagine IT",
       "title": "How Reimagine IT Works: Five Repeatable Moves for Any IT Project",
       "url": "https://niccarroll.org/reimagine.html",
-      "published": "2026-12-18",
+      "published": "2026-12-19",
       "summary": "Purpose: Replace months of siloed planning with a governed, repeatable project loop that works for an app, a process, or a campus initiative. How it functions: Every project follows the exact same five moves: Frame it, Build it, Loop it, Launch it, and Tend it. The project owner, security, and operations sit in the room from hour one so guardrails are built in rather than bolted on.",
       "leaderTakeaway": "Pick one recurring bottleneck this week, put the decision makers in one room for 60 minutes, frame the end goal, and leave with a working first draft instead of another meeting invite.",
       "discussionPrompt": "What is one project in your queue right now that would move faster if you ran a repeatable five step loop with security and operations in the room from day one?",
@@ -2292,7 +2287,7 @@
       "source": "Tool Walkthrough · K12 AI Playbook",
       "title": "How the K12 AI Playbook Functions: 24 Live Tools Built on Google Workspace",
       "url": "https://niccarroll.org/k12-playbook.html",
-      "published": "2026-12-18",
+      "published": "2026-12-19",
       "summary": "Purpose: Help educators and district staff build safe, practical operational tools inside Google Workspace without waiting years for custom vendor software. How it functions: Each tool shares one clean Material Design 3 Light template backed by Google Sheets and Apps Script, with built in Georgia standards lookup, offline first saving, and zero external API keys required.",
       "leaderTakeaway": "Standardize on one shared template and one copy and deploy guide (niccarroll.org/k12-directions) so every new tool looks, saves, and backs up the exact same way.",
       "discussionPrompt": "If your staff had one shared, governed template for building simple Google Sheets backed tools, which spreadsheet headache would disappear first?",
@@ -2311,7 +2306,7 @@
       "source": "Tool Walkthrough · NextGen SIS",
       "title": "How NextGen SIS Stays Fast and Reliable Under Real School Day Load",
       "url": "https://niccarroll.org/showcase.html#sis",
-      "published": "2026-12-18",
+      "published": "2026-12-19",
       "summary": "Purpose: Demonstrate how a district self hosted student information system can keep full data ownership while meeting enterprise reliability expectations. How it functions: Runs as a containerized web app with shared cached district reports, paginated state reporting checks, and single query teacher home pages. Load tested with 42 machines simulating 10,332 concurrent users and 387,677 pages served in 26 minutes.",
       "leaderTakeaway": "Build automated nightly quality checks and real load testing into your release rhythm so performance and reliability are measured every week, not guessed on the first day of school.",
       "discussionPrompt": "How does your team test whether mission critical campus systems will hold up on the busiest morning of the semester before users hit them?",
@@ -2330,7 +2325,7 @@
       "source": "Tool Walkthrough · EduSite CMS",
       "title": "How EduSite Keeps Every School Website Accessible and On Brand Consistently",
       "url": "https://niccarroll.org/showcase.html#edusite",
-      "published": "2026-12-18",
+      "published": "2026-12-19",
       "summary": "Purpose: Give districts one accessible Section 508 and 504 website platform so every school site stays compliant without duplicating design work. How it functions: Separates content from design through an uploadable district brand package. Colors, contrast ratios, typography, and accessible layouts are enforced automatically across every school page.",
       "leaderTakeaway": "Lock accessibility and brand contrast into the template layer and test it automatically before publishing, so compliance happens by default instead of through manual audits.",
       "discussionPrompt": "Where does website accessibility or brand drift usually creep in across your schools or departments?",
@@ -2349,7 +2344,7 @@
       "source": "Tool Walkthrough · RosterEditor",
       "title": "How RosterEditor Fixes OneRoster Files Before Classroom Logins Break",
       "url": "https://rostereditor.niccarroll.org",
-      "published": "2026-12-18",
+      "published": "2026-12-19",
       "summary": "Purpose: Let IT teams inspect, validate, and clean OneRoster 1.1 and 1.2 files immediately without waiting on support tickets. How it functions: Loads standard OneRoster CSV bundles directly in the browser, flags missing links or schema mismatches, lets staff fix records visually, and exports clean, validated files ready for sync.",
       "leaderTakeaway": "Run every roster export through a repeatable validation check before pushing to identity and learning platforms so sync errors never reach teachers on Monday morning.",
       "discussionPrompt": "How much time does your team spend each semester chasing down broken roster syncs and missing class enrollments?",
@@ -2368,7 +2363,7 @@
       "source": "Tool Walkthrough · Resume Builder",
       "title": "How One Structured File Powers Seven Consistent Career Documents",
       "url": "https://niccarroll.org/showcase.html#resume-builder",
-      "published": "2026-12-18",
+      "published": "2026-12-19",
       "summary": "Purpose: Eliminate version drift by separating career facts from visual layout so updates happen once and stay accurate everywhere. How it functions: Reads one structured JSON source of truth and renders seven clean resume styles plus a full portfolio site, keeping every date, credential, and metric aligned automatically.",
       "leaderTakeaway": "Apply the single source of truth pattern to your IT documentation, service catalogs, and board reports: update the data once and let templates render every view consistently.",
       "discussionPrompt": "Where in your IT department are people still copying and pasting the same facts into four different documents every month?",
@@ -2387,7 +2382,7 @@
       "source": "Tool Walkthrough · Daily Tech Brief",
       "title": "How My Automated Daily Tech Brief Turns Official Alerts Into a Morning Habit",
       "url": "https://niccarroll.org/brief.html",
-      "published": "2026-12-18",
+      "published": "2026-12-19",
       "summary": "Purpose: Keep technology leaders informed on practical Big Tech, CISA security, and education shifts in five minutes a morning without hunting through dozens of tabs. How it functions: A scheduled workflow pulls official RSS and JSON alerts from Google, Microsoft, AWS, OpenAI, CISA, and education publications each morning, ranks practical impact, and publishes one clean page.",
       "leaderTakeaway": "Automate your daily information intake on a fixed schedule so you spend your morning thinking and leading people instead of scrolling for updates.",
       "discussionPrompt": "What is your daily habit for tracking major platform releases and security alerts without letting news take over your morning?",
@@ -2406,7 +2401,7 @@
       "source": "Reimagining IT Leadership",
       "title": "The Modern Executive Tech Leader Wears Every Hat at Once",
       "url": "https://niccarroll.org/reimagine.html",
-      "published": "2026-12-18",
+      "published": "2026-12-19",
       "summary": "In one morning, an executive technology leader shifts from security risk, to instructional impact, to infrastructure budget, to coaching staff through change. The role is no longer managing tickets. It is unifying leadership, technology, innovation, and security around people.",
       "leaderTakeaway": "Stop treating CIO, CTO, and CISO thinking as separate silos. The strongest decisions happen when vision, architecture, and risk sit in the same room from minute one.",
       "discussionPrompt": "Which hat is hardest to balance in your meetings right now: innovation, security, budget, or people leadership?",
@@ -2423,7 +2418,7 @@
       "source": "Reimagining IT Leadership",
       "title": "Why AI Agents Build Real Literacy Faster Than Chatbot Workshops",
       "url": "https://niccarroll.org/k12-playbook.html",
-      "published": "2026-12-18",
+      "published": "2026-12-19",
       "summary": "Many institutions spend a year running AI literacy slide decks before letting staff solve a real bottleneck. When teams build practical workflows and agents around actual daily work, literacy grows organically because people see what works and where guardrails belong.",
       "leaderTakeaway": "Reclaim human capacity first. Pair domain experts with clear security guardrails and build one real workflow together instead of writing another policy binder.",
       "discussionPrompt": "Have you seen better adoption from broad AI literacy training, or from helping teams solve one real operational headache first?",
@@ -2439,7 +2434,7 @@
       "source": "Reimagining IT Leadership",
       "title": "Reimagining Project Delivery: From Months of Planning to Building in the Room",
       "url": "https://niccarroll.org/reimagine.html",
-      "published": "2026-12-18",
+      "published": "2026-12-19",
       "summary": "Traditional IT projects spend months scoping behind closed doors before users ever touch a screen. Putting the project owner, security, and operations in the same room turns months of handoffs into short, governed build loops.",
       "leaderTakeaway": "Speed does not require cutting corners. Security and accessibility move faster when experts build them in from hour one rather than bolting them on at launch.",
       "discussionPrompt": "What is one recurring campus or district project that takes months today only because the right decision makers are not in the room together?",
@@ -2455,7 +2450,7 @@
       "source": "Reimagining IT Leadership",
       "title": "Security as an Enabler of Teaching and Innovation, Not the Department of No",
       "url": "https://niccarroll.org/security.html",
-      "published": "2026-12-18",
+      "published": "2026-12-19",
       "summary": "When security teams only show up at the end of a project with a checklist, innovation slows to a crawl and shadow IT grows. When security leaders partner early with faculty, staff, and builders, campuses get safer systems and faster progress.",
       "leaderTakeaway": "Measure security leadership by how safely you help the institution move forward, not by how many requests you block.",
       "discussionPrompt": "How does your team bring security into new technology conversations early enough to say yes safely?",
@@ -2471,7 +2466,7 @@
       "source": "Reimagining IT Leadership",
       "title": "Small, Medium, or Large: Every IT Organization Carries the Same Expectations",
       "url": "https://niccarroll.org/showcase.html",
-      "published": "2026-12-18",
+      "published": "2026-12-19",
       "summary": "Small, medium, and large organizations all have to do the same core work and meet the same expectations to build a safe, secure, and reliable technology environment. The difference is staffing, and leadership clarity is what bridges the gap either way.",
       "leaderTakeaway": "Whether you lead a large division or a stretched team, focus on removing repetitive friction, aligning people around clear standards, and automating routine checks so your staff can focus on security and reliability.",
       "discussionPrompt": "What part of keeping a safe, secure, and reliable environment feels hardest to scale at your organization's current size?",
@@ -2487,7 +2482,7 @@
       "source": "Reimagining IT Leadership",
       "title": "Why Clean Identity and Access Management Unlocks Everything Else",
       "url": "https://niccarroll.org/showcase.html",
-      "published": "2026-12-18",
+      "published": "2026-12-19",
       "summary": "Every new AI tool, portal, and classroom platform depends on knowing who someone is and what they should access. Without clean rostering and role based access, even the best software creates friction and risk.",
       "leaderTakeaway": "Invest in identity hygiene before buying the next shiny platform. Clean roles protect data and make single sign on invisible for students and staff.",
       "discussionPrompt": "Where does identity or access friction slow your students and staff down the most today?",
@@ -2770,34 +2765,34 @@
   ],
   "dailyDrafts": [
     {
-      "id": "daily-roundup-2026-12-18",
+      "id": "daily-roundup-2026-12-19",
       "pillar": "edtech",
       "pillarName": "Daily Brief Roundup",
       "audience": "P20",
       "angle": "Daily 3 item executive briefing linking to niccarroll.org/brief.html",
-      "post": "Three practical shifts on my radar today for education and technology leaders (December 18, 2026):\n\n• EdTech K12: How K, 12 Districts Can Master High Density Wi Fi Deployment for Modern Learning.\n• Google Workspace Updates: Bringing the Gemini agent and new admin controls to Google Workspace Business plans.\n• Microsoft Security Blog: Microsoft named an Overall Leader in the KuppingerCole Analysts Leadership Compass AI SPM 2026.\n\nNone of this is hype. Each one touches how IT and security teams protect people, simplify systems, and free up time for real work.\n\nI pulled the takeaways and source links into today's Daily Tech Brief on niccarroll.org/brief.\n\nWhich of these is showing up on your team's agenda this week?\n\n#EdTech #TechLeadership #HigherEdIT",
+      "post": "Three practical shifts on my radar today for education and technology leaders (December 19, 2026):\n\n• EdTech K12: How K, 12 Districts Can Master High Density Wi Fi Deployment for Modern Learning.\n• Google Workspace Updates: New Workspace MCP and CLI updates and Workspace Studio approval controls.\n• Microsoft Security Blog: Microsoft named an Overall Leader in the KuppingerCole Analysts Leadership Compass AI SPM 2026.\n\nNone of this is hype. Each one touches how IT and security teams protect people, simplify systems, and free up time for real work.\n\nI pulled the takeaways and source links into today's Daily Tech Brief on niccarroll.org/brief.\n\nWhich of these is showing up on your team's agenda this week?\n\n#EdTech #TechLeadership #HigherEdIT",
       "sourceUrl": "https://niccarroll.org/brief.html"
     },
     {
-      "id": "daily-leadership-2026-12-18",
+      "id": "daily-leadership-2026-12-19",
       "pillar": "leadership",
       "pillarName": "Reimagining IT Leadership",
       "audience": "P20",
-      "angle": "The Modern Executive Tech Leader Wears Every Hat at Once",
-      "post": "Being an executive technology leader today is rarely about wearing one title.\n\nIn one morning, an executive technology leader shifts from security risk, to instructional impact, to infrastructure budget, to coaching staff through change. The role is no longer managing tickets. It is unifying leadership, technology, innovation, and security around people.\n\nStop treating CIO, CTO, and CISO thinking as separate silos. The strongest decisions happen when vision, architecture, and risk sit in the same room from minute one.\n\nThis is why I focus so much on reimagining what IT can be. It is not about chasing another tool. It is about leading people and blending vision, technology, innovation, and security into one clear direction.\n\nWhich hat is hardest to balance in your meetings right now: innovation, security, budget, or people leadership?\n\n#TechLeadership #CIO #CISO",
-      "sourceUrl": "https://niccarroll.org/reimagine.html"
+      "angle": "Why AI Agents Build Real Literacy Faster Than Chatbot Workshops",
+      "post": "Being an executive technology leader today is rarely about wearing one title.\n\nMany institutions spend a year running AI literacy slide decks before letting staff solve a real bottleneck. When teams build practical workflows and agents around actual daily work, literacy grows organically because people see what works and where guardrails belong.\n\nReclaim human capacity first. Pair domain experts with clear security guardrails and build one real workflow together instead of writing another policy binder.\n\nThis is why I focus so much on reimagining what IT can be. It is not about chasing another tool. It is about leading people and blending vision, technology, innovation, and security into one clear direction.\n\nHave you seen better adoption from broad AI literacy training, or from helping teams solve one real operational headache first?\n\n#TechLeadership #CIO #CISO",
+      "sourceUrl": "https://niccarroll.org/k12-playbook.html"
     },
     {
-      "id": "daily-bigtech-2026-12-18",
+      "id": "daily-bigtech-2026-12-19",
       "pillar": "big-tech",
       "pillarName": "Big Tech and AI",
       "audience": "P20",
-      "angle": "Bringing the Gemini agent and new admin controls to Google Workspace Business plans",
-      "post": "Big tech announcements are loud. The leadership question is simple: does this give people time back?\n\nGoogle Workspace Updates just highlighted: Bringing the Gemini agent and new admin controls to Google Workspace Business plans.\n\nEvaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.\n\nThe real win is not adopting every new feature on day one. It is choosing the few updates that remove repetitive friction for staff and students.\n\nIf your team adopted this capability next quarter, which manual workflow would you retire first?\n\n#EdTech #AIinEducation #ITLeadership",
-      "sourceUrl": "http://workspaceupdates.googleblog.com/2026/12/bringing-gemini-agent-and-new-admin-controls-to-Google-Workspace-Business-plans.html"
+      "angle": "New Workspace MCP and CLI updates and Workspace Studio approval controls",
+      "post": "Big tech announcements are loud. The leadership question is simple: does this give people time back?\n\nGoogle Workspace Updates just highlighted: New Workspace MCP and CLI updates and Workspace Studio approval controls.\n\nEvaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.\n\nThe real win is not adopting every new feature on day one. It is choosing the few updates that remove repetitive friction for staff and students.\n\nIf your team adopted this capability next quarter, which manual workflow would you retire first?\n\n#EdTech #AIinEducation #ITLeadership",
+      "sourceUrl": "http://workspaceupdates.googleblog.com/2026/12/new-workspace-mcp-and-cli-updates-and-workspace-studio-approval-controls.html"
     },
     {
-      "id": "daily-security-2026-12-18",
+      "id": "daily-security-2026-12-19",
       "pillar": "security",
       "pillarName": "Cybersecurity Alerts",
       "audience": "Higher Ed",
@@ -2806,16 +2801,47 @@
       "sourceUrl": "https://www.microsoft.com/en-us/security/blog/2026/12/15/microsoft-named-an-overall-leader-in-the-kuppingercole-analysts-leadership-compass-ai-spm-2026/"
     },
     {
-      "id": "daily-walkthrough-2026-12-18",
+      "id": "daily-walkthrough-2026-12-19",
       "pillar": "how-it-works",
       "pillarName": "How It Works Walkthrough",
       "audience": "P20",
-      "angle": "How One Structured File Powers Seven Consistent Career Documents",
-      "post": "Talking about reimagining IT is easy. Showing how the work actually functions and how to repeat it consistently is what helps teams move.\n\nPurpose: Eliminate version drift by separating career facts from visual layout so updates happen once and stay accurate everywhere.\n\nHow it functions: Reads one structured JSON source of truth and renders seven clean resume styles plus a full portfolio site, keeping every date, credential, and metric aligned automatically.\n\nHow to do it consistently: Apply the single source of truth pattern to your IT documentation, service catalogs, and board reports: update the data once and let templates render every view consistently.\n\nSee it live: niccarroll.org/showcase#resume-builder\n\nWhere in your IT department are people still copying and pasting the same facts into four different documents every month?\n\n#ReimagineIT #EdTech #TechLeadership",
-      "sourceUrl": "https://niccarroll.org/showcase.html#resume-builder"
+      "angle": "How My Automated Daily Tech Brief Turns Official Alerts Into a Morning Habit",
+      "post": "Talking about reimagining IT is easy. Showing how the work actually functions and how to repeat it consistently is what helps teams move.\n\nPurpose: Keep technology leaders informed on practical Big Tech, CISA security, and education shifts in five minutes a morning without hunting through dozens of tabs.\n\nHow it functions: A scheduled workflow pulls official RSS and JSON alerts from Google, Microsoft, AWS, OpenAI, CISA, and education publications each morning, ranks practical impact, and publishes one clean page.\n\nHow to do it consistently: Automate your daily information intake on a fixed schedule so you spend your morning thinking and leading people instead of scrolling for updates.\n\nSee it live: niccarroll.org/brief\n\nWhat is your daily habit for tracking major platform releases and security alerts without letting news take over your morning?\n\n#ReimagineIT #EdTech #TechLeadership",
+      "sourceUrl": "https://niccarroll.org/brief.html"
     }
   ],
   "archive": [
+    {
+      "date": "2026-12-19",
+      "dateLabel": "Saturday, December 19, 2026",
+      "month": "December 2026",
+      "focusPillar": "leadership",
+      "focusName": "Reimagining IT Leadership",
+      "summary": "Today's focus is Reimagining IT Leadership: Leading people and wearing the CIO, CTO, CISO, and innovation hats in one unified executive role.",
+      "items": [
+        {
+          "pillar": "edtech",
+          "source": "EdTech K12",
+          "title": "How K, 12 Districts Can Master High Density Wi Fi Deployment for Modern Learning",
+          "url": "https://edtechmagazine.com/k12/article/2026/12/how-k-12-districts-can-master-high-density-wi-fi-deployment-modern-learning-perfcon",
+          "takeaway": "Look past the feature announcement and ask how this changes daily work for teachers, faculty, students, and support staff."
+        },
+        {
+          "pillar": "leadership",
+          "source": "Reimagining IT Leadership",
+          "title": "Why AI Agents Build Real Literacy Faster Than Chatbot Workshops",
+          "url": "https://niccarroll.org/k12-playbook.html",
+          "takeaway": "Reclaim human capacity first. Pair domain experts with clear security guardrails and build one real workflow together instead of writing another policy binder."
+        },
+        {
+          "pillar": "big-tech",
+          "source": "Google Workspace Updates",
+          "title": "New Workspace MCP and CLI updates and Workspace Studio approval controls",
+          "url": "http://workspaceupdates.googleblog.com/2026/12/new-workspace-mcp-and-cli-updates-and-workspace-studio-approval-controls.html",
+          "takeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear."
+        }
+      ]
+    },
     {
       "date": "2026-12-18",
       "dateLabel": "Friday, December 18, 2026",
