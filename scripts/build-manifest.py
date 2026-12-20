@@ -29,12 +29,14 @@ INCLUDE_GLOBS = (
 )
 
 
-def sha256_file(path: pathlib.Path) -> str:
-    h = hashlib.sha256()
+def hash_file(path: pathlib.Path) -> tuple[str, str]:
+    h384 = hashlib.sha384()
+    h256 = hashlib.sha256()
     with path.open("rb") as fh:
         for chunk in iter(lambda: fh.read(65536), b""):
-            h.update(chunk)
-    return h.hexdigest()
+            h384.update(chunk)
+            h256.update(chunk)
+    return h384.hexdigest(), h256.hexdigest()
 
 
 def collect_entries() -> list[dict]:
@@ -52,11 +54,12 @@ def collect_entries() -> list[dict]:
     entries = []
     for p in sorted(files, key=lambda item: item.relative_to(ROOT).as_posix()):
         rel = p.relative_to(ROOT).as_posix()
-        digest = sha256_file(p)
+        digest384, digest256 = hash_file(p)
         entries.append(
             {
                 "path": "/" + rel,
-                "sha256": digest,
+                "sha384": digest384,
+                "sha256": digest256,
                 "bytes": p.stat().st_size,
             }
         )
@@ -65,15 +68,16 @@ def collect_entries() -> list[dict]:
 
 def build_manifest() -> dict:
     entries = collect_entries()
-    canonical = "\n".join(f"{e['sha256']}  {e['path']}" for e in entries)
-    fingerprint = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+    canonical = "\n".join(f"{e['sha384']}  {e['sha256']}  {e['path']}" for e in entries)
+    fingerprint = hashlib.sha384(canonical.encode("utf-8")).hexdigest()
     return {
-        "schema": "niccarroll-authenticity/v1",
+        "schema": "niccarroll-authenticity/v2",
         "issuer": "Nic Carroll",
         "domain": BASE,
         "watermark": "Original work by Nic Carroll (niccarroll.org)",
         "verifyUrl": f"{BASE}/verify.html",
-        "algorithm": "SHA-256",
+        "algorithm": "SHA-384",
+        "algorithms": ["SHA-384", "SHA-256"],
         "fingerprint": fingerprint,
         "count": len(entries),
         "files": entries,

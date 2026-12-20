@@ -143,11 +143,11 @@
     <h2 id="checker-h">Confirm a Copy Is Authentic</h2>
     <label class="drop" id="dropzone" for="file-input">
       <strong>Drop a downloaded file here</strong>
-      <span>or click to choose a PDF, HTML, SVG, PNG, JSON, or text file. Checked locally with Web Crypto SHA-256.</span>
+      <span>or click to choose a PDF, HTML, SVG, PNG, JSON, or text file. Checked locally with Web Crypto SHA-384 and SHA-256.</span>
       <input id="file-input" type="file" hidden>
     </label>
     <div class="hash-row">
-      <input id="hash-input" type="text" placeholder="Or paste a 64 character SHA-256 checksum" aria-label="SHA-256 checksum">
+      <input id="hash-input" type="text" placeholder="Or paste a 96 character SHA-384 or 64 character SHA-256 checksum" aria-label="SHA-384 or SHA-256 checksum">
       <button class="btn btn-primary" id="hash-btn" type="button">Verify Checksum</button>
     </div>
     <div id="result" class="result" role="status" aria-live="polite"></div>
@@ -156,11 +156,11 @@
   <section aria-labelledby="manifest-h">
     <span class="tag">02 · Published Manifest</span>
     <h2 id="manifest-h">Official File Fingerprints</h2>
-    <p style="margin-top:0;color:var(--ink-soft)">Generated automatically from the repository in <a href="authenticity.json" style="color:var(--link)">authenticity.json</a> and verified during deployment.</p>
+    <p style="margin-top:0;color:var(--ink-soft)">Generated automatically from the repository in <a href="authenticity.json" style="color:var(--link)">authenticity.json</a> using SHA-384 (with SHA-256 for compatibility) and verified during deployment.</p>
     <input id="filter" class="filter" type="search" placeholder="Filter by file name or path" aria-label="Filter official files">
     <div class="table-wrap">
       <table>
-        <thead><tr><th>File</th><th>SHA-256 Fingerprint</th><th>Size</th><th></th></tr></thead>
+        <thead><tr><th>File</th><th>SHA-384 Fingerprint</th><th>Size</th><th></th></tr></thead>
         <tbody id="manifest-rows"><tr><td colspan="4">Loading manifest...</td></tr></tbody>
       </table>
     </div>
@@ -182,33 +182,42 @@
 
   function checkHash(raw, label) {
     const hash = String(raw || "").trim().toLowerCase();
-    if (!/^[a-f0-9]{64}$/.test(hash)) {
-      showResult(false, "<strong>Invalid checksum.</strong> Enter a full 64 character SHA-256 hexadecimal string.");
+    if (!/^[a-f0-9]{64}$/.test(hash) && !/^[a-f0-9]{96}$/.test(hash)) {
+      showResult(false, "<strong>Invalid checksum.</strong> Enter a full 96 character SHA-384 or 64 character SHA-256 hexadecimal string.");
       return;
     }
+    const alg = hash.length === 96 ? "SHA-384" : "SHA-256";
     const match = byHash.get(hash);
     if (match) {
-      showResult(true, `<strong>Verified original from niccarroll.org.</strong><br>${label ? esc(label) + " matches " : "Matches "}<code>${esc(match.path)}</code>.<br><code>${esc(hash)}</code>`);
+      showResult(true, `<strong>Verified original from niccarroll.org (${alg}).</strong><br>${label ? esc(label) + " matches " : "Matches "}<code>${esc(match.path)}</code>.<br><code>${esc(hash)}</code>`);
     } else {
-      showResult(false, `<strong>No match in the current official manifest.</strong><br>${label ? esc(label) + " has " : "Checksum "}<code>${esc(hash)}</code>. It may have been modified, or it may be an older version replaced in a newer release.`);
+      showResult(false, `<strong>No match in the current official manifest (${alg}).</strong><br>${label ? esc(label) + " has " : "Checksum "}<code>${esc(hash)}</code>. It may have been modified, or it may be an older version replaced in a newer release.`);
     }
   }
 
   function renderRows(filterText) {
     const q = String(filterText || "").trim().toLowerCase();
-    const list = q ? allFiles.filter(f => f.path.toLowerCase().includes(q) || f.sha256.includes(q)) : allFiles;
+    const list = q ? allFiles.filter(f => f.path.toLowerCase().includes(q) || (f.sha384 || "").includes(q) || (f.sha256 || "").includes(q)) : allFiles;
     const body = document.getElementById("manifest-rows");
     if (!list.length) {
       body.innerHTML = '<tr><td colspan="4">No files match that filter.</td></tr>';
       return;
     }
-    body.innerHTML = list.map(f => `<tr><td><a href="${esc(f.path)}" style="color:var(--link);text-decoration:none">${esc(f.path)}</a></td><td class="mono">${esc(f.sha256.slice(0, 16))}...${esc(f.sha256.slice(-8))}</td><td>${esc(fmtSize(f.bytes))}</td><td><button class="copy-btn" type="button" data-hash="${esc(f.sha256)}">Copy</button></td></tr>`).join("");
+    body.innerHTML = list.map(f => {
+      const h = f.sha384 || f.sha256 || "";
+      return `<tr><td><a href="${esc(f.path)}" style="color:var(--link);text-decoration:none">${esc(f.path)}</a></td><td class="mono">${esc(h.slice(0, 16))}...${esc(h.slice(-8))}</td><td>${esc(fmtSize(f.bytes))}</td><td><button class="copy-btn" type="button" data-hash="${esc(h)}">Copy</button></td></tr>`;
+    }).join("");
   }
 
   fetch("authenticity.json", { cache: "no-cache" }).then(r => r.json()).then(m => {
-    document.getElementById("manifest-fp").textContent = m.fingerprint;
+    document.getElementById("manifest-fp").textContent = (m.fingerprint || "").slice(0, 24) + "...";
+    document.getElementById("manifest-fp").title = m.fingerprint || "";
     allFiles = m.files || [];
-    byHash = new Map(allFiles.map(f => [f.sha256.toLowerCase(), f]));
+    byHash = new Map();
+    for (const f of allFiles) {
+      if (f.sha384) byHash.set(f.sha384.toLowerCase(), f);
+      if (f.sha256) byHash.set(f.sha256.toLowerCase(), f);
+    }
     renderRows("");
   }).catch(() => {
     document.getElementById("manifest-fp").textContent = "Unavailable";
@@ -232,7 +241,7 @@
     if (!file) return;
     try {
       const buf = await file.arrayBuffer();
-      const digest = await crypto.subtle.digest("SHA-256", buf);
+      const digest = await crypto.subtle.digest("SHA-384", buf);
       const hex = [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, "0")).join("");
       document.getElementById("hash-input").value = hex;
       checkHash(hex, file.name);

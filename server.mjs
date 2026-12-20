@@ -63,9 +63,9 @@ function securityHeaders(isPrivate = false) {
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": isPrivate ? "no-referrer" : "strict-origin-when-cross-origin",
     "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
-    "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+    "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
     "X-Frame-Options": isPrivate ? "DENY" : "SAMEORIGIN",
-    "Content-Security-Policy": `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://accounts.google.com; frame-ancestors ${frameAncestors}`,
+    "Content-Security-Policy": `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://resume.niccarroll.org; object-src 'none'; base-uri 'self'; form-action 'self' https://accounts.google.com; frame-ancestors ${frameAncestors}`,
   };
   if (isPrivate) {
     headers["Cache-Control"] = "no-store, no-cache, must-revalidate, private";
