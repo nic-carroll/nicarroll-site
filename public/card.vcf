@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Carroll;Nic;;;
+FN:Nic Carroll, Ed.S., CISSP, CETL
+TITLE:CIO, CTO, and CISO
+TEL;TYPE=CELL,VOICE:+16782328864
+EMAIL;TYPE=INTERNET:carroll.nic@gmail.com
+URL:https://niccarroll.org
+URL;TYPE=LINKEDIN:https://www.linkedin.com/in/nic-carroll/
+ADR;TYPE=HOME:;;Augusta;GA;;USA
+NOTE:Executive technology leader. Connect via LinkedIn for consulting and leadership opportunities.
+END:VCARD

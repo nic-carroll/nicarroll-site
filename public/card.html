@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Card · Nic Carroll</title>
+<meta name="description" content="Scan to save Nic Carroll's contact card, share from your phone, download card images, or connect on LinkedIn.">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Nic Carroll">
+<meta property="og:title" content="Nic Carroll · Digital Business Card">
+<meta property="og:description" content="CIO, CTO, and CISO. Scan the QR code to save contact info, share on mobile, or message on LinkedIn.">
+<meta property="og:url" content="https://niccarroll.org/card.html">
+<meta property="og:image" content="https://niccarroll.org/assets/card/nic-carroll-card-horizontal.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://niccarroll.org/assets/card/nic-carroll-card-horizontal.png">
+<link rel="canonical" href="https://niccarroll.org/card.html">
+<link rel="icon" href="brand/favicon.ico" sizes="32x32">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="brand/icon-180.png">
+<link rel="stylesheet" href="schemes.css">
+<script src="schemes.js?v=20261208"></script>
+<link rel="stylesheet" href="phone.css">
+<script src="phone.js" defer></script>
+<style>
+  @font-face { font-family: "Bricolage"; src: url("fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 200 800; font-display: swap; }
+  @font-face { font-family: "Public Sans"; src: url("fonts/public-sans-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 100 900; font-display: swap; }
+  :root {
+    --surface: #ffffff;
+    --ink: #0f1c2e;
+    --ink-soft: #4d5b6e;
+    --line: #d9e0e9;
+    --display: "Bricolage", "Arial Narrow", sans-serif;
+    --body: "Public Sans", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 16px/1.6 var(--body);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 6px; }
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 12px; top: 12px; z-index: 99; background: #fff; color: #000; padding: 8px 12px; border-radius: 8px; }
+
+  .page {
+    width: min(1040px, 100% - 32px);
+    margin: 28px auto 64px;
+    display: grid;
+    gap: 24px;
+  }
+  @media (min-width: 860px) {
+    .page {
+      margin-top: 40px;
+      grid-template-columns: minmax(340px, 410px) 1fr;
+      align-items: start;
+      gap: 28px;
+    }
+  }
+
+  /* Primary digital card (Material Design 3 elevated surface) */
+  .card {
+    background: var(--night);
+    color: #ffffff;
+    border-radius: var(--shape-xl);
+    overflow: hidden;
+    box-shadow: var(--elev-3);
+    border-top: 6px solid var(--amber);
+  }
+  .card-top {
+    padding: 26px 26px 22px;
+    background: linear-gradient(165deg, var(--night-2) 0%, var(--night) 100%);
+  }
+  .card-brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .card-logo {
+    width: 48px;
+    height: 48px;
+    flex: none;
+  }
+  .card-logo .lp { stroke: var(--amber); }
+  .card-logo .nn { stroke: #ffffff; }
+  .eyebrow {
+    font: 600 12px/1 var(--body);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  .eyebrow-light {
+    color: var(--accent-ink);
+  }
+  .identity {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .avatar {
+    width: 84px;
+    height: 84px;
+    border-radius: 22px;
+    object-fit: cover;
+    object-position: 50% 22%;
+    border: 3px solid var(--amber);
+    flex: none;
+  }
+  .identity h1 {
+    margin: 0;
+    font: 700 32px/1.05 var(--display);
+    letter-spacing: -0.025em;
+    color: #ffffff;
+  }
+  .creds {
+    margin: 6px 0 2px;
+    font: 600 13px/1.3 var(--body);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  .roles {
+    margin: 0;
+    font: 500 15px/1.35 var(--body);
+    color: #dbe7f5;
+  }
+  .loc {
+    margin: 3px 0 0;
+    font: 400 13px/1.35 var(--body);
+    color: var(--sky);
+  }
+
+  /* QR box inside card */
+  .qr-panel {
+    margin: 0 22px 22px;
+    padding: 18px 18px 16px;
+    background: #ffffff;
+    color: var(--ink);
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: var(--elev-1);
+  }
+  .qr-toggle {
+    display: inline-flex;
+    padding: 4px;
+    border-radius: var(--shape-pill);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    margin-bottom: 14px;
+    gap: 2px;
+  }
+  .qr-toggle button {
+    border: 0;
+    background: transparent;
+    color: var(--ink-soft);
+    font: 600 12px/1 var(--body);
+    padding: 8px 13px;
+    border-radius: var(--shape-pill);
+    cursor: pointer;
+    min-height: 32px;
+  }
+  .qr-toggle button[aria-pressed="true"] {
+    background: var(--night);
+    color: #ffffff;
+  }
+  .qr-frame {
+    display: grid;
+    place-items: center;
+    margin: 0 auto;
+    width: min(230px, 100%);
+    aspect-ratio: 1;
+    padding: 6px;
+    background: #ffffff;
+    border-radius: 14px;
+  }
+  .qr-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .qr-caption {
+    margin: 10px 0 0;
+    font: 600 13px/1.35 var(--body);
+    color: var(--ink);
+  }
+  .qr-sub {
+    margin: 3px 0 0;
+    font: 400 12px/1.35 var(--body);
+    color: var(--ink-soft);
+  }
+
+  /* Primary card actions */
+  .card-actions {
+    padding: 0 22px 24px;
+    display: grid;
+    gap: 10px;
+  }
+  .btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 11px 16px;
+    border-radius: var(--shape-pill);
+    font: 600 14px/1.2 var(--body);
+    text-decoration: none;
+    border: 0;
+    cursor: pointer;
+    transition: transform 0.12s ease, background 0.15s ease;
+    text-align: center;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .btn-primary {
+    background: var(--accent-fill);
+    color: var(--on-accent);
+  }
+  .btn-primary:hover { background: var(--accent-fill-hover); }
+  .btn-night {
+    background: var(--night);
+    color: #ffffff;
+  }
+  .btn-night:hover { background: var(--night-3); }
+  .btn-glass {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+  }
+  .btn-glass:hover { background: rgba(255, 255, 255, 0.17); }
+  .btn-outline {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--md-outline-variant);
+  }
+  .btn-outline:hover { background: var(--sky-soft); border-color: var(--link); }
+
+  /* Right column sections */
+  .stack {
+    display: grid;
+    gap: 20px;
+  }
+  .panel {
+    background: var(--md-surface-lowest);
+    border: 1px solid var(--md-outline-variant);
+    border-radius: var(--shape-xl);
+    padding: 24px;
+    box-shadow: var(--elev-1);
+  }
+  .panel h2 {
+    margin: 6px 0 8px;
+    font: 700 22px/1.2 var(--display);
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .panel p.lead {
+    margin: 0 0 18px;
+    font-size: 15px;
+    color: var(--ink-soft);
+  }
+
+  /* Quick contact list */
+  .contact-list {
+    display: grid;
+    gap: 10px;
+  }
+  .contact-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 16px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--shape-l);
+    text-decoration: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  a.contact-row:hover {
+    background: var(--sky-soft);
+    border-color: var(--link);
+  }
+  .contact-meta {
+    min-width: 0;
+  }
+  .contact-meta span {
+    display: block;
+    font: 600 12px/1.2 var(--body);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent-ink);
+    margin-bottom: 3px;
+  }
+  .contact-meta strong {
+    display: block;
+    font: 600 15px/1.3 var(--body);
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+  .contact-go {
+    color: var(--link);
+    font: 600 13px/1 var(--body);
+    white-space: nowrap;
+    flex: none;
+  }
+
+  /* Accessible copy button with live region bubble outside button */
+  .copy {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+  }
+  .copy-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-inline-size: 36px;
+    min-block-size: 36px;
+    padding: 8px 14px;
+    border-radius: var(--shape-pill);
+    border: 1px solid var(--md-outline-variant);
+    background: var(--surface);
+    color: var(--ink);
+    font: 600 13px/1 var(--body);
+    cursor: pointer;
+  }
+  .copy-button:hover { background: var(--sky-soft); border-color: var(--link); }
+  .copy-button .icon-check { display: none; }
+  .copy-button[data-copied] .icon-copy { display: none; }
+  .copy-button[data-copied] .icon-check { display: inline; color: #0f766e; }
+  .copy-button[data-failed] { border-color: #b91c1c; color: #b91c1c; }
+  .tip {
+    position: absolute;
+    inset-block-end: calc(100% + 6px);
+    inset-inline-end: 0;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: var(--night);
+    color: #ffffff;
+    font: 600 12px/1 var(--body);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+  }
+  .copy-button[data-copied] + .tip,
+  .copy-button[data-failed] + .tip { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    .btn { transition: none; }
+    .tip { transition: opacity 0.05s linear; }
+  }
+
+  /* Download grid */
+  .dl-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+  }
+  .dl-card {
+    display: grid;
+    gap: 8px;
+    padding: 16px;
+    border-radius: var(--shape-l);
+    background: var(--paper);
+    border: 1px solid var(--line);
+  }
+  .dl-card strong {
+    font: 700 15px/1.25 var(--display);
+    color: var(--ink);
+  }
+  .dl-card span {
+    font: 400 13px/1.4 var(--body);
+    color: var(--ink-soft);
+  }
+  .dl-card a {
+    justify-self: start;
+    font: 600 13px/1 var(--body);
+    color: var(--link);
+    text-decoration: none;
+    padding: 6px 0 2px;
+    border-bottom: 1.5px solid transparent;
+  }
+  .dl-card a:hover { border-bottom-color: var(--link); }
+
+  /* Email signature preview box */
+  .sig-preview {
+    padding: 20px;
+    background: #ffffff;
+    border: 1px dashed var(--md-outline);
+    border-radius: var(--shape-l);
+    overflow-x: auto;
+    margin-bottom: 14px;
+  }
+  .sig-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .status-line {
+    font: 500 13px/1.3 var(--body);
+    color: var(--accent-ink);
+    min-height: 18px;
+  }
+  .footer-note {
+    text-align: center;
+    font: 400 13px/1.5 var(--body);
+    color: var(--ink-soft);
+    padding: 8px 0 28px;
+  }
+  .footer-note a { color: var(--link); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to Content</a>
+<script src="sitebar.js"></script>
+
+<main id="main" class="page">
+  <section class="card" aria-label="Nic Carroll Digital Business Card">
+    <div class="card-top">
+      <div class="card-brand">
+        <svg class="card-logo" viewBox="0 0 120 120" role="img" aria-label="Nic Carroll logo">
+          <g transform="translate(8 12) scale(.86)" fill="none" stroke-linecap="round">
+            <path class="lp" transform="translate(2 2)" stroke-width="5" d="M104 22 C70 6 22 40 14 88 C11 108 30 112 48 104 C66 96 80 84 90 70"/>
+            <path class="nn" transform="translate(6 8) scale(.9)" stroke-width="7" stroke-linejoin="miter" stroke-miterlimit="12" d="M20 88 C40 76 56 52 64 24 L58 94 C64 62 80 32 100 10"/>
+          </g>
+        </svg>
+        <span class="eyebrow">Digital Business Card</span>
+      </div>
+      <div class="identity">
+        <img class="avatar" src="assets/nic.jpg" alt="Portrait of Nic Carroll" width="84" height="84">
+        <div>
+          <h1>Nic Carroll</h1>
+          <p class="creds">Ed.S., CISSP, CETL</p>
+          <p class="roles">CIO, CTO, and CISO</p>
+          <p class="loc">Augusta, Georgia</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="qr-panel">
+      <div class="qr-toggle" role="group" aria-label="QR Code Mode">
+        <button type="button" id="modeLink" aria-pressed="true">Card Link</button>
+        <button type="button" id="modeVcard" aria-pressed="false">Direct Contact</button>
+      </div>
+      <div class="qr-frame">
+        <img id="qrImage" src="assets/card/qr-card.svg" alt="QR code for Nic Carroll's digital business card at niccarroll.org/card.html" width="220" height="220">
+      </div>
+      <p class="qr-caption" id="qrCaption">Scan to Open This Card</p>
+      <p class="qr-sub" id="qrSub">Works with any phone camera</p>
+    </div>
+
+    <div class="card-actions">
+      <a class="btn btn-primary" href="card.vcf" download="Nic_Carroll.vcf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        Save Contact to Phone
+      </a>
+      <div class="btn-row">
+        <button type="button" class="btn btn-glass" id="shareBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5 15.4 17.5M15.4 6.5 8.6 10.5"/></svg>
+          Share Card
+        </button>
+        <a class="btn btn-glass" href="https://www.linkedin.com/in/nic-carroll/" target="_blank" rel="noopener me">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="stack">
+    <section class="panel" aria-labelledby="connect-title">
+      <span class="eyebrow eyebrow-light">Direct Connect</span>
+      <h2 id="connect-title">Reach Out or Save My Link</h2>
+      <p class="lead">For consulting opportunities, leadership roles, or speaking requests, please send me a message on LinkedIn.</p>
+      <div class="contact-list">
+        <a class="contact-row" href="https://www.linkedin.com/in/nic-carroll/" target="_blank" rel="noopener me">
+          <div class="contact-meta">
+            <span>LinkedIn (Preferred for Opportunities)</span>
+            <strong>linkedin.com/in/nic-carroll</strong>
+          </div>
+          <span class="contact-go">Open</span>
+        </a>
+        <a class="contact-row" href="tel:+16782328864">
+          <div class="contact-meta">
+            <span>Cell Phone</span>
+            <strong>(678) 232 8864</strong>
+          </div>
+          <span class="contact-go">Call</span>
+        </a>
+        <a class="contact-row" href="mailto:carroll.nic@gmail.com">
+          <div class="contact-meta">
+            <span>Email</span>
+            <strong>carroll.nic@gmail.com</strong>
+          </div>
+          <span class="contact-go">Email</span>
+        </a>
+        <a class="contact-row" href="https://niccarroll.org">
+          <div class="contact-meta">
+            <span>Portfolio Website</span>
+            <strong>niccarroll.org</strong>
+          </div>
+          <span class="contact-go">Visit</span>
+        </a>
+        <div class="contact-row">
+          <div class="contact-meta">
+            <span>Shareable Card Link</span>
+            <strong id="cardLinkText">https://niccarroll.org/card.html</strong>
+          </div>
+          <span class="copy">
+            <button type="button" class="copy-button" command="--copy" commandfor="cardLinkText" aria-label="Copy digital business card link">
+              <svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Copy</span>
+            </button>
+            <span class="tip" role="status"></span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="share-title">
+      <span class="eyebrow eyebrow-light">Phone &amp; Print Downloads</span>
+      <h2 id="share-title">Send From Your Phone or Print</h2>
+      <p class="lead">Save the vertical card to your phone Photos app to text, AirDrop, or show in person. Download the horizontal card for printing or slide decks.</p>
+      <div class="dl-grid">
+        <div class="dl-card">
+          <strong>Vertical Phone Card</strong>
+          <span>1080 × 1920 PNG made to show full screen and text easily</span>
+          <a href="assets/card/nic-carroll-card-phone.png" download="Nic_Carroll_Phone_Card.png">Download PNG</a>
+        </div>
+        <div class="dl-card">
+          <strong>Horizontal Card</strong>
+          <span>Standard 3.5 × 2 inch card at 300 DPI for print or slides</span>
+          <a href="assets/card/nic-carroll-card-horizontal.png" download="Nic_Carroll_Business_Card.png">Download PNG</a>
+        </div>
+        <div class="dl-card">
+          <strong>Card QR Code</strong>
+          <span>Crisp SVG and PNG linking to niccarroll.org/card.html</span>
+          <a href="assets/card/qr-card.png" download="Nic_Carroll_QR_Card.png">Download PNG</a>
+        </div>
+        <div class="dl-card">
+          <strong>Offline Contact QR</strong>
+          <span>Saves directly to Contacts with no internet required</span>
+          <a href="assets/card/qr-vcard.png" download="Nic_Carroll_QR_Contact.png">Download PNG</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="sig-title">
+      <span class="eyebrow eyebrow-light">Email Signature</span>
+      <h2 id="sig-title">Ready for Gmail, Outlook, and Apple Mail</h2>
+      <p class="lead">Click Copy Signature, then paste directly into your email settings signature box.</p>
+      <div class="sig-preview" id="signaturePreview">
+        <table cellpadding="0" cellspacing="0" border="0" style="font-family: 'Public Sans', Arial, Helvetica, sans-serif; color: #0f1c2e; border-collapse: collapse; max-width: 520px;">
+          <tr>
+            <td style="padding-right: 16px; vertical-align: middle;">
+              <a href="https://niccarroll.org/card.html" style="text-decoration: none;">
+                <img src="https://niccarroll.org/assets/card/nic-carroll-logo-email.png" alt="Nic Carroll logo" width="56" height="56" style="display: block; border: 0;">
+              </a>
+            </td>
+            <td style="border-left: 3px solid #f2b43c; padding-left: 16px; vertical-align: middle;">
+              <div style="font-size: 18px; font-weight: 700; color: #0c1a2e; line-height: 1.2;">Nic Carroll</div>
+              <div style="font-size: 12px; font-weight: 700; color: #8a5d00; letter-spacing: 0.06em; text-transform: uppercase; margin-top: 2px;">Ed.S., CISSP, CETL</div>
+              <div style="font-size: 13px; color: #4d5b6e; margin-top: 3px;">CIO, CTO, and CISO &nbsp;&middot;&nbsp; Augusta, Georgia</div>
+              <div style="font-size: 13px; margin-top: 6px; line-height: 1.5;">
+                <a href="tel:+16782328864" style="color: #1f5f9e; text-decoration: none;">(678) 232 8864</a>
+                &nbsp;&middot;&nbsp;
+                <a href="mailto:carroll.nic@gmail.com" style="color: #1f5f9e; text-decoration: none;">carroll.nic@gmail.com</a>
+                &nbsp;&middot;&nbsp;
+                <a href="https://niccarroll.org" style="color: #1f5f9e; text-decoration: none;">niccarroll.org</a>
+                &nbsp;&middot;&nbsp;
+                <a href="https://www.linkedin.com/in/nic-carroll/" style="color: #1f5f9e; text-decoration: none;">LinkedIn</a>
+                &nbsp;&middot;&nbsp;
+                <a href="https://niccarroll.org/card.html" style="color: #0c1a2e; font-weight: 600; text-decoration: none;">Save Contact</a>
+              </div>
+            </td>
+            <td style="padding-left: 18px; vertical-align: middle; text-align: center;">
+              <a href="https://niccarroll.org/card.html" style="text-decoration: none;">
+                <img src="https://niccarroll.org/assets/card/qr-email.png" alt="Scan to open Nic Carroll's digital business card" width="66" height="66" style="display: block; border: 1px solid #d9e0e9; border-radius: 6px;">
+              </a>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="sig-actions">
+        <button type="button" class="btn btn-night" id="copyRichSigBtn">Copy Signature</button>
+        <button type="button" class="btn btn-outline" id="copyHtmlSigBtn">Copy HTML Code</button>
+        <span class="status-line" id="sigStatus" role="status"></span>
+      </div>
+    </section>
+  </div>
+</main>
+
+<p class="footer-note">
+  <a href="/">Back to niccarroll.org</a> &nbsp;&middot;&nbsp; <a href="brand.html">Brand Guide &amp; Downloads</a>
+</p>
+
+<script>
+  const modeLink = document.getElementById("modeLink");
+  const modeVcard = document.getElementById("modeVcard");
+  const qrImage = document.getElementById("qrImage");
+  const qrCaption = document.getElementById("qrCaption");
+  const qrSub = document.getElementById("qrSub");
+
+  function setQrMode(mode) {
+    const isLink = mode === "link";
+    modeLink.setAttribute("aria-pressed", String(isLink));
+    modeVcard.setAttribute("aria-pressed", String(!isLink));
+    if (isLink) {
+      qrImage.src = "assets/card/qr-card.svg";
+      qrImage.alt = "QR code for Nic Carroll's digital business card at niccarroll.org/card.html";
+      qrCaption.textContent = "Scan to Open This Card";
+      qrSub.textContent = "Works with any phone camera";
+    } else {
+      qrImage.src = "assets/card/qr-vcard.svg";
+      qrImage.alt = "Offline vCard QR code that saves Nic Carroll's contact info directly";
+      qrCaption.textContent = "Scan to Save Contact Directly";
+      qrSub.textContent = "Works offline with no internet needed";
+    }
+  }
+  modeLink.addEventListener("click", () => setQrMode("link"));
+  modeVcard.addEventListener("click", () => setQrMode("vcard"));
+
+  // Native mobile Web Share API with fallback copy
+  const shareBtn = document.getElementById("shareBtn");
+  shareBtn.addEventListener("click", async () => {
+    const shareData = {
+      title: "Nic Carroll · Digital Business Card",
+      text: "Connect with Nic Carroll (Ed.S., CISSP, CETL), CIO, CTO, and CISO.",
+      url: "https://niccarroll.org/card.html"
+    };
+    if (navigator.share) {
+      try { await navigator.share(shareData); return; } catch (e) {}
+    }
+    try {
+      await navigator.clipboard.writeText(shareData.url);
+      shareBtn.textContent = "Link Copied";
+      setTimeout(() => { shareBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5 15.4 17.5M15.4 6.5 8.6 10.5"/></svg>Share Card'; }, 2000);
+    } catch (e) {}
+  });
+
+  // Accessible copy button with Invoker Commands + fallback (Modern Web Guidance)
+  const timers = new WeakMap();
+  let lastMessage = "";
+  function legacyCopy(text) {
+    const previousFocus = document.activeElement;
+    const field = Object.assign(document.createElement("textarea"), { value: text });
+    field.setAttribute("readonly", "");
+    field.style.cssText = "position:fixed;inset-block-start:0;opacity:0";
+    document.body.append(field);
+    field.select();
+    try { return document.execCommand("copy"); }
+    finally { field.remove(); previousFocus?.focus({ preventScroll: true }); }
+  }
+  function report(button, ok) {
+    const tip = button.nextElementSibling;
+    clearTimeout(timers.get(button));
+    button.removeAttribute("data-copied");
+    button.removeAttribute("data-failed");
+    let message = ok ? "Copied" : "Copy failed";
+    if (message === lastMessage) message += "\u00A0";
+    lastMessage = message;
+    tip.textContent = "";
+    void button.offsetWidth;
+    button.setAttribute(ok ? "data-copied" : "data-failed", "");
+    requestAnimationFrame(() => (tip.textContent = message));
+    timers.set(button, setTimeout(() => {
+      button.removeAttribute("data-copied");
+      button.removeAttribute("data-failed");
+      tip.textContent = "";
+    }, 2000));
+  }
+  async function copyFromTarget(button, target) {
+    const text = target.matches("input, textarea") ? target.value : target.innerText.trim();
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      report(button, true);
+    } catch {
+      report(button, legacyCopy(text));
+    }
+  }
+  if ("CommandEvent" in window) {
+    document.addEventListener("command", (event) => {
+      if (event.command === "--copy") copyFromTarget(event.source, event.target);
+    }, true);
+  } else {
+    document.addEventListener("click", (event) => {
+      if (event.defaultPrevented) return;
+      const button = event.target.closest('button[command="--copy"]');
+      if (!button) return;
+      const target = document.getElementById(button.getAttribute("commandfor"));
+      if (target) copyFromTarget(button, target);
+    });
+  }
+
+  // Email signature copy (rich HTML for pasting directly into Gmail/Outlook/Apple Mail)
+  const sigStatus = document.getElementById("sigStatus");
+  const sigPreview = document.getElementById("signaturePreview");
+  function showSigStatus(msg) {
+    sigStatus.textContent = msg;
+    setTimeout(() => { if (sigStatus.textContent === msg) sigStatus.textContent = ""; }, 2600);
+  }
+  document.getElementById("copyRichSigBtn").addEventListener("click", async () => {
+    const html = sigPreview.innerHTML.trim();
+    const plain = "Nic Carroll | Ed.S., CISSP, CETL\nCIO, CTO, and CISO · Augusta, Georgia\n(678) 232 8864 · carroll.nic@gmail.com · https://niccarroll.org · https://www.linkedin.com/in/nic-carroll/\nDigital Card: https://niccarroll.org/card.html";
+    try {
+      await navigator.clipboard.write([
+        new ClipboardItem({
+          "text/html": new Blob([html], { type: "text/html" }),
+          "text/plain": new Blob([plain], { type: "text/plain" })
+        })
+      ]);
+      showSigStatus("Signature copied. Paste into your email settings.");
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(sigPreview);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      const ok = document.execCommand("copy");
+      sel.removeAllRanges();
+      showSigStatus(ok ? "Signature copied. Paste into your email settings." : "Select the signature box and copy manually.");
+    }
+  });
+  document.getElementById("copyHtmlSigBtn").addEventListener("click", async () => {
+    const html = sigPreview.innerHTML.trim();
+    try {
+      await navigator.clipboard.writeText(html);
+      showSigStatus("Raw HTML copied.");
+    } catch {
+      showSigStatus(legacyCopy(html) ? "Raw HTML copied." : "Copy failed.");
+    }
+  });
+</script>
+</body>
+</html>
