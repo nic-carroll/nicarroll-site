@@ -30,9 +30,9 @@ jobs:
     steps:
       - name: Confirm the live site sends its security headers
         run: |
-          URL=https://nicarroll-site-qjsgyud2vq-ue.a.run.app/
+          URL=https://niccarroll.org/
           HEADERS=$(curl -sSI "$URL")
-          for h in strict-transport-security content-security-policy x-content-type-options x-frame-options referrer-policy; do
+          for h in strict-transport-security content-security-policy x-content-type-options x-frame-options referrer-policy permissions-policy; do
             echo "$HEADERS" | grep -qi "^$h:" && echo "ok $h" || { echo "MISSING $h"; exit 1; }
           done
           curl -sSf "${URL}.well-known/security.txt" > /dev/null

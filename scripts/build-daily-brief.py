@@ -19,7 +19,7 @@ import re
 import sys
 import urllib.error
 import urllib.request
-import xml.etree.ElementTree as ET
+from defusedxml import ElementTree as ET
 from typing import Any
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent

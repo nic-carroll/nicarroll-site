@@ -1,0 +1,13 @@
+title = "nicarroll-site gitleaks configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "False positive localStorage key name (nc.desk.launchpad.v1) in private/desk.html"
+paths = [
+  '''^private/desk\.html$''',
+]
+regexes = [
+  '''nc\.desk\.launchpad\.v1''',
+]

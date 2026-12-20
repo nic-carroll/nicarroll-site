@@ -20,7 +20,9 @@ jobs:
       - name: Build daily brief from live tech, security, and EdTech feeds
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python3 scripts/build-daily-brief.py
+        run: |
+          pip install --quiet defusedxml
+          python3 scripts/build-daily-brief.py
 
       - name: Authenticate to Google Cloud for anonymous click stats
         continue-on-error: true
@@ -43,11 +45,12 @@ jobs:
           pip install --quiet pillow
           python3 scripts/build-installment-assets.py --missing-only
           python3 scripts/build-sitemap.py
+          python3 scripts/build-manifest.py
 
       - name: Commit updated brief, stats, and InSTALLments assets if changed
         id: commit
         run: |
-          git add public/brief.json public/stats.json public/installments public/assets/og/installments.jpg public/sitemap.xml
+          git add public/brief.json public/stats.json public/installments public/assets/og/installments.jpg public/sitemap.xml public/authenticity.json public/authenticity.sha384
           if git diff --cached --quiet; then
             echo "No changes to commit"
             echo "changed=false" >> "$GITHUB_OUTPUT"
