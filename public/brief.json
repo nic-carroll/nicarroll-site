@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-19T15:57:55Z",
-  "date": "2026-12-19",
-  "dateLabel": "Saturday, December 19, 2026",
-  "focusPillar": "leadership",
-  "focusName": "Reimagining IT Leadership",
-  "focusDescription": "Leading people and wearing the CIO, CTO, CISO, and innovation hats in one unified executive role.",
+  "updatedAt": "2026-12-20T16:15:19Z",
+  "date": "2026-12-20",
+  "dateLabel": "Sunday, December 20, 2026",
+  "focusPillar": "security",
+  "focusName": "Cybersecurity Alerts",
+  "focusDescription": "Practical advisories and vulnerability alerts translated for technology leaders and cabinets.",
   "liveSourceCount": 10,
   "liveSources": [
     "Google Workspace Updates",
@@ -64,19 +64,19 @@
       ]
     },
     {
-      "id": "lead-agents-over-chatbots",
+      "id": "lead-build-in-the-room",
       "pillar": "leadership",
       "source": "Reimagining IT Leadership",
-      "title": "Why AI Agents Build Real Literacy Faster Than Chatbot Workshops",
-      "url": "https://niccarroll.org/k12-playbook.html",
-      "published": "2026-12-19",
-      "summary": "Many institutions spend a year running AI literacy slide decks before letting staff solve a real bottleneck. When teams build practical workflows and agents around actual daily work, literacy grows organically because people see what works and where guardrails belong.",
-      "leaderTakeaway": "Reclaim human capacity first. Pair domain experts with clear security guardrails and build one real workflow together instead of writing another policy binder.",
-      "discussionPrompt": "Have you seen better adoption from broad AI literacy training, or from helping teams solve one real operational headache first?",
+      "title": "Reimagining Project Delivery: From Months of Planning to Building in the Room",
+      "url": "https://niccarroll.org/reimagine.html",
+      "published": "2026-12-20",
+      "summary": "Traditional IT projects spend months scoping behind closed doors before users ever touch a screen. Putting the project owner, security, and operations in the same room turns months of handoffs into short, governed build loops.",
+      "leaderTakeaway": "Speed does not require cutting corners. Security and accessibility move faster when experts build them in from hour one rather than bolting them on at launch.",
+      "discussionPrompt": "What is one recurring campus or district project that takes months today only because the right decision makers are not in the room together?",
       "tags": [
-        "AI Agents",
-        "Human Capacity",
-        "EdTech"
+        "Reimagine IT",
+        "Governance",
+        "Delivery"
       ]
     },
     {
@@ -111,19 +111,19 @@
       ]
     },
     {
-      "id": "google-workspace-streamgoogleworkspaceauditlo",
-      "pillar": "big-tech",
-      "source": "Google Workspace Updates",
-      "title": "Stream Google Workspace audit log events directly to Google Cloud Logging",
-      "url": "http://workspaceupdates.googleblog.com/2026/12/stream-google-workspace-audit-log-events-directly-to-Google-Cloud-Logging.html",
-      "published": "2026-12-17",
-      "summary": "To help security and IT teams centralize observability and streamline threat investigations, Google Workspace administrators can now stream Google Workspace audit log events in near real time directly to a Google Cloud project in Google.",
-      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
-      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
+      "id": "kev-cve2026152070",
+      "pillar": "security",
+      "source": "CISA Known Exploited Vulnerabilities",
+      "title": "Acronis Acronis Backup: Acronis Backup Improper Authorization Vulnerability (CVE 2026 152070)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-12-18",
+      "summary": "Acronis Backup plugin for cPanel & WHM contains an improper authorization vulnerability in the system log collectioon that allows for local privilege escalation.",
+      "leaderTakeaway": "Confirm whether Acronis Acronis Backup runs anywhere on your network and verify remediation before the CISA due date.",
+      "discussionPrompt": "How do you keep active vulnerability tracking clear and calm for non technical executives?",
       "tags": [
+        "CISA KEV",
         "Security",
-        "Identity",
-        "Cloud"
+        "Patching"
       ]
     }
   ],
@@ -138,10 +138,10 @@
     "theme": "navy-amber",
     "leaderName": "Nic Carroll",
     "leaderRole": "NicCarroll.org",
-    "summary": "Best in EdTech: How K, 12 Districts Can Master High Density Wi Fi Deployment for Modern Learning. Tool Spotlight: How My Automated Daily Tech Brief Turns Official Alerts Into a Morning Habit. Plus two practical classroom and leadership tech tips.",
+    "summary": "Best in EdTech: How K, 12 Districts Can Master High Density Wi Fi Deployment for Modern Learning. Tool Spotlight: How Reimagine IT Works: Five Repeatable Moves for Any IT Project. Plus two practical classroom and leadership tech tips.",
     "highlights": [
       "Best in EdTech: How K, 12 Districts Can Master High Density Wi Fi Deployment for Modern Learning",
-      "How to Use: Daily Tech Brief",
+      "How to Use: Reimagine IT",
       "Tech Tips: Find Anything on a Page Instantly and Know Your Everyday Menu Icons"
     ],
     "tiles": [
@@ -168,13 +168,13 @@
         "fullWidth": true,
         "headingColor": "primary",
         "bgStyle": "white",
-        "title": "How My Automated Daily Tech Brief Turns Official Alerts Into a Morning Habit",
-        "subtitle": "Keep technology leaders informed on practical Big Tech, CISA security, and education shifts in five minutes a morning without hunting through dozens of tabs.",
-        "text": "A scheduled workflow pulls official RSS and JSON alerts from Google, Microsoft, AWS, OpenAI, CISA, and education publications each morning, ranks practical impact, and publishes one clean page.",
+        "title": "How Reimagine IT Works: Five Repeatable Moves for Any IT Project",
+        "subtitle": "Replace months of siloed planning with a governed, repeatable project loop that works for an app, a process, or a campus initiative.",
+        "text": "Every project follows the exact same five moves: Frame it, Build it, Loop it, Launch it, and Tend it. The project owner, security, and operations sit in the room from hour one so guardrails are built in rather than bolted on.",
         "bullets": [
-          "Try This Week: Automate your daily information intake on a fixed schedule so you spend your morning thinking and leading people instead of scrolling for updates."
+          "Try This Week: Pick one recurring bottleneck this week, put the decision makers in one room for 60 minutes, frame the end goal, and leave with a working first draft instead of another meeting invite."
         ],
-        "qrUrl": "https://niccarroll.org/brief.html",
+        "qrUrl": "https://niccarroll.org/reimagine.html",
         "qrLabel": "Open Tool"
       },
       {
@@ -272,10 +272,10 @@
       "theme": "navy-amber",
       "leaderName": "Nic Carroll",
       "leaderRole": "NicCarroll.org",
-      "summary": "Best in EdTech: How K, 12 Districts Can Master High Density Wi Fi Deployment for Modern Learning. Tool Spotlight: How My Automated Daily Tech Brief Turns Official Alerts Into a Morning Habit. Plus two practical classroom and leadership tech tips.",
+      "summary": "Best in EdTech: How K, 12 Districts Can Master High Density Wi Fi Deployment for Modern Learning. Tool Spotlight: How Reimagine IT Works: Five Repeatable Moves for Any IT Project. Plus two practical classroom and leadership tech tips.",
       "highlights": [
         "Best in EdTech: How K, 12 Districts Can Master High Density Wi Fi Deployment for Modern Learning",
-        "How to Use: Daily Tech Brief",
+        "How to Use: Reimagine IT",
         "Tech Tips: Find Anything on a Page Instantly and Know Your Everyday Menu Icons"
       ],
       "tiles": [
@@ -302,13 +302,13 @@
           "fullWidth": true,
           "headingColor": "primary",
           "bgStyle": "white",
-          "title": "How My Automated Daily Tech Brief Turns Official Alerts Into a Morning Habit",
-          "subtitle": "Keep technology leaders informed on practical Big Tech, CISA security, and education shifts in five minutes a morning without hunting through dozens of tabs.",
-          "text": "A scheduled workflow pulls official RSS and JSON alerts from Google, Microsoft, AWS, OpenAI, CISA, and education publications each morning, ranks practical impact, and publishes one clean page.",
+          "title": "How Reimagine IT Works: Five Repeatable Moves for Any IT Project",
+          "subtitle": "Replace months of siloed planning with a governed, repeatable project loop that works for an app, a process, or a campus initiative.",
+          "text": "Every project follows the exact same five moves: Frame it, Build it, Loop it, Launch it, and Tend it. The project owner, security, and operations sit in the room from hour one so guardrails are built in rather than bolted on.",
           "bullets": [
-            "Try This Week: Automate your daily information intake on a fixed schedule so you spend your morning thinking and leading people instead of scrolling for updates."
+            "Try This Week: Pick one recurring bottleneck this week, put the decision makers in one room for 60 minutes, frame the end goal, and leave with a working first draft instead of another meeting invite."
           ],
-          "qrUrl": "https://niccarroll.org/brief.html",
+          "qrUrl": "https://niccarroll.org/reimagine.html",
           "qrLabel": "Open Tool"
         },
         {
@@ -2027,20 +2027,6 @@
       ]
     },
     {
-      "id": "google-cloud-lookerbringsgovernedbusiness",
-      "pillar": "big-tech",
-      "source": "Google Cloud Blog",
-      "title": "Looker brings governed business metrics to the Data agent in ChatGPT Work",
-      "url": "https://cloud.google.com/blog/products/business-intelligence/looker-governed-metrics-for-the-data-agent-in-chatgpt-work/",
-      "published": "2026-12-18",
-      "summary": "Today, we’re introducing the Looker plugin for the Data agent in ChatGPT Work . The plugin connects ChatGPT Work directly to the Looker semantic layer, so your teams can ask business questions in plain language and build interactive charts.",
-      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
-      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
-      "tags": [
-        "AI and Agents"
-      ]
-    },
-    {
       "id": "google-cloud-theyearingooglecloud2026",
       "pillar": "big-tech",
       "source": "Google Cloud Blog",
@@ -2052,6 +2038,20 @@
       "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
       "tags": [
         "Cloud"
+      ]
+    },
+    {
+      "id": "google-cloud-lookerbringsgovernedbusiness",
+      "pillar": "big-tech",
+      "source": "Google Cloud Blog",
+      "title": "Looker brings governed business metrics to the Data agent in ChatGPT Work",
+      "url": "https://cloud.google.com/blog/products/business-intelligence/looker-governed-metrics-for-the-data-agent-in-chatgpt-work/",
+      "published": "2026-12-18",
+      "summary": "Today, we’re introducing the Looker plugin for the Data agent in ChatGPT Work . The plugin connects ChatGPT Work directly to the Looker semantic layer, so your teams can ask business questions in plain language and build interactive charts.",
+      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
+      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
+      "tags": [
+        "AI and Agents"
       ]
     },
     {
@@ -2176,11 +2176,11 @@
       ]
     },
     {
-      "id": "google-cloud-codebehindtheairgapshipatclo",
+      "id": "google-cloud-buildinthecloudshipbehindthe",
       "pillar": "big-tech",
       "source": "Google Cloud Blog",
-      "title": "Code behind the air gap, ship at cloud speed: High side DevX with Google Antigravity on Google Distributed Cloud",
-      "url": "https://cloud.google.com/blog/topics/hybrid-cloud/high-side-devx-with-antigravity-on-google-distributed-cloud/",
+      "title": "Build in the cloud, ship behind the air gap: Cloud speed DevX with GDC Sandbox",
+      "url": "https://cloud.google.com/blog/topics/hybrid-cloud/develop-for-behind-the-air-gap-with-gdc-sandbox/",
       "published": "",
       "summary": "Update from Google Cloud Blog covering practical platform and operational changes.",
       "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
@@ -2191,11 +2191,11 @@
       ]
     },
     {
-      "id": "google-cloud-buildinthecloudshipbehindthe",
+      "id": "google-cloud-codebehindtheairgapshipatclo",
       "pillar": "big-tech",
       "source": "Google Cloud Blog",
-      "title": "Build in the cloud, ship behind the air gap: Cloud speed DevX with GDC Sandbox",
-      "url": "https://cloud.google.com/blog/topics/hybrid-cloud/develop-for-behind-the-air-gap-with-gdc-sandbox/",
+      "title": "Code behind the air gap, ship at cloud speed: High side DevX with Google Antigravity on Google Distributed Cloud",
+      "url": "https://cloud.google.com/blog/topics/hybrid-cloud/high-side-devx-with-antigravity-on-google-distributed-cloud/",
       "published": "",
       "summary": "Update from Google Cloud Blog covering practical platform and operational changes.",
       "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
@@ -2268,7 +2268,7 @@
       "source": "Tool Walkthrough · Reimagine IT",
       "title": "How Reimagine IT Works: Five Repeatable Moves for Any IT Project",
       "url": "https://niccarroll.org/reimagine.html",
-      "published": "2026-12-19",
+      "published": "2026-12-20",
       "summary": "Purpose: Replace months of siloed planning with a governed, repeatable project loop that works for an app, a process, or a campus initiative. How it functions: Every project follows the exact same five moves: Frame it, Build it, Loop it, Launch it, and Tend it. The project owner, security, and operations sit in the room from hour one so guardrails are built in rather than bolted on.",
       "leaderTakeaway": "Pick one recurring bottleneck this week, put the decision makers in one room for 60 minutes, frame the end goal, and leave with a working first draft instead of another meeting invite.",
       "discussionPrompt": "What is one project in your queue right now that would move faster if you ran a repeatable five step loop with security and operations in the room from day one?",
@@ -2287,7 +2287,7 @@
       "source": "Tool Walkthrough · K12 AI Playbook",
       "title": "How the K12 AI Playbook Functions: 24 Live Tools Built on Google Workspace",
       "url": "https://niccarroll.org/k12-playbook.html",
-      "published": "2026-12-19",
+      "published": "2026-12-20",
       "summary": "Purpose: Help educators and district staff build safe, practical operational tools inside Google Workspace without waiting years for custom vendor software. How it functions: Each tool shares one clean Material Design 3 Light template backed by Google Sheets and Apps Script, with built in Georgia standards lookup, offline first saving, and zero external API keys required.",
       "leaderTakeaway": "Standardize on one shared template and one copy and deploy guide (niccarroll.org/k12-directions) so every new tool looks, saves, and backs up the exact same way.",
       "discussionPrompt": "If your staff had one shared, governed template for building simple Google Sheets backed tools, which spreadsheet headache would disappear first?",
@@ -2306,7 +2306,7 @@
       "source": "Tool Walkthrough · NextGen SIS",
       "title": "How NextGen SIS Stays Fast and Reliable Under Real School Day Load",
       "url": "https://niccarroll.org/showcase.html#sis",
-      "published": "2026-12-19",
+      "published": "2026-12-20",
       "summary": "Purpose: Demonstrate how a district self hosted student information system can keep full data ownership while meeting enterprise reliability expectations. How it functions: Runs as a containerized web app with shared cached district reports, paginated state reporting checks, and single query teacher home pages. Load tested with 42 machines simulating 10,332 concurrent users and 387,677 pages served in 26 minutes.",
       "leaderTakeaway": "Build automated nightly quality checks and real load testing into your release rhythm so performance and reliability are measured every week, not guessed on the first day of school.",
       "discussionPrompt": "How does your team test whether mission critical campus systems will hold up on the busiest morning of the semester before users hit them?",
@@ -2325,7 +2325,7 @@
       "source": "Tool Walkthrough · EduSite CMS",
       "title": "How EduSite Keeps Every School Website Accessible and On Brand Consistently",
       "url": "https://niccarroll.org/showcase.html#edusite",
-      "published": "2026-12-19",
+      "published": "2026-12-20",
       "summary": "Purpose: Give districts one accessible Section 508 and 504 website platform so every school site stays compliant without duplicating design work. How it functions: Separates content from design through an uploadable district brand package. Colors, contrast ratios, typography, and accessible layouts are enforced automatically across every school page.",
       "leaderTakeaway": "Lock accessibility and brand contrast into the template layer and test it automatically before publishing, so compliance happens by default instead of through manual audits.",
       "discussionPrompt": "Where does website accessibility or brand drift usually creep in across your schools or departments?",
@@ -2344,7 +2344,7 @@
       "source": "Tool Walkthrough · RosterEditor",
       "title": "How RosterEditor Fixes OneRoster Files Before Classroom Logins Break",
       "url": "https://rostereditor.niccarroll.org",
-      "published": "2026-12-19",
+      "published": "2026-12-20",
       "summary": "Purpose: Let IT teams inspect, validate, and clean OneRoster 1.1 and 1.2 files immediately without waiting on support tickets. How it functions: Loads standard OneRoster CSV bundles directly in the browser, flags missing links or schema mismatches, lets staff fix records visually, and exports clean, validated files ready for sync.",
       "leaderTakeaway": "Run every roster export through a repeatable validation check before pushing to identity and learning platforms so sync errors never reach teachers on Monday morning.",
       "discussionPrompt": "How much time does your team spend each semester chasing down broken roster syncs and missing class enrollments?",
@@ -2363,7 +2363,7 @@
       "source": "Tool Walkthrough · Resume Builder",
       "title": "How One Structured File Powers Seven Consistent Career Documents",
       "url": "https://niccarroll.org/showcase.html#resume-builder",
-      "published": "2026-12-19",
+      "published": "2026-12-20",
       "summary": "Purpose: Eliminate version drift by separating career facts from visual layout so updates happen once and stay accurate everywhere. How it functions: Reads one structured JSON source of truth and renders seven clean resume styles plus a full portfolio site, keeping every date, credential, and metric aligned automatically.",
       "leaderTakeaway": "Apply the single source of truth pattern to your IT documentation, service catalogs, and board reports: update the data once and let templates render every view consistently.",
       "discussionPrompt": "Where in your IT department are people still copying and pasting the same facts into four different documents every month?",
@@ -2382,7 +2382,7 @@
       "source": "Tool Walkthrough · Daily Tech Brief",
       "title": "How My Automated Daily Tech Brief Turns Official Alerts Into a Morning Habit",
       "url": "https://niccarroll.org/brief.html",
-      "published": "2026-12-19",
+      "published": "2026-12-20",
       "summary": "Purpose: Keep technology leaders informed on practical Big Tech, CISA security, and education shifts in five minutes a morning without hunting through dozens of tabs. How it functions: A scheduled workflow pulls official RSS and JSON alerts from Google, Microsoft, AWS, OpenAI, CISA, and education publications each morning, ranks practical impact, and publishes one clean page.",
       "leaderTakeaway": "Automate your daily information intake on a fixed schedule so you spend your morning thinking and leading people instead of scrolling for updates.",
       "discussionPrompt": "What is your daily habit for tracking major platform releases and security alerts without letting news take over your morning?",
@@ -2401,7 +2401,7 @@
       "source": "Reimagining IT Leadership",
       "title": "The Modern Executive Tech Leader Wears Every Hat at Once",
       "url": "https://niccarroll.org/reimagine.html",
-      "published": "2026-12-19",
+      "published": "2026-12-20",
       "summary": "In one morning, an executive technology leader shifts from security risk, to instructional impact, to infrastructure budget, to coaching staff through change. The role is no longer managing tickets. It is unifying leadership, technology, innovation, and security around people.",
       "leaderTakeaway": "Stop treating CIO, CTO, and CISO thinking as separate silos. The strongest decisions happen when vision, architecture, and risk sit in the same room from minute one.",
       "discussionPrompt": "Which hat is hardest to balance in your meetings right now: innovation, security, budget, or people leadership?",
@@ -2418,7 +2418,7 @@
       "source": "Reimagining IT Leadership",
       "title": "Why AI Agents Build Real Literacy Faster Than Chatbot Workshops",
       "url": "https://niccarroll.org/k12-playbook.html",
-      "published": "2026-12-19",
+      "published": "2026-12-20",
       "summary": "Many institutions spend a year running AI literacy slide decks before letting staff solve a real bottleneck. When teams build practical workflows and agents around actual daily work, literacy grows organically because people see what works and where guardrails belong.",
       "leaderTakeaway": "Reclaim human capacity first. Pair domain experts with clear security guardrails and build one real workflow together instead of writing another policy binder.",
       "discussionPrompt": "Have you seen better adoption from broad AI literacy training, or from helping teams solve one real operational headache first?",
@@ -2434,7 +2434,7 @@
       "source": "Reimagining IT Leadership",
       "title": "Reimagining Project Delivery: From Months of Planning to Building in the Room",
       "url": "https://niccarroll.org/reimagine.html",
-      "published": "2026-12-19",
+      "published": "2026-12-20",
       "summary": "Traditional IT projects spend months scoping behind closed doors before users ever touch a screen. Putting the project owner, security, and operations in the same room turns months of handoffs into short, governed build loops.",
       "leaderTakeaway": "Speed does not require cutting corners. Security and accessibility move faster when experts build them in from hour one rather than bolting them on at launch.",
       "discussionPrompt": "What is one recurring campus or district project that takes months today only because the right decision makers are not in the room together?",
@@ -2450,7 +2450,7 @@
       "source": "Reimagining IT Leadership",
       "title": "Security as an Enabler of Teaching and Innovation, Not the Department of No",
       "url": "https://niccarroll.org/security.html",
-      "published": "2026-12-19",
+      "published": "2026-12-20",
       "summary": "When security teams only show up at the end of a project with a checklist, innovation slows to a crawl and shadow IT grows. When security leaders partner early with faculty, staff, and builders, campuses get safer systems and faster progress.",
       "leaderTakeaway": "Measure security leadership by how safely you help the institution move forward, not by how many requests you block.",
       "discussionPrompt": "How does your team bring security into new technology conversations early enough to say yes safely?",
@@ -2466,7 +2466,7 @@
       "source": "Reimagining IT Leadership",
       "title": "Small, Medium, or Large: Every IT Organization Carries the Same Expectations",
       "url": "https://niccarroll.org/showcase.html",
-      "published": "2026-12-19",
+      "published": "2026-12-20",
       "summary": "Small, medium, and large organizations all have to do the same core work and meet the same expectations to build a safe, secure, and reliable technology environment. The difference is staffing, and leadership clarity is what bridges the gap either way.",
       "leaderTakeaway": "Whether you lead a large division or a stretched team, focus on removing repetitive friction, aligning people around clear standards, and automating routine checks so your staff can focus on security and reliability.",
       "discussionPrompt": "What part of keeping a safe, secure, and reliable environment feels hardest to scale at your organization's current size?",
@@ -2482,7 +2482,7 @@
       "source": "Reimagining IT Leadership",
       "title": "Why Clean Identity and Access Management Unlocks Everything Else",
       "url": "https://niccarroll.org/showcase.html",
-      "published": "2026-12-19",
+      "published": "2026-12-20",
       "summary": "Every new AI tool, portal, and classroom platform depends on knowing who someone is and what they should access. Without clean rostering and role based access, even the best software creates friction and risk.",
       "leaderTakeaway": "Invest in identity hygiene before buying the next shiny platform. Clean roles protect data and make single sign on invisible for students and staff.",
       "discussionPrompt": "Where does identity or access friction slow your students and staff down the most today?",
@@ -2765,25 +2765,25 @@
   ],
   "dailyDrafts": [
     {
-      "id": "daily-roundup-2026-12-19",
+      "id": "daily-roundup-2026-12-20",
       "pillar": "edtech",
       "pillarName": "Daily Brief Roundup",
       "audience": "P20",
       "angle": "Daily 3 item executive briefing linking to niccarroll.org/brief.html",
-      "post": "Three practical shifts on my radar today for education and technology leaders (December 19, 2026):\n\n• EdTech K12: How K, 12 Districts Can Master High Density Wi Fi Deployment for Modern Learning.\n• Google Workspace Updates: New Workspace MCP and CLI updates and Workspace Studio approval controls.\n• Microsoft Security Blog: Microsoft named an Overall Leader in the KuppingerCole Analysts Leadership Compass AI SPM 2026.\n\nNone of this is hype. Each one touches how IT and security teams protect people, simplify systems, and free up time for real work.\n\nI pulled the takeaways and source links into today's Daily Tech Brief on niccarroll.org/brief.\n\nWhich of these is showing up on your team's agenda this week?\n\n#EdTech #TechLeadership #HigherEdIT",
+      "post": "Three practical shifts on my radar today for education and technology leaders (December 20, 2026):\n\n• EdTech K12: How K, 12 Districts Can Master High Density Wi Fi Deployment for Modern Learning.\n• Google Workspace Updates: New Workspace MCP and CLI updates and Workspace Studio approval controls.\n• Microsoft Security Blog: Microsoft named an Overall Leader in the KuppingerCole Analysts Leadership Compass AI SPM 2026.\n\nNone of this is hype. Each one touches how IT and security teams protect people, simplify systems, and free up time for real work.\n\nI pulled the takeaways and source links into today's Daily Tech Brief on niccarroll.org/brief.\n\nWhich of these is showing up on your team's agenda this week?\n\n#EdTech #TechLeadership #HigherEdIT",
       "sourceUrl": "https://niccarroll.org/brief.html"
     },
     {
-      "id": "daily-leadership-2026-12-19",
+      "id": "daily-leadership-2026-12-20",
       "pillar": "leadership",
       "pillarName": "Reimagining IT Leadership",
       "audience": "P20",
-      "angle": "Why AI Agents Build Real Literacy Faster Than Chatbot Workshops",
-      "post": "Being an executive technology leader today is rarely about wearing one title.\n\nMany institutions spend a year running AI literacy slide decks before letting staff solve a real bottleneck. When teams build practical workflows and agents around actual daily work, literacy grows organically because people see what works and where guardrails belong.\n\nReclaim human capacity first. Pair domain experts with clear security guardrails and build one real workflow together instead of writing another policy binder.\n\nThis is why I focus so much on reimagining what IT can be. It is not about chasing another tool. It is about leading people and blending vision, technology, innovation, and security into one clear direction.\n\nHave you seen better adoption from broad AI literacy training, or from helping teams solve one real operational headache first?\n\n#TechLeadership #CIO #CISO",
-      "sourceUrl": "https://niccarroll.org/k12-playbook.html"
+      "angle": "Reimagining Project Delivery: From Months of Planning to Building in the Room",
+      "post": "Being an executive technology leader today is rarely about wearing one title.\n\nTraditional IT projects spend months scoping behind closed doors before users ever touch a screen. Putting the project owner, security, and operations in the same room turns months of handoffs into short, governed build loops.\n\nSpeed does not require cutting corners. Security and accessibility move faster when experts build them in from hour one rather than bolting them on at launch.\n\nThis is why I focus so much on reimagining what IT can be. It is not about chasing another tool. It is about leading people and blending vision, technology, innovation, and security into one clear direction.\n\nWhat is one recurring campus or district project that takes months today only because the right decision makers are not in the room together?\n\n#TechLeadership #CIO #CISO",
+      "sourceUrl": "https://niccarroll.org/reimagine.html"
     },
     {
-      "id": "daily-bigtech-2026-12-19",
+      "id": "daily-bigtech-2026-12-20",
       "pillar": "big-tech",
       "pillarName": "Big Tech and AI",
       "audience": "P20",
@@ -2792,7 +2792,7 @@
       "sourceUrl": "http://workspaceupdates.googleblog.com/2026/12/new-workspace-mcp-and-cli-updates-and-workspace-studio-approval-controls.html"
     },
     {
-      "id": "daily-security-2026-12-19",
+      "id": "daily-security-2026-12-20",
       "pillar": "security",
       "pillarName": "Cybersecurity Alerts",
       "audience": "Higher Ed",
@@ -2801,16 +2801,47 @@
       "sourceUrl": "https://www.microsoft.com/en-us/security/blog/2026/12/15/microsoft-named-an-overall-leader-in-the-kuppingercole-analysts-leadership-compass-ai-spm-2026/"
     },
     {
-      "id": "daily-walkthrough-2026-12-19",
+      "id": "daily-walkthrough-2026-12-20",
       "pillar": "how-it-works",
       "pillarName": "How It Works Walkthrough",
       "audience": "P20",
-      "angle": "How My Automated Daily Tech Brief Turns Official Alerts Into a Morning Habit",
-      "post": "Talking about reimagining IT is easy. Showing how the work actually functions and how to repeat it consistently is what helps teams move.\n\nPurpose: Keep technology leaders informed on practical Big Tech, CISA security, and education shifts in five minutes a morning without hunting through dozens of tabs.\n\nHow it functions: A scheduled workflow pulls official RSS and JSON alerts from Google, Microsoft, AWS, OpenAI, CISA, and education publications each morning, ranks practical impact, and publishes one clean page.\n\nHow to do it consistently: Automate your daily information intake on a fixed schedule so you spend your morning thinking and leading people instead of scrolling for updates.\n\nSee it live: niccarroll.org/brief\n\nWhat is your daily habit for tracking major platform releases and security alerts without letting news take over your morning?\n\n#ReimagineIT #EdTech #TechLeadership",
-      "sourceUrl": "https://niccarroll.org/brief.html"
+      "angle": "How Reimagine IT Works: Five Repeatable Moves for Any IT Project",
+      "post": "Talking about reimagining IT is easy. Showing how the work actually functions and how to repeat it consistently is what helps teams move.\n\nPurpose: Replace months of siloed planning with a governed, repeatable project loop that works for an app, a process, or a campus initiative.\n\nHow it functions: Every project follows the exact same five moves: Frame it, Build it, Loop it, Launch it, and Tend it. The project owner, security, and operations sit in the room from hour one so guardrails are built in rather than bolted on.\n\nHow to do it consistently: Pick one recurring bottleneck this week, put the decision makers in one room for 60 minutes, frame the end goal, and leave with a working first draft instead of another meeting invite.\n\nSee it live: niccarroll.org/reimagine\n\nWhat is one project in your queue right now that would move faster if you ran a repeatable five step loop with security and operations in the room from day one?\n\n#ReimagineIT #EdTech #TechLeadership",
+      "sourceUrl": "https://niccarroll.org/reimagine.html"
     }
   ],
   "archive": [
+    {
+      "date": "2026-12-20",
+      "dateLabel": "Sunday, December 20, 2026",
+      "month": "December 2026",
+      "focusPillar": "security",
+      "focusName": "Cybersecurity Alerts",
+      "summary": "Today's focus is Cybersecurity Alerts: Practical advisories and vulnerability alerts translated for technology leaders and cabinets.",
+      "items": [
+        {
+          "pillar": "edtech",
+          "source": "EdTech K12",
+          "title": "How K, 12 Districts Can Master High Density Wi Fi Deployment for Modern Learning",
+          "url": "https://edtechmagazine.com/k12/article/2026/12/how-k-12-districts-can-master-high-density-wi-fi-deployment-modern-learning-perfcon",
+          "takeaway": "Look past the feature announcement and ask how this changes daily work for teachers, faculty, students, and support staff."
+        },
+        {
+          "pillar": "leadership",
+          "source": "Reimagining IT Leadership",
+          "title": "Reimagining Project Delivery: From Months of Planning to Building in the Room",
+          "url": "https://niccarroll.org/reimagine.html",
+          "takeaway": "Speed does not require cutting corners. Security and accessibility move faster when experts build them in from hour one rather than bolting them on at launch."
+        },
+        {
+          "pillar": "big-tech",
+          "source": "Google Workspace Updates",
+          "title": "New Workspace MCP and CLI updates and Workspace Studio approval controls",
+          "url": "http://workspaceupdates.googleblog.com/2026/12/new-workspace-mcp-and-cli-updates-and-workspace-studio-approval-controls.html",
+          "takeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear."
+        }
+      ]
+    },
     {
       "date": "2026-12-19",
       "dateLabel": "Saturday, December 19, 2026",

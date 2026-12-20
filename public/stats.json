@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T15:58:21Z",
+  "updatedAt": "2026-12-20T16:15:43Z",
   "window": "Last 30 Days",
   "source": "niccarroll.org anonymous click and download counters (zero cookies, zero visitor IDs)",
   "topDownloads": [
@@ -17,6 +17,12 @@
     }
   ],
   "topClicks": [
+    {
+      "id": "nist_fips_199_and_the_nist_glossary",
+      "label": "Nist Fips 199 And The Nist Glossary",
+      "url": "",
+      "count": 1
+    },
     {
       "id": "reimagine_html",
       "label": "Reimagine Html",
@@ -41,7 +47,13 @@
       "id": "home",
       "label": "Home",
       "url": "",
-      "count": 67
+      "count": 78
+    },
+    {
+      "id": "fact_vs_myth_cloud_privacy",
+      "label": "Fact Vs Myth Cloud Privacy",
+      "url": "",
+      "count": 26
     },
     {
       "id": "brief_html",
@@ -148,12 +160,6 @@
     {
       "id": "installments_vol_39_html",
       "label": "Installments Vol 39 Html",
-      "url": "",
-      "count": 4
-    },
-    {
-      "id": "installments_html",
-      "label": "Installments Html",
       "url": "",
       "count": 4
     }
