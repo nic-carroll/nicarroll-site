@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Nic Carroll (niccarroll.org)">
+<title>Verify Authenticity · Nic Carroll</title>
+<meta name="description" content="Verify that any file, resume PDF, playbook tool, or brand asset came unchanged from niccarroll.org using SHA-256 cryptographic checksums checked privately in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nic Carroll">
+<meta property="og:title" content="Verify Authenticity · Nic Carroll">
+<meta property="og:description" content="Verify that any file, resume PDF, playbook tool, or brand asset came unchanged from niccarroll.org using SHA-256 cryptographic checksums checked privately in your browser.">
+<meta property="og:url" content="https://niccarroll.org/verify.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://niccarroll.org/verify.html">
+<link rel="icon" href="brand/favicon.ico" sizes="32x32"><link rel="icon" href="brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="brand/icon-180.png">
+<link rel="stylesheet" href="schemes.css">
+<script src="schemes.js?v=20261208"></script>
+<script src="resume-modal.js?v=20261208b" defer></script>
+<link rel="stylesheet" href="phone.css">
+<script src="phone.js" defer></script>
+<style>
+  @font-face { font-family: "Bricolage"; src: url("fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 200 800; font-display: swap; }
+  @font-face { font-family: "Public Sans"; src: url("fonts/public-sans-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 100 900; font-display: swap; }
+  :root { --surface: #ffffff; --ink: #0f1c2e; --ink-soft: #4d5b6e; --line: #d9e0e9; --ok: #1b7f46; --ok-soft: #e6f5ec; --warn: #9a2432; --warn-soft: #fcecee; --display: "Bricolage", "Arial Narrow", sans-serif; --body: "Public Sans", system-ui, sans-serif; --code: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.65 var(--body); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: min(1180px, 100% - 48px); margin-inline: auto; }
+  .skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; z-index: 99; background: #fff; color: #000; padding: 8px 12px; border-radius: 8px; }
+  .nav { position: fixed; inset: 0 0 auto; z-index: 40; background: color-mix(in srgb, var(--night) 92%, transparent); backdrop-filter: blur(10px); box-shadow: 0 1px 0 rgba(255,255,255,.08); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .mark { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font: 700 18px var(--display); white-space: nowrap; }
+  .mark small { font: 500 15px var(--body); color: #b4c4d8; }
+  .nav nav { display: flex; gap: 4px; align-items: center; margin-left: auto; }
+  .nav nav > a, .menu > summary { color: #dbe7f5; text-decoration: none; font: 500 15px/1 var(--body); padding: 10px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap; list-style: none; }
+  .menu > summary::-webkit-details-marker { display: none; }
+  .menu > summary::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-3px) rotate(45deg); transition: transform .15s; }
+  .menu[open] > summary::after { transform: translateY(1px) rotate(225deg); }
+  .nav nav > a:hover, .menu > summary:hover, .menu[open] > summary { color: #fff; background: rgba(255,255,255,.1); }
+  .menu { position: relative; }
+  .menu:nth-of-type(n+2) > div { left: auto; right: 0; }
+  .menu > div { position: absolute; top: 46px; left: 0; background: #fff; border-radius: 16px; padding: 8px; min-width: 300px; display: grid; gap: 2px; box-shadow: var(--elev-4); z-index: 60; }
+  .menu > div a { display: grid; gap: 2px; padding: 10px 12px; border-radius: 10px; text-decoration: none; color: #0f1c2e; background: none; }
+  .menu > div a:hover { background: var(--sky-soft); }
+  .menu > div b { font: 600 15.5px/1.2 var(--body); } .menu > div span { font-size: 13.5px; color: #4d5b6e; }
+  .follow { display: inline-flex; align-items: center; gap: 7px; margin-left: 8px; padding: 9px 15px 9px 12px; border-radius: 999px; border: 1.5px solid var(--amber); color: #fff; text-decoration: none; font: 600 15px/1 var(--body); white-space: nowrap; transition: background .15s, color .15s; }
+  .follow svg { width: 16px; height: 16px; color: var(--amber); } .follow i { font-style: normal; }
+  .follow:hover { background: var(--accent-fill); color: var(--on-accent); border-color: transparent; } .follow:hover svg { color: inherit; }
+  @media (max-width: 1120px) { .follow i { display: none; } } @media (max-width: 900px) { .follow { margin-left: auto; } .follow i { display: inline; } } @media (max-width: 420px) { .follow i { display: none; } }
+  .nav nav > a.nav-cta { background: var(--accent-fill); color: var(--on-accent); font-weight: 600; margin-left: 6px; }
+  .nav nav > a.nav-cta:hover { background: var(--accent-fill-hover); color: var(--on-accent); }
+  .mark .logo { width: 40px; height: 40px; flex: none; } .mark .logo .lp { stroke: var(--amber); } .mark .logo .nn { stroke: #fff; }
+
+  header.hero { background: var(--night); color: #fff; padding: 132px 0 64px; }
+  .prompt { display: inline-block; font: 600 12.5px/1 var(--code); letter-spacing: .12em; text-transform: uppercase; color: var(--amber); margin-bottom: 14px; }
+  header.hero h1 { font: 800 clamp(2.1rem, 4.4vw, 3.4rem)/1.08 var(--display); margin: 0 0 18px; }
+  header.hero h1 em { font-style: normal; color: var(--amber); }
+  .lede { max-width: 68ch; font-size: 18px; color: #dbe7f5; margin: 0; }
+  .fp-pill { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; padding: 10px 16px; border-radius: 14px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); font: 500 13.5px/1.3 var(--code); color: #fff; }
+  .fp-pill span { color: var(--amber); text-transform: uppercase; font-size: 11px; letter-spacing: .08em; }
+
+  main.wrap { padding: 48px 0 80px; display: grid; gap: 44px; }
+  .tag { display: inline-block; font: 700 12px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 8px; }
+  h2 { font: 700 clamp(1.5rem, 2.6vw, 2.05rem)/1.18 var(--display); margin: 0 0 14px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 28px; box-shadow: var(--elev-1); }
+  .drop { display: grid; place-items: center; gap: 10px; padding: 36px 24px; border: 2px dashed var(--line); border-radius: 16px; background: var(--paper); text-align: center; cursor: pointer; transition: border-color .15s, background .15s; }
+  .drop:hover, .drop.drag { border-color: var(--link); background: var(--sky-soft); }
+  .drop strong { font: 700 19px/1.25 var(--display); }
+  .drop span { color: var(--ink-soft); font-size: 15px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; padding: 11px 18px; font: 600 15px/1 var(--body); cursor: pointer; text-decoration: none; }
+  .btn-primary { background: var(--accent-fill); color: var(--on-accent); }
+  .btn-primary:hover { background: var(--accent-fill-hover); }
+  .btn-ghost { background: var(--sky-soft); color: var(--link); }
+  .hash-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .hash-row input { flex: 1 1 320px; min-width: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; font: 400 14px/1.3 var(--code); color: var(--ink); background: #fff; }
+  .result { margin-top: 18px; padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line); display: none; }
+  .result.show { display: block; }
+  .result.ok { background: var(--ok-soft); border-color: #9dd5b4; color: #0e4727; }
+  .result.bad { background: var(--warn-soft); border-color: #e6aeb5; color: #6e1520; }
+  .result code { font-family: var(--code); font-size: 13px; word-break: break-all; }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  th { font: 700 12px/1.2 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); background: var(--paper); }
+  tr:last-child td { border-bottom: 0; }
+  td.mono { font-family: var(--code); font-size: 13px; color: var(--ink-soft); }
+  .copy-btn { border: 1px solid var(--line); background: #fff; color: var(--link); border-radius: 999px; padding: 6px 12px; font: 600 12.5px/1 var(--body); cursor: pointer; white-space: nowrap; }
+  .copy-btn:hover { background: var(--sky-soft); }
+  .filter { width: min(360px, 100%); padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; font: 400 15px/1.3 var(--body); margin-bottom: 14px; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--ink-soft); font-size: 14.5px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  @media (max-width: 900px) { .nav nav { display: none; } .mark small { display: none; } header.hero { padding-top: 112px; } }
+</style>
+<link rel="stylesheet" href="term.css">
+<script src="term.js" defer></script>
+<script src="titlecase.js" defer></script>
+<script src="track.js" defer></script>
+</head>
+<body data-nc-watermark="niccarroll.org">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="mark" href="/"><svg class="logo" viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(8 12) scale(.86)" fill="none" stroke-linecap="round"><path class="lp" transform="translate(2 2)" stroke-width="5" d="M104 22 C70 6 22 40 14 88 C11 108 30 112 48 104 C66 96 80 84 90 70"/><path class="nn" transform="translate(6 8) scale(.9)" stroke-width="7" stroke-linejoin="miter" stroke-miterlimit="12" d="M20 88 C40 76 56 52 64 24 L58 94 C64 62 80 32 100 10"/></g></svg><span>Nic Carroll<small>, Ed.S., CISSP, CETL</small></span></a>
+    <nav aria-label="Site">
+      <details class="menu"><summary>About</summary><div>
+        <a href="/#approach"><b>How I Lead</b><span>The principles behind every team</span></a>
+        <a href="/#experience"><b>Experience</b><span>CIO, CTO, and CISO roles</span></a>
+        <a href="/#credentials"><b>Credentials</b><span>Education, certifications, boards</span></a>
+        <a href="brand.html"><b>Brand</b><span>Logos, colors, and downloads</span></a>
+      </div></details>
+      <a href="index.html?resume=all" data-resume="all" aria-haspopup="dialog">Resume</a>
+      <details class="menu"><summary>Work</summary><div>
+        <a href="reimagine.html"><b>Reimagine IT Framework</b><span>Agent loops and human decisions across tech, AI, projects, and product</span></a>
+        <a href="brief.html"><b>Daily Tech Brief</b><span>Top daily shifts in EdTech, security, and IT leadership</span></a>
+        <a href="/#agents"><b>AI Agents, Jobs, and Skills</b><span>The library behind the work</span></a>
+        <a href="k12-directions.html"><b>K12 Click by Click Directions</b><span>Build with free Gemini, step by step</span></a>
+        <a href="k12-playbook.html"><b>K12 AI Playbook</b><span>School staff build their own tools in Gemini</span></a>
+        <a href="showcase.html"><b>Tool Showcase</b><span>Real screens from the tools I built</span></a>
+        <a href="/#building"><b>Things I'm Building</b><span>Every product and prototype</span></a>
+        <a href="/#cases"><b>Case Studies</b><span>The challenge, what I did, what changed</span></a>
+        <a href="security.html"><b>Security</b><span>How I protect what I build</span></a>
+      </div></details>
+      <a class="nav-cta" href="/#contact">Contact</a>
+    </nav>
+    <a class="follow" href="https://www.linkedin.com/in/nic-carroll/" target="_blank" rel="noopener me" aria-label="Follow Nic Carroll on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span>Follow <i>on LinkedIn</i></span></a>
+  </div>
+</header>
+<header class="hero">
+  <div class="wrap">
+    <span class="prompt">Digital Watermark and Authenticity</span>
+    <h1>Verify Original Works From <em>niccarroll.org</em></h1>
+    <p class="lede">Every downloadable resume PDF, K12 Playbook file, agent markdown file, and brand asset published on niccarroll.org has a SHA-256 fingerprint recorded in a public manifest. Drop a file here to verify it privately in your browser. Nothing is uploaded.</p>
+    <div class="fp-pill"><span>Manifest Fingerprint</span><strong id="manifest-fp">Loading...</strong></div>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <section class="card" aria-labelledby="checker-h">
+    <span class="tag">01 · Check a File or Checksum</span>
+    <h2 id="checker-h">Confirm a Copy Is Authentic</h2>
+    <label class="drop" id="dropzone" for="file-input">
+      <strong>Drop a downloaded file here</strong>
+      <span>or click to choose a PDF, HTML, SVG, PNG, JSON, or text file. Checked locally with Web Crypto SHA-256.</span>
+      <input id="file-input" type="file" hidden>
+    </label>
+    <div class="hash-row">
+      <input id="hash-input" type="text" placeholder="Or paste a 64 character SHA-256 checksum" aria-label="SHA-256 checksum">
+      <button class="btn btn-primary" id="hash-btn" type="button">Verify Checksum</button>
+    </div>
+    <div id="result" class="result" role="status" aria-live="polite"></div>
+  </section>
+
+  <section aria-labelledby="manifest-h">
+    <span class="tag">02 · Published Manifest</span>
+    <h2 id="manifest-h">Official File Fingerprints</h2>
+    <p style="margin-top:0;color:var(--ink-soft)">Generated automatically from the repository in <a href="authenticity.json" style="color:var(--link)">authenticity.json</a> and verified during deployment.</p>
+    <input id="filter" class="filter" type="search" placeholder="Filter by file name or path" aria-label="Filter official files">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>File</th><th>SHA-256 Fingerprint</th><th>Size</th><th></th></tr></thead>
+        <tbody id="manifest-rows"><tr><td colspan="4">Loading manifest...</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>Original work by Nic Carroll, Ed.S., CISSP, CETL</span><a href="security.html">Security</a><a href="/">Back to the main site</a></div></footer>
+<script>
+(() => {
+  const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fmtSize = b => b < 1024 ? b + " B" : b < 1048576 ? (b / 1024).toFixed(1) + " KB" : (b / 1048576).toFixed(2) + " MB";
+  let byHash = new Map();
+  let allFiles = [];
+
+  const resultEl = document.getElementById("result");
+  const showResult = (ok, html) => {
+    resultEl.className = "result show " + (ok ? "ok" : "bad");
+    resultEl.innerHTML = html;
+  };
+
+  function checkHash(raw, label) {
+    const hash = String(raw || "").trim().toLowerCase();
+    if (!/^[a-f0-9]{64}$/.test(hash)) {
+      showResult(false, "<strong>Invalid checksum.</strong> Enter a full 64 character SHA-256 hexadecimal string.");
+      return;
+    }
+    const match = byHash.get(hash);
+    if (match) {
+      showResult(true, `<strong>Verified original from niccarroll.org.</strong><br>${label ? esc(label) + " matches " : "Matches "}<code>${esc(match.path)}</code>.<br><code>${esc(hash)}</code>`);
+    } else {
+      showResult(false, `<strong>No match in the current official manifest.</strong><br>${label ? esc(label) + " has " : "Checksum "}<code>${esc(hash)}</code>. It may have been modified, or it may be an older version replaced in a newer release.`);
+    }
+  }
+
+  function renderRows(filterText) {
+    const q = String(filterText || "").trim().toLowerCase();
+    const list = q ? allFiles.filter(f => f.path.toLowerCase().includes(q) || f.sha256.includes(q)) : allFiles;
+    const body = document.getElementById("manifest-rows");
+    if (!list.length) {
+      body.innerHTML = '<tr><td colspan="4">No files match that filter.</td></tr>';
+      return;
+    }
+    body.innerHTML = list.map(f => `<tr><td><a href="${esc(f.path)}" style="color:var(--link);text-decoration:none">${esc(f.path)}</a></td><td class="mono">${esc(f.sha256.slice(0, 16))}...${esc(f.sha256.slice(-8))}</td><td>${esc(fmtSize(f.bytes))}</td><td><button class="copy-btn" type="button" data-hash="${esc(f.sha256)}">Copy</button></td></tr>`).join("");
+  }
+
+  fetch("authenticity.json", { cache: "no-cache" }).then(r => r.json()).then(m => {
+    document.getElementById("manifest-fp").textContent = m.fingerprint;
+    allFiles = m.files || [];
+    byHash = new Map(allFiles.map(f => [f.sha256.toLowerCase(), f]));
+    renderRows("");
+  }).catch(() => {
+    document.getElementById("manifest-fp").textContent = "Unavailable";
+    document.getElementById("manifest-rows").innerHTML = '<tr><td colspan="4">Could not load authenticity.json.</td></tr>';
+  });
+
+  document.getElementById("manifest-rows").addEventListener("click", e => {
+    const btn = e.target.closest(".copy-btn");
+    if (!btn) return;
+    navigator.clipboard.writeText(btn.dataset.hash).then(() => {
+      const old = btn.textContent;
+      btn.textContent = "Copied";
+      setTimeout(() => { btn.textContent = old; }, 1200);
+    }).catch(() => {});
+  });
+
+  document.getElementById("filter").addEventListener("input", e => renderRows(e.target.value));
+  document.getElementById("hash-btn").addEventListener("click", () => checkHash(document.getElementById("hash-input").value, ""));
+
+  async function hashFile(file) {
+    if (!file) return;
+    try {
+      const buf = await file.arrayBuffer();
+      const digest = await crypto.subtle.digest("SHA-256", buf);
+      const hex = [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, "0")).join("");
+      document.getElementById("hash-input").value = hex;
+      checkHash(hex, file.name);
+    } catch (err) {
+      showResult(false, "<strong>Could not read that file.</strong> Try again in a modern browser.");
+    }
+  }
+
+  const dz = document.getElementById("dropzone");
+  const fi = document.getElementById("file-input");
+  fi.addEventListener("change", () => hashFile(fi.files && fi.files[0]));
+  dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("drag"); });
+  dz.addEventListener("dragleave", () => dz.classList.remove("drag"));
+  dz.addEventListener("drop", e => {
+    e.preventDefault();
+    dz.classList.remove("drag");
+    const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    hashFile(file);
+  });
+})();
+</script>
+</body>
+</html>

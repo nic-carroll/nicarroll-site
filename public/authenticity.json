@@ -1,0 +1,1397 @@
+{
+  "schema": "niccarroll-authenticity/v1",
+  "issuer": "Nic Carroll",
+  "domain": "https://niccarroll.org",
+  "watermark": "Original work by Nic Carroll (niccarroll.org)",
+  "verifyUrl": "https://niccarroll.org/verify.html",
+  "algorithm": "SHA-256",
+  "fingerprint": "469d8e6a47c9106fed480ce06a5d5c1b9417083ebdac22eaadecd0bd2a1b141c",
+  "count": 277,
+  "files": [
+    {
+      "path": "/Nic_Carroll_Resume.pdf",
+      "sha256": "c8d3e804bde9337eb8127a8aedb50021cdac262761d5cbeb363e8c5f2ea8e29a",
+      "bytes": 147207
+    },
+    {
+      "path": "/agents/all-products-monthly-security-reviewer.md",
+      "sha256": "2edab3f1b35c2c4d939b67e75aef420cef961932ded0660675ea6aa6b133761b",
+      "bytes": 1456
+    },
+    {
+      "path": "/agents/analytics-branding-rules.md",
+      "sha256": "2407b88ad0301b845f9a13a53109415be1b929557213f9e63db84a574e58ae8b",
+      "bytes": 3854
+    },
+    {
+      "path": "/agents/analytics-code-reviewer.md",
+      "sha256": "0bf542f77660e2198206ddcb1eca367b2286eb4cd8e3e5ffc65d06faaa06fbd4",
+      "bytes": 3212
+    },
+    {
+      "path": "/agents/analytics-code-style-rules.md",
+      "sha256": "6e6a2f518f8dec367bdec13ed8b78680d9201d2a384e900f15d3e322ab4a14ee",
+      "bytes": 1464
+    },
+    {
+      "path": "/agents/analytics-deep-research-agent.md",
+      "sha256": "74532354946a8f2d94b96f791f4dccfd18f7a9fb3de65eb7cee1074b5249263d",
+      "bytes": 3094
+    },
+    {
+      "path": "/agents/analytics-project-instructions.md",
+      "sha256": "587cb20956bdcb33660c39e75ce18b83be27b8db0819dd65d087b20a2eaf9ef5",
+      "bytes": 27763
+    },
+    {
+      "path": "/agents/analytics-qa-agent.md",
+      "sha256": "a6f32bc33de8f56d5d6a0f5e40a00909a23378ee67a5703b6b98f45b7f5314ed",
+      "bytes": 3495
+    },
+    {
+      "path": "/agents/analytics-react-rules.md",
+      "sha256": "4b402b91edca1a72989735032f0c2428d806cbaf2d6f79822d9bb79e58a0b0d7",
+      "bytes": 1328
+    },
+    {
+      "path": "/agents/analytics-security-rules.md",
+      "sha256": "71874f57ed3f574904f13b647f316640b4deef093f4a25ed34f3cb620bee727e",
+      "bytes": 1904
+    },
+    {
+      "path": "/agents/analytics-style-system-rules.md",
+      "sha256": "4c51b71ddd06ea19eb3939e2f2345d7109789a94760b3a5fd927415229cb2fff",
+      "bytes": 2866
+    },
+    {
+      "path": "/agents/analytics-testing-rules.md",
+      "sha256": "9b308725d0177bbeea0e3b70231fa6dc153c72895fa876967115ffaa0e72a6e5",
+      "bytes": 1601
+    },
+    {
+      "path": "/agents/analytics-weekly-data-update-checker.md",
+      "sha256": "9edec2879fb840d89c1a76dda104ee4717dbc4b05ffc991d4c118d5de8a2bc48",
+      "bytes": 1148
+    },
+    {
+      "path": "/agents/it-team-academic-technology-director.md",
+      "sha256": "579ee2b0b6d81e04b8dd4869f030d0935f33ab2dba1b431f738249b86c69af9a",
+      "bytes": 6265
+    },
+    {
+      "path": "/agents/it-team-accessibility-coordinator.md",
+      "sha256": "5d18701ddcaddfcb19a71741c2085f99b543abfed4e7b1ab812d62013ddd2c4a",
+      "bytes": 4942
+    },
+    {
+      "path": "/agents/it-team-adult-education-program-coordinator.md",
+      "sha256": "8021cac5da79c975b0654aaaccc892067f88d878ea0067e533efdf0116deaedc",
+      "bytes": 6465
+    },
+    {
+      "path": "/agents/it-team-adult-learning-lead.md",
+      "sha256": "d01fa90edf2ffbbfb8de7ba65b8f6a6f003fef30834c04202918cf71aba4f077",
+      "bytes": 4783
+    },
+    {
+      "path": "/agents/it-team-ai-engineer.md",
+      "sha256": "bb54f45c8b0aa62e3c00a3b0600c4ff9ba3fc0438c1d4d1cfaf477e8a1572f51",
+      "bytes": 4829
+    },
+    {
+      "path": "/agents/it-team-app-vetting-coordinator.md",
+      "sha256": "bb71df06a027595ded3fc883ddcc7c47fbfe2e5fe80a7c39bbb4bc5f417979fb",
+      "bytes": 6675
+    },
+    {
+      "path": "/agents/it-team-application-administrator.md",
+      "sha256": "27b18abe540f02007d25e566c2a4792eefc45cb0ec59a6f25e1ee56d065942a4",
+      "bytes": 4349
+    },
+    {
+      "path": "/agents/it-team-application-analyst.md",
+      "sha256": "2e49ca8b9a3042f793e5a362d598bfa183a8fa7adf264a589006c5f84e63c9ad",
+      "bytes": 4481
+    },
+    {
+      "path": "/agents/it-team-applications-lead.md",
+      "sha256": "eb552ca041fb8248136d09ee29e0fbde47e96f7691affa73adcc5735162c433c",
+      "bytes": 3686
+    },
+    {
+      "path": "/agents/it-team-appsec-engineer.md",
+      "sha256": "4c95e1b9cf369bc02abe88d841ef952248adf39c26042802a289db866737c623",
+      "bytes": 5559
+    },
+    {
+      "path": "/agents/it-team-architecture-projects-lead.md",
+      "sha256": "2354cd92adf1fcd5e69a4ecca417a91e8b43a344ba1840d583a731025cb85240",
+      "bytes": 4284
+    },
+    {
+      "path": "/agents/it-team-assistive-technology-specialist.md",
+      "sha256": "3fb523d5368874f399c6b6b36a2ed41bc64c6c8de05605e5135fbc345cbe8d06",
+      "bytes": 6246
+    },
+    {
+      "path": "/agents/it-team-av-classroom-specialist.md",
+      "sha256": "390262ffa76689f86864049888f6a4153368c89497f48effc69081cca8f2406b",
+      "bytes": 5227
+    },
+    {
+      "path": "/agents/it-team-awareness-coordinator.md",
+      "sha256": "91b0e8e4efda5ca679f364a474e9a54e08b672d0965635c2c0b0faf4085ccc41",
+      "bytes": 5226
+    },
+    {
+      "path": "/agents/it-team-bi-developer.md",
+      "sha256": "c9ba7c70aa0bb4dc749fa9d8b64a8b95cd394a900fa7a70ab2c6b44dc662860e",
+      "bytes": 4565
+    },
+    {
+      "path": "/agents/it-team-business-analyst.md",
+      "sha256": "5f5a3dd55f5a14c7bf41332b48342a5f6552883e93efbc831dd6eca13172a50a",
+      "bytes": 4878
+    },
+    {
+      "path": "/agents/it-team-business-relationship-manager.md",
+      "sha256": "c5cd77593a27375e728cf8db052775f2af86cfa0f00b5c468bcc1a334dcc0c24",
+      "bytes": 4669
+    },
+    {
+      "path": "/agents/it-team-change-manager.md",
+      "sha256": "6431700bcd91a0aed1f964696a33a56aa64113a3c38febf6193cb4955028e9bd",
+      "bytes": 5087
+    },
+    {
+      "path": "/agents/it-team-chief-ai-officer.md",
+      "sha256": "42d4ca39c1040d673a799cd3a75d3c5d9266cfc52d55025f9de0afad23778c33",
+      "bytes": 5403
+    },
+    {
+      "path": "/agents/it-team-chief-data-officer.md",
+      "sha256": "dfb8a560ea6335aee90d47bffe29ae9f3ee31e75341d8cbcd80e64cc3aaef570",
+      "bytes": 5368
+    },
+    {
+      "path": "/agents/it-team-chief-digital-officer.md",
+      "sha256": "d2565a820a1fef904d99ebca2febb4efc6d3a048d7def80098ad3b94cf60249f",
+      "bytes": 5288
+    },
+    {
+      "path": "/agents/it-team-cio.md",
+      "sha256": "958d0ecbf4188c93047eb8b6924e3a1c479f47bb4929e0e615b6caa1b01798b7",
+      "bytes": 5668
+    },
+    {
+      "path": "/agents/it-team-ciso.md",
+      "sha256": "c5e994314be53ecd75b4f02b681924cbacf6c306df1e9e1026e55f7ea1c16016",
+      "bytes": 5565
+    },
+    {
+      "path": "/agents/it-team-cloud-architect.md",
+      "sha256": "583ca764b1356ed06da84172fdbf8b6841e45cc231d71ce7dd0297d1ee7b3509",
+      "bytes": 4835
+    },
+    {
+      "path": "/agents/it-team-cloud-engineer.md",
+      "sha256": "ea7a4272b6621fa5537c9b61a8ed53c807def2dccc2431e9f43d307147c10e37",
+      "bytes": 4552
+    },
+    {
+      "path": "/agents/it-team-cloud-security-engineer.md",
+      "sha256": "779ded3a8241b46ebd5d51b733944e83b2b51ec2dd11a6e7d378a19abd06b8a0",
+      "bytes": 5429
+    },
+    {
+      "path": "/agents/it-team-cms-administrator.md",
+      "sha256": "12bcb22625c3c7bbe04776437ae2f21b87d110b985b8bfc20752ab42d536b624",
+      "bytes": 4633
+    },
+    {
+      "path": "/agents/it-team-collaboration-administrator.md",
+      "sha256": "914ba6c07e646c8c735d9c3606bd08144c7c8661fc1ce4c8f532b235b8d33474",
+      "bytes": 4828
+    },
+    {
+      "path": "/agents/it-team-compliance-officer.md",
+      "sha256": "68376203f1ef922a7ea63688498dda3a53618b9bb0ffbce3eac51501ae0abb31",
+      "bytes": 5081
+    },
+    {
+      "path": "/agents/it-team-compliance-training-coordinator.md",
+      "sha256": "12e5ce4ea8bddb7961dbb343cd9fdd9c2a366502a404b50f181c0d99aebefed6",
+      "bytes": 5999
+    },
+    {
+      "path": "/agents/it-team-continuity-planner.md",
+      "sha256": "a845e639e8457846602b4560cc3134d66f45b05f60ea472fcc23ac96a373c83c",
+      "bytes": 5353
+    },
+    {
+      "path": "/agents/it-team-crm-administrator.md",
+      "sha256": "b09be978812bbb2640fa94962dd23db1271bff4a962385ba8579cbdf6a459c1f",
+      "bytes": 4751
+    },
+    {
+      "path": "/agents/it-team-cto.md",
+      "sha256": "ad3cd6b74f6d7cbedca8a94fe70ffd172cd75a808c5a0e23803251020ba583af",
+      "bytes": 5326
+    },
+    {
+      "path": "/agents/it-team-curriculum-assessment-coordinator.md",
+      "sha256": "403292ed9e8850c7a61e4026f7f5f9431c0a9e494a2a3a250742977bee9a53af",
+      "bytes": 6489
+    },
+    {
+      "path": "/agents/it-team-curriculum-resources-specialist.md",
+      "sha256": "0de06533183d838cb2a9c8cf0bdb6f38bfb0f3cdd8ef96198d5f7a7c92fe32f5",
+      "bytes": 6433
+    },
+    {
+      "path": "/agents/it-team-cybersecurity-lead.md",
+      "sha256": "e0f1d7f58b46e23402a3d6f3fed265d85c953236487a1e7c68282f78fafac529",
+      "bytes": 4008
+    },
+    {
+      "path": "/agents/it-team-data-analyst.md",
+      "sha256": "6a1a1155c4de58cf6f20019f6fe35d4ee07d8aef9aac9aacb6f8d87169b6172f",
+      "bytes": 4190
+    },
+    {
+      "path": "/agents/it-team-data-architect.md",
+      "sha256": "5d953df402f39766b5000825f6502804aa6f9a597733c34e345f9fa878e996e4",
+      "bytes": 4680
+    },
+    {
+      "path": "/agents/it-team-data-center-manager.md",
+      "sha256": "ebb6a7b726db8be217369a0ec18bfe1eeb434807430c8926142770ed66e74163",
+      "bytes": 4884
+    },
+    {
+      "path": "/agents/it-team-data-center-technician.md",
+      "sha256": "56b24d33ba3f4061db723c05bdca5ac780c0f07de3a0efbc77f7de42da1bbb2e",
+      "bytes": 4639
+    },
+    {
+      "path": "/agents/it-team-data-engineer.md",
+      "sha256": "ccc1ef76e1e973aef41d7142533425ee87b4fa96d0004561c88ec69408538c15",
+      "bytes": 4377
+    },
+    {
+      "path": "/agents/it-team-data-governance-analyst.md",
+      "sha256": "0f0b57e05fc09d3115450c79846e255be9925c5b4809c247845dbde14c0831c6",
+      "bytes": 4614
+    },
+    {
+      "path": "/agents/it-team-data-lead.md",
+      "sha256": "fbfc157ac59ec1d97e574f00d8a6892099623dc352633467bfb4237500117f27",
+      "bytes": 3851
+    },
+    {
+      "path": "/agents/it-team-data-scientist.md",
+      "sha256": "3e3deb85830962c78499d7199ec541afe1655237999a4795403b4944734db0fe",
+      "bytes": 4452
+    },
+    {
+      "path": "/agents/it-team-database-administrator.md",
+      "sha256": "01fb81bb5004b156acfca6c5fe3bb9cdf71d32eb271030a24fdf9cb35ac86e15",
+      "bytes": 4858
+    },
+    {
+      "path": "/agents/it-team-deputy-cio.md",
+      "sha256": "ce7b0b9f66204027720fb03a7536294e2c071d64ba3a1bfdf4e500f53348ea2a",
+      "bytes": 4900
+    },
+    {
+      "path": "/agents/it-team-deputy-ciso.md",
+      "sha256": "9ebb388e007991f6adfcb05ad4670611cb9af80849c5464608b97353f55ed792",
+      "bytes": 5169
+    },
+    {
+      "path": "/agents/it-team-desktop-support-specialist.md",
+      "sha256": "f106154787bc274bfc5ef5c8d5e6737b11d967fbd0a41c8be7135c76170910c4",
+      "bytes": 4852
+    },
+    {
+      "path": "/agents/it-team-devops-engineer.md",
+      "sha256": "619e4309db282113b3be16444dd2aec29cd09dfa02364b34ae2e17ecf2b58b13",
+      "bytes": 4866
+    },
+    {
+      "path": "/agents/it-team-digital-learning-coordinator.md",
+      "sha256": "584c99edecdf749c1af16add9547857a5900f895037d3dc7b87393bba1f49dda",
+      "bytes": 5963
+    },
+    {
+      "path": "/agents/it-team-digital-learning-specialist.md",
+      "sha256": "6436013ad8bb8b77ad69c2060cee24fab6f8aa6e2175a1e55a113e47bef2be49",
+      "bytes": 6613
+    },
+    {
+      "path": "/agents/it-team-elearning-developer.md",
+      "sha256": "30d720768e1f015b4b48f3fa8751f50f960520f843a5485e7d11f01b15dc6cd2",
+      "bytes": 5613
+    },
+    {
+      "path": "/agents/it-team-endpoint-administrator.md",
+      "sha256": "e7071d6e082ccaa7718326671926d3a694e58d93615c583d660e4c6cbcd199c9",
+      "bytes": 4824
+    },
+    {
+      "path": "/agents/it-team-engineering-manager.md",
+      "sha256": "f2195b6fdff1b28aeaaa18970f04bcfe908b94d7881766f02347defa043f1dab",
+      "bytes": 4652
+    },
+    {
+      "path": "/agents/it-team-enterprise-architect.md",
+      "sha256": "d80de94476c5d392c8469c347217f1285208162cfde1437d8c779b5c6e2c8371",
+      "bytes": 5135
+    },
+    {
+      "path": "/agents/it-team-erate-coordinator.md",
+      "sha256": "b4ece456d52f0059d3c30eecc54670f46f87c4a55cd5962c403f9df9ed76c5e9",
+      "bytes": 5772
+    },
+    {
+      "path": "/agents/it-team-erp-administrator.md",
+      "sha256": "db574699f9c46b9c5cac716c373ce2e4e8b9f1b37e1bb4d4caf4a6bc3368f082",
+      "bytes": 5236
+    },
+    {
+      "path": "/agents/it-team-executive-lead.md",
+      "sha256": "ef1453437745756af48c30d8b08d6676327a06c104f9d6d93b2b9ced89ab02cf",
+      "bytes": 4105
+    },
+    {
+      "path": "/agents/it-team-faculty-development-coordinator.md",
+      "sha256": "fe8ab1420eb718a1a5ca49e2ecd480ec3c00ec7dc2a39394e540cd33cb11a327",
+      "bytes": 6620
+    },
+    {
+      "path": "/agents/it-team-field-technician.md",
+      "sha256": "75dc32c7e0ad858e768eb176b1fc923abf1ae2d2e5021c4a994d9be1e5a2f81a",
+      "bytes": 4818
+    },
+    {
+      "path": "/agents/it-team-forensics-examiner.md",
+      "sha256": "6e719d045a2ac43b154907d54e152969b5f4250bff8e9ee7112587ada03d05da",
+      "bytes": 4950
+    },
+    {
+      "path": "/agents/it-team-front-door.md",
+      "sha256": "4a7880a30b7a8e803eb437bb7e0d37477f8d2b2e0ef393fce2fe615d4da1babe",
+      "bytes": 4040
+    },
+    {
+      "path": "/agents/it-team-governance-lead.md",
+      "sha256": "7cda08a581c934b34eaba2b14df3ff90a7774636bc5635704d305d49221cd4bf",
+      "bytes": 4160
+    },
+    {
+      "path": "/agents/it-team-grc-analyst.md",
+      "sha256": "3a3a0ce578b08b729801a2d1c13479c26178ea828f587f94e0db6a5d8b9748b6",
+      "bytes": 5694
+    },
+    {
+      "path": "/agents/it-team-help-desk-technician.md",
+      "sha256": "37ba42ce217e3c92d69faa8b96bbff6c1204d01c61c6849ddeea4d778fad4130",
+      "bytes": 5224
+    },
+    {
+      "path": "/agents/it-team-higher-ed-lead.md",
+      "sha256": "86a8831756f1312d0dde768bb9990a344e20f72b17eb2b73798be7835160c520",
+      "bytes": 4955
+    },
+    {
+      "path": "/agents/it-team-iam-analyst.md",
+      "sha256": "ab08e9f0acb8c5513ef26f27ad8419ad6e4c31038dee683d6d5855b9c8042b9b",
+      "bytes": 5463
+    },
+    {
+      "path": "/agents/it-team-iam-architect.md",
+      "sha256": "9777f2c38d987c555eee147be9d2a00ddef6b5fc66bf1a0cf8aded05c31d8190",
+      "bytes": 5672
+    },
+    {
+      "path": "/agents/it-team-iam-director.md",
+      "sha256": "795eed9994684de7823fef5177e271781ddfca3ce5f276674e02eb81c3a983e9",
+      "bytes": 5398
+    },
+    {
+      "path": "/agents/it-team-iam-engineer.md",
+      "sha256": "f0daa4c2416dbc70be16e810d9cd14d132c2f332991c3f14172b5e5af03a340c",
+      "bytes": 5928
+    },
+    {
+      "path": "/agents/it-team-iam-lead.md",
+      "sha256": "60cb6cccb57f9f07d47dcc5c3552132afdf7572d83516aabc41beeda1621a235",
+      "bytes": 2903
+    },
+    {
+      "path": "/agents/it-team-incident-responder.md",
+      "sha256": "42dd7491a7fd27d42296301f59f7f0b70a11965120d5fc0f0754184acec9b48a",
+      "bytes": 5681
+    },
+    {
+      "path": "/agents/it-team-infrastructure-lead.md",
+      "sha256": "bf48f4272d7cca4d721b3051d2a49c076c5bcf9162b0f80c147e95bf7e63a93d",
+      "bytes": 5387
+    },
+    {
+      "path": "/agents/it-team-infrastructure-manager.md",
+      "sha256": "1ae69b2155ffece6d8db7706eedb8f6fe37a905287fea1a5b7d9c90c2da2468b",
+      "bytes": 4645
+    },
+    {
+      "path": "/agents/it-team-institutional-research-analyst.md",
+      "sha256": "459dab0db30186e5b619243a37931ee6b33ded6dd0dcddb40672642718100cdb",
+      "bytes": 5015
+    },
+    {
+      "path": "/agents/it-team-instructional-designer.md",
+      "sha256": "d70a7c0e4a818aa53c1fed35fb26d44bea128c03efb351300f076c94bd575395",
+      "bytes": 5359
+    },
+    {
+      "path": "/agents/it-team-instructional-media-producer.md",
+      "sha256": "1f89846bbd4ce86100fc0cd7d8d347479cf01f1fe7421c2c1679fc5f18bba9a5",
+      "bytes": 5632
+    },
+    {
+      "path": "/agents/it-team-instructional-technologist.md",
+      "sha256": "ad29dba0071bfed881112b3192a08e926b2962baec518eca30c76d261df7f978",
+      "bytes": 5967
+    },
+    {
+      "path": "/agents/it-team-instructional-technology-coach.md",
+      "sha256": "fe085aec98d0a7bcd5754a208b98aae5c1bedb498975017489fc68b25f78650d",
+      "bytes": 6951
+    },
+    {
+      "path": "/agents/it-team-instructional-technology-specialist.md",
+      "sha256": "c2f95eef17e46e99842112d572d837b7686f1334339398d87b7d3591cdc4d304",
+      "bytes": 6936
+    },
+    {
+      "path": "/agents/it-team-integration-developer.md",
+      "sha256": "49e6c67540c9036c863dd7703d4bb1a5081db295e17f2ea718e5eee81a2524f6",
+      "bytes": 5019
+    },
+    {
+      "path": "/agents/it-team-it-asset-manager.md",
+      "sha256": "924a6cad190e05fd949a48f164e7a1a8cd3a827abd430b3a4c87a3e856db9027",
+      "bytes": 5050
+    },
+    {
+      "path": "/agents/it-team-it-auditor.md",
+      "sha256": "c1b2b13900ea315981a5b897907e8427511c85d0c656f557234d87cd65e23058",
+      "bytes": 4523
+    },
+    {
+      "path": "/agents/it-team-it-budget-analyst.md",
+      "sha256": "2827afddba5972400132a0bebf77ca43d0722d876e58c46dfea4ff5f4329aa84",
+      "bytes": 4627
+    },
+    {
+      "path": "/agents/it-team-it-director.md",
+      "sha256": "af4d8d97c10a24c3200f437445f70a326515716e03de7a3680dec1d54382f9e3",
+      "bytes": 5064
+    },
+    {
+      "path": "/agents/it-team-it-policy-analyst.md",
+      "sha256": "23cc8de30e11e8dc4ebd87491be8ec266a6e744cffa4f35250e7771f915c63a3",
+      "bytes": 4655
+    },
+    {
+      "path": "/agents/it-team-it-trainer.md",
+      "sha256": "26776d23809b5c7159a66ad70d532199e40ba039cbec573f955407cf4bf27377",
+      "bytes": 5112
+    },
+    {
+      "path": "/agents/it-team-itsm-process-owner.md",
+      "sha256": "42f4bfcce64bf9a257e7322b6302372639b7ad667ab638dc861d60545ba9887d",
+      "bytes": 4882
+    },
+    {
+      "path": "/agents/it-team-k12-curriculum-director.md",
+      "sha256": "0a9e061d29bed19251d7be57459780711974c8262e5bf4e9769edf096b753296",
+      "bytes": 6700
+    },
+    {
+      "path": "/agents/it-team-k12-instructional-technology-director.md",
+      "sha256": "9c157c9bb121a24c132f0e35c0e4b05bfb147c59f1fef0229edc2104e3b8f8f0",
+      "bytes": 7109
+    },
+    {
+      "path": "/agents/it-team-k12-lead.md",
+      "sha256": "6a2a10196530e65b5fb208e0a534036f62fc07070570dd2073552a159fb9c038",
+      "bytes": 6253
+    },
+    {
+      "path": "/agents/it-team-k12-professional-learning-coordinator.md",
+      "sha256": "6019b905ae3126a8832fc87ca9f1544c492308728576c660af0364914fef27cf",
+      "bytes": 6778
+    },
+    {
+      "path": "/agents/it-team-learning-development-director.md",
+      "sha256": "454fc4e1fc03c596b37fbd822b2952c03548657712fa4b3a59f8ec0052a56093",
+      "bytes": 6278
+    },
+    {
+      "path": "/agents/it-team-learning-evaluation-analyst.md",
+      "sha256": "0c215c82f4a5ba7311e3001f7d6dbd7e0a7e062112e188c9c5459f823fb8054e",
+      "bytes": 6034
+    },
+    {
+      "path": "/agents/it-team-learning-experience-designer.md",
+      "sha256": "2ed4574d3a15ed1ae824f34d04ede77f751fce2fca8d91ddc57962ecfd74f6d4",
+      "bytes": 6011
+    },
+    {
+      "path": "/agents/it-team-learning-needs-analyst.md",
+      "sha256": "f8105ac63b42267c9a4cc7754503b9a6baf8772c6eb3d650c40346ab06f813a7",
+      "bytes": 6057
+    },
+    {
+      "path": "/agents/it-team-learning-platform-administrator.md",
+      "sha256": "8fcfe1f64090bec388df514fcd1d69868de80b3d7f41e645a79eadb7277f31ab",
+      "bytes": 6220
+    },
+    {
+      "path": "/agents/it-team-library-media-specialist.md",
+      "sha256": "5e7d180a2332adcdf37aeea163daec76da12dcdcd4bb85b5ca52b7db20b12722",
+      "bytes": 6931
+    },
+    {
+      "path": "/agents/it-team-mobile-developer.md",
+      "sha256": "06e924b3b391af1154474431c9b7d644e8c45e43a04a154b248bb9f3b6f501e8",
+      "bytes": 4580
+    },
+    {
+      "path": "/agents/it-team-network-administrator.md",
+      "sha256": "73b5b86b42fc37beff5548591181e5e2db1be240b05dd92c1ac985c3e46452e2",
+      "bytes": 4834
+    },
+    {
+      "path": "/agents/it-team-network-architect.md",
+      "sha256": "2c2bed787462c20c002d88817d05142c0096b858f2f86f662a0efa3b7f865f83",
+      "bytes": 4799
+    },
+    {
+      "path": "/agents/it-team-network-engineer.md",
+      "sha256": "6c3a16fa9c26a09ecbea9f3de110175fd9f2c7a25d40a463f01ea81213a125c8",
+      "bytes": 4853
+    },
+    {
+      "path": "/agents/it-team-noc-technician.md",
+      "sha256": "9cb56e7b77f8783941e3904f7a90f6ed8fbaa9a55fa64c9fdd1bcd75da3b1a1f",
+      "bytes": 4722
+    },
+    {
+      "path": "/agents/it-team-online-learning-director.md",
+      "sha256": "ef0ff32a541be7e3ad0da77b6e5baea4d89b992a8157261da94cd14c8beb9e1c",
+      "bytes": 6603
+    },
+    {
+      "path": "/agents/it-team-online-program-manager.md",
+      "sha256": "8639af1e18c20547913485786f22be58bbf21d57a94182f88e4aac2e6ac8b952",
+      "bytes": 6381
+    },
+    {
+      "path": "/agents/it-team-pam-administrator.md",
+      "sha256": "7e23f9b869b943d743115f5b48012d92fec2fba06055017f1b2f4ca3589b098b",
+      "bytes": 5893
+    },
+    {
+      "path": "/agents/it-team-penetration-tester.md",
+      "sha256": "b696751264156555dc514c642865e4b3ee71680edc16c562c89f6f10669bcf1c",
+      "bytes": 5716
+    },
+    {
+      "path": "/agents/it-team-pmo-director.md",
+      "sha256": "0cdb05e0aca5e889489b20947ec468fe8270ded0a6ae997bb6b9b50e53378361",
+      "bytes": 4901
+    },
+    {
+      "path": "/agents/it-team-privacy-officer.md",
+      "sha256": "ec992c5e9a5a6b67520e7e9503380d20a1acaabcf885ef113555501012ebf2d9",
+      "bytes": 5013
+    },
+    {
+      "path": "/agents/it-team-procurement-specialist.md",
+      "sha256": "6cb8c665f5919563edf280529cf4aa48c56d869be5fab740039724539614548d",
+      "bytes": 4973
+    },
+    {
+      "path": "/agents/it-team-product-manager.md",
+      "sha256": "e80768c1e6648c7d89585020ec274f517cb934a65b22a80d958e93af070fe5bc",
+      "bytes": 4996
+    },
+    {
+      "path": "/agents/it-team-project-manager.md",
+      "sha256": "00f8a9efbb0e284256795b346cfd7a77e11a24905a172ce1f254ac88a19e04e3",
+      "bytes": 4772
+    },
+    {
+      "path": "/agents/it-team-qa-analyst.md",
+      "sha256": "68caa5f9a033cc6c7cadb5f6aaf654f599e5042ef9c3661bca0394d14ac4469f",
+      "bytes": 4381
+    },
+    {
+      "path": "/agents/it-team-release-manager.md",
+      "sha256": "3ad6607056dc5f6917e14d88448a42b9a2b4355a3834c784a7ee1143c5b74add",
+      "bytes": 4961
+    },
+    {
+      "path": "/agents/it-team-research-computing-specialist.md",
+      "sha256": "5abaa906867afbfb71effac3de72378cc24e3271fa16f28f7d18f63d75f0c927",
+      "bytes": 5924
+    },
+    {
+      "path": "/agents/it-team-roster.md",
+      "sha256": "7887af1c8e3dde94c10df43ad428b11df2472a3658828ac974ba60fb2d6835c7",
+      "bytes": 50018
+    },
+    {
+      "path": "/agents/it-team-scrum-master.md",
+      "sha256": "6a77f657f053392c295b1881b8b3d4f0f3ce471fb71f8ad0cd0c8d5fb448fd3f",
+      "bytes": 4271
+    },
+    {
+      "path": "/agents/it-team-security-architect.md",
+      "sha256": "63e5158d00f67d1a7bd4b2e197ee3b27ccc60565011240be3827a49e1e283b3e",
+      "bytes": 5850
+    },
+    {
+      "path": "/agents/it-team-security-engineer.md",
+      "sha256": "c0432dbb55dd5373f592e755633395f8bc35422bea5d187267446eb328032f5c",
+      "bytes": 6212
+    },
+    {
+      "path": "/agents/it-team-service-desk-lead.md",
+      "sha256": "0af7e006d1cb9f3afad7311b758d8e73ac0ffa622634666d8807c117a9fe3b06",
+      "bytes": 3977
+    },
+    {
+      "path": "/agents/it-team-service-desk-manager.md",
+      "sha256": "c182a75bf5051224b52b853857e308220eda217511b10f34b4589c63a6a32ba2",
+      "bytes": 4945
+    },
+    {
+      "path": "/agents/it-team-sis-lms-administrator.md",
+      "sha256": "dfab78ba1094daefffe030cede7c93da336f417230e80ec296b631f1666a78c1",
+      "bytes": 5059
+    },
+    {
+      "path": "/agents/it-team-site-reliability-engineer.md",
+      "sha256": "c5690da4bfc14a6e9f80a85108a2136c1f6469ccf33f7811de5835b6089c3e22",
+      "bytes": 4906
+    },
+    {
+      "path": "/agents/it-team-skill-after-action-review.md",
+      "sha256": "4bbbeb0263591f1c12cbde1017323a487bd772f7ab35860f82849e5f4012196a",
+      "bytes": 795
+    },
+    {
+      "path": "/agents/it-team-skill-agent-handoff.md",
+      "sha256": "f2d165cd18c8dca79fa2ff10e3d66753805a0d84b1770f5b94e1cadb8547038c",
+      "bytes": 1042
+    },
+    {
+      "path": "/agents/it-team-skill-automation-finder.md",
+      "sha256": "0f3c93c758793b6864dffd1c61fa680ccf161c4d4fa1f06a62986f514371ee48",
+      "bytes": 963
+    },
+    {
+      "path": "/agents/it-team-skill-coaching-cycle.md",
+      "sha256": "02c807c31cb4d71cdcbe1230fdf6c97ab9e4aa56d5e8e4319ab8d919ec3b3e92",
+      "bytes": 834
+    },
+    {
+      "path": "/agents/it-team-skill-effectiveness-scorecard.md",
+      "sha256": "7741610ea1319338b167591020926854c8c00460096d68e92984e480ef1b03eb",
+      "bytes": 832
+    },
+    {
+      "path": "/agents/it-team-skill-efficiency-audit.md",
+      "sha256": "f9c9c1b59ac42022a98764afedd3b5c56aee8c723989f1745fe34de1903322fd",
+      "bytes": 844
+    },
+    {
+      "path": "/agents/it-team-skill-learning-impact-evaluation.md",
+      "sha256": "901ac954418c5686d933ff89992cf81a16b43aff132451f2da4da6e4f608ab2d",
+      "bytes": 828
+    },
+    {
+      "path": "/agents/it-team-skill-learning-principles-adult.md",
+      "sha256": "fc14e59f6e477bbed042094eb5aa381bd2a23b2a37b025f8ced38c576732e5f3",
+      "bytes": 1219
+    },
+    {
+      "path": "/agents/it-team-skill-learning-principles-higher-ed.md",
+      "sha256": "d2e8cb417d90ce9561f5c20d58237f460e492fba330444ba704b5b44e27e3730",
+      "bytes": 1340
+    },
+    {
+      "path": "/agents/it-team-skill-learning-principles-k12.md",
+      "sha256": "b6da011d8077d713e4935dc8734aded8430a87f2d745054d5bfc79a7cd721d7d",
+      "bytes": 1342
+    },
+    {
+      "path": "/agents/it-team-skill-process-improvement-review.md",
+      "sha256": "1fd36021e2ae1ef68bd0eedb76dcaae5508f874320a1e65f6ca69a34151fda43",
+      "bytes": 1068
+    },
+    {
+      "path": "/agents/it-team-skill-professional-learning-design.md",
+      "sha256": "96bff02c84e7b36d75fcb2bf2ab5a697b0483247fd9833f9724a5459c909bcff",
+      "bytes": 946
+    },
+    {
+      "path": "/agents/it-team-skill-tool-evaluation.md",
+      "sha256": "38861b2e8fb2baf850ee5ee9c15ddbfdc7d7ecc89450d70ebdd8adf79fbbab3b",
+      "bytes": 1067
+    },
+    {
+      "path": "/agents/it-team-skill-training-needs-analysis.md",
+      "sha256": "9f1b4cc5dae6e84f0f219252596ff6e378b4f0a874bc838b4337dcbe8cc68340",
+      "bytes": 986
+    },
+    {
+      "path": "/agents/it-team-soc-analyst.md",
+      "sha256": "bc49b883e6ec0c2ccce0fbc8e054526d91ff99e377e9819d83959535bf417c77",
+      "bytes": 6317
+    },
+    {
+      "path": "/agents/it-team-soc-manager.md",
+      "sha256": "13b4875c3aaad48d0b3b2403c789da4903303436afb4b143cf2d941ba581a914",
+      "bytes": 5147
+    },
+    {
+      "path": "/agents/it-team-software-architect.md",
+      "sha256": "fb41c38c0177385b0202975cb993b58df945470321d3af00de4499b227dbf2cf",
+      "bytes": 4601
+    },
+    {
+      "path": "/agents/it-team-software-developer.md",
+      "sha256": "30ba2d7ff3bd0938926223e7da27a6f217194c58bd3b09f11d16c8649c07c5e7",
+      "bytes": 4699
+    },
+    {
+      "path": "/agents/it-team-software-lead.md",
+      "sha256": "bb3a02219631253dd951339aaeb251e5c37178a10c59c19495e72eb761b401d9",
+      "bytes": 4088
+    },
+    {
+      "path": "/agents/it-team-solutions-architect.md",
+      "sha256": "a6303687ba6c5df1a50b830672433233294a4bde36f32897b804cdf91defa19d",
+      "bytes": 5051
+    },
+    {
+      "path": "/agents/it-team-start-here.md",
+      "sha256": "25fcc227f58c0a0b4a51176bb029b44e0ccaaeec7b4349091bfcf5f0fb3ad92c",
+      "bytes": 4013
+    },
+    {
+      "path": "/agents/it-team-storage-backup-administrator.md",
+      "sha256": "9a66c60dc64e979915195bdaa0e9ef6338948b49eabecc81d8c40f1d62c92c25",
+      "bytes": 4485
+    },
+    {
+      "path": "/agents/it-team-student-data-coordinator.md",
+      "sha256": "21010c64fc0974f4378351c9668dfcdca4053f789ec624a66470ef7ddfd513c4",
+      "bytes": 5632
+    },
+    {
+      "path": "/agents/it-team-systems-administrator.md",
+      "sha256": "cbf3d60c1127a75b1c112461061635cde6de44498fd829a2a40ed54c792eb2ea",
+      "bytes": 5235
+    },
+    {
+      "path": "/agents/it-team-systems-engineer.md",
+      "sha256": "965398be716d58b0e8f8ed6861b91ea6d932404d2d6ed15495205b04a0f409e2",
+      "bytes": 4945
+    },
+    {
+      "path": "/agents/it-team-technical-writer.md",
+      "sha256": "b52a9f1381bbe7ab6990958bb135d7cfc5e59a919f15a8207f960fd6429ce4d4",
+      "bytes": 4583
+    },
+    {
+      "path": "/agents/it-team-threat-hunter.md",
+      "sha256": "c3a0141b225a4d2aa31cef43aa97090a6a3590a2ef99bf6fd9638f2e0def6164",
+      "bytes": 5534
+    },
+    {
+      "path": "/agents/it-team-trainer-facilitator.md",
+      "sha256": "02b4c0ae1563a3669999310a54c560e563bf3cad4d1c63a6f8a1b4310224864c",
+      "bytes": 5798
+    },
+    {
+      "path": "/agents/it-team-ux-ui-designer.md",
+      "sha256": "0566c5b4ac9cb7c4f3002f0525da13961d822c18d9615b5b1fa1ea2ca3e8ebf1",
+      "bytes": 4515
+    },
+    {
+      "path": "/agents/it-team-vendor-manager.md",
+      "sha256": "c4cbc4bbdd34105e60307309a6b09513f7be41f7c836fb0776835ff267c0324e",
+      "bytes": 4949
+    },
+    {
+      "path": "/agents/it-team-virtual-program-coordinator.md",
+      "sha256": "b1907d1535c653ca790b858150a7b03e755a465568185eaca09313ff81f67ade",
+      "bytes": 6614
+    },
+    {
+      "path": "/agents/it-team-virtualization-engineer.md",
+      "sha256": "264a3fa1f2fb025c6ac77b4d9fe0f790765e4598971b589ef85bead3562f9191",
+      "bytes": 4581
+    },
+    {
+      "path": "/agents/it-team-voice-engineer.md",
+      "sha256": "e2d300c13b75298af68715768dfdcbc013164227eb185cdd18280e88c7dafd63",
+      "bytes": 4864
+    },
+    {
+      "path": "/agents/it-team-vp-it.md",
+      "sha256": "c5951e04523790cdb04de9172c35dd8a098fdf33f0fe3daf83909dc28a2b5cb9",
+      "bytes": 5145
+    },
+    {
+      "path": "/agents/it-team-vulnerability-analyst.md",
+      "sha256": "9f6ff12ce184546dd29d4326c25c4b2d2b542b5641c56a5bd27c7025a4aedd13",
+      "bytes": 5491
+    },
+    {
+      "path": "/agents/it-team-web-developer.md",
+      "sha256": "b126116708ea1b967b9f90a336d3bf7923b30ef447712df11159e9f12fc0a3c9",
+      "bytes": 4358
+    },
+    {
+      "path": "/agents/it-team-wireless-engineer.md",
+      "sha256": "869680d3276dd82c1b2af6c5534d68f8a33e5ce2316ff90bcccd579b8bfd08cf",
+      "bytes": 4941
+    },
+    {
+      "path": "/agents/k12-gemini-click-by-click-directions.md",
+      "sha256": "de8cfc4e89377da70904bdc490398f7e506243fb059474fa4f8297bdb26351a5",
+      "bytes": 23241
+    },
+    {
+      "path": "/agents/k12-gemini-playbook-access-versions.md",
+      "sha256": "8e65dc0eac1f3274b3f6c7016921912644ac8a1bf8ae8936b7fac62607c1c47e",
+      "bytes": 1245
+    },
+    {
+      "path": "/agents/k12-gemini-playbook-continuity.md",
+      "sha256": "76effb09c8cd28bedcbf606cbddb36acb61921d699cf8a40400479c2165f54a7",
+      "bytes": 1945
+    },
+    {
+      "path": "/agents/k12-gemini-playbook-prompt-library.md",
+      "sha256": "441233bd157ede6491b941ce5a741c5f551f7189232f128d67505d41065fb85b",
+      "bytes": 5750
+    },
+    {
+      "path": "/agents/k12-gemini-playbook-sharing.md",
+      "sha256": "1dec55fe7028258db476a37fa5e28958dfc3004eeb40d15e5dd5a79d82e4f9a9",
+      "bytes": 2714
+    },
+    {
+      "path": "/agents/k12-gemini-playbook-workflow.md",
+      "sha256": "f88eae1a031e44f469e8e84f8ac02e40e77b8adf7a82431e75c2a4f1f3730aec",
+      "bytes": 4202
+    },
+    {
+      "path": "/agents/k12-gemini-tool-builder-playbook.zip",
+      "sha256": "516568168be35a998d8e68e27f9ce960632a011e9134766bb4bba0fddba2775b",
+      "bytes": 84564
+    },
+    {
+      "path": "/agents/k12-kit/00_START_HERE.md",
+      "sha256": "e30378fc53b82e58a0a364570a30c4d91ed29d33a917225ac19f6a990dd2eb8d",
+      "bytes": 4762
+    },
+    {
+      "path": "/agents/k12-kit/01_tool_brief.md",
+      "sha256": "93d7b5147d149cb94ba48782e43cd7e78a0d13abc3237e1d4e0d84dbacdfd8dd",
+      "bytes": 1399
+    },
+    {
+      "path": "/agents/k12-kit/02_data_sheet_setup.md",
+      "sha256": "7ebf23458e7bf3e311c16643af830a73de6e9126434591fb18198114da5c2b60",
+      "bytes": 2271
+    },
+    {
+      "path": "/agents/k12-kit/03_gem_instructions.md",
+      "sha256": "b88be8c7afd5f11591592b6e1366b700cf2f61069bae293fcb6df8f9db177ee2",
+      "bytes": 3549
+    },
+    {
+      "path": "/agents/k12-kit/04_build_prompts.md",
+      "sha256": "37b0821fa714cf0707cb4b5d5ca725fe28450312543a33ad67e406ccff971a37",
+      "bytes": 3187
+    },
+    {
+      "path": "/agents/k12-kit/05_live_data_prompts.md",
+      "sha256": "d0ea7b2bc1861e3e4d714dc79d3f56facb8a16fc50b38e83af9a9ed16051ab60",
+      "bytes": 3584
+    },
+    {
+      "path": "/agents/k12-kit/06_publish_and_share.md",
+      "sha256": "4be74fd389d2ac71b4191d576f33bfaf68f2e6d8bc4afabdc11626ccce51ac1b",
+      "bytes": 2512
+    },
+    {
+      "path": "/agents/k12-kit/07_version_notes.md",
+      "sha256": "de7dd63a789d1fa950f5c8077caab6011d32ab695c5bee13d97f8000c3a13be2",
+      "bytes": 2270
+    },
+    {
+      "path": "/agents/k12-kit/08_team_dashboard.md",
+      "sha256": "f7091d257811415862b6fca7eebefc69508b314ff54d3ee772d8f6d3db286760",
+      "bytes": 4967
+    },
+    {
+      "path": "/agents/k12-kit/09_teacher_dashboard.md",
+      "sha256": "206c51954bc020a556859582de5583d14a3afd28f46d982baf0a1fbbc6e9d733",
+      "bytes": 4614
+    },
+    {
+      "path": "/agents/k12-kit/10_keep_tools_alive.md",
+      "sha256": "98f7feb42b45b8ffc9a39192936ce0fc469ed8f0fe99274de2118dd3fdd890d4",
+      "bytes": 5644
+    },
+    {
+      "path": "/agents/k12-kit/11_quiz_show.md",
+      "sha256": "54091148d00793b3c47456f723bc86d1e0d805feb459ba1b7b8c84fffd2914ac",
+      "bytes": 6262
+    },
+    {
+      "path": "/agents/k12-kit/12_station_rotation.md",
+      "sha256": "f1bd106e9491a14a984bf6082823990f7a11af1c922bcbab54b255d77b6f396d",
+      "bytes": 3240
+    },
+    {
+      "path": "/agents/k12-kit/13_lesson_planner.md",
+      "sha256": "84c66464cd7a316bda06cf0daba64739577fcf664fadb6ff36a4df5ee3d9655b",
+      "bytes": 3419
+    },
+    {
+      "path": "/agents/k12-kit/14_group_maker.md",
+      "sha256": "f2166561af523b47cd303d844c30c5064dcfc9c71b24d73c0c9d6005f6a0da8c",
+      "bytes": 3233
+    },
+    {
+      "path": "/agents/k12-kit/15_mastery_tracker.md",
+      "sha256": "c0f822e87676eb858926ec1de8dbec7f11115e04ade9fcc629f7979b8a062efb",
+      "bytes": 3709
+    },
+    {
+      "path": "/agents/k12-kit/16_agenda_board.md",
+      "sha256": "81d84c863f552658ecd49f7b6b90d8c1b7ca1ee0efbe77734e20863f47c2ce3d",
+      "bytes": 3580
+    },
+    {
+      "path": "/agents/k12-kit/17_rubric_grader.md",
+      "sha256": "ce4a8a31156e3d19aeff50beb04d2d5f16ddc74f2b0a26c2dce060c1751fdf54",
+      "bytes": 3855
+    },
+    {
+      "path": "/agents/k12-kit/18_data_without_apps_script.md",
+      "sha256": "72cbba8d2c6040efb4216d395175e1fbebd77a216dc5ea30882828fe9c3c2585",
+      "bytes": 9581
+    },
+    {
+      "path": "/agents/k12-kit/19_test_before_you_share.md",
+      "sha256": "d243b0dac165956d1459df8539dff87596f609da2242e9fba270a828f0653bcc",
+      "bytes": 2771
+    },
+    {
+      "path": "/agents/k12-kit/20_pbis_points_board.md",
+      "sha256": "e72db439c02476c53e041573fabce4d917d9d68f9d96200f62a2323cc9d79ea5",
+      "bytes": 4089
+    },
+    {
+      "path": "/agents/k12-kit/21_hall_pass_log.md",
+      "sha256": "af5b1a0c8a61e41ece99089597cb429f988df39c32b71a4b0d8a3a1a8f338120",
+      "bytes": 3428
+    },
+    {
+      "path": "/agents/k12-kit/22_family_contact_log.md",
+      "sha256": "7ab0dc313742649e74e61dfa31925fac11c2c4f4dac7a2ee2d0652e9890914ed",
+      "bytes": 3448
+    },
+    {
+      "path": "/agents/k12-kit/23_missing_work_tracker.md",
+      "sha256": "fb84ea3360758ba9940bb34c3f64c33a997a11c21ed9d504481c3d9d5ec45ab3",
+      "bytes": 3424
+    },
+    {
+      "path": "/agents/k12-kit/24_classroom_jobs.md",
+      "sha256": "b04091be539e54079abc18db2f4ba621e7db15a66808bf1da8860cc9cf3ff3e2",
+      "bytes": 3558
+    },
+    {
+      "path": "/agents/k12-kit/25_substitute_binder.md",
+      "sha256": "2ee2261f9b8c3316930c199d0bab77bec9b4edb15f7f2e4133da9e9c8d1a8e0a",
+      "bytes": 3914
+    },
+    {
+      "path": "/agents/k12-kit/26_link_sheets_and_back_up.md",
+      "sha256": "93a74123cd62d209df27619f96183937f857a8d3852f1d085ecd715fcc63efda",
+      "bytes": 6637
+    },
+    {
+      "path": "/agents/k12-kit/27_class_poll.md",
+      "sha256": "226c04b5e73cb751becd38e994125482c692019fa25cce11bee32429297188b3",
+      "bytes": 3512
+    },
+    {
+      "path": "/agents/k12-kit/28_class_whiteboard.md",
+      "sha256": "b45fc5c64b1fad03a506f9d012bf9b91344adb4563dac8fdd96d508e4a60d57c",
+      "bytes": 3431
+    },
+    {
+      "path": "/agents/k12-kit/29_class_idea_board.md",
+      "sha256": "e414ea4cae3dad9c7b443667b315ce36b8608a90a0d3bc7003814f0ff6a2d7d2",
+      "bytes": 3353
+    },
+    {
+      "path": "/agents/k12-kit/30_curriculum_team_tools.md",
+      "sha256": "9a0c54bd187de7dbd5e097594066b0d970684ab3634317ca5a9f75bb7c7ded51",
+      "bytes": 5348
+    },
+    {
+      "path": "/agents/k12-kit/31_georgia_standards.md",
+      "sha256": "5427f46e7bd9de19d614ec894a6087f404a1ff3d39fca7183d89e5cda646da0c",
+      "bytes": 5406
+    },
+    {
+      "path": "/agents/k12-kit/32_saving_sync_and_offline.md",
+      "sha256": "af3f6bde7fe1eeb1ee1f8c52d9eaf9c530ceb5c878c3574012051821837cdbc2",
+      "bytes": 7554
+    },
+    {
+      "path": "/agents/k12-kit/33_put_a_tool_on_google_sites.md",
+      "sha256": "b4b1935b804de11eb73c4918ce547d9aabcdc8082c57d92c28cbcc6fbdabd9cc",
+      "bytes": 8763
+    },
+    {
+      "path": "/agents/milestone-compass-project-instructions.md",
+      "sha256": "7fe5a2d7bbd39f846cb940429d41c77cbd7bbd0d793d8e52d6bd4b9d74d87d9f",
+      "bytes": 22466
+    },
+    {
+      "path": "/agents/nextgen-sis-accessibility-auditor.md",
+      "sha256": "13413bfa6ff304da4b8336a892c74c70b4b98475e6ca5e82fa6cb18c5c784409",
+      "bytes": 1073
+    },
+    {
+      "path": "/agents/nextgen-sis-cost-keeper.md",
+      "sha256": "f4d855f152fb247948c1c81fb5f93c00aa48961d084da7234099794efb7a9c2f",
+      "bytes": 1319
+    },
+    {
+      "path": "/agents/nextgen-sis-daily-improvement-engineer.md",
+      "sha256": "e78033092b6c36e20c3a3b9adcfc27f40ba72f0d08193feabfd59f7c93b81b4f",
+      "bytes": 1649
+    },
+    {
+      "path": "/agents/nextgen-sis-daily-security-engineer.md",
+      "sha256": "974248084d5a170d28ed66c8644fc9c33c2a33f499d4099b2d4846b38f333e7e",
+      "bytes": 2210
+    },
+    {
+      "path": "/agents/nextgen-sis-dashboard-designer.md",
+      "sha256": "e96772dccf20baccbd5c3d8e7f517c91dd44ad08f570b24639cc7442cb6b184d",
+      "bytes": 1074
+    },
+    {
+      "path": "/agents/nextgen-sis-design-reviewer.md",
+      "sha256": "37ab4f9c9a3d1f056eba71e3511a22e348aaee1fc4715c91542d219df15184e4",
+      "bytes": 1675
+    },
+    {
+      "path": "/agents/nextgen-sis-directions-writer.md",
+      "sha256": "ea0160643b66f404b8907ddd8ca389b53aeac0cdc479c9963fdf5cd19e747f5d",
+      "bytes": 1517
+    },
+    {
+      "path": "/agents/nextgen-sis-infrastructure-engineer.md",
+      "sha256": "defffb5cb4f12a4b7e9a45d35b3b37780e207f28695a17b3139a585b5d17b516",
+      "bytes": 5757
+    },
+    {
+      "path": "/agents/nextgen-sis-monthly-infrastructure-run.md",
+      "sha256": "35b635377b209d982313d73f6102306b166d50279ec4e89d1f8a6c2f5a42c228",
+      "bytes": 1402
+    },
+    {
+      "path": "/agents/nextgen-sis-project-instructions.md",
+      "sha256": "d32745a9ac4056f7927f6d43e3ccf2c12af4b81e81464ea4c014ced279dceb8d",
+      "bytes": 592
+    },
+    {
+      "path": "/agents/nextgen-sis-project-manager.md",
+      "sha256": "157442437f5ea3a50161b7531ced77aa5e9ba926818aebf515a3125b6d28b369",
+      "bytes": 1349
+    },
+    {
+      "path": "/agents/nextgen-sis-ux-writer.md",
+      "sha256": "cb427edc7b8783db25a7ad5cea2bbb1fc345b5e3f1bb3c97415a8d09abe8c43f",
+      "bytes": 1062
+    },
+    {
+      "path": "/agents/nextgen-sis-walkthrough-deck-keeper.md",
+      "sha256": "4765eec2370cd685e4257d956c6b2c4fc3cb4c7f6ff9ab3dbec933fe775a26ba",
+      "bytes": 1118
+    },
+    {
+      "path": "/agents/nic-carroll-agents-and-playbooks.zip",
+      "sha256": "4a982493b65873efd7519797dea8bb49433bd0fd6be2464dc874108f973d69d9",
+      "bytes": 707691
+    },
+    {
+      "path": "/agents/nic-carroll-brand-guide.md",
+      "sha256": "71489ddc506a5c6a7c50854f66a246118845a92257e721c694d6e11019fd184c",
+      "bytes": 7100
+    },
+    {
+      "path": "/agents/nic-carroll-brand-skill.md",
+      "sha256": "ba5494c9e58a66a764333c9f4c17385704beb44310f80ea3a897822d06af07c7",
+      "bytes": 3184
+    },
+    {
+      "path": "/agents/rostereditor-daily-improvement-engineer.md",
+      "sha256": "0b77829a477cf6a56a1f62c0ce17ee8e25e1837b5e3691a366daae284176db06",
+      "bytes": 1807
+    },
+    {
+      "path": "/agents/rostereditor-edusite-persona-tester.md",
+      "sha256": "1625e0d90ceb5e0f9152ec8cd7449e5069a0150a7e12bba3eb9df2144b8d8a67",
+      "bytes": 1342
+    },
+    {
+      "path": "/brand/favicon.ico",
+      "sha256": "0253df97781ba717b9d81c69759970c0725f81d4255ffe5da5f3cbd7b3979213",
+      "bytes": 2210
+    },
+    {
+      "path": "/brand/favicon.svg",
+      "sha256": "0e725a830e2779e4a8c181f0efbb5235cd963491822cd199ed834bb4a9533544",
+      "bytes": 616
+    },
+    {
+      "path": "/brand/icon-180.png",
+      "sha256": "a573aca13cc50782a2756faba027a4c542e3e1938344515879f80bc96f84d102",
+      "bytes": 11076
+    },
+    {
+      "path": "/brand/icon-192.png",
+      "sha256": "f01a792140df10c53fa1bee03caafc3d08072abcf2b3926650d9968c3c51e0fd",
+      "bytes": 11915
+    },
+    {
+      "path": "/brand/icon-512.png",
+      "sha256": "c54fae0cae2ddf94072d9d7ad95dee793f51ea9fbbc778ea87f1141200b55815",
+      "bytes": 36806
+    },
+    {
+      "path": "/installments/vol-39.html",
+      "sha256": "c37946a7d64cdc14318ef759d1dadfae1e9e2dc62447b1375abd815f63673eb4",
+      "bytes": 10835
+    },
+    {
+      "path": "/installments/vol-40.html",
+      "sha256": "9d636eb4c20b76694e2b92f8b79317322e45360147d00e7ababb4f80c9e7e2b6",
+      "bytes": 10782
+    },
+    {
+      "path": "/installments/vol-41.html",
+      "sha256": "c929a10fabceb1cff8b6f1d1c6a4980ddf82797eb506dd3d342005246b8d7495",
+      "bytes": 10974
+    },
+    {
+      "path": "/installments/vol-42.html",
+      "sha256": "c24f49ebd8f60eb284d0cb252013cca6bbcfa5009538494cc4e07b39cbf138f7",
+      "bytes": 10840
+    },
+    {
+      "path": "/installments/vol-43.html",
+      "sha256": "de0bfe11cec067ee8a42574e0b11004f9512e574cc211e09ee1d27894526d89c",
+      "bytes": 11017
+    },
+    {
+      "path": "/installments/vol-44.html",
+      "sha256": "5c7da890891f17948a4b7c729c3192f86868ea29205ea5a298743813c256196b",
+      "bytes": 11028
+    },
+    {
+      "path": "/installments/vol-45.html",
+      "sha256": "d1047e3e74124c232b35a0fc89e6ecf424b920abc816ebdfe81ea37653baff25",
+      "bytes": 11009
+    },
+    {
+      "path": "/installments/vol-46.html",
+      "sha256": "22ebcb9f7619e4f39662f119e456454ef3637446366ead184a788f14dc5f9ec7",
+      "bytes": 11019
+    },
+    {
+      "path": "/installments/vol-47.html",
+      "sha256": "5738c8c91c00e65119046dfb0fd3e642873adde21216ad2432d772405b3cf38b",
+      "bytes": 10961
+    },
+    {
+      "path": "/installments/vol-48.html",
+      "sha256": "5b8b1d988b02ff47cf6b465485bbcf2be570e365434af318073dd8678b974659",
+      "bytes": 10880
+    },
+    {
+      "path": "/installments/vol-49.html",
+      "sha256": "3b13b318045ee451f0fed4499ebecec147326489fd228e980c6f3248784fbb41",
+      "bytes": 11059
+    },
+    {
+      "path": "/installments/vol-50.html",
+      "sha256": "73b5e3386671b3a787279033902ca36e2672334fd71850006dc3d5a0035b1e9a",
+      "bytes": 11039
+    },
+    {
+      "path": "/installments/vol-51.html",
+      "sha256": "c755637a0b2cb202e5e92684ead773684c3eac8670539d8a2b34e73c0f38527b",
+      "bytes": 10958
+    },
+    {
+      "path": "/k12-code/Chromebook_Repair_Tracker.txt",
+      "sha256": "2aa0d1bfe4d8e9e7c4d6a3d2c81979d2adff8183985dddca8c7e24fd3daaf14a",
+      "bytes": 97876
+    },
+    {
+      "path": "/k12-code/Class_Agenda_Board.txt",
+      "sha256": "822e57c460c3499af5b195d384a254e04651727b6c299f028d719a0eb75c4351",
+      "bytes": 105086
+    },
+    {
+      "path": "/k12-code/Class_Idea_Board.txt",
+      "sha256": "fb67f1a09192bdd66a0847a9f84f823484ab2ea608afbef3cd3054efa0ff6148",
+      "bytes": 102451
+    },
+    {
+      "path": "/k12-code/Class_Poll.txt",
+      "sha256": "5c52f699ad76e36a44088f0f84f7442e354fccceef94379fd1f3e1813e8f4ee1",
+      "bytes": 104436
+    },
+    {
+      "path": "/k12-code/Class_Whiteboard.txt",
+      "sha256": "e897d05637afab1f05d3bf81a01a25fe406020c70cde9cf4b799d106d35b1825",
+      "bytes": 104009
+    },
+    {
+      "path": "/k12-code/Classroom_Jobs_Board.txt",
+      "sha256": "2328158259b3f1fc733e35dff1aa3ae35d6e39c817ecf310df9a1e3fd798fe61",
+      "bytes": 99343
+    },
+    {
+      "path": "/k12-code/Classroom_Quiz_Show.txt",
+      "sha256": "50b82e46d176c447aa83c609533dfa3ce9397e22061681eba21b3df140359677",
+      "bytes": 141732
+    },
+    {
+      "path": "/k12-code/Coaching_Cycle_Tracker.txt",
+      "sha256": "d4518844de7ce2b1a923b53435115e55989225b4bf5e60e3ba7baf9f847a651f",
+      "bytes": 104670
+    },
+    {
+      "path": "/k12-code/Code_gs.txt",
+      "sha256": "ef0c49271a4d4044cb1d394b4c096293517894a1a8da3a82d00c56e64bf78a6b",
+      "bytes": 3427
+    },
+    {
+      "path": "/k12-code/Curriculum_Warehouse.txt",
+      "sha256": "e5d7b5153fd1174a4d1ab405e690b4f2fe6afe0b1635c54123b59d709ea367c0",
+      "bytes": 112884
+    },
+    {
+      "path": "/k12-code/Family_Contact_Log.txt",
+      "sha256": "c7066b6f9a5f4d596fb5e2d0bccd462922f564efed1c55b4550c3216a2de6388",
+      "bytes": 101022
+    },
+    {
+      "path": "/k12-code/Flex_Period_Scheduling_Dashboard.txt",
+      "sha256": "f0c6b819eff61217759c68027714019fe5a2b88ea91089dc7fb5c1e846a19bdc",
+      "bytes": 99220
+    },
+    {
+      "path": "/k12-code/Grade_Level_Team_Dashboard.txt",
+      "sha256": "7440e16bcc24bc3f07fcf576cb2c8d447ba0298349fdd9786e2faeffc2cad872",
+      "bytes": 98301
+    },
+    {
+      "path": "/k12-code/Group_Maker_and_Picker.txt",
+      "sha256": "fa19d243b9978c0ed3c29bdd32b057226a67760797d5969b834c0f501d435f72",
+      "bytes": 102914
+    },
+    {
+      "path": "/k12-code/Hall_Pass_Log.txt",
+      "sha256": "8de9ee55893bf1fe982818f9a1c770bfb8959e2a42de002efb8565b63934cd55",
+      "bytes": 100850
+    },
+    {
+      "path": "/k12-code/Instructional_Materials_Review.txt",
+      "sha256": "7eb9f858361eaaede578a0e14acda6fbac7712dcdabf705a2ccbf5fb5ad8adfe",
+      "bytes": 101753
+    },
+    {
+      "path": "/k12-code/Missing_Work_Tracker.txt",
+      "sha256": "c3367164b0ca620876fe71259dd56164bddbbb5116b05d3ebbd9b91aa780c66f",
+      "bytes": 102936
+    },
+    {
+      "path": "/k12-code/My_Classroom_Hub.txt",
+      "sha256": "60a62f3e49537921115543debab171dcd17e8467d699bed539072d0d9566930d",
+      "bytes": 87994
+    },
+    {
+      "path": "/k12-code/PBIS_Points_Board.txt",
+      "sha256": "15d427f678c5d8e41e8caae7275bd81d6b3350f4584ac4b3a0e2069cc7adbcfe",
+      "bytes": 109565
+    },
+    {
+      "path": "/k12-code/Pacing_Guide.txt",
+      "sha256": "9ab1ee03d37d469000e2fbc2d5808f90028bbce7fd6bb0478ac7c273fc9c4d63",
+      "bytes": 101608
+    },
+    {
+      "path": "/k12-code/Rubric_Grader.txt",
+      "sha256": "650014941db4c5f07f2faab8127f516d2786ed79005173a1de91cd06ebf5442d",
+      "bytes": 104592
+    },
+    {
+      "path": "/k12-code/Standards_Mastery_Tracker.txt",
+      "sha256": "11f3118c62ce64f6976d54997a96716272920d0f649465d14100f6f1f2b2831e",
+      "bytes": 103498
+    },
+    {
+      "path": "/k12-code/Station_Rotation_Board.txt",
+      "sha256": "b71cd197c9f442d935de7e78cc32c58fbd9262e24e3fb73dbc3f4d1d22fc3b52",
+      "bytes": 100965
+    },
+    {
+      "path": "/k12-code/Substitute_Binder.txt",
+      "sha256": "38cf0a60b1861be3c829ba80f6bf215fef5ed7a17300a639ad311d6398319fc1",
+      "bytes": 102126
+    },
+    {
+      "path": "/k12-code/Weekly_Lesson_Planner.txt",
+      "sha256": "30cd4d17b231299bf14d589252c2c263b49be9d5c3fc2ffc65dfe3c43826dcdc",
+      "bytes": 105459
+    },
+    {
+      "path": "/resume.json",
+      "sha256": "21569bce62e6788261d4d8d54d48273ac3a076ac5969b56ddc5805a8799f97ef",
+      "bytes": 142728
+    }
+  ]
+}

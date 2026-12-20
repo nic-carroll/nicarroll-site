@@ -28,6 +28,9 @@ jobs:
       - name: Sitemap covers every public page
         run: python3 scripts/build-sitemap.py --check
 
+      - name: Authenticity manifest is up to date
+        run: python3 scripts/build-manifest.py --check
+
       - id: auth
         uses: google-github-actions/auth@v3
         with:
@@ -54,7 +57,7 @@ jobs:
         run: |
           URL=$(gcloud run services describe "$SERVICE" --region "$REGION" --format='value(status.url)')
           echo "Live at $URL"
-          for path in / /compass/ /resume.json /robots.txt /sitemap.xml /Nic_Carroll_Resume.pdf; do
+          for path in / /compass/ /resume.json /robots.txt /sitemap.xml /verify.html /authenticity.json /Nic_Carroll_Resume.pdf; do
             code=$(curl -s -o /dev/null -w "%{http_code}" "$URL$path")
             echo "$path -> $code"
             [ "$code" = "200" ] || exit 1
