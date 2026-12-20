@@ -839,7 +839,45 @@ function links(p, cls) {
 }
 
 let lastMod = "";
-fetch("resume.json", { cache: "no-cache" }).then(r => { lastMod = r.headers.get("Last-Modified") || ""; return r.json(); }).then(d => {
+const PUBLISHED_API = "https://resume.niccarroll.org/api/public/master-resume";
+const PUBLISHED_PDF = "https://resume.niccarroll.org/api/public/master-resume.pdf";
+function mergePublishedResume(base, pub) {
+  if (!pub || !pub.resume) return base;
+  const r = pub.resume;
+  const merged = Object.assign({}, base);
+  if (r.summary) merged.summary = r.summary;
+  if (Array.isArray(r.experience) && r.experience.length) {
+    merged.experience = r.experience.map(role => ({
+      title: role.title || "",
+      org: role.org || "",
+      place: role.place || "",
+      dates: role.dates || "",
+      blurb: role.blurb || "",
+      bullets: (role.bullets || []).map(b => ({ h: b.heading || b.h || "", t: b.text || b.t || "" }))
+    }));
+  }
+  if (Array.isArray(r.competencies) && r.competencies.length) merged.competencies = r.competencies;
+  if (Array.isArray(r.skills) && r.skills.length) merged.skills = r.skills;
+  if (Array.isArray(r.certifications) && r.certifications.length) merged.certifications = r.certifications;
+  if (Array.isArray(r.education) && r.education.length) merged.education = r.education;
+  if (Array.isArray(r.boards) && r.boards.length) merged.boards = r.boards;
+  if (r.header) {
+    if (r.header.name) merged.name = r.header.name;
+    if (r.header.credentials) merged.credentials = r.header.credentials;
+    if (r.header.headline) merged.headline = r.header.headline;
+    if (r.header.location) merged.location = r.header.location;
+    if (r.header.email) merged.email = r.header.email;
+    if (r.header.linkedin) merged.linkedin = r.header.linkedin;
+  }
+  if (pub.published_at) lastMod = pub.published_at;
+  const btn = $("resume-btn");
+  if (btn) btn.href = PUBLISHED_PDF;
+  return merged;
+}
+Promise.all([
+  fetch("resume.json", { cache: "no-cache" }).then(r => { lastMod = r.headers.get("Last-Modified") || ""; return r.json(); }),
+  fetch(PUBLISHED_API, { cache: "no-cache" }).then(r => (r.ok ? r.json() : null)).catch(() => null)
+]).then(([base, pub]) => mergePublishedResume(base, pub)).then(d => {
   const now = d.experience[0];
   if (d.intro) $("intro").innerHTML = d.intro.split(/(?<=\.)\s+/).map(t => { const [w, ...r] = t.split(" "); return `<span><em>${esc(w)}</em> ${esc(r.join(" "))}</span>`; }).join("");
   $("points").innerHTML = (d.heroPoints || []).map(t => `<li>${esc(t)}</li>`).join("");
