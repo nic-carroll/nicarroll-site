@@ -39,6 +39,21 @@ jobs:
 
       - uses: google-github-actions/setup-gcloud@v3
 
+      - name: Sign authenticity manifest with Cloud KMS ML-DSA-65
+        run: |
+          gcloud kms keys versions get-public-key 1 \
+            --key="authenticity-signer" --keyring="nicarroll-site" --location="us-east1" \
+            --public-key-format="nist-pqc" \
+            --output-file="public/authenticity-pubkey.pem" \
+            --project="${PROJECT_ID}" --quiet
+          gcloud kms asymmetric-sign \
+            --key="authenticity-signer" --keyring="nicarroll-site" --location="us-east1" \
+            --version="1" \
+            --input-file="public/authenticity.sha384" \
+            --signature-file="public/authenticity.sha384.sig" \
+            --project="${PROJECT_ID}" --quiet
+          chmod 644 public/authenticity-pubkey.pem public/authenticity.sha384.sig
+
       - name: Build and push image
         run: |
           IMAGE="${REGION}-docker.pkg.dev/${PROJECT_ID}/${REPO}/${SERVICE}:${GITHUB_SHA::12}"
@@ -57,7 +72,7 @@ jobs:
         run: |
           URL=$(gcloud run services describe "$SERVICE" --region "$REGION" --format='value(status.url)')
           echo "Live at $URL"
-          for path in / /compass/ /resume.json /robots.txt /sitemap.xml /verify.html /authenticity.json /Nic_Carroll_Resume.pdf; do
+          for path in / /compass/ /resume.json /robots.txt /sitemap.xml /verify.html /authenticity.json /authenticity.sha384 /authenticity.sha384.sig /authenticity-pubkey.pem /Nic_Carroll_Resume.pdf; do
             code=$(curl -s -o /dev/null -w "%{http_code}" "$URL$path")
             echo "$path -> $code"
             [ "$code" = "200" ] || exit 1

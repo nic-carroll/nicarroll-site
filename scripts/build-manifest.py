@@ -14,6 +14,7 @@ import sys
 BASE = "https://niccarroll.org"
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "public"
 OUT = ROOT / "authenticity.json"
+OUT_ROOT = ROOT / "authenticity.sha384"
 
 # Include downloadable works and official brand assets, skipping generated manifest/stats.
 INCLUDE_GLOBS = (
@@ -87,23 +88,26 @@ def build_manifest() -> dict:
 def main() -> int:
     manifest = build_manifest()
     expected = json.dumps(manifest, indent=2) + "\n"
+    expected_root = f"{manifest['fingerprint']}  authenticity.json\n"
     if "--check" in sys.argv[1:]:
-        if not OUT.exists():
+        if not OUT.exists() or not OUT_ROOT.exists():
             print(
-                "FAIL public/authenticity.json is missing; run python3 scripts/build-manifest.py",
+                "FAIL public/authenticity.json or authenticity.sha384 is missing; run python3 scripts/build-manifest.py",
                 file=sys.stderr,
             )
             return 1
         actual = OUT.read_text(encoding="utf-8")
-        if actual != expected:
+        actual_root = OUT_ROOT.read_text(encoding="utf-8")
+        if actual != expected or actual_root != expected_root:
             print(
-                "FAIL public/authenticity.json is out of date; run python3 scripts/build-manifest.py",
+                "FAIL public/authenticity.json or authenticity.sha384 is out of date; run python3 scripts/build-manifest.py",
                 file=sys.stderr,
             )
             return 1
         print(f"ok   authenticity.json ({manifest['count']} files, fingerprint {manifest['fingerprint'][:12]})")
         return 0
     OUT.write_text(expected, encoding="utf-8")
+    OUT_ROOT.write_text(expected_root, encoding="utf-8")
     print(f"wrote {OUT} ({manifest['count']} files, fingerprint {manifest['fingerprint'][:12]})")
     return 0
 
