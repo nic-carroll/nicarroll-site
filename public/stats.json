@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T16:15:43Z",
+  "updatedAt": "2026-12-21T20:22:04Z",
   "window": "Last 30 Days",
   "source": "niccarroll.org anonymous click and download counters (zero cookies, zero visitor IDs)",
   "topDownloads": [
@@ -17,6 +17,12 @@
     }
   ],
   "topClicks": [
+    {
+      "id": "cloud_google_com_terms_data_processing_addendum",
+      "label": "Cloud Google Com Terms Data Processing Addendum",
+      "url": "",
+      "count": 1
+    },
     {
       "id": "nist_fips_199_and_the_nist_glossary",
       "label": "Nist Fips 199 And The Nist Glossary",
@@ -47,13 +53,13 @@
       "id": "home",
       "label": "Home",
       "url": "",
-      "count": 78
+      "count": 85
     },
     {
       "id": "fact_vs_myth_cloud_privacy",
       "label": "Fact Vs Myth Cloud Privacy",
       "url": "",
-      "count": 26
+      "count": 34
     },
     {
       "id": "brief_html",

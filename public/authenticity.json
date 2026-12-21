@@ -9,8 +9,8 @@
     "SHA-384",
     "SHA-256"
   ],
-  "fingerprint": "117857185ae4f2972ad8cfdc9f6fdcfdb06d3fba5bf91f3d8fac1d56d226f0ab0305d448bf81ab2ca5314a83c71cddbb",
-  "count": 277,
+  "fingerprint": "c2afab2861dd9859fc81a6a1c486fa9116eaa57275255607ffea4d70784998125bf513d48a977ab26f3ee5f49213421d",
+  "count": 278,
   "files": [
     {
       "path": "/Nic_Carroll_Resume.pdf",
@@ -1517,6 +1517,12 @@
       "sha384": "025376159dc35fbe3aedc73814c2d52950c98fd02682285ea5b32e87d1eaebbd12b0bcc9bac09206f85d9bed3b56f879",
       "sha256": "c755637a0b2cb202e5e92684ead773684c3eac8670539d8a2b34e73c0f38527b",
       "bytes": 10958
+    },
+    {
+      "path": "/installments/vol-52.html",
+      "sha384": "fea9872a6da7d455fafe0a8d6515938c1802c2cc2534a4fe938b295307776167ea1aff49589b220297ba63dd11489cb3",
+      "sha256": "1d59b5535c9d9935f576646e48bbb674a0827c6f929f4a8d05489799076449ee",
+      "bytes": 11137
     },
     {
       "path": "/k12-code/Chromebook_Repair_Tracker.txt",
