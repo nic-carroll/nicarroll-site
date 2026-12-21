@@ -231,7 +231,8 @@
         <span>Card Studio &amp; Scanner</span>
       </a>
       <div class="top-actions">
-        <a class="pill accent" href="/card.html" target="_blank" rel="noopener">Open Public Card</a>
+        <button type="button" class="pill accent" id="headerScanBtn">Scan Someone's Card</button>
+        <a class="pill" href="/card.html" target="_blank" rel="noopener">Open Public Card</a>
         <a class="pill" href="/owner">Owner Home</a>
         <form method="post" action="/auth/logout" style="margin:0"><button type="submit" class="pill">Sign Out</button></form>
       </div>
@@ -337,22 +338,16 @@
       <h2>Scan a Business Card or QR Code</h2>
       <p class="lead">Take a photo of a paper business card, upload a screenshot, or scan a LinkedIn or vCard QR code. Card images and contacts stay privately on this device (IndexedDB) with zero cloud cost.</p>
 
-      <div class="capture-row">
-        <label class="capture-tile">
-          <input type="file" id="cardPhotoInput" accept="image/*" capture="environment" hidden>
-          <strong>Scan Paper Business Card</strong>
-          <span>Opens your iPhone camera or photo picker and saves the card image</span>
-        </label>
-        <label class="capture-tile">
-          <input type="file" id="qrFileInput" accept="image/*" hidden>
-          <strong>Scan QR Image or Screenshot</strong>
-          <span>Reads LinkedIn QR, vCard QR, or digital card links from a photo</span>
-        </label>
-        <button type="button" class="capture-tile" id="liveQrBtn">
-          <strong>Live Camera QR Scanner</strong>
-          <span id="liveQrHint">Uses built in camera QR detection when supported</span>
-        </button>
+      <div class="btn-bar" style="margin-bottom:14px">
+        <button type="button" class="btn btn-amber" id="takeCardPhotoBtn">Scan Business Card (Camera)</button>
+        <button type="button" class="btn btn-night" id="pickCardPhotoBtn">Upload Card Photo</button>
+        <button type="button" class="btn btn-outline" id="pickQrPhotoBtn">Scan QR Screenshot</button>
+        <button type="button" class="btn btn-outline" id="liveQrBtn">Live Camera QR</button>
       </div>
+      <input type="file" id="cardPhotoInput" accept="image/*" capture="environment" style="position:fixed;left:-9999px;width:1px;height:1px;opacity:0">
+      <input type="file" id="cardUploadInput" accept="image/*" style="position:fixed;left:-9999px;width:1px;height:1px;opacity:0">
+      <input type="file" id="qrFileInput" accept="image/*" style="position:fixed;left:-9999px;width:1px;height:1px;opacity:0">
+      <p id="liveQrHint" style="margin:0 0 14px;font-size:13px;color:var(--ink-soft)">Tap <strong>Scan Business Card (Camera)</strong> to snap a photo of someone's card and save it right on your phone with their company, title, phone, email, and notes.</p>
 
       <div class="video-wrap" id="videoWrap">
         <video id="qrVideo" playsinline muted></video>
@@ -723,8 +718,7 @@
     } catch { return null; }
   }
 
-  document.getElementById("cardPhotoInput").addEventListener("change", async (e) => {
-    const file = e.target.files?.[0];
+  async function handleCardImageFile(file) {
     if (!file) return;
     try {
       const dataUrl = await compressImage(file);
@@ -740,6 +734,15 @@
     } catch {
       scanMsg("Could not read that image.");
     }
+  }
+  document.getElementById("cardPhotoInput").addEventListener("change", (e) => handleCardImageFile(e.target.files?.[0]));
+  document.getElementById("cardUploadInput").addEventListener("change", (e) => handleCardImageFile(e.target.files?.[0]));
+  document.getElementById("takeCardPhotoBtn").addEventListener("click", () => document.getElementById("cardPhotoInput").click());
+  document.getElementById("pickCardPhotoBtn").addEventListener("click", () => document.getElementById("cardUploadInput").click());
+  document.getElementById("pickQrPhotoBtn").addEventListener("click", () => document.getElementById("qrFileInput").click());
+  document.getElementById("headerScanBtn").addEventListener("click", () => {
+    selectTab("scan");
+    document.getElementById("cardPhotoInput").click();
   });
 
   document.getElementById("qrFileInput").addEventListener("change", async (e) => {
