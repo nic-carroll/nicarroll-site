@@ -107,7 +107,10 @@
     <span class="eyebrow">Live Preview</span>
     <div class="demo-card" id="pvCard">
       <div style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0">
-        <div id="pvTag" style="font:700 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#f2b43c">Digital Card · Oakhaven County</div>
+        <div style="display:flex;align-items:center;gap:10px;min-width:0">
+          <img id="pvLogo" alt="Business logo" style="display:none;max-height:30px;max-width:96px;object-fit:contain;flex:none;border-radius:4px">
+          <div id="pvTag" style="font:700 11px/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#f2b43c;min-width:0;overflow-wrap:anywhere">Digital Card · Oakhaven County</div>
+        </div>
         <div style="display:flex;align-items:center;gap:12px">
           <div class="demo-av" id="pvAvatar">JA</div>
           <div style="min-width:0">
@@ -134,6 +137,27 @@
     <h2>Edit Your Info &amp; Choose Your Buttons</h2>
     <p class="lead">Everything updates the live preview, the Gemini Prompt, the Embed HTML code, and the downloadable <code>.html</code> file immediately.</p>
 
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0 6px">
+      <div style="background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px">
+        <div style="font:700 12px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)">Business Logo (Optional)</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <button type="button" class="btn btn-outline" id="uploadLogoBtn" style="min-height:38px;padding:0 14px;font-size:13px">Upload Logo</button>
+          <button type="button" class="btn btn-outline" id="clearLogoBtn" style="display:none;min-height:38px;padding:0 12px;font-size:13px;color:#b91c1c;border-color:#fecaca">Remove</button>
+        </div>
+        <input type="file" id="inLogoFile" accept="image/png,image/jpeg,image/webp,image/svg+xml" style="position:fixed;left:-9999px;width:1px;height:1px;opacity:0">
+        <span id="logoStatus" style="font-size:12px;color:var(--ink-soft)">PNG, JPG, WebP, or SVG. Resized automatically in your browser.</span>
+      </div>
+      <div style="background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px">
+        <div style="font:700 12px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)">Headshot Photo (Optional)</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <button type="button" class="btn btn-outline" id="uploadPhotoBtn" style="min-height:38px;padding:0 14px;font-size:13px">Upload Photo</button>
+          <button type="button" class="btn btn-outline" id="clearPhotoBtn" style="display:none;min-height:38px;padding:0 12px;font-size:13px;color:#b91c1c;border-color:#fecaca">Remove</button>
+        </div>
+        <input type="file" id="inPhotoFile" accept="image/png,image/jpeg,image/webp" style="position:fixed;left:-9999px;width:1px;height:1px;opacity:0">
+        <span id="photoStatus" style="font-size:12px;color:var(--ink-soft)">Embedded right inside your HTML file. Nothing leaves your device.</span>
+      </div>
+    </div>
+
     <div class="builder-grid">
       <label class="field">Card Tag / Eyebrow<input type="text" id="inTag" value="Digital Card · Oakhaven County"></label>
       <label class="field">Full Name<input type="text" id="inName" value="Jordan Avery"></label>
@@ -145,7 +169,7 @@
       <label class="field">LinkedIn URL<input type="url" id="inLinkedin" value="https://www.linkedin.com/in/your-name"></label>
       <label class="field">Website / Google Site URL<input type="url" id="inUrl" value="https://sites.google.com/view/ja-card-84k2"></label>
       <label class="field">Initials (2 Letters)<input type="text" id="inInitials" value="JA" maxlength="3"></label>
-      <label class="field">Photo URL (Optional)<input type="url" id="inPhoto" placeholder="https://... (overrides initials)"></label>
+      <label class="field">Photo URL (Optional)<input type="url" id="inPhoto" placeholder="https://... (or upload above)"></label>
       <div class="field">
         <span>Colors (Primary &amp; Accent)</span>
         <div class="color-row">
@@ -417,6 +441,9 @@ function contrastInk(hex) {
   return lum > 0.55 ? "#0c1a2e" : "#ffffff";
 }
 
+let uploadedLogoData = "";
+let uploadedPhotoData = "";
+
 function getCardData() {
   const phone = $("inPhone").value.trim();
   const phoneTel = phone.replace(/[^\d+]/g, "");
@@ -432,7 +459,8 @@ function getCardData() {
     linkedin: $("inLinkedin").value.trim(),
     url: $("inUrl").value.trim() || "https://sites.google.com/view/your-card",
     initials: ($("inInitials").value.trim() || "YC").slice(0, 3).toUpperCase(),
-    photo: $("inPhoto").value.trim(),
+    logo: uploadedLogoData,
+    photo: uploadedPhotoData || $("inPhoto").value.trim(),
     primary: $("inPrimary").value || "#0c1a2e",
     accent: $("inAccent").value || "#f2b43c",
     buttons: {
@@ -454,6 +482,9 @@ function buildHtml(d) {
   const avatarHtml = d.photo
     ? `<img class="avatar" src="${esc(d.photo)}" alt="${esc(d.name)}">`
     : `<div class="avatar">${esc(d.initials)}</div>`;
+  const logoHtml = d.logo
+    ? `<img class="brand-logo" src="${esc(d.logo)}" alt="${esc(d.org || d.name)} logo">`
+    : "";
   const parts = d.name.trim().split(/\s+/);
   const first = parts[0] || "";
   const last = parts.slice(1).join(" ") || "";
@@ -513,7 +544,9 @@ function buildHtml(d) {
   .card { width: min(620px, 100%); aspect-ratio: 3.5 / 2; background: linear-gradient(155deg, var(--primary-2), var(--primary)); color: #fff; border-radius: 20px; border-top: 6px solid var(--accent); padding: 22px 24px; display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr); align-items: center; gap: 18px; box-shadow: 0 10px 28px rgba(12,26,46,.18); }
   @media (max-width: 560px) { .card { aspect-ratio: auto; grid-template-columns: minmax(0, 1fr); padding: 18px; } }
   .left { display: flex; flex-direction: column; justify-content: space-between; height: 100%; gap: 12px; min-width: 0; }
-  .tag { font: 700 11px/1 system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  .brand-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-logo { max-height: 30px; max-width: 96px; object-fit: contain; flex: none; border-radius: 4px; }
+  .tag { font: 700 11px/1.2 system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); min-width: 0; overflow-wrap: anywhere; }
   .id { display: flex; align-items: center; gap: 12px; }
   .avatar { width: 68px; height: 68px; border-radius: 16px; border: 3px solid var(--accent); background: var(--primary-2); color: var(--accent); display: grid; place-items: center; font: 700 22px/1 system-ui, sans-serif; flex: none; object-fit: cover; }
   h1 { margin: 0; font-size: 26px; line-height: 1.08; color: #fff; }
@@ -536,7 +569,7 @@ function buildHtml(d) {
 <main class="stage">
   <section class="card" aria-label="Digital Business Card">
     <div class="left">
-      <div class="tag">${esc(d.tag)}</div>
+      <div class="brand-row">${logoHtml}<div class="tag">${esc(d.tag)}</div></div>
       <div class="id">
         ${avatarHtml}
         <div>
@@ -571,6 +604,14 @@ function renderBuilder() {
 
   $("pvCard").style.background = `linear-gradient(155deg, ${primary2} 0%, ${d.primary} 100%)`;
   $("pvCard").style.borderTopColor = d.accent;
+  const pvLogo = $("pvLogo");
+  if (d.logo) {
+    pvLogo.src = d.logo;
+    pvLogo.style.display = "block";
+  } else {
+    pvLogo.removeAttribute("src");
+    pvLogo.style.display = "none";
+  }
   $("pvTag").textContent = d.tag;
   $("pvTag").style.color = d.accent;
   $("pvName").textContent = d.name;
@@ -649,6 +690,91 @@ $("downloadHtmlBtn").addEventListener("click", () => {
 $("copyGasBtn").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText($("appsScriptCode").textContent.trim()); flash("gasStatus", "Code.gs copied!"); }
   catch { flash("gasStatus", "Copy failed."); }
+});
+
+function readAsDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result);
+    r.onerror = reject;
+    r.readAsDataURL(file);
+  });
+}
+function resizeLogo(file) {
+  if (file.type === "image/svg+xml" && file.size <= 40000) return readAsDataUrl(file);
+  return readAsDataUrl(file).then((src) => new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, 200 / img.width, 80 / img.height);
+      const c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round(img.width * scale));
+      c.height = Math.max(1, Math.round(img.height * scale));
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      resolve(c.toDataURL("image/png"));
+    };
+    img.onerror = reject;
+    img.src = src;
+  }));
+}
+function resizeSquarePhoto(file) {
+  return readAsDataUrl(file).then((src) => new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const size = 180;
+      const side = Math.min(img.width, img.height);
+      const sx = (img.width - side) / 2;
+      const sy = Math.max(0, (img.height - side) * 0.25);
+      const c = document.createElement("canvas");
+      c.width = size;
+      c.height = size;
+      c.getContext("2d").drawImage(img, sx, sy, side, side, 0, 0, size, size);
+      resolve(c.toDataURL("image/jpeg", 0.82));
+    };
+    img.onerror = reject;
+    img.src = src;
+  }));
+}
+
+$("uploadLogoBtn").addEventListener("click", () => $("inLogoFile").click());
+$("inLogoFile").addEventListener("change", async (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  try {
+    uploadedLogoData = await resizeLogo(file);
+    $("clearLogoBtn").style.display = "inline-flex";
+    $("logoStatus").textContent = "Logo added and embedded in your card HTML.";
+    renderBuilder();
+  } catch {
+    $("logoStatus").textContent = "Could not load that logo image.";
+  }
+});
+$("clearLogoBtn").addEventListener("click", () => {
+  uploadedLogoData = "";
+  $("inLogoFile").value = "";
+  $("clearLogoBtn").style.display = "none";
+  $("logoStatus").textContent = "PNG, JPG, WebP, or SVG. Resized automatically in your browser.";
+  renderBuilder();
+});
+
+$("uploadPhotoBtn").addEventListener("click", () => $("inPhotoFile").click());
+$("inPhotoFile").addEventListener("change", async (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  try {
+    uploadedPhotoData = await resizeSquarePhoto(file);
+    $("clearPhotoBtn").style.display = "inline-flex";
+    $("photoStatus").textContent = "Photo added and embedded in your card HTML.";
+    renderBuilder();
+  } catch {
+    $("photoStatus").textContent = "Could not load that photo.";
+  }
+});
+$("clearPhotoBtn").addEventListener("click", () => {
+  uploadedPhotoData = "";
+  $("inPhotoFile").value = "";
+  $("clearPhotoBtn").style.display = "none";
+  $("photoStatus").textContent = "Embedded right inside your HTML file. Nothing leaves your device.";
+  renderBuilder();
 });
 
 renderBuilder();
