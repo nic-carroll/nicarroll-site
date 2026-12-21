@@ -1,16 +1,16 @@
-/* Shared resume chooser modal: spotlights Modern as the main resume with one-click download and preview, with visual thumbnails of the other six styles below so visitors can see every option without an overwhelming list of text links. */
+/* Shared resume chooser modal: spotlights Navy as the main resume with one-click download and preview, with visual thumbnails of the other six 2 page styles below. */
 (() => {
   if (window.__ncResumeModalInit) return;
   window.__ncResumeModalInit = true;
 
   const STYLES = [
-    { key: "modern", name: "Modern", pages: 2, file: "Modern", img: "resume-modern.jpg", desc: "Clean two page layout with a light accent. Best for hiring committees, boards, and executive searches.", main: true },
-    { key: "navy", name: "Navy", pages: 2, file: "Navy", img: "resume-navy.jpg", desc: "Two columns with a dark sidebar. 2 pages." },
-    { key: "executive", name: "Executive", pages: 3, file: "Executive", img: "resume-executive.jpg", desc: "One column with serif headings. 3 pages." },
-    { key: "terminal", name: "Terminal", pages: 4, file: "Terminal", img: "resume-terminal.jpg", desc: "Dark command line header. 4 pages." },
-    { key: "graphite", name: "Graphite", pages: 4, file: "Graphite", img: "resume-graphite.jpg", desc: "Graphite header with silver bars. 4 pages." },
-    { key: "patriot", name: "Patriot", pages: 3, file: "Patriot", img: "resume-patriot.jpg", desc: "Red, white, and blue sidebar. 3 pages." },
-    { key: "plain", name: "ATS Plain", pages: 4, file: "ATS_Plain", img: "resume-plain.jpg", desc: "Plain text for applicant tracking systems. 4 pages." }
+    { key: "navy", name: "Navy", pages: 2, file: "Navy", img: "resume-navy.jpg", desc: "Two columns with a dark sidebar. Best for hiring committees, boards, and executive searches.", main: true },
+    { key: "modern", name: "Modern", pages: 2, file: "Modern", img: "resume-modern.jpg", desc: "Clean light layout with a color accent. 2 pages." },
+    { key: "executive", name: "Executive", pages: 2, file: "Executive", img: "resume-executive.jpg", desc: "One column with serif headings. 2 pages." },
+    { key: "terminal", name: "Terminal", pages: 2, file: "Terminal", img: "resume-terminal.jpg", desc: "Dark command line header. 2 pages." },
+    { key: "graphite", name: "Graphite", pages: 2, file: "Graphite", img: "resume-graphite.jpg", desc: "Graphite header with silver bars. 2 pages." },
+    { key: "patriot", name: "Patriot", pages: 2, file: "Patriot", img: "resume-patriot.jpg", desc: "Red, white, and blue sidebar. 2 pages." },
+    { key: "plain", name: "ATS Plain", pages: 2, file: "ATS_Plain", img: "resume-plain.jpg", desc: "Plain text for applicant tracking systems. 2 pages." }
   ];
   const MAIN = STYLES[0];
   const OTHERS = STYLES.slice(1);

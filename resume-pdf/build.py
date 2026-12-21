@@ -20,11 +20,11 @@ SHOWCASE_DIR = PUBLIC / "assets" / "showcase"
 EXPECTED_PAGES = {
     "navy": 2,
     "modern": 2,
-    "executive": 3,
-    "patriot": 3,
-    "graphite": 4,
-    "terminal": 4,
-    "plain": 4,
+    "executive": 2,
+    "patriot": 2,
+    "graphite": 2,
+    "terminal": 2,
+    "plain": 2,
 }
 
 FILE_NAMES = {
@@ -182,7 +182,7 @@ async def main() -> int:
         # 2. Remaining 6 styles from styles.html
         await pg.goto((HERE / "styles.html").as_uri(), wait_until="load")
         for key in ("modern", "executive", "patriot", "graphite", "terminal", "plain"):
-            payload = concise_payload if key in ("modern", "executive") else site_payload
+            payload = concise_payload
             pages = int(await pg.evaluate("([s, r]) => window.renderStyle(s, r)", [key, payload]))
             await pg.wait_for_selector("body[data-ready='1']")
             out_pdf = RESUMES_DIR / FILE_NAMES[key]
