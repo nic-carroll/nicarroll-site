@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Card Studio &amp; Scanner · Owner Workspace</title>
+<link rel="icon" href="brand/favicon.ico" sizes="32x32">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="brand/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Card Studio">
+<meta name="theme-color" content="#0c1a2e">
+<link rel="stylesheet" href="schemes.css">
+<script src="schemes.js?v=20261208"></script>
+<style>
+  @font-face { font-family: "Bricolage"; src: url("fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 200 800; font-display: swap; }
+  @font-face { font-family: "Public Sans"; src: url("fonts/public-sans-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 100 900; font-display: swap; }
+  :root {
+    --surface: #ffffff;
+    --ink: #0f1c2e;
+    --ink-soft: #4d5b6e;
+    --line: #d9e0e9;
+    --display: "Bricolage", "Arial Narrow", sans-serif;
+    --body: "Public Sans", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { overflow-x: clip; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 16px/1.55 var(--body);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; border-radius: 6px; }
+  .wrap { width: min(1040px, calc(100% - 28px)); margin-inline: auto; }
+  @media (min-width: 720px) { .wrap { width: min(1040px, calc(100% - 48px)); } }
+
+  header.top {
+    background: linear-gradient(155deg, var(--night) 0%, var(--night-2) 100%);
+    color: #fff;
+    padding: 20px 0 24px;
+  }
+  .top-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font: 700 17px/1 var(--display); }
+  .brand svg { width: 34px; height: 34px; flex: none; }
+  .brand .lp { stroke: var(--amber); }
+  .brand .nn { stroke: #fff; }
+  .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px;
+    border: 1.5px solid rgba(255,255,255,.28); color: #fff; text-decoration: none; font: 600 13px/1 var(--body);
+    background: transparent; cursor: pointer;
+  }
+  .pill:hover { background: rgba(255,255,255,.12); }
+  .pill.accent { background: var(--accent-fill); color: var(--on-accent); border-color: transparent; }
+  header.top h1 { margin: 16px 0 4px; font: 700 clamp(24px, 3.6vw, 34px)/1.12 var(--display); color: #fff; }
+  header.top p { margin: 0; color: #d6e2f0; font-size: 14.5px; }
+
+  /* Navigation Tabs */
+  .tabs {
+    display: flex; gap: 6px; overflow-x: auto; padding: 14px 0 0; scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: none; padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22);
+    background: rgba(255,255,255,.06); color: #dbe7f5; font: 600 13.5px/1 var(--body); cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab-btn[aria-selected="true"] {
+    background: var(--paper); color: var(--ink); border-color: var(--paper);
+  }
+
+  main { padding: 24px 0 64px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .tab-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; min-width: 0; }
+  .tab-panel[hidden] { display: none; }
+
+  .panel {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+    padding: 20px; box-shadow: var(--elev-1); min-width: 0; max-width: 100%; overflow: hidden;
+  }
+  @media (min-width: 640px) { .panel { padding: 24px; } }
+  .eyebrow {
+    font: 700 11.5px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--accent-ink);
+  }
+  .panel h2 { margin: 6px 0 6px; font: 700 21px/1.2 var(--display); color: var(--ink); }
+  .lead { margin: 0 0 16px; font-size: 14.5px; color: var(--ink-soft); }
+
+  /* Landscape 3.5 x 2 Business Card */
+  .biz-card {
+    width: min(620px, 100%); margin: 0 auto 14px; aspect-ratio: 3.5 / 2;
+    background: linear-gradient(155deg, var(--night-2) 0%, var(--night) 100%);
+    color: #fff; border-radius: 20px; border-top: 6px solid var(--amber);
+    box-shadow: var(--elev-3); display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+    align-items: center; padding: 22px 24px; gap: 18px; overflow: hidden;
+  }
+  @media (max-width: 560px) {
+    .biz-card { aspect-ratio: auto; grid-template-columns: minmax(0, 1fr); padding: 18px; gap: 14px; }
+  }
+  .biz-left { display: flex; flex-direction: column; justify-content: space-between; height: 100%; gap: 10px; min-width: 0; }
+  .biz-brand { display: flex; align-items: center; gap: 9px; }
+  .biz-brand svg { width: 36px; height: 36px; flex: none; }
+  .biz-brand .lp { stroke: var(--amber); }
+  .biz-brand .nn { stroke: #fff; }
+  .biz-id { display: flex; align-items: center; gap: 12px; }
+  .biz-avatar { width: 68px; height: 68px; border-radius: 16px; object-fit: cover; object-position: 50% 22%; border: 3px solid var(--amber); flex: none; }
+  .biz-id h3 { margin: 0; font: 700 26px/1.05 var(--display); color: #fff; }
+  .biz-creds { margin: 3px 0 2px; font: 700 11.5px/1.2 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--amber); }
+  .biz-roles { margin: 0; font: 500 13.5px/1.3 var(--body); color: #dbe7f5; }
+  .biz-contact { padding-top: 8px; border-top: 1px solid rgba(255,255,255,.16); font: 400 12.5px/1.45 var(--body); color: #dbe7f5; overflow-wrap: anywhere; }
+  .biz-contact strong { display: block; color: #fff; font-size: 13.5px; }
+  .biz-qr {
+    justify-self: center; width: min(192px, 100%); background: #fff; color: var(--ink);
+    border-radius: 16px; padding: 12px; text-align: center;
+  }
+  .biz-qr img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
+  .biz-qr b { display: block; font: 700 12px/1.2 var(--body); margin-top: 6px; color: var(--ink); }
+
+  /* Controls & Buttons */
+  .btn-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    min-height: 42px; padding: 10px 18px; border-radius: 999px; border: 0;
+    font: 600 13.5px/1 var(--body); cursor: pointer; text-decoration: none;
+  }
+  .btn-amber { background: var(--accent-fill); color: var(--on-accent); }
+  .btn-night { background: var(--night); color: #fff; }
+  .btn-outline { background: var(--surface); color: var(--ink); border: 1px solid var(--md-outline-variant); }
+  .btn-outline:hover { background: var(--sky-soft); border-color: var(--link); }
+  .btn-danger { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+
+  .seg {
+    display: inline-flex; padding: 4px; border-radius: 999px;
+    background: var(--paper); border: 1px solid var(--line); gap: 2px;
+  }
+  .seg button {
+    border: 0; background: transparent; color: var(--ink-soft); font: 600 12.5px/1 var(--body);
+    padding: 8px 14px; border-radius: 999px; cursor: pointer; min-height: 34px;
+  }
+  .seg button[aria-pressed="true"] { background: var(--night); color: #fff; }
+
+  /* Download Grid */
+  .dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; }
+  .dl-card {
+    display: grid; gap: 6px; padding: 15px; border-radius: 14px;
+    background: var(--paper); border: 1px solid var(--line);
+  }
+  .dl-card strong { font: 700 14.5px/1.25 var(--display); color: var(--ink); }
+  .dl-card span { font: 400 12.5px/1.4 var(--body); color: var(--ink-soft); }
+  .dl-card a { justify-self: start; font: 600 13px/1 var(--body); color: var(--link); text-decoration: none; padding-top: 4px; }
+
+  /* Signature Preview */
+  .sig-preview {
+    padding: 16px; background: #fff; border: 1px dashed var(--md-outline); border-radius: 14px;
+    max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0;
+  }
+  .status { font: 600 13px/1.3 var(--body); color: var(--accent-ink); min-height: 18px; }
+
+  /* Scanner Forms */
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  label.field { display: grid; gap: 4px; font: 600 12px/1.2 var(--body); color: var(--ink-soft); }
+  label.field input, label.field textarea, label.field select {
+    width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--md-outline-variant);
+    background: var(--paper); color: var(--ink); font: 400 14.5px/1.4 var(--body);
+  }
+  label.field textarea { min-height: 82px; resize: vertical; }
+  .capture-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .capture-tile {
+    display: grid; gap: 6px; padding: 16px; border-radius: 16px; border: 2px dashed var(--md-outline);
+    background: var(--paper); text-align: center; cursor: pointer; align-content: center;
+  }
+  .capture-tile:hover { border-color: var(--link); background: var(--sky-soft); }
+  .capture-tile strong { font: 700 15px/1.2 var(--display); color: var(--ink); }
+  .capture-tile span { font: 400 12.5px/1.35 var(--body); color: var(--ink-soft); }
+  .card-thumb-preview {
+    max-width: 280px; max-height: 180px; border-radius: 12px; border: 1px solid var(--line);
+    object-fit: cover; display: block;
+  }
+  .video-wrap { display: none; margin: 12px 0; }
+  .video-wrap.open { display: grid; gap: 8px; justify-items: center; }
+  .video-wrap video { width: min(360px, 100%); border-radius: 16px; border: 2px solid var(--amber); background: #000; }
+
+  /* Contact Vault */
+  .vault-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+  .vault-bar input[type="search"] {
+    flex: 1 1 220px; min-width: 0; padding: 10px 14px; border-radius: 999px;
+    border: 1px solid var(--md-outline-variant); background: var(--paper); font: 400 14.5px/1 var(--body);
+  }
+  .vault-bar select {
+    padding: 10px 14px; border-radius: 999px; border: 1px solid var(--md-outline-variant);
+    background: var(--paper); font: 600 13px/1 var(--body); color: var(--ink);
+  }
+  .vault-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .v-card {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 16px;
+    padding: 16px; display: grid; gap: 10px; align-content: start;
+  }
+  .v-card img.v-img {
+    width: 100%; height: 140px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line);
+    background: #fff; cursor: pointer;
+  }
+  .v-card h3 { margin: 0; font: 700 17px/1.2 var(--display); color: var(--ink); }
+  .v-card .v-sub { font: 600 12.5px/1.3 var(--body); color: var(--accent-ink); }
+  .v-card .v-meta { font: 400 13px/1.45 var(--body); color: var(--ink-soft); overflow-wrap: anywhere; }
+  .v-card .v-actions { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px; }
+  .v-chip {
+    display: inline-flex; align-items: center; padding: 6px 11px; border-radius: 999px;
+    border: 1px solid var(--md-outline-variant); background: #fff; color: var(--ink);
+    font: 600 12px/1 var(--body); text-decoration: none; cursor: pointer;
+  }
+  .v-chip:hover { background: var(--sky-soft); border-color: var(--link); }
+  .v-chip.del { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+  .empty { text-align: center; padding: 30px 16px; color: var(--ink-soft); font-size: 14.5px; }
+
+  dialog#imgModal {
+    border: 0; border-radius: 18px; padding: 12px; background: var(--night);
+    max-width: min(92vw, 720px); box-shadow: var(--elev-4);
+  }
+  dialog#imgModal::backdrop { background: rgba(12, 26, 46, .72); }
+  dialog#imgModal img { display: block; max-width: 100%; max-height: 78vh; border-radius: 12px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="top-row">
+      <a class="brand" href="/owner">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(8 12) scale(.86)" fill="none" stroke-linecap="round"><path class="lp" transform="translate(2 2)" stroke-width="5" d="M104 22 C70 6 22 40 14 88 C11 108 30 112 48 104 C66 96 80 84 90 70"/><path class="nn" transform="translate(6 8) scale(.9)" stroke-width="7" stroke-linejoin="miter" stroke-miterlimit="12" d="M20 88 C40 76 56 52 64 24 L58 94 C64 62 80 32 100 10"/></g></svg>
+        <span>Card Studio &amp; Scanner</span>
+      </a>
+      <div class="top-actions">
+        <a class="pill accent" href="/card.html" target="_blank" rel="noopener">Open Public Card</a>
+        <a class="pill" href="/owner">Owner Home</a>
+        <form method="post" action="/auth/logout" style="margin:0"><button type="submit" class="pill">Sign Out</button></form>
+      </div>
+    </div>
+    <h1>Private Business Card Workspace</h1>
+    <p>Everything behind Google SSO: your dual email signatures, downloads, card and QR scanner, contact vault, and free Google Sites template.</p>
+    <div class="tabs" role="tablist" aria-label="Card Studio sections">
+      <button class="tab-btn" type="button" role="tab" id="tab-card" aria-selected="true" aria-controls="panel-card">My Card &amp; Signatures</button>
+      <button class="tab-btn" type="button" role="tab" id="tab-scan" aria-selected="false" aria-controls="panel-scan">Scan &amp; Contact Vault</button>
+      <button class="tab-btn" type="button" role="tab" id="tab-template" aria-selected="false" aria-controls="panel-template">Google Sites Template</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- TAB 1: My Card, Downloads, Dual Email Signatures -->
+  <div id="panel-card" class="tab-panel" role="tabpanel" aria-labelledby="tab-card">
+    <section class="panel">
+      <span class="eyebrow">Shareable Public Card</span>
+      <h2>Your Live 3.5 × 2 Business Card</h2>
+      <p class="lead">Send <strong>https://niccarroll.org/card.html</strong> to anyone. The public page stays clean with no email signature or private tools attached.</p>
+
+      <div class="biz-card">
+        <div class="biz-left">
+          <div class="biz-brand">
+            <svg viewBox="0 0 120 120" role="img" aria-label="Nic Carroll logo"><g transform="translate(8 12) scale(.86)" fill="none" stroke-linecap="round"><path class="lp" transform="translate(2 2)" stroke-width="5" d="M104 22 C70 6 22 40 14 88 C11 108 30 112 48 104 C66 96 80 84 90 70"/><path class="nn" transform="translate(6 8) scale(.9)" stroke-width="7" stroke-linejoin="miter" stroke-miterlimit="12" d="M20 88 C40 76 56 52 64 24 L58 94 C64 62 80 32 100 10"/></g></svg>
+            <div style="line-height:1.15">
+              <div style="font:700 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--amber)">Digital Card</div>
+              <div style="font:400 12.5px/1.2 var(--body);color:var(--sky);margin-top:2px">niccarroll.org</div>
+            </div>
+          </div>
+          <div class="biz-id">
+            <img class="biz-avatar" src="/assets/nic.jpg" alt="Portrait of Nic Carroll" width="68" height="68">
+            <div>
+              <h3>Nic Carroll</h3>
+              <div class="biz-creds">Ed.S., CISSP, CETL</div>
+              <div class="biz-roles">CIO, CTO, and CISO</div>
+            </div>
+          </div>
+          <div class="biz-contact">
+            <strong>Cell: (678) 232 8864</strong>
+            <div>carroll.nic@gmail.com</div>
+            <div style="color:var(--sky)">linkedin.com/in/nic-carroll &nbsp;&middot;&nbsp; Augusta, Georgia</div>
+          </div>
+        </div>
+        <div class="biz-qr">
+          <img id="studioQrImg" src="/assets/card/qr-card.svg" alt="QR code with centered Nic Carroll logo">
+          <b id="studioQrLabel">Scan to Connect</b>
+        </div>
+      </div>
+
+      <div class="btn-bar" style="justify-content:center">
+        <div class="seg" role="group" aria-label="QR Mode">
+          <button type="button" id="qrLinkBtn" aria-pressed="true">Card Link QR</button>
+          <button type="button" id="qrVcardBtn" aria-pressed="false">Offline Contact QR</button>
+        </div>
+        <a class="btn btn-amber" href="/card.vcf" download="Nic_Carroll.vcf">Download .vcf</a>
+        <a class="btn btn-outline" href="/card.html" target="_blank" rel="noopener">Preview Public Page</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div style="display:flex;flex-wrap:wrap;align-items:start;justify-content:space-between;gap:12px">
+        <div>
+          <span class="eyebrow">Email Signature Switcher</span>
+          <h2>Personal (Gmail) or Georgia Southern University</h2>
+          <p class="lead" style="margin-bottom:8px">Save both in Gmail settings so you can switch with one click while composing. Hosted PNGs stay live on niccarroll.org.</p>
+        </div>
+        <div class="seg" role="group" aria-label="Signature profile">
+          <button type="button" id="sigPersonalBtn" aria-pressed="true">Personal (Gmail)</button>
+          <button type="button" id="sigGsuBtn" aria-pressed="false">Georgia Southern</button>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:16px;font-size:14px;margin:8px 0">
+        <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="chkHeadshot" checked> Include headshot</label>
+        <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="chkQr" checked> Include centered logo QR</label>
+      </div>
+      <div class="sig-preview" id="sigPreview"></div>
+      <div class="btn-bar">
+        <button type="button" class="btn btn-night" id="copySigRich">Copy Signature</button>
+        <button type="button" class="btn btn-outline" id="copySigHtml">Copy HTML Code</button>
+        <span class="status" id="sigStatus" role="status"></span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">Phone &amp; Print Downloads</span>
+      <h2>Every Card and QR File</h2>
+      <p class="lead">Save the vertical card to Photos Favorites on your iPhone, or use the horizontal card for printing and slide decks.</p>
+      <div class="dl-grid">
+        <div class="dl-card"><strong>Vertical Phone Card</strong><span>1080 × 1920 PNG with centered logo QR</span><a href="/assets/card/nic-carroll-card-phone.png" download="Nic_Carroll_Phone_Card.png">Download PNG</a></div>
+        <div class="dl-card"><strong>Horizontal Card</strong><span>3.5 × 2 inch (300 DPI) with headshot</span><a href="/assets/card/nic-carroll-card-horizontal.png" download="Nic_Carroll_Business_Card.png">Download PNG</a></div>
+        <div class="dl-card"><strong>Card Link QR</strong><span>High error correction, centered logo</span><a href="/assets/card/qr-card.png" download="Nic_Carroll_QR_Card.png">Download PNG</a></div>
+        <div class="dl-card"><strong>Offline Contact QR</strong><span>Saves vCard straight to Contacts</span><a href="/assets/card/qr-vcard.png" download="Nic_Carroll_QR_Contact.png">Download PNG</a></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- TAB 2: Card & QR Scanner + Contact Vault -->
+  <div id="panel-scan" class="tab-panel" role="tabpanel" aria-labelledby="tab-scan" hidden>
+    <section class="panel">
+      <span class="eyebrow">On Device Scanner · Private Storage</span>
+      <h2>Scan a Business Card or QR Code</h2>
+      <p class="lead">Take a photo of a paper business card, upload a screenshot, or scan a LinkedIn or vCard QR code. Card images and contacts stay privately on this device (IndexedDB) with zero cloud cost.</p>
+
+      <div class="capture-row">
+        <label class="capture-tile">
+          <input type="file" id="cardPhotoInput" accept="image/*" capture="environment" hidden>
+          <strong>Scan Paper Business Card</strong>
+          <span>Opens your iPhone camera or photo picker and saves the card image</span>
+        </label>
+        <label class="capture-tile">
+          <input type="file" id="qrFileInput" accept="image/*" hidden>
+          <strong>Scan QR Image or Screenshot</strong>
+          <span>Reads LinkedIn QR, vCard QR, or digital card links from a photo</span>
+        </label>
+        <button type="button" class="capture-tile" id="liveQrBtn">
+          <strong>Live Camera QR Scanner</strong>
+          <span id="liveQrHint">Uses built in camera QR detection when supported</span>
+        </button>
+      </div>
+
+      <div class="video-wrap" id="videoWrap">
+        <video id="qrVideo" playsinline muted></video>
+        <button type="button" class="btn btn-outline" id="stopVideoBtn">Stop Camera</button>
+      </div>
+
+      <div id="capturedWrap" style="display:none;margin-bottom:14px;align-items:center;gap:14px;flex-wrap:wrap">
+        <img id="capturedPreview" class="card-thumb-preview" alt="Captured business card image">
+        <div style="display:grid;gap:8px;max-width:340px">
+          <div style="font-size:13.5px;color:var(--ink-soft)">Card image attached! Use iPhone <strong>Live Text</strong> on the photo, or tap below to copy a quick <strong>Gemini OCR prompt</strong>, then paste the text into the box below to auto fill every field.</div>
+          <div class="btn-bar">
+            <button type="button" class="btn btn-outline" id="copyOcrPromptBtn">Copy Gemini OCR Prompt</button>
+            <button type="button" class="btn btn-danger" id="clearPhotoBtn">Remove Photo</button>
+          </div>
+        </div>
+      </div>
+
+      <label class="field" style="margin-bottom:12px">
+        Paste Scanned QR, vCard, iOS Live Text, or Gemini OCR Output (Auto Fills Below)
+        <textarea id="rawPaste" placeholder="Paste any text from a business card, LinkedIn URL, or BEGIN:VCARD block and click Parse Text..."></textarea>
+      </label>
+      <div class="btn-bar" style="margin-bottom:18px">
+        <button type="button" class="btn btn-night" id="parseBtn">Parse Text into Fields</button>
+        <span class="status" id="scanStatus" role="status"></span>
+      </div>
+
+      <form id="contactForm" style="display:grid;gap:14px">
+        <div class="form-grid">
+          <label class="field">Full Name *<input id="fName" required placeholder="Jordan Avery"></label>
+          <label class="field">Title / Role<input id="fTitle" placeholder="Chief Technology Officer"></label>
+          <label class="field">Organization<input id="fOrg" placeholder="Oakhaven School District"></label>
+          <label class="field">Phone / Cell<input id="fPhone" type="tel" placeholder="(555) 234 5678"></label>
+          <label class="field">Email<input id="fEmail" type="email" placeholder="jordan@example.org"></label>
+          <label class="field">LinkedIn URL<input id="fLinkedin" type="url" placeholder="https://www.linkedin.com/in/..."></label>
+          <label class="field">Website<input id="fWebsite" type="url" placeholder="https://example.org"></label>
+          <label class="field">Tag / Event<input id="fTag" placeholder="Conference, K12, Vendor"></label>
+        </div>
+        <label class="field">Address / Location<input id="fAddress" placeholder="Augusta, Georgia"></label>
+        <label class="field">Notes<textarea id="fNotes" placeholder="Where we met, follow up action..."></textarea></label>
+        <div class="btn-bar">
+          <button type="submit" class="btn btn-amber">Save Contact to Vault</button>
+          <button type="button" class="btn btn-outline" id="downloadDraftVcfBtn">Save Draft to Phone (.vcf)</button>
+          <button type="reset" class="btn btn-outline" id="resetFormBtn">Clear Form</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+        <div>
+          <span class="eyebrow">Saved Contacts</span>
+          <h2 style="margin-bottom:0">Contact Vault (<span id="vaultCount">0</span>)</h2>
+        </div>
+        <div class="btn-bar">
+          <button type="button" class="btn btn-outline" id="exportCsvBtn">Export CSV</button>
+          <button type="button" class="btn btn-outline" id="exportAllVcfBtn">Export All .vcf</button>
+        </div>
+      </div>
+      <div class="vault-bar">
+        <input type="search" id="vaultSearch" placeholder="Search name, organization, tag, notes...">
+        <select id="vaultSort" aria-label="Sort contacts">
+          <option value="newest">Newest First</option>
+          <option value="name">Name (A to Z)</option>
+          <option value="org">Organization</option>
+        </select>
+      </div>
+      <div id="vaultGrid" class="vault-grid"></div>
+    </section>
+  </div>
+
+  <!-- TAB 3: Free Google Sites Template -->
+  <div id="panel-template" class="tab-panel" role="tabpanel" aria-labelledby="tab-template" hidden>
+    <section class="panel">
+      <span class="eyebrow">Shareable Public Tool</span>
+      <h2>Free Google Sites Digital Card Template</h2>
+      <p class="lead">Your public template page lets anyone copy a single self contained HTML card, customize it with free Gemini, and embed it on a free Google Site with zero hosting or storage cost.</p>
+      <div class="btn-bar">
+        <a class="btn btn-amber" href="/card-template.html" target="_blank" rel="noopener">Open Public Template Page</a>
+        <a class="btn btn-outline" href="/card.html" target="_blank" rel="noopener">Open Your Live Public Card</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<dialog id="imgModal">
+  <img id="modalImg" alt="Saved business card preview">
+  <div style="text-align:right;margin-top:10px">
+    <button type="button" class="pill accent" id="closeModalBtn">Close</button>
+  </div>
+</dialog>
+
+<script>
+  // Verify Google SSO session on load
+  fetch("/api/auth/status", { cache: "no-store" })
+    .then(r => r.json())
+    .then(s => { if (!s.authenticated) location.replace("/login"); })
+    .catch(() => {});
+
+  // Tab switching
+  const tabs = [...document.querySelectorAll(".tab-btn")];
+  function selectTab(id) {
+    tabs.forEach(b => {
+      const active = b.id === "tab-" + id;
+      b.setAttribute("aria-selected", String(active));
+      document.getElementById("panel-" + b.id.replace("tab-", "")).hidden = !active;
+    });
+    if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
+  }
+  tabs.forEach(b => b.addEventListener("click", () => selectTab(b.id.replace("tab-", ""))));
+  if (["scan", "template", "card"].includes(location.hash.slice(1))) selectTab(location.hash.slice(1));
+
+  // QR toggle on My Card tab
+  const studioQrImg = document.getElementById("studioQrImg");
+  const studioQrLabel = document.getElementById("studioQrLabel");
+  document.getElementById("qrLinkBtn").addEventListener("click", () => {
+    document.getElementById("qrLinkBtn").setAttribute("aria-pressed", "true");
+    document.getElementById("qrVcardBtn").setAttribute("aria-pressed", "false");
+    studioQrImg.src = "/assets/card/qr-card.svg";
+    studioQrLabel.textContent = "Scan to Connect";
+  });
+  document.getElementById("qrVcardBtn").addEventListener("click", () => {
+    document.getElementById("qrLinkBtn").setAttribute("aria-pressed", "false");
+    document.getElementById("qrVcardBtn").setAttribute("aria-pressed", "true");
+    studioQrImg.src = "/assets/card/qr-vcard.svg";
+    studioQrLabel.textContent = "Scan to Save Contact";
+  });
+
+  // Dual Email Signature Switcher
+  let sigProfile = "personal";
+  const HOST_ORIGIN = "https://niccarroll.org";
+  function buildSigHtml(abs) {
+    const base = abs ? HOST_ORIGIN : "";
+    const withHeadshot = document.getElementById("chkHeadshot").checked;
+    const withQr = document.getElementById("chkQr").checked;
+    const qrCell = withQr
+      ? `<td style="padding-left:16px;vertical-align:middle;text-align:center;"><a href="${HOST_ORIGIN}/card.html" style="text-decoration:none;"><img src="${base}/assets/card/qr-email.png" alt="Scan to connect with Nic Carroll" width="80" height="80" style="display:block;border:1px solid #d9e0e9;border-radius:8px;"></a></td>`
+      : "";
+    if (sigProfile === "gsu") {
+      const photoCell = withHeadshot
+        ? `<td style="padding-right:16px;vertical-align:middle;"><a href="https://GeorgiaSouthern.edu/ITS" style="text-decoration:none;"><img src="${base}/assets/card/nic-headshot-email.png" alt="Nic Carroll" width="76" height="76" style="display:block;border:0;border-radius:16px;"></a></td>`
+        : "";
+      return `<table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;color:#0f1c2e;border-collapse:collapse;max-width:560px;"><tr>${photoCell}<td style="border-left:3px solid #041e42;padding-left:16px;vertical-align:middle;"><div style="font-size:17px;font-weight:700;color:#041e42;line-height:1.25;">Nic Carroll, Ed.S., CISSP, CETL</div><div style="font-size:13px;font-weight:700;color:#4d5b6e;margin-top:2px;">Information Technology Services</div><div style="font-size:13px;font-weight:700;color:#4d5b6e;">Chief Information Security Officer</div><div style="font-size:12px;font-weight:700;color:#8a733d;text-transform:uppercase;letter-spacing:0.04em;margin-top:2px;">Georgia Southern University</div><div style="font-size:13px;color:#0f1c2e;margin-top:6px;line-height:1.5;"><a href="tel:+19128680119" style="color:#0f1c2e;text-decoration:none;">C: 912.868.0119</a> &nbsp;|&nbsp; <a href="tel:+19124780955" style="color:#0f1c2e;text-decoration:none;">O: 912.478.0955</a><br>Visit Us: <a href="https://GeorgiaSouthern.edu/ITS" style="color:#0452b5;text-decoration:underline;">GeorgiaSouthern.edu/ITS</a><br><span style="color:#4d5b6e;">PO Box 8122 | Statesboro, GA 30460</span></div></td>${qrCell}</tr></table>`;
+    }
+    const leftCell = withHeadshot
+      ? `<td style="padding-right:16px;vertical-align:middle;"><a href="${HOST_ORIGIN}/card.html" style="text-decoration:none;"><img src="${base}/assets/card/nic-headshot-email.png" alt="Nic Carroll" width="76" height="76" style="display:block;border:0;border-radius:16px;"></a></td>`
+      : `<td style="padding-right:16px;vertical-align:middle;"><a href="${HOST_ORIGIN}/card.html" style="text-decoration:none;"><img src="${base}/assets/card/nic-carroll-logo-email.png" alt="Nic Carroll logo" width="56" height="56" style="display:block;border:0;"></a></td>`;
+    const miniLogo = withHeadshot
+      ? `<td style="vertical-align:middle;padding-right:8px;"><img src="${base}/assets/card/nic-carroll-logo-email.png" alt="Nic Carroll logo" width="24" height="24" style="display:block;border:0;"></td>`
+      : "";
+    return `<table cellpadding="0" cellspacing="0" border="0" style="font-family:'Public Sans',Arial,Helvetica,sans-serif;color:#0f1c2e;border-collapse:collapse;max-width:560px;"><tr>${leftCell}<td style="border-left:3px solid #f2b43c;padding-left:16px;vertical-align:middle;"><table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr>${miniLogo}<td style="vertical-align:middle;"><span style="font-size:18px;font-weight:700;color:#0c1a2e;line-height:1.2;">Nic Carroll</span></td></tr></table><div style="font-size:12px;font-weight:700;color:#8a5d00;letter-spacing:0.06em;text-transform:uppercase;margin-top:3px;">Ed.S., CISSP, CETL</div><div style="font-size:13px;color:#4d5b6e;margin-top:2px;">CIO, CTO, and CISO &nbsp;&middot;&nbsp; Augusta, Georgia</div><div style="font-size:13px;margin-top:6px;line-height:1.55;"><a href="tel:+16782328864" style="color:#1f5f9e;text-decoration:none;">C: (678) 232 8864</a> &nbsp;|&nbsp; <a href="mailto:carroll.nic@gmail.com" style="color:#1f5f9e;text-decoration:none;">carroll.nic@gmail.com</a><br><a href="${HOST_ORIGIN}" style="color:#1f5f9e;text-decoration:none;">niccarroll.org</a> &nbsp;&middot;&nbsp; <a href="https://www.linkedin.com/in/nic-carroll/" style="color:#1f5f9e;text-decoration:none;">LinkedIn</a> &nbsp;&middot;&nbsp; <a href="${HOST_ORIGIN}/card.html" style="color:#0c1a2e;font-weight:600;text-decoration:none;">Save Contact</a></div></td>${qrCell}</tr></table>`;
+  }
+  function renderSig() { document.getElementById("sigPreview").innerHTML = buildSigHtml(false); }
+  function setSigStatus(m) { const el = document.getElementById("sigStatus"); el.textContent = m; setTimeout(() => { if (el.textContent === m) el.textContent = ""; }, 2600); }
+  document.getElementById("sigPersonalBtn").addEventListener("click", () => {
+    sigProfile = "personal";
+    document.getElementById("sigPersonalBtn").setAttribute("aria-pressed", "true");
+    document.getElementById("sigGsuBtn").setAttribute("aria-pressed", "false");
+    renderSig();
+  });
+  document.getElementById("sigGsuBtn").addEventListener("click", () => {
+    sigProfile = "gsu";
+    document.getElementById("sigPersonalBtn").setAttribute("aria-pressed", "false");
+    document.getElementById("sigGsuBtn").setAttribute("aria-pressed", "true");
+    renderSig();
+  });
+  document.getElementById("chkHeadshot").addEventListener("change", renderSig);
+  document.getElementById("chkQr").addEventListener("change", renderSig);
+  document.getElementById("copySigRich").addEventListener("click", async () => {
+    const html = buildSigHtml(true);
+    const plain = sigProfile === "gsu"
+      ? "Nic Carroll, Ed.S., CISSP, CETL\nInformation Technology Services\nChief Information Security Officer\nGeorgia Southern University\nC: 912.868.0119 | O: 912.478.0955\nhttps://GeorgiaSouthern.edu/ITS\nPO Box 8122 | Statesboro, GA 30460"
+      : "Nic Carroll | Ed.S., CISSP, CETL\nCIO, CTO, and CISO · Augusta, Georgia\nC: (678) 232 8864 | carroll.nic@gmail.com\nhttps://niccarroll.org · https://www.linkedin.com/in/nic-carroll/ · Save Contact: https://niccarroll.org/card.html";
+    try {
+      await navigator.clipboard.write([new ClipboardItem({ "text/html": new Blob([html], { type: "text/html" }), "text/plain": new Blob([plain], { type: "text/plain" }) })]);
+      setSigStatus("Signature copied. Paste into Gmail settings.");
+    } catch {
+      try { await navigator.clipboard.writeText(html); setSigStatus("HTML copied to clipboard."); }
+      catch { setSigStatus("Copy failed."); }
+    }
+  });
+  document.getElementById("copySigHtml").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(buildSigHtml(true)); setSigStatus("Raw HTML copied."); }
+    catch { setSigStatus("Copy failed."); }
+  });
+  renderSig();
+
+  // --- IndexedDB Private Contact Vault ---
+  const DB_NAME = "nc_card_vault_v1";
+  const STORE = "contacts";
+  let currentCardImg = "";
+  let contactsCache = [];
+
+  function openDb() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE, { keyPath: "id" });
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+  async function dbAll() {
+    const db = await openDb();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, "readonly");
+      const req = tx.objectStore(STORE).getAll();
+      req.onsuccess = () => resolve(req.result || []);
+      req.onerror = () => reject(req.error);
+    });
+  }
+  async function dbPut(item) {
+    const db = await openDb();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, "readwrite");
+      tx.objectStore(STORE).put(item);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+  async function dbDelete(id) {
+    const db = await openDb();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, "readwrite");
+      tx.objectStore(STORE).delete(id);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+
+  function scanMsg(m) {
+    const el = document.getElementById("scanStatus");
+    el.textContent = m;
+    setTimeout(() => { if (el.textContent === m) el.textContent = ""; }, 3500);
+  }
+  function esc(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function compressImage(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 1000;
+          const scale = Math.min(1, maxW / img.width);
+          const c = document.createElement("canvas");
+          c.width = Math.round(img.width * scale);
+          c.height = Math.round(img.height * scale);
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          resolve(c.toDataURL("image/jpeg", 0.78));
+        };
+        img.onerror = reject;
+        img.src = reader.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function showCaptured(dataUrl) {
+    currentCardImg = dataUrl;
+    document.getElementById("capturedPreview").src = dataUrl;
+    document.getElementById("capturedWrap").style.display = "flex";
+  }
+  document.getElementById("clearPhotoBtn").addEventListener("click", () => {
+    currentCardImg = "";
+    document.getElementById("capturedWrap").style.display = "none";
+    document.getElementById("cardPhotoInput").value = "";
+  });
+
+  // Smart parser for vCards, LinkedIn URLs, and raw OCR text
+  function parseRawText(raw) {
+    const text = (raw || "").trim();
+    if (!text) return;
+
+    if (/BEGIN:VCARD/i.test(text)) {
+      const get = (re) => (text.match(re) || [])[1]?.trim() || "";
+      const fn = get(/^FN[^:]*:(.+)$/im);
+      const title = get(/^TITLE[^:]*:(.+)$/im);
+      const org = get(/^ORG[^:]*:([^;\r\n]+)/im);
+      const tel = get(/^TEL[^:]*:(.+)$/im);
+      const email = get(/^EMAIL[^:]*:(.+)$/im);
+      const adr = get(/^ADR[^:]*:(.+)$/im).replace(/;+/g, " ").trim();
+      const urls = [...text.matchAll(/^URL[^:]*:(.+)$/gim)].map(m => m[1].trim());
+      const li = urls.find(u => /linkedin\.com/i.test(u)) || "";
+      const web = urls.find(u => !/linkedin\.com/i.test(u)) || "";
+      if (fn) fName.value = fn;
+      if (title) fTitle.value = title;
+      if (org) fOrg.value = org;
+      if (tel) fPhone.value = tel;
+      if (email) fEmail.value = email;
+      if (li) fLinkedin.value = li;
+      if (web) fWebsite.value = web;
+      if (adr) fAddress.value = adr;
+      scanMsg("Parsed vCard fields cleanly!");
+      return;
+    }
+
+    // Extract email, phone, LinkedIn, website
+    const emailM = text.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+    const phoneM = text.match(/(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/);
+    const liM = text.match(/https?:\/\/(?:www\.)?linkedin\.com\/in\/[^\s,;)]+|linkedin\.com\/in\/[^\s,;)]+/i);
+    const urlMatches = [...text.matchAll(/https?:\/\/[^\s,;)]+/gi)].map(m => m[0]).filter(u => !/linkedin\.com/i.test(u));
+
+    if (emailM && !fEmail.value) fEmail.value = emailM[0];
+    if (phoneM && !fPhone.value) fPhone.value = phoneM[0];
+    if (liM) {
+      fLinkedin.value = liM[0].startsWith("http") ? liM[0] : "https://" + liM[0];
+      if (!fName.value) {
+        const slug = liM[0].split("/in/")[1]?.replace(/\/.*$/, "").replace(/-\w{6,}$/, "").replace(/[-_]/g, " ") || "";
+        if (slug) fName.value = slug.replace(/\b\w/g, c => c.toUpperCase());
+      }
+    }
+    if (urlMatches.length && !fWebsite.value) fWebsite.value = urlMatches[0];
+
+    // Check labeled lines from Gemini OCR prompt output
+    const labelMap = {
+      name: fName, full: fName, title: fTitle, role: fTitle,
+      org: fOrg, organization: fOrg, company: fOrg,
+      phone: fPhone, cell: fPhone, mobile: fPhone,
+      email: fEmail, linkedin: fLinkedin, website: fWebsite, web: fWebsite,
+      address: fAddress, location: fAddress, notes: fNotes,
+    };
+    let foundLabeled = false;
+    const leftover = [];
+    for (const line of text.split(/\r?\n/)) {
+      const clean = line.trim();
+      if (!clean) continue;
+      const kv = clean.match(/^([A-Za-z ]{3,18}):\s*(.+)$/);
+      if (kv) {
+        const key = kv[1].trim().toLowerCase().split(/\s+/)[0];
+        if (labelMap[key]) { labelMap[key].value = kv[2].trim(); foundLabeled = true; continue; }
+      }
+      if (emailM && clean.includes(emailM[0])) continue;
+      if (phoneM && clean.includes(phoneM[0])) continue;
+      if (liM && clean.includes(liM[0])) continue;
+      leftover.push(clean);
+    }
+    if (!foundLabeled) {
+      if (!fName.value && leftover[0]) fName.value = leftover[0];
+      if (!fTitle.value && leftover[1]) fTitle.value = leftover[1];
+      if (!fOrg.value && leftover[2]) fOrg.value = leftover[2];
+      if (!fNotes.value && leftover.length > 3) fNotes.value = leftover.slice(3).join(" · ");
+    }
+    scanMsg("Parsed text into fields. Review and tap Save Contact to Vault.");
+  }
+
+  document.getElementById("parseBtn").addEventListener("click", () => parseRawText(document.getElementById("rawPaste").value));
+
+  document.getElementById("copyOcrPromptBtn").addEventListener("click", async () => {
+    const prompt = "Read this business card image and return plain lines only using these exact labels:\nName:\nTitle:\nOrganization:\nPhone:\nEmail:\nWebsite:\nLinkedIn:\nAddress:\nLeave blank any field not on the card.";
+    try { await navigator.clipboard.writeText(prompt); scanMsg("Gemini OCR prompt copied!"); }
+    catch { scanMsg("Could not copy prompt."); }
+  });
+
+  // Paper business card photo capture (+ automatic QR check if the card has a QR on it!)
+  async function tryDecodeQrFromFile(file) {
+    if (!("BarcodeDetector" in window)) return null;
+    try {
+      const bmp = await createImageBitmap(file);
+      const det = new BarcodeDetector({ formats: ["qr_code"] });
+      const codes = await det.detect(bmp);
+      bmp.close?.();
+      return codes[0]?.rawValue || null;
+    } catch { return null; }
+  }
+
+  document.getElementById("cardPhotoInput").addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const dataUrl = await compressImage(file);
+      showCaptured(dataUrl);
+      const qrVal = await tryDecodeQrFromFile(file);
+      if (qrVal) {
+        document.getElementById("rawPaste").value = qrVal;
+        parseRawText(qrVal);
+        scanMsg("Card photo saved and embedded QR code decoded!");
+      } else {
+        scanMsg("Card photo attached! Paste Live Text or use Gemini OCR prompt to auto fill.");
+      }
+    } catch {
+      scanMsg("Could not read that image.");
+    }
+  });
+
+  document.getElementById("qrFileInput").addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const qrVal = await tryDecodeQrFromFile(file);
+    if (qrVal) {
+      document.getElementById("rawPaste").value = qrVal;
+      parseRawText(qrVal);
+    } else {
+      scanMsg("This browser cannot decode QR images directly. Paste the URL or text below, or open in Chrome/iPhone Camera.");
+    }
+    e.target.value = "";
+  });
+
+  // Live Camera QR Scanner (works where BarcodeDetector + camera are allowed)
+  let stream = null;
+  let rafId = 0;
+  function stopCamera() {
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = 0;
+    if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+    document.getElementById("videoWrap").classList.remove("open");
+  }
+  document.getElementById("stopVideoBtn").addEventListener("click", stopCamera);
+  document.getElementById("liveQrBtn").addEventListener("click", async () => {
+    if (!("BarcodeDetector" in window) || !navigator.mediaDevices?.getUserMedia) {
+      scanMsg("Live QR camera scanning is not supported in this browser. Use Scan Paper Business Card or your iPhone Camera app and paste the link.");
+      return;
+    }
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+      const video = document.getElementById("qrVideo");
+      video.srcObject = stream;
+      await video.play();
+      document.getElementById("videoWrap").classList.add("open");
+      const det = new BarcodeDetector({ formats: ["qr_code"] });
+      const tick = async () => {
+        if (!stream) return;
+        try {
+          const codes = await det.detect(video);
+          if (codes[0]?.rawValue) {
+            document.getElementById("rawPaste").value = codes[0].rawValue;
+            parseRawText(codes[0].rawValue);
+            stopCamera();
+            return;
+          }
+        } catch {}
+        rafId = requestAnimationFrame(tick);
+      };
+      rafId = requestAnimationFrame(tick);
+    } catch {
+      scanMsg("Camera permission was denied. You can still upload a photo above.");
+    }
+  });
+
+  function makeVcardString(c) {
+    const lines = ["BEGIN:VCARD", "VERSION:3.0", `FN:${c.name || ""}`];
+    if (c.title) lines.push(`TITLE:${c.title}`);
+    if (c.org) lines.push(`ORG:${c.org}`);
+    if (c.phone) lines.push(`TEL;TYPE=CELL:${c.phone}`);
+    if (c.email) lines.push(`EMAIL;TYPE=INTERNET:${c.email}`);
+    if (c.website) lines.push(`URL:${c.website}`);
+    if (c.linkedin) lines.push(`URL;TYPE=LINKEDIN:${c.linkedin}`);
+    if (c.address) lines.push(`ADR;TYPE=WORK:;;${c.address};;;`);
+    if (c.notes || c.tag) lines.push(`NOTE:${[c.tag, c.notes].filter(Boolean).join(" | ").replace(/\r?\n/g, " ")}`);
+    lines.push("END:VCARD", "");
+    return lines.join("\r\n");
+  }
+  function downloadText(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+  function draftContact() {
+    return {
+      id: "c_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+      createdAt: Date.now(),
+      name: fName.value.trim(),
+      title: fTitle.value.trim(),
+      org: fOrg.value.trim(),
+      phone: fPhone.value.trim(),
+      email: fEmail.value.trim(),
+      linkedin: fLinkedin.value.trim(),
+      website: fWebsite.value.trim(),
+      tag: fTag.value.trim(),
+      address: fAddress.value.trim(),
+      notes: fNotes.value.trim(),
+      image: currentCardImg || ""
+    };
+  }
+
+  document.getElementById("contactForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const item = draftContact();
+    if (!item.name) return;
+    await dbPut(item);
+    e.target.reset();
+    document.getElementById("rawPaste").value = "";
+    currentCardImg = "";
+    document.getElementById("capturedWrap").style.display = "none";
+    scanMsg("Saved " + item.name + " to your vault!");
+    await refreshVault();
+  });
+  document.getElementById("downloadDraftVcfBtn").addEventListener("click", () => {
+    const c = draftContact();
+    if (!c.name) { scanMsg("Enter a name first."); return; }
+    downloadText((c.name.replace(/[^a-z0-9]+/gi, "_") || "contact") + ".vcf", makeVcardString(c), "text/vcard;charset=utf-8");
+  });
+
+  async function refreshVault() {
+    contactsCache = await dbAll();
+    renderVault();
+  }
+  function renderVault() {
+    const q = document.getElementById("vaultSearch").value.trim().toLowerCase();
+    const sort = document.getElementById("vaultSort").value;
+    let list = contactsCache.filter(c => {
+      if (!q) return true;
+      return [c.name, c.title, c.org, c.email, c.phone, c.tag, c.notes, c.address].join(" ").toLowerCase().includes(q);
+    });
+    if (sort === "name") list.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+    else if (sort === "org") list.sort((a, b) => (a.org || "").localeCompare(b.org || ""));
+    else list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+    document.getElementById("vaultCount").textContent = String(contactsCache.length);
+    const grid = document.getElementById("vaultGrid");
+    if (!list.length) {
+      grid.innerHTML = `<div class="empty" style="grid-column:1/-1">No contacts saved yet. Scan a business card or paste a LinkedIn QR link above to get started.</div>`;
+      return;
+    }
+    grid.innerHTML = list.map(c => {
+      const imgHtml = c.image ? `<img class="v-img" src="${c.image}" alt="Business card for ${esc(c.name)}" data-zoom="${esc(c.id)}">` : "";
+      const sub = [c.title, c.org].filter(Boolean).join(" · ");
+      const meta = [c.phone, c.email, c.address, c.tag ? "Tag: " + c.tag : "", c.notes].filter(Boolean).map(esc).join("<br>");
+      const callBtn = c.phone ? `<a class="v-chip" href="tel:${esc(c.phone.replace(/[^\d+]/g, ""))}">Call</a>` : "";
+      const mailBtn = c.email ? `<a class="v-chip" href="mailto:${esc(c.email)}">Email</a>` : "";
+      const liBtn = c.linkedin ? `<a class="v-chip" href="${esc(c.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>` : "";
+      return `<article class="v-card">${imgHtml}<div><h3>${esc(c.name)}</h3>${sub ? `<div class="v-sub">${esc(sub)}</div>` : ""}</div>${meta ? `<div class="v-meta">${meta}</div>` : ""}<div class="v-actions">${callBtn}${mailBtn}${liBtn}<button type="button" class="v-chip" data-vcf="${esc(c.id)}">Save .vcf</button><button type="button" class="v-chip del" data-del="${esc(c.id)}">Delete</button></div></article>`;
+    }).join("");
+  }
+
+  document.getElementById("vaultGrid").addEventListener("click", async (e) => {
+    const vcfBtn = e.target.closest("[data-vcf]");
+    if (vcfBtn) {
+      const c = contactsCache.find(x => x.id === vcfBtn.dataset.vcf);
+      if (c) downloadText((c.name.replace(/[^a-z0-9]+/gi, "_") || "contact") + ".vcf", makeVcardString(c), "text/vcard;charset=utf-8");
+      return;
+    }
+    const delBtn = e.target.closest("[data-del]");
+    if (delBtn) {
+      if (confirm("Delete this contact from your vault?")) {
+        await dbDelete(delBtn.dataset.del);
+        await refreshVault();
+      }
+      return;
+    }
+    const zoom = e.target.closest("[data-zoom]");
+    if (zoom) {
+      const c = contactsCache.find(x => x.id === zoom.dataset.zoom);
+      if (c?.image) {
+        document.getElementById("modalImg").src = c.image;
+        document.getElementById("imgModal").showModal();
+      }
+    }
+  });
+  document.getElementById("closeModalBtn").addEventListener("click", () => document.getElementById("imgModal").close());
+  document.getElementById("vaultSearch").addEventListener("input", renderVault);
+  document.getElementById("vaultSort").addEventListener("change", renderVault);
+
+  document.getElementById("exportAllVcfBtn").addEventListener("click", () => {
+    if (!contactsCache.length) return;
+    downloadText("Nic_Carroll_Scanned_Contacts.vcf", contactsCache.map(makeVcardString).join(""), "text/vcard;charset=utf-8");
+  });
+  document.getElementById("exportCsvBtn").addEventListener("click", () => {
+    if (!contactsCache.length) return;
+    const cols = ["name", "title", "org", "phone", "email", "linkedin", "website", "address", "tag", "notes"];
+    const q = (v) => `"${String(v || "").replace(/"/g, '""')}"`;
+    const rows = [cols.join(","), ...contactsCache.map(c => cols.map(k => q(c[k])).join(","))];
+    downloadText("Nic_Carroll_Scanned_Contacts.csv", rows.join("\r\n"), "text/csv;charset=utf-8");
+  });
+
+  refreshVault();
+</script>
+</body>
+</html>

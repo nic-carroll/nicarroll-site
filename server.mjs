@@ -62,7 +62,7 @@ function securityHeaders(isPrivate = false) {
   const headers = {
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": isPrivate ? "no-referrer" : "strict-origin-when-cross-origin",
-    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+    "Permissions-Policy": isPrivate ? "camera=(self), microphone=(), geolocation=()" : "camera=(), microphone=(), geolocation=()",
     "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
     "X-Frame-Options": isPrivate ? "DENY" : "SAMEORIGIN",
     "Content-Security-Policy": `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://resume.niccarroll.org; object-src 'none'; base-uri 'self'; form-action 'self' https://accounts.google.com; frame-ancestors ${frameAncestors}`,
@@ -483,6 +483,8 @@ const server = http.createServer(async (req, res) => {
     const privateRoutes = {
       "/owner": "owner.html",
       "/owner.html": "owner.html",
+      "/card-studio": "card-studio.html",
+      "/card-studio.html": "card-studio.html",
       "/desk": "desk.html",
       "/desk.html": "desk.html",
       "/stats": "stats.html",
