@@ -9,14 +9,14 @@
     "SHA-384",
     "SHA-256"
   ],
-  "fingerprint": "65b0395d88b1504710db4da9ae1f7becb02fbdd45f73b7f3535e5d50d73f99be78810099779ce698e0275d6a8a07aed0",
+  "fingerprint": "117857185ae4f2972ad8cfdc9f6fdcfdb06d3fba5bf91f3d8fac1d56d226f0ab0305d448bf81ab2ca5314a83c71cddbb",
   "count": 277,
   "files": [
     {
       "path": "/Nic_Carroll_Resume.pdf",
-      "sha384": "22828229aadbcd3f45bbe6d6caf7f8e891b3164807eb48dd00f664b8dc178cb83750ec947e69857266939b35ebcd8442",
-      "sha256": "c8d3e804bde9337eb8127a8aedb50021cdac262761d5cbeb363e8c5f2ea8e29a",
-      "bytes": 147207
+      "sha384": "901a8c97c681b02c4751ac6beb18ffb22838a229ccbe7e30943b12806e87d6a60f40db7e676c46f1a9359d528a0970d1",
+      "sha256": "a1592f792dab8290ee6b1b36054f82adffd0780546d9aecb47cd3dda41abe51c",
+      "bytes": 126122
     },
     {
       "path": "/agents/all-products-monthly-security-reviewer.md",
