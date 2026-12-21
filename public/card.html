@@ -514,6 +514,78 @@
     color: var(--accent-ink);
     min-height: 18px;
   }
+  /* Experience Snapshot */
+  .role-list {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .role-item {
+    padding: 13px 15px;
+    border-radius: var(--shape-l);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--link);
+  }
+  .role-item.current {
+    border-left-color: var(--accent-fill);
+    background: var(--sky-soft);
+  }
+  .role-tag {
+    display: block;
+    font: 700 11px/1.2 var(--body);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    margin-bottom: 3px;
+  }
+  .role-item strong {
+    display: block;
+    font: 700 15.5px/1.25 var(--display);
+    color: var(--ink);
+  }
+  .role-item span {
+    display: block;
+    font: 400 13.5px/1.35 var(--body);
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+  /* Exchange / Share Your Info form */
+  .exchange-form {
+    display: grid;
+    gap: 12px;
+  }
+  .exchange-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+  }
+  .exchange-form label {
+    display: grid;
+    gap: 4px;
+    font: 600 12px/1.2 var(--body);
+    color: var(--ink-soft);
+  }
+  .exchange-form input,
+  .exchange-form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--md-outline-variant);
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 15px/1.4 var(--body);
+  }
+  .exchange-form textarea {
+    min-height: 74px;
+    resize: vertical;
+  }
+  .exchange-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
   .footer-note {
     text-align: center;
     font: 400 13px/1.5 var(--body);
@@ -641,6 +713,59 @@
         </div>
       </div>
     </section>
+
+    <section class="panel" aria-labelledby="exp-title">
+      <span class="eyebrow eyebrow-light">Experience Snapshot</span>
+      <h2 id="exp-title">Current &amp; Previous Leadership Roles</h2>
+      <p class="lead">Quick context on where I serve now and the organizations I have led across higher education and K12 technology.</p>
+      <div class="role-list">
+        <div class="role-item current">
+          <span class="role-tag">Current · 2026 to Present</span>
+          <strong>Chief Information Security Officer</strong>
+          <span>Georgia Southern University</span>
+        </div>
+        <div class="role-item">
+          <span class="role-tag">Previous · 2024 to 2026</span>
+          <strong>Executive Director of Technology (CIO, CTO, CISO)</strong>
+          <span>Aiken County Public Schools, South Carolina</span>
+        </div>
+        <div class="role-item">
+          <span class="role-tag">Previous · 2016 to 2024</span>
+          <strong>Director of IT, Digital Learning and Media Services</strong>
+          <span>Columbia County Public Schools, Georgia</span>
+        </div>
+        <div class="role-item">
+          <span class="role-tag">Previous · 2003 to 2016</span>
+          <strong>IT Coordinator, Teacher, Coach, and Driver's Education Instructor</strong>
+          <span>North Gwinnett High School, Georgia</span>
+        </div>
+      </div>
+      <div class="exchange-actions">
+        <a class="btn btn-outline" href="/index.html?resume=all">View Full Resume &amp; Portfolio</a>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="exchange-title">
+      <span class="eyebrow eyebrow-light">Two Way Exchange</span>
+      <h2 id="exchange-title">Share Your Info Back With Me</h2>
+      <p class="lead">Drop your contact details below to open a ready to send email to me, or copy them to paste in a text or LinkedIn message.</p>
+      <form class="exchange-form" id="exchangeForm">
+        <div class="exchange-grid">
+          <label>Full Name *<input id="exName" required placeholder="Your Name"></label>
+          <label>Title / Role<input id="exTitle" placeholder="Your Title"></label>
+          <label>Organization<input id="exOrg" placeholder="School, University, or Company"></label>
+          <label>Phone / Cell<input id="exPhone" type="tel" placeholder="(555) 234 5678"></label>
+          <label>Email<input id="exEmail" type="email" placeholder="you@example.org"></label>
+          <label>LinkedIn URL<input id="exLinkedin" type="url" placeholder="https://www.linkedin.com/in/..."></label>
+        </div>
+        <label>How We Met / Notes<textarea id="exNotes" placeholder="Conference, project, or quick follow up note..."></textarea></label>
+        <div class="exchange-actions">
+          <button type="submit" class="btn btn-primary">Email My Info to Nic</button>
+          <button type="button" class="btn btn-night" id="copyExchangeBtn">Copy to Text or LinkedIn</button>
+          <span class="status-line" id="exchangeStatus" role="status"></span>
+        </div>
+      </form>
+    </section>
   </div>
 </main>
 
@@ -746,6 +871,46 @@
       if (target) copyFromTarget(button, target);
     });
   }
+
+  // Two-way contact exchange (formatted to paste straight into /card-studio#scan)
+  function buildExchangeBlock() {
+    const val = (id) => document.getElementById(id).value.trim();
+    const lines = [
+      "Name: " + val("exName"),
+      val("exTitle") ? "Title: " + val("exTitle") : "",
+      val("exOrg") ? "Organization: " + val("exOrg") : "",
+      val("exPhone") ? "Phone: " + val("exPhone") : "",
+      val("exEmail") ? "Email: " + val("exEmail") : "",
+      val("exLinkedin") ? "LinkedIn: " + val("exLinkedin") : "",
+      val("exNotes") ? "Notes: " + val("exNotes") : ""
+    ].filter(Boolean);
+    return lines.join("\n");
+  }
+  const exStatus = document.getElementById("exchangeStatus");
+  function flashEx(m) {
+    exStatus.textContent = m;
+    setTimeout(() => { if (exStatus.textContent === m) exStatus.textContent = ""; }, 2800);
+  }
+  document.getElementById("exchangeForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("exName").value.trim();
+    if (!name) return;
+    const subject = encodeURIComponent("Contact Card from " + name);
+    const body = encodeURIComponent("Hi Nic,\n\nHere is my contact info:\n\n" + buildExchangeBlock() + "\n");
+    location.href = "mailto:carroll.nic@gmail.com?subject=" + subject + "&body=" + body;
+    flashEx("Opening your email app...");
+  });
+  document.getElementById("copyExchangeBtn").addEventListener("click", async () => {
+    const name = document.getElementById("exName").value.trim();
+    if (!name) { flashEx("Enter your name first."); return; }
+    const text = buildExchangeBlock();
+    try {
+      await navigator.clipboard.writeText(text);
+      flashEx("Copied! Paste in a text or LinkedIn message.");
+    } catch {
+      flashEx(legacyCopy(text) ? "Copied! Paste in a text or LinkedIn message." : "Copy failed.");
+    }
+  });
 </script>
 </body>
 </html>
