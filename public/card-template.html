@@ -77,6 +77,19 @@
   .v-step b { font: 700 15.5px/1.2 var(--display); color: var(--ink); }
   .v-step p { margin: 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.45; }
   .ui-shot { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
+  .preview-actions { width: min(600px, 100%); margin: 14px auto 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; }
+  .p-btn { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 18px; border-radius: 999px; font: 600 13.5px/1 var(--body); white-space: nowrap; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+  .p-btn.primary { border-color: transparent; }
+  .p-btn.dark { color: #fff; border-color: transparent; }
+  .builder-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 12px; }
+  .field { display: grid; gap: 5px; font: 600 12.5px/1.2 var(--body); color: var(--ink-soft); }
+  .field input[type="text"], .field input[type="email"], .field input[type="tel"], .field input[type="url"] { width: 100%; height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--md-outline-variant); background: var(--paper); color: var(--ink); font: 400 14px/1 var(--body); }
+  .color-row { display: flex; align-items: center; gap: 8px; }
+  .color-row input[type="color"] { width: 42px; height: 40px; padding: 2px; border-radius: 10px; border: 1px solid var(--md-outline-variant); background: #fff; cursor: pointer; flex: none; }
+  .btn-checks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .chk-pill { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border-radius: 999px; border: 1px solid var(--md-outline-variant); background: var(--paper); color: var(--ink); font: 600 13px/1 var(--body); cursor: pointer; user-select: none; }
+  .chk-pill:has(input:checked) { background: var(--sky-soft); border-color: var(--link); color: var(--ink); }
+  .chk-pill input { margin: 0; accent-color: var(--link); }
   .foot { text-align: center; font-size: 13.5px; color: var(--ink-soft); padding-bottom: 12px; }
   .foot a { color: var(--link); }
 </style>
@@ -91,26 +104,68 @@
   </header>
 
   <section class="panel">
-    <span class="eyebrow">Example Preview (Fictional Oakhaven Data)</span>
-    <div class="demo-card">
+    <span class="eyebrow">Live Preview</span>
+    <div class="demo-card" id="pvCard">
       <div style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0">
-        <div style="font:700 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#f2b43c">Digital Card · oakhaven.example</div>
+        <div id="pvTag" style="font:700 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#f2b43c">Digital Card · Oakhaven County</div>
         <div style="display:flex;align-items:center;gap:12px">
-          <div class="demo-av">JA</div>
-          <div>
-            <div style="font:700 24px/1.05 var(--display);color:#fff">Jordan Avery</div>
-            <div style="font:700 11.5px/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase;color:#f2b43c;margin-top:3px">CETL, Ed.S.</div>
-            <div style="font:500 13.5px/1.3 var(--body);color:#dbe7f5">Chief Technology Officer</div>
+          <div class="demo-av" id="pvAvatar">JA</div>
+          <div style="min-width:0">
+            <div id="pvName" style="font:700 24px/1.05 var(--display);color:#fff">Jordan Avery</div>
+            <div id="pvCreds" style="font:700 11.5px/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase;color:#f2b43c;margin-top:3px">CETL, Ed.S.</div>
+            <div id="pvRole" style="font:500 13.5px/1.3 var(--body);color:#dbe7f5">Chief Technology Officer</div>
           </div>
         </div>
-        <div style="padding-top:8px;border-top:1px solid rgba(255,255,255,.16);font-size:12.5px;color:#dbe7f5">
-          <strong style="display:block;color:#fff">Cell: (555) 010 0199</strong>
-          jordan.avery@oakhaven.example<br>
-          <span style="color:#8fb8de">Oakhaven County Schools</span>
+        <div style="padding-top:8px;border-top:1px solid rgba(255,255,255,.16);font-size:12.5px;color:#dbe7f5;overflow-wrap:anywhere">
+          <strong id="pvPhone" style="display:block;color:#fff">Cell: (555) 010 0199</strong>
+          <div id="pvEmail">jordan.avery@oakhaven.example</div>
+          <span id="pvOrg" style="color:#8fb8de">Oakhaven County Schools</span>
         </div>
       </div>
       <div class="demo-qr">
-        <div style="border:2px dashed #0c1a2e;border-radius:10px;padding:16px 10px;width:100%">Your QR Code<br><span style="font-weight:400;color:#4d5b6e">Auto generated for your link</span></div>
+        <div style="border:2px dashed #0c1a2e;border-radius:10px;padding:16px 10px;width:100%">Your QR Code<br><span style="font-weight:400;color:#4d5b6e">Updates for your URL</span></div>
+      </div>
+    </div>
+    <div class="preview-actions" id="pvActions"></div>
+  </section>
+
+  <section class="panel">
+    <span class="eyebrow">Build Your Card Before Downloading</span>
+    <h2>Edit Your Info &amp; Choose Your Buttons</h2>
+    <p class="lead">Everything updates the live preview, the Gemini Prompt, the Embed HTML code, and the downloadable <code>.html</code> file immediately.</p>
+
+    <div class="builder-grid">
+      <label class="field">Card Tag / Eyebrow<input type="text" id="inTag" value="Digital Card · Oakhaven County"></label>
+      <label class="field">Full Name<input type="text" id="inName" value="Jordan Avery"></label>
+      <label class="field">Credentials (Optional)<input type="text" id="inCreds" value="CETL, Ed.S."></label>
+      <label class="field">Title / Role<input type="text" id="inRole" value="Chief Technology Officer"></label>
+      <label class="field">Organization<input type="text" id="inOrg" value="Oakhaven County Schools"></label>
+      <label class="field">Cell / Phone<input type="tel" id="inPhone" value="(555) 010 0199"></label>
+      <label class="field">Email<input type="email" id="inEmail" value="jordan.avery@oakhaven.example"></label>
+      <label class="field">LinkedIn URL<input type="url" id="inLinkedin" value="https://www.linkedin.com/in/your-name"></label>
+      <label class="field">Website / Google Site URL<input type="url" id="inUrl" value="https://sites.google.com/view/ja-card-84k2"></label>
+      <label class="field">Initials (2 Letters)<input type="text" id="inInitials" value="JA" maxlength="3"></label>
+      <label class="field">Photo URL (Optional)<input type="url" id="inPhoto" placeholder="https://... (overrides initials)"></label>
+      <div class="field">
+        <span>Colors (Primary &amp; Accent)</span>
+        <div class="color-row">
+          <input type="color" id="inPrimary" value="#0c1a2e" aria-label="Primary card color">
+          <input type="color" id="inAccent" value="#f2b43c" aria-label="Accent highlight color">
+          <span style="font-size:12px;color:var(--ink-soft)" id="colorLabel">#0c1a2e / #f2b43c</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px">
+      <div style="font:700 12px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)">Choose Buttons to Include</div>
+      <div class="btn-checks" id="btnChecks">
+        <label class="chk-pill"><input type="checkbox" id="btnSave" checked> Save Contact</label>
+        <label class="chk-pill"><input type="checkbox" id="btnShare" checked> Share Card</label>
+        <label class="chk-pill"><input type="checkbox" id="btnLinkedin" checked> LinkedIn</label>
+        <label class="chk-pill"><input type="checkbox" id="btnCall"> Call</label>
+        <label class="chk-pill"><input type="checkbox" id="btnText"> Text</label>
+        <label class="chk-pill"><input type="checkbox" id="btnEmail"> Email</label>
+        <label class="chk-pill"><input type="checkbox" id="btnWebsite"> Website</label>
       </div>
     </div>
   </section>
@@ -342,14 +397,116 @@ Also update the built in Save Contact (.vcf) button with my exact info and set t
 </p>
 
 <script>
-const TEMPLATE_HTML = `<!DOCTYPE html>
+const $ = (id) => document.getElementById(id);
+function esc(s) {
+  return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function slugName(name) {
+  return (name || "digital-card").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "digital-card";
+}
+function shadeHex(hex, amt) {
+  const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+  if (!m) return "#13263f";
+  const c = (i) => Math.max(0, Math.min(255, parseInt(m[i], 16) + amt)).toString(16).padStart(2, "0");
+  return "#" + c(1) + c(2) + c(3);
+}
+function contrastInk(hex) {
+  const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+  if (!m) return "#0c1a2e";
+  const lum = (0.299 * parseInt(m[1], 16) + 0.587 * parseInt(m[2], 16) + 0.114 * parseInt(m[3], 16)) / 255;
+  return lum > 0.55 ? "#0c1a2e" : "#ffffff";
+}
+
+function getCardData() {
+  const phone = $("inPhone").value.trim();
+  const phoneTel = phone.replace(/[^\d+]/g, "");
+  return {
+    tag: $("inTag").value.trim() || "Digital Card",
+    name: $("inName").value.trim() || "Your Name",
+    creds: $("inCreds").value.trim(),
+    role: $("inRole").value.trim(),
+    org: $("inOrg").value.trim(),
+    phone,
+    phoneTel,
+    email: $("inEmail").value.trim(),
+    linkedin: $("inLinkedin").value.trim(),
+    url: $("inUrl").value.trim() || "https://sites.google.com/view/your-card",
+    initials: ($("inInitials").value.trim() || "YC").slice(0, 3).toUpperCase(),
+    photo: $("inPhoto").value.trim(),
+    primary: $("inPrimary").value || "#0c1a2e",
+    accent: $("inAccent").value || "#f2b43c",
+    buttons: {
+      save: $("btnSave").checked,
+      share: $("btnShare").checked,
+      linkedin: $("btnLinkedin").checked,
+      call: $("btnCall").checked,
+      text: $("btnText").checked,
+      email: $("btnEmail").checked,
+      website: $("btnWebsite").checked,
+    }
+  };
+}
+
+function buildHtml(d) {
+  const primary2 = shadeHex(d.primary, 14);
+  const onAccent = contrastInk(d.accent);
+  const qrColor = d.primary.replace("#", "");
+  const avatarHtml = d.photo
+    ? `<img class="avatar" src="${esc(d.photo)}" alt="${esc(d.name)}">`
+    : `<div class="avatar">${esc(d.initials)}</div>`;
+  const parts = d.name.trim().split(/\s+/);
+  const first = parts[0] || "";
+  const last = parts.slice(1).join(" ") || "";
+  const fn = d.creds ? `${d.name}, ${d.creds}` : d.name;
+
+  const btnItems = [];
+  if (d.buttons.save) btnItems.push(`    <button type="button" class="btn btn-primary" id="saveVcf">Save Contact</button>`);
+  if (d.buttons.share) btnItems.push(`    <button type="button" class="btn btn-dark" id="shareBtn">Share Card</button>`);
+  if (d.buttons.call && d.phoneTel) btnItems.push(`    <a class="btn btn-light" href="tel:${esc(d.phoneTel)}">Call</a>`);
+  if (d.buttons.text && d.phoneTel) btnItems.push(`    <a class="btn btn-light" href="sms:${esc(d.phoneTel)}">Text</a>`);
+  if (d.buttons.email && d.email) btnItems.push(`    <a class="btn btn-light" href="mailto:${esc(d.email)}">Email</a>`);
+  if (d.buttons.linkedin && d.linkedin) btnItems.push(`    <a class="btn btn-light" href="${esc(d.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`);
+  if (d.buttons.website && d.url) btnItems.push(`    <a class="btn btn-light" href="${esc(d.url)}" target="_blank" rel="noopener">Website</a>`);
+
+  const scriptLines = [];
+  if (d.buttons.save) {
+    const vcfRows = [
+      "BEGIN:VCARD",
+      "VERSION:3.0",
+      `N:${last};${first};;;`,
+      `FN:${fn}`,
+      d.role ? `TITLE:${d.role}` : "",
+      d.org ? `ORG:${d.org}` : "",
+      d.phoneTel ? `TEL;TYPE=CELL:${d.phoneTel}` : "",
+      d.email ? `EMAIL;TYPE=INTERNET:${d.email}` : "",
+      d.url ? `URL:${d.url}` : "",
+      d.linkedin ? `URL;TYPE=LINKEDIN:${d.linkedin}` : "",
+      "END:VCARD",
+    ].filter(Boolean);
+    scriptLines.push(`  document.getElementById("saveVcf").addEventListener("click", function () {
+    var vcard = ${JSON.stringify(vcfRows)}.join("\\r\\n");
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([vcard], { type: "text/vcard" }));
+    a.download = ${JSON.stringify(slugName(d.name) + ".vcf")};
+    a.click();
+  });`);
+  }
+  if (d.buttons.share) {
+    scriptLines.push(`  document.getElementById("shareBtn").addEventListener("click", async function () {
+    var url = ${JSON.stringify(d.url)} || location.href;
+    if (navigator.share) { try { await navigator.share({ title: document.title, url: url }); return; } catch (e) {} }
+    try { await navigator.clipboard.writeText(url); this.textContent = "Link Copied"; } catch (e) {}
+  });`);
+  }
+
+  return `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jordan Avery · Digital Business Card</title>
+<title>${esc(d.name)} · Digital Business Card</title>
 <style>
-  :root { --primary: #0c1a2e; --primary-2: #13263f; --accent: #f2b43c; --sky: #8fb8de; --bg: #f3f5f8; --ink: #0f1c2e; }
+  :root { --primary: ${d.primary}; --primary-2: ${primary2}; --accent: ${d.accent}; --on-accent: ${onAccent}; --sky: #8fb8de; --bg: #f3f5f8; --ink: #0f1c2e; }
   * { box-sizing: border-box; }
   html, body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--ink); font: 400 16px/1.5 system-ui, -apple-system, sans-serif; }
   .stage { padding: 20px 14px 28px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
@@ -358,7 +515,7 @@ const TEMPLATE_HTML = `<!DOCTYPE html>
   .left { display: flex; flex-direction: column; justify-content: space-between; height: 100%; gap: 12px; min-width: 0; }
   .tag { font: 700 11px/1 system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
   .id { display: flex; align-items: center; gap: 12px; }
-  .avatar { width: 68px; height: 68px; border-radius: 16px; border: 3px solid var(--accent); background: #1c3354; color: var(--accent); display: grid; place-items: center; font: 700 22px/1 system-ui, sans-serif; flex: none; object-fit: cover; }
+  .avatar { width: 68px; height: 68px; border-radius: 16px; border: 3px solid var(--accent); background: var(--primary-2); color: var(--accent); display: grid; place-items: center; font: 700 22px/1 system-ui, sans-serif; flex: none; object-fit: cover; }
   h1 { margin: 0; font-size: 26px; line-height: 1.08; color: #fff; }
   .creds { margin: 3px 0 2px; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
   .role { margin: 0; font-size: 14px; color: #dbe7f5; }
@@ -370,7 +527,7 @@ const TEMPLATE_HTML = `<!DOCTYPE html>
   .qr b { display: block; font-size: 12px; margin-top: 6px; }
   .actions { width: min(620px, 100%); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; flex: none; }
   .btn { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 22px; border-radius: 999px; border: 0; font: 600 14px/1 system-ui, sans-serif; cursor: pointer; text-decoration: none; white-space: nowrap; }
-  .btn-primary { background: var(--accent); color: var(--primary); }
+  .btn-primary { background: var(--accent); color: var(--on-accent); }
   .btn-dark { background: var(--primary); color: #fff; }
   .btn-light { background: #fff; color: var(--ink); border: 1px solid #d9e0e9; }
 </style>
@@ -379,80 +536,122 @@ const TEMPLATE_HTML = `<!DOCTYPE html>
 <main class="stage">
   <section class="card" aria-label="Digital Business Card">
     <div class="left">
-      <div class="tag">Digital Card · Oakhaven County</div>
+      <div class="tag">${esc(d.tag)}</div>
       <div class="id">
-        <div class="avatar">JA</div>
+        ${avatarHtml}
         <div>
-          <h1>Jordan Avery</h1>
-          <p class="creds">CETL, Ed.S.</p>
-          <p class="role">Chief Technology Officer</p>
+          <h1>${esc(d.name)}</h1>
+          ${d.creds ? `<p class="creds">${esc(d.creds)}</p>` : ""}
+          ${d.role ? `<p class="role">${esc(d.role)}</p>` : ""}
         </div>
       </div>
       <div class="contact">
-        <strong>Cell: <a href="tel:+15550100199">(555) 010 0199</a></strong>
-        <div><a href="mailto:jordan.avery@oakhaven.example">jordan.avery@oakhaven.example</a></div>
-        <div style="color:var(--sky)">Oakhaven County Schools</div>
+        ${d.phone ? `<strong>Cell: <a href="tel:${esc(d.phoneTel)}">${esc(d.phone)}</a></strong>` : ""}
+        ${d.email ? `<div><a href="mailto:${esc(d.email)}">${esc(d.email)}</a></div>` : ""}
+        ${d.org ? `<div style="color:var(--sky)">${esc(d.org)}</div>` : ""}
       </div>
     </div>
     <div class="qr">
-      <img alt="QR code to open this digital business card" src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&color=0c1a2e&data=https://sites.google.com/view/your-card">
+      <img alt="QR code to open this digital business card" src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&color=${qrColor}&data=${encodeURIComponent(d.url)}">
       <b>Scan to Connect</b>
     </div>
   </section>
-  <div class="actions">
-    <button type="button" class="btn btn-primary" id="saveVcf">Save Contact</button>
-    <button type="button" class="btn btn-dark" id="shareBtn">Share Card</button>
-    <a class="btn btn-light" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
-  </div>
+  ${btnItems.length ? `<div class="actions">\n${btnItems.join("\n")}\n  </div>` : ""}
 </main>
-<script>
-  document.getElementById("saveVcf").addEventListener("click", function () {
-    var vcard = [
-      "BEGIN:VCARD",
-      "VERSION:3.0",
-      "N:Avery;Jordan;;;",
-      "FN:Jordan Avery, CETL, Ed.S.",
-      "TITLE:Chief Technology Officer",
-      "ORG:Oakhaven County Schools",
-      "TEL;TYPE=CELL:+15550100199",
-      "EMAIL;TYPE=INTERNET:jordan.avery@oakhaven.example",
-      "URL:https://sites.google.com/view/your-card",
-      "END:VCARD"
-    ].join("\\r\\n");
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([vcard], { type: "text/vcard" }));
-    a.download = "Jordan_Avery.vcf";
-    a.click();
-  });
-  document.getElementById("shareBtn").addEventListener("click", async function () {
-    var url = location.href;
-    if (navigator.share) { try { await navigator.share({ title: document.title, url: url }); return; } catch (e) {} }
-    try { await navigator.clipboard.writeText(url); this.textContent = "Link Copied"; } catch (e) {}
-  });
-<\/script>
+${scriptLines.length ? `<script>\n${scriptLines.join("\n")}\n<\/script>` : ""}
 </body>
 </html>`;
+}
 
-document.getElementById("embedCode").textContent = TEMPLATE_HTML;
-function flash(id, msg) { const e = document.getElementById(id); e.textContent = msg; setTimeout(() => { if (e.textContent === msg) e.textContent = ""; }, 2600); }
-document.getElementById("copyPromptBtn").addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText(document.getElementById("geminiPrompt").textContent.trim()); flash("promptStatus", "Prompt copied!"); }
+function renderBuilder() {
+  const d = getCardData();
+  const primary2 = shadeHex(d.primary, 14);
+  const onAccent = contrastInk(d.accent);
+  $("colorLabel").textContent = `${d.primary} / ${d.accent}`;
+
+  $("pvCard").style.background = `linear-gradient(155deg, ${primary2} 0%, ${d.primary} 100%)`;
+  $("pvCard").style.borderTopColor = d.accent;
+  $("pvTag").textContent = d.tag;
+  $("pvTag").style.color = d.accent;
+  $("pvName").textContent = d.name;
+  $("pvCreds").textContent = d.creds;
+  $("pvCreds").style.color = d.accent;
+  $("pvCreds").style.display = d.creds ? "" : "none";
+  $("pvRole").textContent = d.role;
+  $("pvPhone").textContent = d.phone ? "Cell: " + d.phone : "";
+  $("pvEmail").textContent = d.email;
+  $("pvOrg").textContent = d.org;
+
+  const av = $("pvAvatar");
+  if (d.photo) {
+    av.innerHTML = `<img src="${esc(d.photo)}" alt="${esc(d.name)}" style="width:100%;height:100%;object-fit:cover;border-radius:13px;display:block">`;
+    av.style.padding = "0";
+    av.style.borderColor = d.accent;
+  } else {
+    av.textContent = d.initials;
+    av.style.color = d.accent;
+    av.style.borderColor = d.accent;
+    av.style.background = primary2;
+  }
+
+  const pvBtns = [];
+  if (d.buttons.save) pvBtns.push(`<span class="p-btn primary" style="background:${d.accent};color:${onAccent}">Save Contact</span>`);
+  if (d.buttons.share) pvBtns.push(`<span class="p-btn dark" style="background:${d.primary}">Share Card</span>`);
+  if (d.buttons.call && d.phone) pvBtns.push(`<span class="p-btn">Call</span>`);
+  if (d.buttons.text && d.phone) pvBtns.push(`<span class="p-btn">Text</span>`);
+  if (d.buttons.email && d.email) pvBtns.push(`<span class="p-btn">Email</span>`);
+  if (d.buttons.linkedin && d.linkedin) pvBtns.push(`<span class="p-btn">LinkedIn</span>`);
+  if (d.buttons.website && d.url) pvBtns.push(`<span class="p-btn">Website</span>`);
+  $("pvActions").innerHTML = pvBtns.join("");
+
+  const chosen = Object.entries(d.buttons).filter(([, on]) => on).map(([k]) => k).join(", ") || "none";
+  $("geminiPrompt").textContent = `Customize or refine the single file HTML digital business card template below for me. Keep it 100% self contained (inline CSS and JS, no external frameworks, mobile friendly with zero horizontal clipping on iPhone) so it embeds cleanly on a free Google Site or Google Apps Script web app.
+
+My current details:
+Card Tag: ${d.tag}
+Full Name: ${d.name}
+Credentials: ${d.creds}
+Title: ${d.role}
+Organization: ${d.org}
+Cell / Phone: ${d.phone}
+Email: ${d.email}
+Website / Google Site URL: ${d.url}
+LinkedIn URL: ${d.linkedin}
+Buttons Included: ${chosen}
+Brand Colors: ${d.primary} and ${d.accent}
+
+Return only the finished HTML code ready to embed.`;
+
+  $("embedCode").textContent = buildHtml(d);
+}
+
+["inTag","inName","inCreds","inRole","inOrg","inPhone","inEmail","inLinkedin","inUrl","inInitials","inPhoto","inPrimary","inAccent","btnSave","btnShare","btnLinkedin","btnCall","btnText","btnEmail","btnWebsite"].forEach((id) => {
+  $(id).addEventListener("input", renderBuilder);
+  $(id).addEventListener("change", renderBuilder);
+});
+
+function flash(id, msg) { const e = $(id); e.textContent = msg; setTimeout(() => { if (e.textContent === msg) e.textContent = ""; }, 2600); }
+$("copyPromptBtn").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("geminiPrompt").textContent.trim()); flash("promptStatus", "Prompt copied!"); }
   catch { flash("promptStatus", "Copy failed."); }
 });
-document.getElementById("copyCodeBtn").addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText(TEMPLATE_HTML); flash("codeStatus", "Embed HTML copied!"); }
+$("copyCodeBtn").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(buildHtml(getCardData())); flash("codeStatus", "Embed HTML copied!"); }
   catch { flash("codeStatus", "Copy failed."); }
 });
-document.getElementById("downloadHtmlBtn").addEventListener("click", () => {
+$("downloadHtmlBtn").addEventListener("click", () => {
+  const d = getCardData();
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([TEMPLATE_HTML], { type: "text/html" }));
-  a.download = "digital-business-card-template.html";
+  a.href = URL.createObjectURL(new Blob([buildHtml(d)], { type: "text/html" }));
+  a.download = slugName(d.name) + "-card.html";
   a.click();
 });
-document.getElementById("copyGasBtn").addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText(document.getElementById("appsScriptCode").textContent.trim()); flash("gasStatus", "Code.gs copied!"); }
+$("copyGasBtn").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("appsScriptCode").textContent.trim()); flash("gasStatus", "Code.gs copied!"); }
   catch { flash("gasStatus", "Copy failed."); }
 });
+
+renderBuilder();
 </script>
 </body>
 </html>
