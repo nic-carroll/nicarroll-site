@@ -60,6 +60,23 @@
   .btn-night { background: var(--night); color: #fff; }
   .btn-outline { background: var(--surface); color: var(--ink); border: 1px solid var(--md-outline-variant); }
   .status { font: 600 13px/1.3 var(--body); color: var(--accent-ink); }
+  .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin: 14px 0; }
+  .compare-card { padding: 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--paper); display: grid; gap: 6px; }
+  .compare-card.good { border-left: 5px solid #15803d; }
+  .compare-card.bad { border-left: 5px solid #b91c1c; }
+  .compare-card small { font: 700 11px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; }
+  .compare-card.good small { color: #166534; }
+  .compare-card.bad small { color: #991b1b; }
+  .compare-card code { font: 600 13px/1.4 "JetBrains Mono", ui-monospace, monospace; background: #fff; border: 1px solid var(--line); padding: 6px 8px; border-radius: 8px; overflow-wrap: anywhere; color: var(--ink); }
+  .compare-card span { font-size: 13.5px; color: var(--ink-soft); }
+  .tip-box { margin-top: 12px; padding: 14px 16px; border-radius: 14px; background: var(--sky-soft); border-left: 4px solid var(--link); font-size: 14px; color: var(--ink); }
+  .visual-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 14px; }
+  .v-step { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: grid; gap: 10px; align-content: start; }
+  .v-step-head { display: flex; align-items: center; gap: 10px; }
+  .v-num { width: 28px; height: 28px; border-radius: 999px; background: var(--night); color: var(--amber); font: 700 13px/1 var(--display); display: grid; place-items: center; flex: none; }
+  .v-step b { font: 700 15.5px/1.2 var(--display); color: var(--ink); }
+  .v-step p { margin: 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.45; }
+  .ui-shot { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
   .foot { text-align: center; font-size: 13.5px; color: var(--ink-soft); padding-bottom: 12px; }
   .foot a { color: var(--link); }
 </style>
@@ -140,6 +157,182 @@ Also update the built in Save Contact (.vcf) button with my exact info and set t
       <button type="button" class="btn btn-night" id="copyCodeBtn">Copy Embed HTML</button>
       <button type="button" class="btn btn-outline" id="downloadHtmlBtn">Download .html File</button>
       <span class="status" id="codeStatus" role="status"></span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <span class="eyebrow">Option A · Google Sites Walkthrough</span>
+    <h2>Pick a Safe Web Address &amp; Publish (With Visuals)</h2>
+    <p class="lead">If your card includes a private cell number, avoid putting your full name or phone digits directly in your Google Sites link. Use a short random ending and hide it from search engines.</p>
+
+    <div class="compare-grid">
+      <div class="compare-card good">
+        <small>Recommended (Private Friendly)</small>
+        <code>sites.google.com/view/ja-card-84k2</code>
+        <span>Short, easy to share by QR code, and hard for strangers or bots to guess.</span>
+      </div>
+      <div class="compare-card bad">
+        <small>Avoid (Easy to Guess)</small>
+        <code>sites.google.com/view/jordan-avery-5550199</code>
+        <span>Exposes your full name and phone number inside the URL and search results.</span>
+      </div>
+    </div>
+
+    <div class="visual-steps">
+      <article class="v-step">
+        <div class="v-step-head"><span class="v-num">1</span><b>Insert Embed Code</b></div>
+        <svg class="ui-shot" viewBox="0 0 320 185" role="img" aria-label="Google Sites Insert Embed panel showing Embed code tab">
+          <rect width="320" height="185" fill="#f8fafc"/>
+          <rect x="0" y="0" width="320" height="30" fill="#0c1a2e"/>
+          <text x="12" y="19" fill="#ffffff" font-family="Arial,sans-serif" font-size="11" font-weight="700">Google Sites</text>
+          <rect x="252" y="6" width="56" height="18" rx="9" fill="#f2b43c"/>
+          <text x="280" y="18" text-anchor="middle" fill="#0c1a2e" font-family="Arial,sans-serif" font-size="9.5" font-weight="700">Publish</text>
+          <rect x="14" y="42" width="188" height="128" rx="8" fill="#ffffff" stroke="#d9e0e9"/>
+          <text x="108" y="102" text-anchor="middle" fill="#64748b" font-family="Arial,sans-serif" font-size="11">Your Card Preview</text>
+          <rect x="212" y="42" width="96" height="128" rx="8" fill="#ffffff" stroke="#d9e0e9"/>
+          <text x="260" y="59" text-anchor="middle" fill="#0c1a2e" font-family="Arial,sans-serif" font-size="10" font-weight="700">Insert</text>
+          <rect x="220" y="68" width="80" height="24" rx="6" fill="#e4eef8" stroke="#1f5f9e" stroke-width="1.5"/>
+          <text x="260" y="83" text-anchor="middle" fill="#1f5f9e" font-family="Arial,sans-serif" font-size="10" font-weight="700">&lt;/&gt; Embed</text>
+          <rect x="220" y="100" width="80" height="58" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="260" y="117" text-anchor="middle" fill="#0c1a2e" font-family="Arial,sans-serif" font-size="9.5" font-weight="700">Embed code</text>
+          <rect x="228" y="124" width="64" height="4" rx="2" fill="#94a3b8"/>
+          <rect x="228" y="133" width="52" height="4" rx="2" fill="#94a3b8"/>
+          <rect x="228" y="142" width="58" height="4" rx="2" fill="#f2b43c"/>
+        </svg>
+        <p>Open <strong>sites.google.com</strong>, start a Blank site, click <strong>Insert</strong>, choose <strong>Embed</strong>, switch to the <strong>Embed code</strong> tab, and paste your HTML.</p>
+      </article>
+
+      <article class="v-step">
+        <div class="v-step-head"><span class="v-num">2</span><b>Size the Frame Cleanly</b></div>
+        <svg class="ui-shot" viewBox="0 0 320 185" role="img" aria-label="Sizing the Google Sites embed frame around the business card and buttons">
+          <rect width="320" height="185" fill="#f8fafc"/>
+          <rect x="24" y="18" width="272" height="148" rx="8" fill="#ffffff" stroke="#1f5f9e" stroke-width="2" stroke-dasharray="5 4"/>
+          <rect x="48" y="34" width="224" height="86" rx="10" fill="#0c1a2e"/>
+          <rect x="48" y="34" width="224" height="5" fill="#f2b43c"/>
+          <rect x="64" y="54" width="34" height="34" rx="8" fill="#1c3354" stroke="#f2b43c" stroke-width="1.5"/>
+          <rect x="108" y="56" width="84" height="9" rx="3" fill="#ffffff"/>
+          <rect x="108" y="71" width="56" height="6" rx="3" fill="#f2b43c"/>
+          <rect x="206" y="48" width="52" height="56" rx="6" fill="#ffffff"/>
+          <rect x="215" y="55" width="34" height="34" rx="2" fill="#0c1a2e"/>
+          <rect x="92" y="132" width="46" height="18" rx="9" fill="#f2b43c"/>
+          <rect x="144" y="132" width="46" height="18" rx="9" fill="#0c1a2e"/>
+          <rect x="196" y="132" width="40" height="18" rx="9" fill="#ffffff" stroke="#cbd5e1"/>
+          <circle cx="24" cy="92" r="5" fill="#1f5f9e"/>
+          <circle cx="296" cy="92" r="5" fill="#1f5f9e"/>
+          <circle cx="160" cy="166" r="5" fill="#1f5f9e"/>
+        </svg>
+        <p>Drag the blue handles wide enough for the 3.5 by 2 card and tall enough that <strong>Save Contact</strong>, <strong>Share Card</strong>, and <strong>LinkedIn</strong> sit right underneath with zero scrolling.</p>
+      </article>
+
+      <article class="v-step">
+        <div class="v-step-head"><span class="v-num">3</span><b>Publish With Privacy</b></div>
+        <svg class="ui-shot" viewBox="0 0 320 185" role="img" aria-label="Google Sites Publish dialog highlighting private URL slug and search engine checkbox">
+          <rect width="320" height="185" fill="#eef2f7"/>
+          <rect x="26" y="18" width="268" height="150" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="44" y="40" fill="#0c1a2e" font-family="Arial,sans-serif" font-size="12" font-weight="700">Publish to the web</text>
+          <text x="44" y="60" fill="#4d5b6e" font-family="Arial,sans-serif" font-size="9.5" font-weight="700">Web address</text>
+          <rect x="44" y="66" width="232" height="24" rx="5" fill="#f8fafc" stroke="#1f5f9e" stroke-width="1.5"/>
+          <text x="52" y="82" fill="#0c1a2e" font-family="monospace" font-size="10.5">ja-card-84k2</text>
+          <text x="44" y="102" fill="#64748b" font-family="Arial,sans-serif" font-size="8.5">sites.google.com/view/ja-card-84k2</text>
+          <rect x="44" y="114" width="14" height="14" rx="3" fill="#0c1a2e"/>
+          <path d="M47 121 l3 3 l5 -6" fill="none" stroke="#f2b43c" stroke-width="2" stroke-linecap="round"/>
+          <text x="64" y="124" fill="#0c1a2e" font-family="Arial,sans-serif" font-size="8.8" font-weight="700">Request public search engines</text>
+          <text x="64" y="135" fill="#0c1a2e" font-family="Arial,sans-serif" font-size="8.8" font-weight="700">to not display my site</text>
+          <rect x="210" y="142" width="66" height="20" rx="10" fill="#f2b43c"/>
+          <text x="243" y="155" text-anchor="middle" fill="#0c1a2e" font-family="Arial,sans-serif" font-size="9.5" font-weight="700">Publish</text>
+        </svg>
+        <p>Use a short private link ending, then check <strong>Request public search engines to not display my site</strong> so your card stays link only instead of showing up on Google Search.</p>
+      </article>
+    </div>
+
+    <div class="tip-box">
+      <strong>Privacy tip:</strong> Anyone who has the exact link can still open your card, so only share it by QR code, text, or email. If you ever need to revoke a private number link, simply unpublish or change the ending and republish.
+    </div>
+  </section>
+
+  <section class="panel">
+    <span class="eyebrow">Option B · Google Apps Script Web App</span>
+    <h2>Host It Full Screen With Zero Google Sites Header</h2>
+    <p class="lead">Want a clean standalone page that opens directly without the Google Sites frame? Deploy the exact same HTML file as a free Google Apps Script web app in about 3 minutes.</p>
+
+    <div class="visual-steps">
+      <article class="v-step">
+        <div class="v-step-head"><span class="v-num">1</span><b>Create Project &amp; Code.gs</b></div>
+        <svg class="ui-shot" viewBox="0 0 320 185" role="img" aria-label="Google Apps Script editor showing Code.gs file with doGet function">
+          <rect width="320" height="185" fill="#ffffff"/>
+          <rect x="0" y="0" width="320" height="28" fill="#0c1a2e"/>
+          <text x="12" y="18" fill="#ffffff" font-family="Arial,sans-serif" font-size="10.5" font-weight="700">Apps Script · My Digital Card</text>
+          <rect x="252" y="5" width="56" height="18" rx="9" fill="#f2b43c"/>
+          <text x="280" y="17" text-anchor="middle" fill="#0c1a2e" font-family="Arial,sans-serif" font-size="9.5" font-weight="700">Deploy</text>
+          <rect x="0" y="28" width="90" height="157" fill="#f3f5f8"/>
+          <text x="12" y="48" fill="#4d5b6e" font-family="Arial,sans-serif" font-size="9.5" font-weight="700">Files</text>
+          <text x="74" y="48" fill="#1f5f9e" font-family="Arial,sans-serif" font-size="13" font-weight="700">+</text>
+          <rect x="6" y="56" width="78" height="22" rx="5" fill="#e4eef8"/>
+          <text x="14" y="70" fill="#1f5f9e" font-family="monospace" font-size="9.5" font-weight="700">Code.gs</text>
+          <text x="14" y="94" fill="#4d5b6e" font-family="monospace" font-size="9.5">index.html</text>
+          <rect x="104" y="44" width="202" height="122" rx="8" fill="#0c1a2e"/>
+          <text x="114" y="66" fill="#f2b43c" font-family="monospace" font-size="9.5">function doGet() {</text>
+          <text x="122" y="82" fill="#dbe7f5" font-family="monospace" font-size="8.6">return HtmlService</text>
+          <text x="126" y="96" fill="#8fb8de" font-family="monospace" font-size="8.2">.createHtmlOutputFromFile(</text>
+          <text x="134" y="110" fill="#ffffff" font-family="monospace" font-size="8.6">'index')</text>
+          <text x="126" y="124" fill="#8fb8de" font-family="monospace" font-size="8.2">.addMetaTag('viewport',</text>
+          <text x="134" y="138" fill="#8fb8de" font-family="monospace" font-size="8">'width=device-width, ...');</text>
+          <text x="114" y="154" fill="#f2b43c" font-family="monospace" font-size="9.5">}</text>
+        </svg>
+        <p>Go to <strong>script.google.com</strong>, click <strong>New project</strong>, and replace everything in <strong>Code.gs</strong> with the copyable snippet below.</p>
+      </article>
+
+      <article class="v-step">
+        <div class="v-step-head"><span class="v-num">2</span><b>Add index.html</b></div>
+        <svg class="ui-shot" viewBox="0 0 320 185" role="img" aria-label="Adding an HTML file named index in Google Apps Script">
+          <rect width="320" height="185" fill="#ffffff"/>
+          <rect x="0" y="28" width="110" height="157" fill="#f3f5f8"/>
+          <rect x="0" y="0" width="320" height="28" fill="#0c1a2e"/>
+          <text x="12" y="18" fill="#ffffff" font-family="Arial,sans-serif" font-size="10.5" font-weight="700">Add HTML File</text>
+          <text x="14" y="48" fill="#4d5b6e" font-family="Arial,sans-serif" font-size="9.5" font-weight="700">Files</text>
+          <circle cx="92" cy="44" r="9" fill="#f2b43c"/>
+          <text x="92" y="48" text-anchor="middle" fill="#0c1a2e" font-family="Arial,sans-serif" font-size="12" font-weight="700">+</text>
+          <rect x="6" y="58" width="98" height="22" rx="5" fill="#e4eef8" stroke="#1f5f9e" stroke-width="1.2"/>
+          <text x="14" y="72" fill="#1f5f9e" font-family="Arial,sans-serif" font-size="9.5" font-weight="700">HTML → index</text>
+          <rect x="124" y="44" width="182" height="122" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+          <rect x="138" y="60" width="154" height="58" rx="8" fill="#0c1a2e"/>
+          <rect x="138" y="60" width="154" height="4" fill="#f2b43c"/>
+          <text x="215" y="92" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="10" font-weight="700">Paste Gemini HTML</text>
+          <text x="215" y="106" text-anchor="middle" fill="#8fb8de" font-family="Arial,sans-serif" font-size="8.5">into index.html</text>
+          <rect x="168" y="130" width="94" height="20" rx="10" fill="#0c1a2e"/>
+          <text x="215" y="143" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="9" font-weight="700">Press Ctrl+S / Cmd+S</text>
+        </svg>
+        <p>Click <strong>+</strong> next to Files, pick <strong>HTML</strong>, name it <strong>index</strong> (lowercase), paste your customized HTML from Gemini, and save.</p>
+      </article>
+
+      <article class="v-step">
+        <div class="v-step-head"><span class="v-num">3</span><b>Deploy as Web App</b></div>
+        <svg class="ui-shot" viewBox="0 0 320 185" role="img" aria-label="Google Apps Script New deployment Web app settings showing Execute as Me and Anyone">
+          <rect width="320" height="185" fill="#eef2f7"/>
+          <rect x="24" y="16" width="272" height="154" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="42" y="38" fill="#0c1a2e" font-family="Arial,sans-serif" font-size="12" font-weight="700">New deployment · Web app</text>
+          <text x="42" y="59" fill="#4d5b6e" font-family="Arial,sans-serif" font-size="9" font-weight="700">Execute as</text>
+          <rect x="42" y="64" width="236" height="22" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="50" y="79" fill="#0c1a2e" font-family="Arial,sans-serif" font-size="10">Me (your Google account)</text>
+          <text x="42" y="102" fill="#4d5b6e" font-family="Arial,sans-serif" font-size="9" font-weight="700">Who has access</text>
+          <rect x="42" y="107" width="236" height="22" rx="5" fill="#e4eef8" stroke="#1f5f9e" stroke-width="1.5"/>
+          <text x="50" y="122" fill="#1f5f9e" font-family="Arial,sans-serif" font-size="10" font-weight="700">Anyone</text>
+          <rect x="212" y="140" width="66" height="20" rx="10" fill="#f2b43c"/>
+          <text x="245" y="153" text-anchor="middle" fill="#0c1a2e" font-family="Arial,sans-serif" font-size="9.5" font-weight="700">Deploy</text>
+        </svg>
+        <p>Click <strong>Deploy → New deployment → Web app</strong>. Set <strong>Execute as: Me</strong> and <strong>Who has access: Anyone</strong>. Copy your <code>/exec</code> URL, then ask Gemini to swap that URL into your QR code and redeploy.</p>
+      </article>
+    </div>
+
+    <pre class="code-box" id="appsScriptCode">function doGet() {
+  return HtmlService.createHtmlOutputFromFile("index")
+    .setTitle("My Digital Business Card")
+    .addMetaTag("viewport", "width=device-width, initial-scale=1")
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}</pre>
+    <div class="btn-bar">
+      <button type="button" class="btn btn-amber" id="copyGasBtn">Copy Code.gs</button>
+      <span class="status" id="gasStatus" role="status"></span>
     </div>
   </section>
 </main>
@@ -255,6 +448,10 @@ document.getElementById("downloadHtmlBtn").addEventListener("click", () => {
   a.href = URL.createObjectURL(new Blob([TEMPLATE_HTML], { type: "text/html" }));
   a.download = "digital-business-card-template.html";
   a.click();
+});
+document.getElementById("copyGasBtn").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(document.getElementById("appsScriptCode").textContent.trim()); flash("gasStatus", "Code.gs copied!"); }
+  catch { flash("gasStatus", "Copy failed."); }
 });
 </script>
 </body>
