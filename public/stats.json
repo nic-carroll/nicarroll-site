@@ -1,8 +1,14 @@
 {
-  "updatedAt": "2026-12-22T18:05:25Z",
+  "updatedAt": "2026-12-23T18:01:02Z",
   "window": "Last 30 Days",
   "source": "niccarroll.org anonymous click and download counters (zero cookies, zero visitor IDs)",
   "topDownloads": [
+    {
+      "id": "it_team_application_analyst_md",
+      "label": "It Team Application Analyst Md",
+      "url": "",
+      "count": 1
+    },
     {
       "id": "nic_carroll_brand_package_zip",
       "label": "Nic Carroll Brand Package Zip",
@@ -53,13 +59,13 @@
       "id": "home",
       "label": "Home",
       "url": "",
-      "count": 90
+      "count": 95
     },
     {
       "id": "fact_vs_myth_cloud_privacy",
       "label": "Fact Vs Myth Cloud Privacy",
       "url": "",
-      "count": 35
+      "count": 36
     },
     {
       "id": "brief_html",
