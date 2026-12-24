@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T18:01:02Z",
+  "updatedAt": "2026-12-24T17:51:47Z",
   "window": "Last 30 Days",
   "source": "niccarroll.org anonymous click and download counters (zero cookies, zero visitor IDs)",
   "topDownloads": [
@@ -59,7 +59,7 @@
       "id": "home",
       "label": "Home",
       "url": "",
-      "count": 95
+      "count": 101
     },
     {
       "id": "fact_vs_myth_cloud_privacy",
@@ -77,7 +77,7 @@
       "id": "installments_vol_50_html",
       "label": "Installments Vol 50 Html",
       "url": "",
-      "count": 15
+      "count": 16
     },
     {
       "id": "k12_data_proof",
@@ -96,6 +96,12 @@
       "label": "K12 Playbook Html",
       "url": "",
       "count": 9
+    },
+    {
+      "id": "installments_html",
+      "label": "Installments Html",
+      "url": "",
+      "count": 6
     },
     {
       "id": "showcase_html",
@@ -166,12 +172,6 @@
     {
       "id": "installments_vol_40_html",
       "label": "Installments Vol 40 Html",
-      "url": "",
-      "count": 4
-    },
-    {
-      "id": "installments_vol_39_html",
-      "label": "Installments Vol 39 Html",
       "url": "",
       "count": 4
     }
