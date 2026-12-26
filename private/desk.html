@@ -2079,12 +2079,13 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
   }
 
   function seedNoMoreTierOneEssayPost() {
-    if (state.noMoreTierOneSeededV1) return;
+    if (state.noMoreTierOneSeededV2) return;
     var box = $("kit-no-more-tier-one-post");
     if (box) {
       var found = state.items.find(function (i) { return i.id === "no-more-tier-one-essay"; });
       if (found) {
         found.post = box.textContent.trim();
+        found.pillarName = "Reimagine IT Around People";
         found.sourceUrl = "https://niccarroll.org/no-more-tier-one";
         found.angle = "Essay Post (Direct Link, 7 Minute Read): No More Tier One: Reimagine IT Around People";
       } else {
@@ -2101,7 +2102,7 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
         });
       }
     }
-    state.noMoreTierOneSeededV1 = true;
+    state.noMoreTierOneSeededV2 = true;
     saveState();
   }
 
