@@ -302,6 +302,17 @@
           <div style="display:grid;gap:10px;margin-top:14px" id="launchpad-rows">
             <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:12px;background:var(--paper);border:1px solid var(--line)">
               <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;color:var(--ink)">
+                <input type="checkbox" data-lp="no-more-tier-one" style="width:18px;height:18px">
+                <span><b>New Essay:</b> No More Tier One: Reimagine IT Around Humans (With @Mentions + Hashtags)</span>
+              </label>
+              <div style="display:flex;flex-wrap:wrap;gap:6px">
+                <button type="button" class="btn accent sm" data-copy="kit-no-more-tier-one-post" data-label="No More Tier One Post">1. Copy Post</button>
+                <a class="btn sm" href="/no-more-tier-one" target="_blank" rel="noopener">2. Open Essay</a>
+                <a class="btn sm" href="https://www.linkedin.com/feed/?shareActive=true" target="_blank" rel="noopener">3. Open LinkedIn</a>
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:12px;background:var(--paper);border:1px solid var(--line)">
+              <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;color:var(--ink)">
                 <input type="checkbox" data-lp="day1-controls" style="width:18px;height:18px">
                 <span><b>Day 1 Morning:</b> IT Infrastructure, Privacy &amp; Controls (Short, No Scroll)</span>
               </label>
@@ -421,9 +432,11 @@ In my new essay (7 minute read), I break down:
 Read the full essay:
 https://niccarroll.org/no-more-tier-one
 
+Joining the conversation with leaders across education, technology, and public policy: @AASA @CoSN @EDUCAUSE @NASCIO @NIST @Georgia Department of Education @Georgia School Boards Association @University System of Georgia @U.S. Department of Education @White House Office of Science and Technology Policy
+
 (These views are my own.)
 
-#EdTech #K12 #HigherEd #EdLeadership #Superintendents #SchoolLeadership #CIO #CTO #CISO #AILeadership #AIPolicy #GovTech #PublicSector #FutureOfWork #CustomerExperience #DigitalTransformation #Georgia</div>
+#EdTech #K12 #HigherEd #EdLeadership #Superintendents #SchoolBoards #SchoolLeadership #CIO #CTO #CISO #AILeadership #AIPolicy #AI #GovTech #PublicSector #FutureOfWork #CustomerExperience #DigitalTransformation #ExecutiveLeadership #WorkforceDevelopment #Georgia #GAEd</div>
         </div>
 
         <div class="card">
@@ -2012,6 +2025,33 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
     saveState();
   }
 
+  function seedNoMoreTierOneEssayPost() {
+    if (state.noMoreTierOneSeededV1) return;
+    var box = $("kit-no-more-tier-one-post");
+    if (box) {
+      var found = state.items.find(function (i) { return i.id === "no-more-tier-one-essay"; });
+      if (found) {
+        found.post = box.textContent.trim();
+        found.sourceUrl = "https://niccarroll.org/no-more-tier-one";
+        found.angle = "Essay Post (Direct Link, 7 Minute Read): No More Tier One: Reimagine IT Around Humans";
+      } else {
+        state.items.unshift({
+          id: "no-more-tier-one-essay",
+          pillar: "leadership",
+          pillarName: "Reimagine IT Around Humans",
+          audience: "P20",
+          angle: "Essay Post (Direct Link, 7 Minute Read): No More Tier One: Reimagine IT Around Humans",
+          post: box.textContent.trim(),
+          sourceUrl: "https://niccarroll.org/no-more-tier-one",
+          status: "draft",
+          at: Date.now() + 5
+        });
+      }
+    }
+    state.noMoreTierOneSeededV1 = true;
+    saveState();
+  }
+
   loadState();
   loadInstCfg();
   Promise.all([
@@ -2029,6 +2069,7 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
       seedReimaginePost();
       seedControlsProofPost();
       seedCloudPrivacyEssayPost();
+      seedNoMoreTierOneEssayPost();
       renderQueue();
       renderInstallments();
       renderAlerts();
@@ -2039,6 +2080,8 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
       seedK12ProofSeries();
       seedReimaginePost();
       seedControlsProofPost();
+      seedCloudPrivacyEssayPost();
+      seedNoMoreTierOneEssayPost();
       renderQueue();
       toast("Could not load brief.json");
     });
