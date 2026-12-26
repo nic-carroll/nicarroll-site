@@ -372,7 +372,7 @@
 State: @Office of the Governor of Georgia @Georgia Department of Education @Georgia School Boards Association @University System of Georgia @Georgia Technology Authority
 Local &amp; Education: @AASA @CoSN @EDUCAUSE @NASCIO @ISTE
 
-#EdTech #K12 #HigherEd #EdLeadership #Superintendents #SchoolBoards #SchoolLeadership #CIO #CTO #CISO #AILeadership #AIPolicy #AI #GovTech #PublicSector #FutureOfWork #CustomerExperience #DigitalTransformation #ExecutiveLeadership #WorkforceDevelopment #Georgia #GAEd</div>
+#CEO #CIO #CTO #CISO #ExecutiveLeadership #BoardOfDirectors #ArtificialIntelligence #AI #AILeadership #AIGovernance #AIPolicy #AIStrategy #DigitalTransformation #FutureOfWork #WorkforceDevelopment #CustomerExperience #EnterpriseIT #EdTech #K12 #HigherEd #EdLeadership #Superintendents #SchoolBoards #SchoolLeadership #UniversityLeadership #GovTech #PublicSector #CyberSecurity #Policy #EducationPolicy #Georgia #GAEd</div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
             <div>
               <b>Federal</b>
@@ -388,7 +388,7 @@ Local &amp; Education: @AASA @CoSN @EDUCAUSE @NASCIO @ISTE
             </div>
             <div>
               <b>High Reach Hashtags</b>
-              <div class="kit-box" id="kit-outreach-hashes">#EdTech #K12 #HigherEd #EdLeadership #Superintendents #SchoolBoards #SchoolLeadership #CIO #CTO #CISO #AILeadership #AIPolicy #AI #GovTech #PublicSector #FutureOfWork #CustomerExperience #DigitalTransformation #ExecutiveLeadership #WorkforceDevelopment #Georgia #GAEd</div>
+              <div class="kit-box" id="kit-outreach-hashes">#CEO #CIO #CTO #CISO #ExecutiveLeadership #BoardOfDirectors #ArtificialIntelligence #AI #AILeadership #AIGovernance #AIPolicy #AIStrategy #DigitalTransformation #FutureOfWork #WorkforceDevelopment #CustomerExperience #EnterpriseIT #EdTech #K12 #HigherEd #EdLeadership #Superintendents #SchoolBoards #SchoolLeadership #UniversityLeadership #GovTech #PublicSector #CyberSecurity #Policy #EducationPolicy #Georgia #GAEd</div>
             </div>
           </div>
         </div>
@@ -471,7 +471,7 @@ Joining the conversation with leaders across local, state, and federal education
 
 (These views are my own.)
 
-#EdTech #K12 #HigherEd #EdLeadership #Superintendents #SchoolBoards #SchoolLeadership #CIO #CTO #CISO #AILeadership #AIPolicy #AI #GovTech #PublicSector #FutureOfWork #CustomerExperience #DigitalTransformation #ExecutiveLeadership #WorkforceDevelopment #Georgia #GAEd</div>
+#CEO #CIO #CTO #CISO #ExecutiveLeadership #BoardOfDirectors #ArtificialIntelligence #AI #AILeadership #AIGovernance #AIPolicy #AIStrategy #DigitalTransformation #FutureOfWork #WorkforceDevelopment #CustomerExperience #EnterpriseIT #EdTech #K12 #HigherEd #EdLeadership #Superintendents #SchoolBoards #SchoolLeadership #UniversityLeadership #GovTech #PublicSector #CyberSecurity #Policy #EducationPolicy #Georgia #GAEd</div>
         </div>
 
         <div class="card">
@@ -1026,6 +1026,18 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
         paras.push(qLine);
       }
       item.post = cleanNoDashes(paras.join("\n\n"));
+    } else if (kind === "outreach") {
+      var mentionLine = "Joining the conversation with leaders across local, state, and federal education, technology, and policy: @WhiteHouse @USCongress @U.S. Department of Education @NIST @CISA @White House Office of Science and Technology Policy @Office of the Governor of Georgia @Georgia Department of Education @Georgia School Boards Association @University System of Georgia @AASA @CoSN @EDUCAUSE @NASCIO @ISTE";
+      var hashLine = "#CEO #CIO #CTO #CISO #ExecutiveLeadership #BoardOfDirectors #ArtificialIntelligence #AI #AILeadership #AIGovernance #AIPolicy #AIStrategy #DigitalTransformation #FutureOfWork #WorkforceDevelopment #CustomerExperience #EnterpriseIT #EdTech #K12 #HigherEd #EdLeadership #Superintendents #SchoolBoards #SchoolLeadership #UniversityLeadership #GovTech #PublicSector #CyberSecurity #Policy #EducationPolicy #Georgia #GAEd";
+      if (text.indexOf("@WhiteHouse") < 0) {
+        if (paras.length >= 1 && paras[paras.length - 1].charAt(0) === "#") {
+          paras.splice(paras.length - 1, 0, mentionLine);
+          paras[paras.length - 1] = hashLine;
+        } else {
+          paras.push(mentionLine, hashLine);
+        }
+        item.post = cleanNoDashes(paras.join("\n\n"));
+      }
     }
     saveState();
     renderQueue();
