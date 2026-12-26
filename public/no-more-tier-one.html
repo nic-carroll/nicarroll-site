@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No More Tier One: Reimagine IT Around Humans · Nic Carroll</title>
+<meta name="description" content="When AI and superintelligence absorb routine technical volume, IT can stop hiding behind screens and ticket queues. Explore the three transitions, the human in the loop model, and how leaders calm the noise.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nic Carroll">
+<meta property="og:title" content="No More Tier One: Reimagine IT Around Humans">
+<meta property="og:description" content="When AI absorbs routine technical volume, organizations can finally give front line staff the knowledge and power to solve human problems on the first call.">
+<meta property="og:url" content="https://niccarroll.org/no-more-tier-one">
+<meta property="og:image" content="https://niccarroll.org/assets/og/reimagine.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="No More Tier One: Reimagine IT Around Humans by Nic Carroll">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="No More Tier One: Reimagine IT Around Humans">
+<meta name="twitter:description" content="Step out from behind the screen: three transitions for IT leaders, empowered front line service, and calming the AI and SI noise.">
+<meta name="twitter:image" content="https://niccarroll.org/assets/og/reimagine.jpg">
+<link rel="canonical" href="https://niccarroll.org/no-more-tier-one">
+<link rel="icon" href="brand/favicon.ico" sizes="32x32"><link rel="icon" href="brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="brand/icon-180.png">
+<link rel="stylesheet" href="schemes.css">
+<script src="schemes.js?v=20261208"></script>
+<script src="resume-modal.js?v=20261208b" defer></script>
+<link rel="stylesheet" href="phone.css">
+<script src="phone.js" defer></script>
+<style>
+  @font-face { font-family: "Bricolage"; src: url("fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 200 800; font-display: swap; }
+  @font-face { font-family: "Public Sans"; src: url("fonts/public-sans-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 100 900; font-display: swap; }
+  :root { --surface: #ffffff; --ink: #0f1c2e; --ink-soft: #4d5b6e; --line: #d9e0e9; --display: "Bricolage", "Arial Narrow", sans-serif; --body: "Public Sans", system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 18px/1.75 var(--body); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: min(1180px, 100% - 48px); margin-inline: auto; }
+  .skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; z-index: 99; background: #fff; color: #000; padding: 8px 12px; border-radius: 8px; }
+  .nav { position: fixed; inset: 0 0 auto; z-index: 40; background: color-mix(in srgb, var(--night) 92%, transparent); backdrop-filter: blur(10px); box-shadow: 0 1px 0 rgba(255,255,255,.08); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .mark { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font: 700 18px var(--display); white-space: nowrap; }
+  .mark small { font: 500 15px var(--body); color: #b4c4d8; }
+  .nav nav { display: flex; gap: 4px; align-items: center; margin-left: auto; }
+  .nav nav > a, .menu > summary { color: #dbe7f5; text-decoration: none; font: 500 15px/1 var(--body); padding: 10px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap; list-style: none; }
+  .menu > summary::-webkit-details-marker { display: none; }
+  .menu > summary::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-3px) rotate(45deg); transition: transform .15s; }
+  .menu[open] > summary::after { transform: translateY(1px) rotate(225deg); }
+  .nav nav > a:hover, .menu > summary:hover, .menu[open] > summary { color: #fff; background: rgba(255,255,255,.1); }
+  .menu { position: relative; }
+  .menu:nth-of-type(n+2) > div { left: auto; right: 0; }
+  .menu > div { position: absolute; top: 46px; left: 0; background: #fff; border-radius: 16px; padding: 8px; min-width: 300px; display: grid; gap: 2px; box-shadow: var(--elev-4); z-index: 60; }
+  .menu > div a { display: grid; gap: 2px; padding: 10px 12px; border-radius: 10px; text-decoration: none; color: #0f1c2e; background: none; }
+  .menu > div a:hover { background: var(--sky-soft); }
+  .menu > div b { font: 600 15.5px/1.2 var(--body); } .menu > div span { font-size: 13.5px; color: #4d5b6e; }
+  .follow { display: inline-flex; align-items: center; gap: 7px; margin-left: 8px; padding: 9px 15px 9px 12px; border-radius: 999px; border: 1.5px solid var(--amber); color: #fff; text-decoration: none; font: 600 15px/1 var(--body); white-space: nowrap; transition: background .15s, color .15s; }
+  .follow svg { width: 16px; height: 16px; color: var(--amber); } .follow i { font-style: normal; }
+  .follow:hover { background: var(--accent-fill); color: var(--on-accent); border-color: transparent; } .follow:hover svg { color: inherit; }
+  @media (max-width: 1120px) { .follow i { display: none; } } @media (max-width: 900px) { .follow { margin-left: auto; } .follow i { display: inline; } } @media (max-width: 420px) { .follow i { display: none; } }
+  .nav nav > a.nav-cta { background: var(--accent-fill); color: var(--on-accent); font-weight: 600; margin-left: 6px; }
+  .nav nav > a.nav-cta:hover { background: var(--accent-fill-hover); color: var(--on-accent); }
+  .mark .logo { width: 40px; height: 40px; flex: none; } .mark .logo .lp { stroke: var(--amber); } .mark .logo .nn { stroke: #fff; }
+
+  header.hero {
+    background: linear-gradient(155deg, var(--night) 0%, var(--night-2) 60%, var(--night-3) 100%);
+    color: #fff;
+    padding: 132px 0 68px;
+  }
+  .hero-inner { max-width: 840px; }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: var(--shape-pill, 999px);
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.18);
+    color: var(--amber);
+    font: 700 12.5px/1 var(--body);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  header.hero h1 {
+    margin: 0 0 20px;
+    font: 700 clamp(34px, 5vw, 52px)/1.08 var(--display);
+    letter-spacing: -.02em;
+    color: #fff;
+  }
+  header.hero h1 em { font-style: normal; color: var(--amber); }
+  .hero-lede {
+    margin: 0 0 28px;
+    font: 400 clamp(18px, 2.2vw, 21px)/1.55 var(--body);
+    color: #d6e2f0;
+    max-width: 720px;
+  }
+  .byline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    font: 500 15px/1.4 var(--body);
+    color: var(--sky);
+  }
+  .byline strong { color: #fff; font-weight: 600; }
+
+  main { padding: 48px 0 88px; }
+  .article-shell {
+    max-width: 860px;
+    margin-inline: auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--shape-l, 16px);
+    box-shadow: var(--elev-1);
+    padding: clamp(28px, 5vw, 56px);
+  }
+  .article-shell p { margin: 0 0 20px; color: var(--ink); }
+  .article-shell a:not(.btn-primary):not(.btn-ghost) { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+  .article-shell a:not(.btn-primary):not(.btn-ghost):hover { color: var(--night); }
+  .article-shell p.standout {
+    font: 700 22px/1.35 var(--display);
+    color: var(--night);
+    letter-spacing: -.01em;
+  }
+  .article-shell h2 {
+    margin: 44px 0 16px;
+    font: 700 clamp(24px, 3vw, 30px)/1.2 var(--display);
+    letter-spacing: -.015em;
+    color: var(--ink);
+  }
+  .article-shell h2:first-child { margin-top: 0; }
+  .article-shell h3 {
+    margin: 28px 0 10px;
+    font: 700 20px/1.25 var(--display);
+    color: var(--ink);
+  }
+  .article-shell ul, .article-shell ol { margin: 0 0 22px; padding-left: 22px; display: grid; gap: 10px; }
+  .article-shell li { color: var(--ink); }
+
+  .callout {
+    margin: 26px 0;
+    padding: 22px 24px;
+    border-radius: var(--shape-m, 12px);
+    background: var(--paper);
+    border-left: 4px solid var(--accent-fill);
+  }
+  .callout-label {
+    display: block;
+    font: 700 12px/1 var(--body);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    margin-bottom: 10px;
+  }
+  .callout ul, .callout ol { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
+  .callout li { color: var(--ink); }
+
+  .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 24px 0;
+  }
+  .stat-tile {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--link);
+    border-radius: var(--shape-m, 12px);
+    padding: 16px;
+  }
+  .stat-tile b {
+    display: block;
+    font: 700 20px/1.2 var(--display);
+    color: var(--night);
+    margin-bottom: 6px;
+  }
+  .stat-tile span {
+    display: block;
+    font-size: 14.5px;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+
+  .closing-box {
+    margin-top: 40px;
+    padding: 28px;
+    border-radius: var(--shape-l, 16px);
+    background: linear-gradient(155deg, var(--night) 0%, var(--night-2) 100%);
+    color: #fff;
+  }
+  .closing-box h2 { margin: 0 0 12px; color: #fff; }
+  .closing-box p { color: #d6e2f0; margin: 0 0 18px; }
+  .closing-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: var(--shape-pill, 999px);
+    background: var(--accent-fill);
+    color: var(--on-accent);
+    text-decoration: none;
+    font: 600 15.5px/1 var(--body);
+  }
+  .btn-primary:hover { background: var(--accent-fill-hover); }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: var(--shape-pill, 999px);
+    border: 1.5px solid rgba(255,255,255,.32);
+    color: #fff;
+    text-decoration: none;
+    font: 600 15.5px/1 var(--body);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,.1); }
+
+  .disclaimer-box {
+    margin-top: 32px;
+    padding: 20px 22px;
+    border-radius: var(--shape-m, 12px);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+  .disclaimer-box strong {
+    display: block;
+    font: 700 12px/1.2 var(--body);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--night);
+    margin-bottom: 6px;
+  }
+  .disclaimer-box p { margin: 0; color: var(--ink-soft); }
+
+  footer { background: var(--night); color: #b4c4d8; padding: 28px 0; font-size: 14.5px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
+  footer a { color: var(--amber); text-decoration: none; font-weight: 600; }
+  footer a:hover { text-decoration: underline; }
+  @media (max-width: 900px) { .nav nav { display: none; } .mark small { display: none; } header.hero { padding: 108px 0 48px; } main { padding: 28px 0 64px; } }
+</style>
+<script src="titlecase.js" defer></script>
+<script src="track.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to Content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="mark" href="/"><svg class="logo" viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(8 12) scale(.86)" fill="none" stroke-linecap="round"><path class="lp" transform="translate(2 2)" stroke-width="5" d="M104 22 C70 6 22 40 14 88 C11 108 30 112 48 104 C66 96 80 84 90 70"/><path class="nn" transform="translate(6 8) scale(.9)" stroke-width="7" stroke-linejoin="miter" stroke-miterlimit="12" d="M20 88 C40 76 56 52 64 24 L58 94 C64 62 80 32 100 10"/></g></svg><span>Nic Carroll<small>, Ed.S., CISSP, CETL</small></span></a>
+    <nav aria-label="Site">
+      <details class="menu"><summary>About</summary><div>
+        <a href="/#approach"><b>How I Lead</b><span>The principles behind every team</span></a>
+        <a href="/#experience"><b>Experience</b><span>CIO, CTO, and CISO roles</span></a>
+        <a href="/#credentials"><b>Credentials</b><span>Education, certifications, boards</span></a>
+        <a href="brand.html"><b>Brand</b><span>Logos, colors, and downloads</span></a>
+      </div></details>
+      <a href="index.html?resume=all" data-resume="all" aria-haspopup="dialog">Resume</a>
+      <details class="menu"><summary>Work</summary><div>
+        <a href="reimagine.html"><b>Reimagine IT Framework</b><span>Agent loops and human decisions across tech, AI, projects, and product</span></a>
+        <a href="brief.html"><b>Daily Tech Brief</b><span>Top daily shifts in EdTech, security, and IT leadership</span></a>
+        <a href="/#agents"><b>AI Agents, Jobs, and Skills</b><span>The library behind the work</span></a>
+        <a href="k12-directions.html"><b>K12 Click by Click Directions</b><span>Build with free Gemini, step by step</span></a>
+        <a href="k12-playbook.html"><b>K12 AI Playbook</b><span>School staff build their own tools in Gemini</span></a>
+        <a href="showcase.html"><b>Tool Showcase</b><span>Real screens from the tools I built</span></a>
+        <a href="/#building"><b>Things I'm Building</b><span>Every product and prototype</span></a>
+        <a href="/#cases"><b>Case Studies</b><span>The challenge, what I did, what changed</span></a>
+        <a href="security.html"><b>Security</b><span>How I protect what I build</span></a>
+      </div></details>
+      <a class="nav-cta" href="/card">Contact</a>
+    </nav>
+    <a class="follow" href="https://www.linkedin.com/in/nic-carroll/" target="_blank" rel="noopener me" aria-label="Follow Nic Carroll on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span>Follow <i>on LinkedIn</i></span></a>
+  </div>
+</header>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-inner">
+      <span class="eyebrow">Essay · Reimagine IT, Leadership &amp; Human Service</span>
+      <h1>No More Tier One: <em>Reimagine IT Around Humans</em></h1>
+      <p class="hero-lede">AI and superintelligence can now handle almost every entry level IT task that does not require touching hardware. Now that the technical shield is gone, organizations finally have the time and margin to put empowered humans back on the phone and in the room.</p>
+      <div class="byline">
+        <strong>Nic Carroll, Ed.S., CISSP, CETL</strong>
+        <span>December 2026</span>
+        <span>6 Minute Read</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <article class="article-shell">
+    <p>For decades, information technology built walls to survive its own workload.</p>
+    <p>When a customer called with a problem, they reached a Tier 1 intake desk that took their name, read from a script, and created a ticket. If the problem took real authority to fix, it got passed to Tier 2, who had a little more power, and sometimes to Tier 3. If a workflow felt broken or took six months to change, the answer was always technical. <em>Microsoft does not allow that. Google does not support that. That is just how software development works.</em></p>
+    <p>We built those tiers and excuses for one reason: volume. Without ticket queues and gatekeepers, IT teams would have been overwhelmed.</p>
+    <p class="standout">Over the last six months, that excuse expired.</p>
+    <p>Artificial intelligence and superintelligence can now handle almost every entry level IT function that does not require a human being to physically touch or repair hardware. Most of the technical barriers that used to slow organizations down are gone. A small team can now move from a 30,000 foot strategy view down to a 10,000 foot operational view, into a 5,000 foot department view, and all the way down to the room level in real time.</p>
+    <p>So the question is no longer what the technology can do. The question is what we are going to do with the people.</p>
+
+    <h2>The Johnny Five Problem and the DIY Superpower</h2>
+    <p>If you are paying attention right now, it is easy to feel like Johnny 5 from the movie <em>Short Circuit</em>.</p>
+    <p>When the robot came to life, he became obsessed with input. He raced through books, screens, and data, desperate to absorb everything, until the sheer flood of information nearly caused him to short circuit.</p>
+    <p>A lot of us in technology feel that exact way right now. We can see and act on problems at a speed we have never experienced in our careers. For people who grew up as curious problem solvers, the AI and SI revolution feels like a massive superpower. Years ago, some of us learned how to be super searchers on Google and YouTube. While other people waited for a manual or a vendor, we knew how to dig, piece together answers, and fix things ourselves. Think of it as a DIY society on rocket fuel.</p>
+    <p>With AI, that curiosity scales instantly. You do not just find an answer; you build the solution, test it, and connect it across departments before lunch.</p>
+    <p>But there is a warning in Johnny 5 too. Speed without direction leads to burnout. If leaders and builders just chase every new capability without grounding themselves in human purpose, the organization short circuits. The noise gets louder, anxiety spikes, and nobody knows what their job is supposed to be tomorrow.</p>
+
+    <h2>What It Looks Like to Be the Human in the Loop</h2>
+    <p>Everyone talks about keeping a human in the loop, yet very few leaders explain what that person actually does all day.</p>
+    <p>Being the human in the loop does not mean sitting behind a monitor babysitting a chatbot or copying tickets from one queue to another. It means delivering the customer experience we have always wanted to deliver.</p>
+    <p>Think about what you want when you pick up the phone for help. You do not want a polite script reader who logs your issue and tells you someone will follow up in three business days. You want to talk to one human being who has both the knowledge and the power to solve your problem right now.</p>
+    <p>Because AI absorbs the routine volume, organizations can finally tear down the Tier 1 and Tier 2 walls. With an AI partner sitting beside them, a front line employee has deep institutional knowledge at their fingertips in seconds. When we pair that instant knowledge with real decision making authority, the person who answers the phone can actually fix the issue on the first call.</p>
+
+    <div class="callout">
+      <span class="callout-label">What Human in the Loop Looks Like Day to Day</span>
+      <ul>
+        <li><strong>Authority moves to the front line,</strong> because the employee is no longer guessing or waiting on a specialist.</li>
+        <li><strong>The room replaces the ticket queue,</strong> because builders can sit down with the people doing the work, frame the problem, and ship a working fix in days instead of quarters.</li>
+        <li><strong>Humans handle judgment, nuance, and trust,</strong> while machines handle repetitive sorting and drafting in the background.</li>
+      </ul>
+    </div>
+
+    <h2>The Three Big Transitions</h2>
+    <p>To get there, organizations have to reimagine IT, and reimagine <em>it</em> as a whole: how every role creates value. Three transitions must happen right now.</p>
+
+    <div class="stat-strip">
+      <div class="stat-tile">
+        <b>1. Step Out</b>
+        <span>From ticket shield and screen hiding to empowered problem solver in the room.</span>
+      </div>
+      <div class="stat-tile">
+        <b>2. Zoom Out</b>
+        <span>From isolated task execution to whole organization sight from 30,000 feet to the desk.</span>
+      </div>
+      <div class="stat-tile">
+        <b>3. Pick Up</b>
+        <span>From automated phone trees and portals back to knowledgeable human service.</span>
+      </div>
+    </div>
+
+    <h3>1. From Ticket Shield to Empowered Problem Solver</h3>
+    <p>IT can no longer hide behind screens, vendor limits, or tiered intake desks. The job is no longer protecting the team from interruptions. The job is stepping out from behind the monitor, listening to the customer, and using AI speed to resolve real problems on the spot.</p>
+
+    <h3>2. From Task Execution to Whole Organization Sight</h3>
+    <p>Entry level knowledge work is shifting fastest. We still need people who understand the fundamentals, because someone must recognize when the machine is wrong. Yet a worker's value is no longer measured by repetitive keystrokes. Value comes from understanding how a change at the desk affects the manager in the middle, the executive at the top, and the customer at the end of the line.</p>
+
+    <h3>3. From Automated Distance to Human Service</h3>
+    <p>For thirty years, efficiency meant pushing customers into phone trees and self service portals because human time was too scarce. AI flips the math. When automation handles the backend heavy lifting, organizations finally have the margin to put knowledgeable humans back on the phone and in the room.</p>
+
+    <h2>How Leaders Prepare Teams and Calm the Noise</h2>
+    <p>A shift this fast creates fear. Employees wonder if they are being replaced. Customers wonder if anyone still cares. Leaders calm the noise around the AI and SI revolution not with buzzwords, but with clarity and steady action.</p>
+    <ol>
+      <li><strong>Tell the truth about entry level work.</strong> Admit openly that routine, non physical tasks are being absorbed by AI. Then show your people the new path forward: moving from ticket clerks to empowered, customer facing problem solvers.</li>
+      <li><strong>Get your hands dirty first.</strong> Leaders cannot delegate understanding. Use the tools on real work so you know the difference between vendor hype and genuine capability.</li>
+      <li><strong>Trade railroad tracks for a GPS.</strong> Stop locking your team into rigid five year plans that break the moment a new model ships. Keep the destination fixed on serving people well, and teach your team to reroute smoothly as tools evolve.</li>
+      <li><strong>Give front line people real power.</strong> If AI gives your staff the knowledge to solve a problem, stop forcing them to escalate it. Break down the artificial barriers we built for a slower era.</li>
+      <li><strong>Reinvest saved time into human contact.</strong> Measure success by how often your team connects with real people, resolves issues on the first conversation, and removes friction from someone's day.</li>
+    </ol>
+
+    <h2>The Bottom Line</h2>
+    <p>AI can do things many of us used to do, and we are blind if we pretend those efficiencies should not happen. At the same time, AI cannot take every job just because it can. People need meaningful work, and the world still needs people working to fund the future.</p>
+    <p>The point of all this speed is not to replace the human organization. It is to give us back the one thing we never had enough of.</p>
+    <p class="standout">For the first time in a long time, humans have the time, the knowledge, and the power to pick up the phone, talk to another human, and solve the problem together. That is what it means to reimagine IT.</p>
+
+    <div class="closing-box">
+      <h2>Continue the Conversation</h2>
+      <p>How is your team using AI speed to tear down old ticket barriers and put real human problem solving back at the center of the work?</p>
+      <div class="closing-actions">
+        <a class="btn-primary" href="https://www.linkedin.com/in/nic-carroll/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+        <a class="btn-ghost" href="/reimagine">Explore the Reimagine IT Framework</a>
+        <a class="btn-ghost" href="/fact-vs-myth-cloud-privacy">Read Fact, Myth, and Risk Tolerance</a>
+      </div>
+    </div>
+
+    <div class="disclaimer-box">
+      <strong>Disclaimer</strong>
+      <p>The views and commentary expressed in this essay are solely my own personal opinions written in an individual capacity. They do not represent the official policies, positions, or opinions of any employer, educational institution, board, client, or organization for which I work or consult.</p>
+    </div>
+  </article>
+</main>
+
+<footer><div class="wrap"><span>Nic Carroll, Ed.S., CISSP, CETL</span><a href="/">Back to the Main Site</a><a href="/login" style="opacity:.82">Owner Login</a><span>Designed and built by Nic Carroll</span></div></footer>
+</body>
+</html>
