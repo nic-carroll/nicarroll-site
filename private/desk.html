@@ -1103,6 +1103,11 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
         var ok = await copyText(it.post, { linkedin: true });
         toast(ok ? "Copied LinkedIn ready post to clipboard" : "Select text to copy");
       } }, ["Copy Post"]));
+      acts.push(el("button", { type: "button", class: "btn accent", onclick: async function () {
+        applyShifter(it, "outreach");
+        var ok = await copyText(it.post, { linkedin: true });
+        toast(ok ? "Copied post with @WhiteHouse, @USCongress, and hashtags" : "Select text to copy");
+      } }, ["Copy + Outreach"]));
       acts.push(el("a", { class: "btn", href: "https://www.linkedin.com/feed/?shareActive=true", target: "_blank", rel: "noopener" }, ["Open LinkedIn"]));
       if (it.status !== "posted") {
         acts.push(el("button", { type: "button", class: "btn ok", onclick: function () { it.status = "posted"; it.postedAt = Date.now(); saveState(); renderQueue(); toast("Marked as Posted"); } }, ["Mark Posted"]));
@@ -1125,7 +1130,8 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
         el("button", { type: "button", class: "btn sm", onclick: function () { applyShifter(it, "multihat"); } }, ["Multi Hat Lens"]),
         el("button", { type: "button", class: "btn sm", onclick: function () { applyShifter(it, "reimagine"); } }, ["Reimagine IT"]),
         el("button", { type: "button", class: "btn sm", onclick: function () { applyShifter(it, "brieflink"); } }, ["Add Brief Link"]),
-        el("button", { type: "button", class: "btn sm", onclick: function () { applyShifter(it, "question"); } }, ["Fresh Question"])
+        el("button", { type: "button", class: "btn sm", onclick: function () { applyShifter(it, "question"); } }, ["Fresh Question"]),
+        el("button", { type: "button", class: "btn sm", onclick: function () { applyShifter(it, "outreach"); } }, ["Add @Mentions + Hashes"])
       ]);
 
       list.appendChild(el("article", { class: "draft-card " + it.status }, [
@@ -2138,6 +2144,28 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
         lpState[b.dataset.lp] = b.checked;
         try { localStorage.setItem(LP_KEY, JSON.stringify(lpState)); } catch (e) {}
         updateProg();
+      });
+    });
+    updateProg();
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest && e.target.closest("button[data-copy]");
+      if (!btn) return;
+      var label = btn.getAttribute("data-label") || btn.textContent.trim();
+      var el = $("lp-copied");
+      if (el) {
+        var now = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+        el.textContent = label + " (" + now + ")";
+      }
+    });
+    if (location.hash === "#launchpad") {
+      var kitTab = $("t-showcase");
+      if (kitTab) kitTab.click();
+    }
+  })();
+})();
+</script>
+</body>
+</html>
       });
     });
     updateProg();
