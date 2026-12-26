@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T17:53:40Z",
+  "updatedAt": "2026-12-26T16:55:44Z",
   "window": "Last 30 Days",
   "source": "niccarroll.org anonymous click and download counters (zero cookies, zero visitor IDs)",
   "topDownloads": [
@@ -59,7 +59,7 @@
       "id": "home",
       "label": "Home",
       "url": "",
-      "count": 110
+      "count": 113
     },
     {
       "id": "fact_vs_myth_cloud_privacy",
@@ -110,6 +110,60 @@
       "count": 6
     },
     {
+      "id": "installments_vol_45_html",
+      "label": "Installments Vol 45 Html",
+      "url": "",
+      "count": 5
+    },
+    {
+      "id": "installments_vol_49_html",
+      "label": "Installments Vol 49 Html",
+      "url": "",
+      "count": 5
+    },
+    {
+      "id": "installments_vol_48_html",
+      "label": "Installments Vol 48 Html",
+      "url": "",
+      "count": 5
+    },
+    {
+      "id": "installments_vol_47_html",
+      "label": "Installments Vol 47 Html",
+      "url": "",
+      "count": 5
+    },
+    {
+      "id": "installments_vol_43_html",
+      "label": "Installments Vol 43 Html",
+      "url": "",
+      "count": 5
+    },
+    {
+      "id": "installments_vol_44_html",
+      "label": "Installments Vol 44 Html",
+      "url": "",
+      "count": 5
+    },
+    {
+      "id": "installments_vol_40_html",
+      "label": "Installments Vol 40 Html",
+      "url": "",
+      "count": 5
+    },
+    {
+      "id": "installments_vol_42_html",
+      "label": "Installments Vol 42 Html",
+      "url": "",
+      "count": 5
+    },
+    {
+      "id": "installments_vol_39_html",
+      "label": "Installments Vol 39 Html",
+      "url": "",
+      "count": 5
+    },
+    {
       "id": "reimagine_html",
       "label": "Reimagine Html",
       "url": "",
@@ -120,60 +174,6 @@
       "label": "Security Html",
       "url": "",
       "count": 5
-    },
-    {
-      "id": "installments_vol_49_html",
-      "label": "Installments Vol 49 Html",
-      "url": "",
-      "count": 4
-    },
-    {
-      "id": "installments_vol_48_html",
-      "label": "Installments Vol 48 Html",
-      "url": "",
-      "count": 4
-    },
-    {
-      "id": "installments_vol_47_html",
-      "label": "Installments Vol 47 Html",
-      "url": "",
-      "count": 4
-    },
-    {
-      "id": "installments_vol_46_html",
-      "label": "Installments Vol 46 Html",
-      "url": "",
-      "count": 4
-    },
-    {
-      "id": "installments_vol_45_html",
-      "label": "Installments Vol 45 Html",
-      "url": "",
-      "count": 4
-    },
-    {
-      "id": "installments_vol_44_html",
-      "label": "Installments Vol 44 Html",
-      "url": "",
-      "count": 4
-    },
-    {
-      "id": "installments_vol_43_html",
-      "label": "Installments Vol 43 Html",
-      "url": "",
-      "count": 4
-    },
-    {
-      "id": "installments_vol_42_html",
-      "label": "Installments Vol 42 Html",
-      "url": "",
-      "count": 4
-    },
-    {
-      "id": "installments_vol_40_html",
-      "label": "Installments Vol 40 Html",
-      "url": "",
-      "count": 4
     }
   ]
 }
