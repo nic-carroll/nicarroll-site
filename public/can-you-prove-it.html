@@ -288,6 +288,46 @@
     color: var(--ink-soft);
   }
 
+  .share-kit {
+    margin-top: 28px;
+    padding: 24px;
+    border-radius: var(--shape-l, 16px);
+    background: var(--paper);
+    border: 1px solid var(--line);
+  }
+  .share-kit-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .share-kit-head h3 { margin: 0; font: 700 20px/1.2 var(--display); color: var(--night); }
+  .share-kit-head span { font: 700 11.5px/1 var(--body); letter-spacing: .09em; text-transform: uppercase; color: var(--accent-ink); }
+  .share-preview {
+    width: 100%;
+    min-height: 190px;
+    padding: 14px 16px;
+    border-radius: var(--shape-m, 12px);
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font: 400 15px/1.55 var(--body);
+    resize: vertical;
+  }
+  .share-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+  .share-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border-radius: var(--shape-pill, 999px);
+    border: 1.5px solid var(--night);
+    background: var(--night);
+    color: #fff;
+    font: 600 14.5px/1 var(--body);
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .share-btn:hover { background: var(--night-2); }
+  .share-btn.alt { background: var(--surface); color: var(--night); }
+  .share-btn.alt:hover { background: var(--sky-soft); }
+  .share-status { font-size: 13.5px; font-weight: 600; color: var(--link); }
+
   footer { background: var(--night); color: #b4c4d8; padding: 28px 0; font-size: 14.5px; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
   footer a { color: var(--amber); text-decoration: none; font-weight: 600; }
@@ -500,10 +540,55 @@
       </div>
     </div>
 
+    <section class="share-kit" aria-label="Share on LinkedIn">
+      <div class="share-kit-head">
+        <h3>Post This Essay on LinkedIn</h3>
+        <span>Ready to Copy or Open in Composer</span>
+      </div>
+      <textarea id="li-post-text" class="share-preview" aria-label="LinkedIn post text with hashtags">IT infrastructure, privacy, and security controls are not separate checklists. They are one and the same.
+
+Whether you run a 500 student rural district or a major university, policies on paper do not protect anyone. Independent third party audits, continuous monitoring, and clear accountability do.
+
+Can you prove your IT environment is safe, secure, and reliable?
+
+Read the full essay: https://niccarroll.org/can-you-prove-it
+
+#EdTech #K12 #HigherEd #EdLeadership #Superintendents #SchoolLeadership #CIO #CTO #CISO #CyberSecurity #ZeroTrust #NIST #GovTech #PublicSector #StudentDataPrivacy #Georgia</textarea>
+      <div class="share-actions">
+        <button type="button" class="share-btn" id="li-copy-btn">Copy Post and Hashtags</button>
+        <a class="share-btn alt" id="li-open-btn" href="https://www.linkedin.com/feed/?shareActive=true" target="_blank" rel="noopener">Open LinkedIn Composer</a>
+        <span class="share-status" id="li-status" aria-live="polite"></span>
+      </div>
+    </section>
+
     <p class="note">These views are my own.</p>
   </article>
 </main>
 
 <footer><div class="wrap"><span>Nic Carroll, Ed.S., CISSP, CETL</span><a href="/">Back to the Main Site</a><a href="/login" style="opacity:.82">Owner Login</a><span>Designed and built by Nic Carroll</span></div></footer>
+<script>
+(() => {
+  const box = document.getElementById("li-post-text");
+  const copyBtn = document.getElementById("li-copy-btn");
+  const openBtn = document.getElementById("li-open-btn");
+  const status = document.getElementById("li-status");
+  if (!box || !copyBtn || !openBtn) return;
+  const syncUrl = () => {
+    openBtn.href = "https://www.linkedin.com/feed/?shareActive=true&text=" + encodeURIComponent(box.value);
+  };
+  box.addEventListener("input", syncUrl);
+  syncUrl();
+  copyBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(box.value);
+      status.textContent = "Copied to clipboard. Ready to paste into LinkedIn.";
+      setTimeout(() => { status.textContent = ""; }, 3000);
+    } catch {
+      box.select();
+      status.textContent = "Selected text. Press Ctrl+C or Cmd+C to copy.";
+    }
+  });
+})();
+</script>
 </body>
 </html>
