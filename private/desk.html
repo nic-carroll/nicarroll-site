@@ -2106,6 +2106,7 @@ Friday: Weekly 3 Thing Briefing (Short roundup of the week's biggest shifts with
     saveState();
   }
 
+  try { localStorage.setItem("nc.owner.ignore.v1", "1"); } catch (e) {}
   loadState();
   loadInstCfg();
   Promise.all([

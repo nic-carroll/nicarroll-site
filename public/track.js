@@ -2,7 +2,18 @@
    Tracks only what is clicked or downloaded (counts only). Zero cookies, zero visitor IDs, zero personal data. */
 (function () {
   if (navigator.doNotTrack === "1") return;
+  var IGNORE_KEY = "nc.owner.ignore.v1";
   var KEY = "nc.stats.local.v1";
+  try {
+    var qs = new URLSearchParams(location.search || "");
+    if (qs.get("notrack") === "1") {
+      localStorage.setItem(IGNORE_KEY, "1");
+      localStorage.removeItem(KEY);
+    } else if (qs.get("notrack") === "0") {
+      localStorage.removeItem(IGNORE_KEY);
+    }
+    if (localStorage.getItem(IGNORE_KEY) === "1") return;
+  } catch (e) {}
 
   function load() {
     try {

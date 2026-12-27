@@ -326,6 +326,7 @@
       <span class="badge gold" id="who">Verified Owner Session</span>
       <span class="badge" id="meta-window">Window: Last 30 Days</span>
       <span class="badge" id="meta-updated">Updated: Loading...</span>
+      <span class="badge" id="meta-ignore">This Computer: Excluded from Stats</span>
     </div>
   </div>
 </header>
@@ -466,7 +467,7 @@
   <section class="card" aria-labelledby="privacy-heading">
     <div>
       <h2 id="privacy-heading">How Counting Works</h2>
-      <p class="muted">Every morning the GitHub Action runs <code>scripts/sync-stats.py</code> against Cloud Run request logs for <code>/_t</code> anonymous beacons over the last 30 days and writes aggregated counts to <code>public/stats.json</code>. No IP addresses, user agents, cookies, or visitor IDs are ever stored. Browser clicks you trigger while testing are kept only in your local browser storage and can be separated or cleared above.</p>
+      <p class="muted">Every morning the GitHub Action runs <code>scripts/sync-stats.py</code> against Cloud Run request logs for <code>/_t</code> anonymous beacons over the last 30 days and writes aggregated counts to <code>public/stats.json</code>. No IP addresses, user agents, cookies, or visitor IDs are ever stored. Any browser where you sign into Owner Hub, Post Desk, or Site Stats (or visit <code>niccarroll.org/?notrack=1</code>) is automatically excluded so your own computer is never counted.</p>
     </div>
   </section>
 </main>
@@ -971,6 +972,13 @@
     .then(function (r) { return r.json(); })
     .then(function (s) {
       if (!s.authenticated) { location.replace("/login"); return; }
+      try {
+        localStorage.setItem("nc.owner.ignore.v1", "1");
+        if (localStorage.getItem(LOCAL_KEY)) {
+          localStorage.removeItem(LOCAL_KEY);
+          renderAll();
+        }
+      } catch (e) {}
       if (s.email) $("who").textContent = "Signed in via Google SSO: " + s.email;
     })
     .catch(function () {});

@@ -158,6 +158,7 @@ fetch("/api/auth/status", { cache: "no-store" })
   .then(r => r.json())
   .then(s => {
     if (!s.authenticated) { location.replace("/login"); return; }
+    try { localStorage.setItem("nc.owner.ignore.v1", "1"); } catch (e) {}
     const el = document.getElementById("who");
     if (el && s.email) el.textContent = "Signed in via Google SSO: " + s.email;
   })
