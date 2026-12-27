@@ -492,6 +492,16 @@ const server = http.createServer(async (req, res) => {
       "/guide": "guide.html",
       "/guide.html": "guide.html",
     };
+    if (pathname === "/cpe" || pathname === "/cpe.html") {
+      const session = getSession(req);
+      if (!session) {
+        redirect(res, "/login");
+        return;
+      }
+      redirect(res, "https://cpe-tracker-388842205758.us-east1.run.app");
+      return;
+    }
+
     if (Object.hasOwn(privateRoutes, pathname)) {
       const session = getSession(req);
       if (!session) {
