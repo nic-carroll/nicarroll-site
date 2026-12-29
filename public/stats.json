@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T21:37:12Z",
+  "updatedAt": "2026-12-29T18:59:00Z",
   "window": "Last 30 Days",
   "source": "niccarroll.org anonymous click and download counters (zero cookies, zero visitor IDs)",
   "topDownloads": [
@@ -59,7 +59,7 @@
       "id": "home",
       "label": "Home",
       "url": "",
-      "count": 125
+      "count": 128
     },
     {
       "id": "fact_vs_myth_cloud_privacy",
@@ -95,7 +95,7 @@
       "id": "k12_playbook_html",
       "label": "K12 Playbook Html",
       "url": "",
-      "count": 9
+      "count": 10
     },
     {
       "id": "installments_html",
