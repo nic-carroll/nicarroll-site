@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T18:59:00Z",
+  "updatedAt": "2026-12-30T18:37:10Z",
   "window": "Last 30 Days",
   "source": "niccarroll.org anonymous click and download counters (zero cookies, zero visitor IDs)",
   "topDownloads": [
@@ -59,7 +59,7 @@
       "id": "home",
       "label": "Home",
       "url": "",
-      "count": 128
+      "count": 129
     },
     {
       "id": "fact_vs_myth_cloud_privacy",

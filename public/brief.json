@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-29T18:58:32Z",
-  "date": "2026-12-29",
-  "dateLabel": "Tuesday, December 29, 2026",
-  "focusPillar": "edtech",
-  "focusName": "EdTech and Higher Ed",
-  "focusDescription": "Operational and instructional technology shifts across K12 districts and universities.",
+  "updatedAt": "2026-12-30T18:36:36Z",
+  "date": "2026-12-30",
+  "dateLabel": "Wednesday, December 30, 2026",
+  "focusPillar": "big-tech",
+  "focusName": "Big Tech and AI",
+  "focusDescription": "Platform shifts and AI releases from major technology companies that change how teams build and work.",
   "liveSourceCount": 10,
   "liveSources": [
     "Google Workspace Updates",
@@ -64,19 +64,20 @@
       ]
     },
     {
-      "id": "lead-identity-is-foundation",
+      "id": "lead-multi-hat-leader",
       "pillar": "leadership",
       "source": "Reimagining IT Leadership",
-      "title": "Why Clean Identity and Access Management Unlocks Everything Else",
-      "url": "https://niccarroll.org/showcase.html",
-      "published": "2026-12-29",
-      "summary": "Every new AI tool, portal, and classroom platform depends on knowing who someone is and what they should access. Without clean rostering and role based access, even the best software creates friction and risk.",
-      "leaderTakeaway": "Invest in identity hygiene before buying the next shiny platform. Clean roles protect data and make single sign on invisible for students and staff.",
-      "discussionPrompt": "Where does identity or access friction slow your students and staff down the most today?",
+      "title": "The Modern Executive Tech Leader Wears Every Hat at Once",
+      "url": "https://niccarroll.org/reimagine.html",
+      "published": "2026-12-30",
+      "summary": "In one morning, an executive technology leader shifts from security risk, to instructional impact, to infrastructure budget, to coaching staff through change. The role is no longer managing tickets. It is unifying leadership, technology, innovation, and security around people.",
+      "leaderTakeaway": "Stop treating CIO, CTO, and CISO thinking as separate silos. The strongest decisions happen when vision, architecture, and risk sit in the same room from minute one.",
+      "discussionPrompt": "Which hat is hardest to balance in your meetings right now: innovation, security, budget, or people leadership?",
       "tags": [
-        "IAM",
-        "SSO",
-        "Architecture"
+        "Executive Leadership",
+        "CIO",
+        "CISO",
+        "People First"
       ]
     },
     {
@@ -111,19 +112,18 @@
       ]
     },
     {
-      "id": "edtech-k12-howk12districtscanmasterhigh",
-      "pillar": "edtech",
-      "source": "EdTech K12",
-      "title": "How K, 12 Districts Can Master High Density Wi Fi Deployment for Modern Learning",
-      "url": "https://edtechmagazine.com/k12/article/2026/12/how-k-12-districts-can-master-high-density-wi-fi-deployment-modern-learning-perfcon",
-      "published": "2026-12-14",
-      "summary": "In modern K, 12 schools, network infrastructure is supporting more than just student laptops. Online assessments, cloud based learning platforms, interactive displays, security cameras and connected building systems all compete for the.",
-      "leaderTakeaway": "Look past the feature announcement and ask how this changes daily work for teachers, faculty, students, and support staff.",
-      "discussionPrompt": "Does this shift actually reduce friction in classrooms and offices, or does it add another layer to manage?",
+      "id": "google-workspace-newworkspacemcpandcliupdates",
+      "pillar": "big-tech",
+      "source": "Google Workspace Updates",
+      "title": "New Workspace MCP and CLI updates and Workspace Studio approval controls",
+      "url": "http://workspaceupdates.googleblog.com/2026/12/new-workspace-mcp-and-cli-updates-and-workspace-studio-approval-controls.html",
+      "published": "2026-12-18",
+      "summary": "We’re expanding the Google Workspace Model Context Protocol (MCP) toolset and Workspace CLI commands across Google Tasks and Chat, and giving users new visibility and control in Workspace Studio over third party AI agents using MCP and.",
+      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
+      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
       "tags": [
-        "Security",
-        "Cloud",
-        "K12"
+        "AI and Agents",
+        "Cloud"
       ]
     }
   ],
@@ -138,10 +138,10 @@
     "theme": "navy-amber",
     "leaderName": "Nic Carroll",
     "leaderRole": "NicCarroll.org",
-    "summary": "Best in EdTech: 4 Ways AI Shaped Higher Ed IT This Year. Tool Spotlight: How NextGen SIS Stays Fast and Reliable Under Real School Day Load. Plus two practical classroom and leadership tech tips.",
+    "summary": "Best in EdTech: 4 Ways AI Shaped Higher Ed IT This Year. Tool Spotlight: How EduSite Keeps Every School Website Accessible and On Brand Consistently. Plus two practical classroom and leadership tech tips.",
     "highlights": [
       "Best in EdTech: 4 Ways AI Shaped Higher Ed IT This Year",
-      "How to Use: NextGen SIS",
+      "How to Use: EduSite CMS",
       "Tech Tips: Snap Two Windows Side by Side and Classroom Audio & Mic Quick Care"
     ],
     "tiles": [
@@ -168,13 +168,13 @@
         "fullWidth": true,
         "headingColor": "primary",
         "bgStyle": "white",
-        "title": "How NextGen SIS Stays Fast and Reliable Under Real School Day Load",
-        "subtitle": "Demonstrate how a district self hosted student information system can keep full data ownership while meeting enterprise reliability expectations.",
-        "text": "Runs as a containerized web app with shared cached district reports, paginated state reporting checks, and single query teacher home pages. Load tested with 42 machines simulating 10,332 concurrent users and 387,677 pages served in 26 minutes.",
+        "title": "How EduSite Keeps Every School Website Accessible and On Brand Consistently",
+        "subtitle": "Give districts one accessible Section 508 and 504 website platform so every school site stays compliant without duplicating design work.",
+        "text": "Separates content from design through an uploadable district brand package. Colors, contrast ratios, typography, and accessible layouts are enforced automatically across every school page.",
         "bullets": [
-          "Try This Week: Build automated nightly quality checks and real load testing into your release rhythm so performance and reliability are measured every week, not guessed on the first day of school."
+          "Try This Week: Lock accessibility and brand contrast into the template layer and test it automatically before publishing, so compliance happens by default instead of through manual audits."
         ],
-        "qrUrl": "https://niccarroll.org/showcase.html#sis",
+        "qrUrl": "https://niccarroll.org/showcase.html#edusite",
         "qrLabel": "Open Tool"
       },
       {
@@ -259,10 +259,10 @@
       "theme": "navy-amber",
       "leaderName": "Nic Carroll",
       "leaderRole": "NicCarroll.org",
-      "summary": "Best in EdTech: 4 Ways AI Shaped Higher Ed IT This Year. Tool Spotlight: How NextGen SIS Stays Fast and Reliable Under Real School Day Load. Plus two practical classroom and leadership tech tips.",
+      "summary": "Best in EdTech: 4 Ways AI Shaped Higher Ed IT This Year. Tool Spotlight: How EduSite Keeps Every School Website Accessible and On Brand Consistently. Plus two practical classroom and leadership tech tips.",
       "highlights": [
         "Best in EdTech: 4 Ways AI Shaped Higher Ed IT This Year",
-        "How to Use: NextGen SIS",
+        "How to Use: EduSite CMS",
         "Tech Tips: Snap Two Windows Side by Side and Classroom Audio & Mic Quick Care"
       ],
       "tiles": [
@@ -289,13 +289,13 @@
           "fullWidth": true,
           "headingColor": "primary",
           "bgStyle": "white",
-          "title": "How NextGen SIS Stays Fast and Reliable Under Real School Day Load",
-          "subtitle": "Demonstrate how a district self hosted student information system can keep full data ownership while meeting enterprise reliability expectations.",
-          "text": "Runs as a containerized web app with shared cached district reports, paginated state reporting checks, and single query teacher home pages. Load tested with 42 machines simulating 10,332 concurrent users and 387,677 pages served in 26 minutes.",
+          "title": "How EduSite Keeps Every School Website Accessible and On Brand Consistently",
+          "subtitle": "Give districts one accessible Section 508 and 504 website platform so every school site stays compliant without duplicating design work.",
+          "text": "Separates content from design through an uploadable district brand package. Colors, contrast ratios, typography, and accessible layouts are enforced automatically across every school page.",
           "bullets": [
-            "Try This Week: Build automated nightly quality checks and real load testing into your release rhythm so performance and reliability are measured every week, not guessed on the first day of school."
+            "Try This Week: Lock accessibility and brand contrast into the template layer and test it automatically before publishing, so compliance happens by default instead of through manual audits."
           ],
-          "qrUrl": "https://niccarroll.org/showcase.html#sis",
+          "qrUrl": "https://niccarroll.org/showcase.html#edusite",
           "qrLabel": "Open Tool"
         },
         {
@@ -1236,9 +1236,9 @@
       "theme": "navy-amber",
       "leaderName": "Nic Carroll",
       "leaderRole": "NicCarroll.org",
-      "summary": "Best in EdTech: New Mexico State University VR Program Trains Teachers on Immersive Technology. Tool Spotlight: How EduSite Keeps Every School Website Accessible and On Brand Consistently. Plus two practical classroom and leadership tech tips.",
+      "summary": "Best in EdTech: 5 Ways K, 12 Districts Can Avoid Making Mistakes in Multicloud Environments. Tool Spotlight: How EduSite Keeps Every School Website Accessible and On Brand Consistently. Plus two practical classroom and leadership tech tips.",
       "highlights": [
-        "Best in EdTech: New Mexico State University VR Program Trains Teachers on Immersive Technology",
+        "Best in EdTech: 5 Ways K, 12 Districts Can Avoid Making Mistakes in Multicloud Environments",
         "How to Use: EduSite CMS",
         "Tech Tips: Jump Straight to the Browser Address Bar and Check Approved Apps Before Rostering"
       ],
@@ -1250,13 +1250,13 @@
           "fullWidth": true,
           "headingColor": "secondary",
           "bgStyle": "soft-blue",
-          "title": "New Mexico State University VR Program Trains Teachers on Immersive Technology",
-          "subtitle": "Spotted in EdTech Higher Education",
-          "text": "In August 2026, New Mexico State University Global Campus launched “VR Readiness for K, 12 Educators,” a series of professional development courses for K, 12 teachers that focus on how to integrate immersive technologies in the classroom.",
+          "title": "5 Ways K, 12 Districts Can Avoid Making Mistakes in Multicloud Environments",
+          "subtitle": "Spotted in EdTech K12",
+          "text": "It’s rare that K, 12 schools set out to create a multicloud environment from day one. Rather, most arrive there over time.",
           "bullets": [
             "Practical Takeaway: Look past the feature announcement and ask how this changes daily work for teachers, faculty, students, and support staff."
           ],
-          "qrUrl": "https://edtechmagazine.com/higher/article/2026/12/new-mexico-state-university-vr-program-trains-teachers-immersive-technology",
+          "qrUrl": "https://edtechmagazine.com/k12/article/2026/12/5-ways-k-12-districts-can-avoid-making-mistakes-multicloud-environments",
           "qrLabel": "Read Source"
         },
         {
@@ -1356,9 +1356,9 @@
       "theme": "district-green",
       "leaderName": "Nic Carroll",
       "leaderRole": "NicCarroll.org",
-      "summary": "Best in EdTech: 5 Questions for Avoiding Mistakes in Campus Multicloud Environments. Tool Spotlight: How NextGen SIS Stays Fast and Reliable Under Real School Day Load. Plus two practical classroom and leadership tech tips.",
+      "summary": "Best in EdTech: New Mexico State University VR Program Trains Teachers on Immersive Technology. Tool Spotlight: How NextGen SIS Stays Fast and Reliable Under Real School Day Load. Plus two practical classroom and leadership tech tips.",
       "highlights": [
-        "Best in EdTech: 5 Questions for Avoiding Mistakes in Campus Multicloud Environments",
+        "Best in EdTech: New Mexico State University VR Program Trains Teachers on Immersive Technology",
         "How to Use: NextGen SIS",
         "Tech Tips: Switch Open Apps Without Reaching for the Mouse and Restart Once a Week to Prevent Glitches"
       ],
@@ -1370,13 +1370,13 @@
           "fullWidth": true,
           "headingColor": "secondary",
           "bgStyle": "soft-blue",
-          "title": "5 Questions for Avoiding Mistakes in Campus Multicloud Environments",
+          "title": "New Mexico State University VR Program Trains Teachers on Immersive Technology",
           "subtitle": "Spotted in EdTech Higher Education",
-          "text": "Many colleges and universities don’t choose multicloud; they arrive at multicloud. Maybe a campus merger brought Amazon Web Services (AWS) workloads into a Microsoft Azure shop.",
+          "text": "In August 2026, New Mexico State University Global Campus launched “VR Readiness for K, 12 Educators,” a series of professional development courses for K, 12 teachers that focus on how to integrate immersive technologies in the classroom.",
           "bullets": [
             "Practical Takeaway: Look past the feature announcement and ask how this changes daily work for teachers, faculty, students, and support staff."
           ],
-          "qrUrl": "https://edtechmagazine.com/higher/article/2026/12/5-questions-avoiding-mistakes-campus-multicloud-environments",
+          "qrUrl": "https://edtechmagazine.com/higher/article/2026/12/new-mexico-state-university-vr-program-trains-teachers-immersive-technology",
           "qrLabel": "Read Source"
         },
         {
@@ -1476,9 +1476,9 @@
       "theme": "campus-blue",
       "leaderName": "Nic Carroll",
       "leaderRole": "NicCarroll.org",
-      "summary": "Best in EdTech: A Practical Guide to Retaining K, 12 IT Talent. Tool Spotlight: How the K12 AI Playbook Functions: 24 Live Tools Built on Google Workspace. Plus two practical classroom and leadership tech tips.",
+      "summary": "Best in EdTech: 5 Questions for Avoiding Mistakes in Campus Multicloud Environments. Tool Spotlight: How the K12 AI Playbook Functions: 24 Live Tools Built on Google Workspace. Plus two practical classroom and leadership tech tips.",
       "highlights": [
-        "Best in EdTech: A Practical Guide to Retaining K, 12 IT Talent",
+        "Best in EdTech: 5 Questions for Avoiding Mistakes in Campus Multicloud Environments",
         "How to Use: K12 AI Playbook",
         "Tech Tips: Quick Zoom for Classroom Projectors and Tame Tab Overload With Tab Groups"
       ],
@@ -1490,13 +1490,13 @@
           "fullWidth": true,
           "headingColor": "secondary",
           "bgStyle": "soft-blue",
-          "title": "A Practical Guide to Retaining K, 12 IT Talent",
-          "subtitle": "Spotted in EdTech K12",
-          "text": "In the past decade, the work of a K, 12 IT professional has increased exponentially. Technology is now critical to virtually every district department.",
+          "title": "5 Questions for Avoiding Mistakes in Campus Multicloud Environments",
+          "subtitle": "Spotted in EdTech Higher Education",
+          "text": "Many colleges and universities don’t choose multicloud; they arrive at multicloud. Maybe a campus merger brought Amazon Web Services (AWS) workloads into a Microsoft Azure shop.",
           "bullets": [
             "Practical Takeaway: Look past the feature announcement and ask how this changes daily work for teachers, faculty, students, and support staff."
           ],
-          "qrUrl": "https://edtechmagazine.com/k12/article/2026/12/practical-guide-retaining-k-12-it-talent",
+          "qrUrl": "https://edtechmagazine.com/higher/article/2026/12/5-questions-avoiding-mistakes-campus-multicloud-environments",
           "qrLabel": "Read Source"
         },
         {
@@ -1596,9 +1596,9 @@
       "theme": "cyber-slate",
       "leaderName": "Nic Carroll",
       "leaderRole": "NicCarroll.org",
-      "summary": "Best in EdTech: FCC E Rate Program Review: What Happened, and What Schools Should Do Next. Tool Spotlight: How Reimagine IT Works: Five Repeatable Moves for Any IT Project. Plus two practical classroom and leadership tech tips.",
+      "summary": "Best in EdTech: A Practical Guide to Retaining K, 12 IT Talent. Tool Spotlight: How Reimagine IT Works: Five Repeatable Moves for Any IT Project. Plus two practical classroom and leadership tech tips.",
       "highlights": [
-        "Best in EdTech: FCC E Rate Program Review: What Happened, and What Schools Should Do Next",
+        "Best in EdTech: A Practical Guide to Retaining K, 12 IT Talent",
         "How to Use: Reimagine IT",
         "Tech Tips: Open Clipboard History Anytime and Make Student Login Faster for Early Grades"
       ],
@@ -1610,13 +1610,13 @@
           "fullWidth": true,
           "headingColor": "secondary",
           "bgStyle": "soft-blue",
-          "title": "FCC E Rate Program Review: What Happened, and What Schools Should Do Next",
+          "title": "A Practical Guide to Retaining K, 12 IT Talent",
           "subtitle": "Spotted in EdTech K12",
-          "text": "Key Takeaways\n\nStart Funding Year 2027 E Rate work now to get ahead of the busiest time.\nPost Form 470 and wait the required 28 days.\nEvaluate bids, sign a contract and file Form 471.\nSubscribe to the USAC News Brief for date updates.",
+          "text": "In the past decade, the work of a K, 12 IT professional has increased exponentially. Technology is now critical to virtually every district department.",
           "bullets": [
             "Practical Takeaway: Look past the feature announcement and ask how this changes daily work for teachers, faculty, students, and support staff."
           ],
-          "qrUrl": "https://edtechmagazine.com/k12/article/2026/12/fcc-e-rate-program-review-what-happened-and-what-schools-should-do-next",
+          "qrUrl": "https://edtechmagazine.com/k12/article/2026/12/practical-guide-retaining-k-12-it-talent",
           "qrLabel": "Read Source"
         },
         {
@@ -1755,14 +1755,14 @@
       ]
     },
     {
-      "id": "kev-cve2026161211",
+      "id": "kev-cve2026107105",
       "pillar": "security",
       "source": "CISA Known Exploited Vulnerabilities",
-      "title": "Validator Nu.Validator: Validator Nu.Validator Improper Control of Generation of Code Vulnerability (CVE 2026 161211)",
+      "title": "Trellix Trellix HX Console: Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability (CVE 2026 107105)",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published": "2026-12-29",
-      "summary": "Validator Nu.Validator contains an improper control of generation of code vulnerability which can allow an unauthenticated remote attacker to supply a malicious schema to an affected checker web service, which can result in arbitrary.",
-      "leaderTakeaway": "Confirm whether Validator Nu.Validator runs anywhere on your network and verify remediation before the CISA due date.",
+      "published": "2026-12-30",
+      "summary": "Trellix HX Console contains an authentication bypass using an alternate path or channel vulnerability. An unauthenticated remote attacker with network access to an affected HX Console may send specially crafted data to bypass application.",
+      "leaderTakeaway": "Confirm whether Trellix Trellix HX Console runs anywhere on your network and verify remediation before the CISA due date.",
       "discussionPrompt": "How do you keep active vulnerability tracking clear and calm for non technical executives?",
       "tags": [
         "CISA KEV",
@@ -1771,14 +1771,14 @@
       ]
     },
     {
-      "id": "kev-cve202652728",
+      "id": "kev-cve2026149566",
       "pillar": "security",
       "source": "CISA Known Exploited Vulnerabilities",
-      "title": "pluginsGLPI GenericObject: pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability (CVE 2026 52728)",
+      "title": "Broadcom VMware vCenter: Broadcom VMware vCenter OS Command Injection Vulnerability (CVE 2026 149566)",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published": "2026-12-29",
-      "summary": "pluginsGLPI GenericObject contains an improper control of generation of code vulnerability in object type name handling. An authenticated user with permission to update GenericObject object types can inject PHP code into generated locale.",
-      "leaderTakeaway": "Confirm whether pluginsGLPI GenericObject runs anywhere on your network and verify remediation before the CISA due date.",
+      "published": "2026-12-30",
+      "summary": "Broadcom VMware vCenter contains an OS command injection vulnerability in the sendmail workflow that allows an authenticated attacker with administrative privileges and network access to execute arbitrary commands on vCenter.",
+      "leaderTakeaway": "Confirm whether Broadcom VMware vCenter runs anywhere on your network and verify remediation before the CISA due date.",
       "discussionPrompt": "How do you keep active vulnerability tracking clear and calm for non technical executives?",
       "tags": [
         "CISA KEV",
@@ -1787,14 +1787,14 @@
       ]
     },
     {
-      "id": "kev-cve202015175",
+      "id": "kev-cve202613403",
       "pillar": "security",
       "source": "CISA Known Exploited Vulnerabilities",
-      "title": "GLPI Project / Teclib GLPI: Teclib GLPI Files or Directories Accessible to External Parties Vulnerability (CVE 2020 15175)",
+      "title": "Trellix Trellix HX Console: Trellix HX Console Server Side Request Forgery Vulnerability (CVE 2026 13403)",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published": "2026-12-29",
-      "summary": "Teclib GLPI contains a files or directories accessible to external parties vulnerability in the pluginimage.send.php endpoint.",
-      "leaderTakeaway": "Confirm whether GLPI Project / Teclib GLPI runs anywhere on your network and verify remediation before the CISA due date.",
+      "published": "2026-12-30",
+      "summary": "Trellix HX Console contains a server side request forgery vulnerability in an unauthenticated PDF generation endpoint. An unauthenticated remote attacker can supply an arbitrary code query parameter that causes server side requests and.",
+      "leaderTakeaway": "Confirm whether Trellix Trellix HX Console runs anywhere on your network and verify remediation before the CISA due date.",
       "discussionPrompt": "How do you keep active vulnerability tracking clear and calm for non technical executives?",
       "tags": [
         "CISA KEV",
@@ -1803,14 +1803,14 @@
       ]
     },
     {
-      "id": "kev-cve2026149358",
+      "id": "kev-cve2026107101",
       "pillar": "security",
       "source": "CISA Known Exploited Vulnerabilities",
-      "title": "CAREL boss Supervisors: CAREL boss Supervisors Use of Weak Credentials Vulnerability (CVE 2026 149358)",
+      "title": "Trellix Trellix HX Console: Trellix HX Console Authentication Bypass by Spoofing Vulnerability (CVE 2026 107101)",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published": "2026-12-29",
-      "summary": "CAREL boss supervisors contain a use of weak credentials vulnerability that allows a remote attacker with access to the web management interface to use predictable credentials for a built in privileged account.",
-      "leaderTakeaway": "Confirm whether CAREL boss Supervisors runs anywhere on your network and verify remediation before the CISA due date.",
+      "published": "2026-12-30",
+      "summary": "Trellix HX Console contains an authentication bypass by spoofing vulnerability caused by improper Host header validation.",
+      "leaderTakeaway": "Confirm whether Trellix Trellix HX Console runs anywhere on your network and verify remediation before the CISA due date.",
       "discussionPrompt": "How do you keep active vulnerability tracking clear and calm for non technical executives?",
       "tags": [
         "CISA KEV",
@@ -1819,14 +1819,14 @@
       ]
     },
     {
-      "id": "kev-cve2026152654",
+      "id": "kev-cve202694182",
       "pillar": "security",
       "source": "CISA Known Exploited Vulnerabilities",
-      "title": "SonicWall SMA1000 Appliances: SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability (CVE 2026 152654)",
+      "title": "PaperCut PaperCut NG/MF: PaperCut NG/MF Weak Authentication Vulnerability (CVE 2026 94182)",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published": "2026-12-28",
-      "summary": "SonicWall SMA1000 Appliances contain an authentication bypass using an alternate path or channel in the management console REST API vulnerability.",
-      "leaderTakeaway": "Confirm whether SonicWall SMA1000 Appliances runs anywhere on your network and verify remediation before the CISA due date.",
+      "published": "2026-12-30",
+      "summary": "PaperCut NG/MF contains a weak authentication vulnerability in its Release Station XML RPC functionality that can allow an unauthenticated remote attacker to obtain a valid authentication token and access protected application.",
+      "leaderTakeaway": "Confirm whether PaperCut PaperCut NG/MF runs anywhere on your network and verify remediation before the CISA due date.",
       "discussionPrompt": "How do you keep active vulnerability tracking clear and calm for non technical executives?",
       "tags": [
         "CISA KEV",
@@ -1835,14 +1835,14 @@
       ]
     },
     {
-      "id": "kev-cve2026139968",
+      "id": "kev-cve2026160616",
       "pillar": "security",
       "source": "CISA Known Exploited Vulnerabilities",
-      "title": "Six Apart Movable Type: Six Apart Movable Type Code Injection Vulnerability (CVE 2026 139968)",
+      "title": "PaperCut PaperCut NG/MF: PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability (CVE 2026 160616)",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-      "published": "2026-12-28",
-      "summary": "Six Apart Movable Type contains a code injection vulnerability that may allow a remote unauthenticated attacker to execute arbitrary Perl code.",
-      "leaderTakeaway": "Confirm whether Six Apart Movable Type runs anywhere on your network and verify remediation before the CISA due date.",
+      "published": "2026-12-30",
+      "summary": "PaperCut NG/MF contains an insufficient granularity of access control vulnerability in an external API that allows an authenticated nonprivileged attacker to modify restricted configuration and security settings.",
+      "leaderTakeaway": "Confirm whether PaperCut PaperCut NG/MF runs anywhere on your network and verify remediation before the CISA due date.",
       "discussionPrompt": "How do you keep active vulnerability tracking clear and calm for non technical executives?",
       "tags": [
         "CISA KEV",
@@ -2153,7 +2153,7 @@
       "source": "EdTech Higher Education",
       "title": "HBCU Enrollment Is Booming: How Campus IT Infrastructure Is Keeping Up",
       "url": "https://edtechmagazine.com/higher/article/2026/12/hbcu-enrollment-booming-how-campus-it-infrastructure-keeping-perfcon",
-      "published": "2026-12-29",
+      "published": "2026-12-30",
       "summary": "As higher ed comes to terms with the impact of declining enrollment and grapples with merging universities and shuttering doors, nearly half of HBCUs are navigating an entirely different reality: scaling in real time for the overflow that.",
       "leaderTakeaway": "Look past the feature announcement and ask how this changes daily work for teachers, faculty, students, and support staff.",
       "discussionPrompt": "Does this shift actually reduce friction in classrooms and offices, or does it add another layer to manage?",
@@ -2163,17 +2163,45 @@
       ]
     },
     {
-      "id": "aws-whats-new-amazonec2m9ginstancesarenowa",
+      "id": "edtech-k12-5waysk12districtscanavoidmak",
+      "pillar": "edtech",
+      "source": "EdTech K12",
+      "title": "5 Ways K, 12 Districts Can Avoid Making Mistakes in Multicloud Environments",
+      "url": "https://edtechmagazine.com/k12/article/2026/12/5-ways-k-12-districts-can-avoid-making-mistakes-multicloud-environments",
+      "published": "2026-12-30",
+      "summary": "It’s rare that K, 12 schools set out to create a multicloud environment from day one. Rather, most arrive there over time.",
+      "leaderTakeaway": "Look past the feature announcement and ask how this changes daily work for teachers, faculty, students, and support staff.",
+      "discussionPrompt": "Does this shift actually reduce friction in classrooms and offices, or does it add another layer to manage?",
+      "tags": [
+        "Cloud",
+        "K12"
+      ]
+    },
+    {
+      "id": "aws-whats-new-amazonconnectcustomernowlets",
       "pillar": "big-tech",
       "source": "AWS What's New",
-      "title": "Amazon EC2 M9g instances are now available in additional regions",
-      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-m9g-instances-additional-regions/",
-      "published": "2026-12-23",
-      "summary": "Starting today, Amazon Elastic Compute Cloud (Amazon EC2) M9g, powered by AWS Graviton5 processors, are available in Europe (Stockholm. London, Paris).",
+      "title": "Amazon Connect Customer now lets you disable after contact work for individual agents",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-disable-acw/",
+      "published": "2026-12-29",
+      "summary": "Amazon Connect Customer now lets contact center administrators disable After Contact Work (ACW) for individual agents, so an agent moves straight to the next contact as soon as one ends and the contact center runs leaner operations.",
       "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
       "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
       "tags": [
-        "AI and Agents",
+        "AI and Agents"
+      ]
+    },
+    {
+      "id": "aws-whats-new-amazonworkspacesnowsupportsi",
+      "pillar": "big-tech",
+      "source": "AWS What's New",
+      "title": "Amazon WorkSpaces now supports Identity and Access Management (IAM) roles for WorkSpaces Personal",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/workspaces-iam-roles-personal/",
+      "published": "2026-12-29",
+      "summary": "Amazon WorkSpaces Personal now supports AWS Identity and Access Management (IAM) roles, so a WorkSpace, or every WorkSpace in a directory, can access AWS services without long term access keys stored on the desktop.",
+      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
+      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
+      "tags": [
         "Identity",
         "Cloud"
       ]
@@ -2226,42 +2254,12 @@
       ]
     },
     {
-      "id": "microsoft-blog-scalingaivaluewithoutlosingc",
-      "pillar": "big-tech",
-      "source": "Microsoft Official Blog",
-      "title": "Scaling AI value without losing control: Lessons from Frontier Firms",
-      "url": "https://blogs.microsoft.com/blog/2026/11/12/scaling-ai-value-without-losing-control-lessons-from-frontier-firms/",
-      "published": "2026-11-12",
-      "summary": "Results are widespread. Value at scale is not, and that gap is what this year’s research from IDC, commissioned by Microsoft, set out to explain.",
-      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
-      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
-      "tags": [
-        "AI and Agents",
-        "Identity"
-      ]
-    },
-    {
-      "id": "google-cloud-buildinthecloudshipbehindthe",
-      "pillar": "big-tech",
-      "source": "Google Cloud Blog",
-      "title": "Build in the cloud, ship behind the air gap: Cloud speed DevX with GDC Sandbox",
-      "url": "https://cloud.google.com/blog/topics/hybrid-cloud/develop-for-behind-the-air-gap-with-gdc-sandbox/",
-      "published": "",
-      "summary": "Update from Google Cloud Blog covering practical platform and operational changes.",
-      "leaderTakeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear.",
-      "discussionPrompt": "If your team adopted this capability next quarter, which manual workflow would you retire first?",
-      "tags": [
-        "AI and Agents",
-        "Cloud"
-      ]
-    },
-    {
       "id": "walkthrough-reimagine-it",
       "pillar": "how-it-works",
       "source": "Tool Walkthrough · Reimagine IT",
       "title": "How Reimagine IT Works: Five Repeatable Moves for Any IT Project",
       "url": "https://niccarroll.org/reimagine.html",
-      "published": "2026-12-29",
+      "published": "2026-12-30",
       "summary": "Purpose: Replace months of siloed planning with a governed, repeatable project loop that works for an app, a process, or a campus initiative. How it functions: Every project follows the exact same five moves: Frame it, Build it, Loop it, Launch it, and Tend it. The project owner, security, and operations sit in the room from hour one so guardrails are built in rather than bolted on.",
       "leaderTakeaway": "Pick one recurring bottleneck this week, put the decision makers in one room for 60 minutes, frame the end goal, and leave with a working first draft instead of another meeting invite.",
       "discussionPrompt": "What is one project in your queue right now that would move faster if you ran a repeatable five step loop with security and operations in the room from day one?",
@@ -2280,7 +2278,7 @@
       "source": "Tool Walkthrough · K12 AI Playbook",
       "title": "How the K12 AI Playbook Functions: 24 Live Tools Built on Google Workspace",
       "url": "https://niccarroll.org/k12-playbook.html",
-      "published": "2026-12-29",
+      "published": "2026-12-30",
       "summary": "Purpose: Help educators and district staff build safe, practical operational tools inside Google Workspace without waiting years for custom vendor software. How it functions: Each tool shares one clean Material Design 3 Light template backed by Google Sheets and Apps Script, with built in Georgia standards lookup, offline first saving, and zero external API keys required.",
       "leaderTakeaway": "Standardize on one shared template and one copy and deploy guide (niccarroll.org/k12-directions) so every new tool looks, saves, and backs up the exact same way.",
       "discussionPrompt": "If your staff had one shared, governed template for building simple Google Sheets backed tools, which spreadsheet headache would disappear first?",
@@ -2299,7 +2297,7 @@
       "source": "Tool Walkthrough · NextGen SIS",
       "title": "How NextGen SIS Stays Fast and Reliable Under Real School Day Load",
       "url": "https://niccarroll.org/showcase.html#sis",
-      "published": "2026-12-29",
+      "published": "2026-12-30",
       "summary": "Purpose: Demonstrate how a district self hosted student information system can keep full data ownership while meeting enterprise reliability expectations. How it functions: Runs as a containerized web app with shared cached district reports, paginated state reporting checks, and single query teacher home pages. Load tested with 42 machines simulating 10,332 concurrent users and 387,677 pages served in 26 minutes.",
       "leaderTakeaway": "Build automated nightly quality checks and real load testing into your release rhythm so performance and reliability are measured every week, not guessed on the first day of school.",
       "discussionPrompt": "How does your team test whether mission critical campus systems will hold up on the busiest morning of the semester before users hit them?",
@@ -2318,7 +2316,7 @@
       "source": "Tool Walkthrough · EduSite CMS",
       "title": "How EduSite Keeps Every School Website Accessible and On Brand Consistently",
       "url": "https://niccarroll.org/showcase.html#edusite",
-      "published": "2026-12-29",
+      "published": "2026-12-30",
       "summary": "Purpose: Give districts one accessible Section 508 and 504 website platform so every school site stays compliant without duplicating design work. How it functions: Separates content from design through an uploadable district brand package. Colors, contrast ratios, typography, and accessible layouts are enforced automatically across every school page.",
       "leaderTakeaway": "Lock accessibility and brand contrast into the template layer and test it automatically before publishing, so compliance happens by default instead of through manual audits.",
       "discussionPrompt": "Where does website accessibility or brand drift usually creep in across your schools or departments?",
@@ -2337,7 +2335,7 @@
       "source": "Tool Walkthrough · RosterEditor",
       "title": "How RosterEditor Fixes OneRoster Files Before Classroom Logins Break",
       "url": "https://rostereditor.niccarroll.org",
-      "published": "2026-12-29",
+      "published": "2026-12-30",
       "summary": "Purpose: Let IT teams inspect, validate, and clean OneRoster 1.1 and 1.2 files immediately without waiting on support tickets. How it functions: Loads standard OneRoster CSV bundles directly in the browser, flags missing links or schema mismatches, lets staff fix records visually, and exports clean, validated files ready for sync.",
       "leaderTakeaway": "Run every roster export through a repeatable validation check before pushing to identity and learning platforms so sync errors never reach teachers on Monday morning.",
       "discussionPrompt": "How much time does your team spend each semester chasing down broken roster syncs and missing class enrollments?",
@@ -2356,7 +2354,7 @@
       "source": "Tool Walkthrough · Resume Builder",
       "title": "How One Structured File Powers Seven Consistent Career Documents",
       "url": "https://niccarroll.org/showcase.html#resume-builder",
-      "published": "2026-12-29",
+      "published": "2026-12-30",
       "summary": "Purpose: Eliminate version drift by separating career facts from visual layout so updates happen once and stay accurate everywhere. How it functions: Reads one structured JSON source of truth and renders seven clean resume styles plus a full portfolio site, keeping every date, credential, and metric aligned automatically.",
       "leaderTakeaway": "Apply the single source of truth pattern to your IT documentation, service catalogs, and board reports: update the data once and let templates render every view consistently.",
       "discussionPrompt": "Where in your IT department are people still copying and pasting the same facts into four different documents every month?",
@@ -2375,7 +2373,7 @@
       "source": "Tool Walkthrough · Daily Tech Brief",
       "title": "How My Automated Daily Tech Brief Turns Official Alerts Into a Morning Habit",
       "url": "https://niccarroll.org/brief.html",
-      "published": "2026-12-29",
+      "published": "2026-12-30",
       "summary": "Purpose: Keep technology leaders informed on practical Big Tech, CISA security, and education shifts in five minutes a morning without hunting through dozens of tabs. How it functions: A scheduled workflow pulls official RSS and JSON alerts from Google, Microsoft, AWS, OpenAI, CISA, and education publications each morning, ranks practical impact, and publishes one clean page.",
       "leaderTakeaway": "Automate your daily information intake on a fixed schedule so you spend your morning thinking and leading people instead of scrolling for updates.",
       "discussionPrompt": "What is your daily habit for tracking major platform releases and security alerts without letting news take over your morning?",
@@ -2394,7 +2392,7 @@
       "source": "Reimagining IT Leadership",
       "title": "The Modern Executive Tech Leader Wears Every Hat at Once",
       "url": "https://niccarroll.org/reimagine.html",
-      "published": "2026-12-29",
+      "published": "2026-12-30",
       "summary": "In one morning, an executive technology leader shifts from security risk, to instructional impact, to infrastructure budget, to coaching staff through change. The role is no longer managing tickets. It is unifying leadership, technology, innovation, and security around people.",
       "leaderTakeaway": "Stop treating CIO, CTO, and CISO thinking as separate silos. The strongest decisions happen when vision, architecture, and risk sit in the same room from minute one.",
       "discussionPrompt": "Which hat is hardest to balance in your meetings right now: innovation, security, budget, or people leadership?",
@@ -2411,7 +2409,7 @@
       "source": "Reimagining IT Leadership",
       "title": "Why AI Agents Build Real Literacy Faster Than Chatbot Workshops",
       "url": "https://niccarroll.org/k12-playbook.html",
-      "published": "2026-12-29",
+      "published": "2026-12-30",
       "summary": "Many institutions spend a year running AI literacy slide decks before letting staff solve a real bottleneck. When teams build practical workflows and agents around actual daily work, literacy grows organically because people see what works and where guardrails belong.",
       "leaderTakeaway": "Reclaim human capacity first. Pair domain experts with clear security guardrails and build one real workflow together instead of writing another policy binder.",
       "discussionPrompt": "Have you seen better adoption from broad AI literacy training, or from helping teams solve one real operational headache first?",
@@ -2427,7 +2425,7 @@
       "source": "Reimagining IT Leadership",
       "title": "Reimagining Project Delivery: From Months of Planning to Building in the Room",
       "url": "https://niccarroll.org/reimagine.html",
-      "published": "2026-12-29",
+      "published": "2026-12-30",
       "summary": "Traditional IT projects spend months scoping behind closed doors before users ever touch a screen. Putting the project owner, security, and operations in the same room turns months of handoffs into short, governed build loops.",
       "leaderTakeaway": "Speed does not require cutting corners. Security and accessibility move faster when experts build them in from hour one rather than bolting them on at launch.",
       "discussionPrompt": "What is one recurring campus or district project that takes months today only because the right decision makers are not in the room together?",
@@ -2443,7 +2441,7 @@
       "source": "Reimagining IT Leadership",
       "title": "Security as an Enabler of Teaching and Innovation, Not the Department of No",
       "url": "https://niccarroll.org/security.html",
-      "published": "2026-12-29",
+      "published": "2026-12-30",
       "summary": "When security teams only show up at the end of a project with a checklist, innovation slows to a crawl and shadow IT grows. When security leaders partner early with faculty, staff, and builders, campuses get safer systems and faster progress.",
       "leaderTakeaway": "Measure security leadership by how safely you help the institution move forward, not by how many requests you block.",
       "discussionPrompt": "How does your team bring security into new technology conversations early enough to say yes safely?",
@@ -2459,7 +2457,7 @@
       "source": "Reimagining IT Leadership",
       "title": "Small, Medium, or Large: Every IT Organization Carries the Same Expectations",
       "url": "https://niccarroll.org/showcase.html",
-      "published": "2026-12-29",
+      "published": "2026-12-30",
       "summary": "Small, medium, and large organizations all have to do the same core work and meet the same expectations to build a safe, secure, and reliable technology environment. The difference is staffing, and leadership clarity is what bridges the gap either way.",
       "leaderTakeaway": "Whether you lead a large division or a stretched team, focus on removing repetitive friction, aligning people around clear standards, and automating routine checks so your staff can focus on security and reliability.",
       "discussionPrompt": "What part of keeping a safe, secure, and reliable environment feels hardest to scale at your organization's current size?",
@@ -2475,7 +2473,7 @@
       "source": "Reimagining IT Leadership",
       "title": "Why Clean Identity and Access Management Unlocks Everything Else",
       "url": "https://niccarroll.org/showcase.html",
-      "published": "2026-12-29",
+      "published": "2026-12-30",
       "summary": "Every new AI tool, portal, and classroom platform depends on knowing who someone is and what they should access. Without clean rostering and role based access, even the best software creates friction and risk.",
       "leaderTakeaway": "Invest in identity hygiene before buying the next shiny platform. Clean roles protect data and make single sign on invisible for students and staff.",
       "discussionPrompt": "Where does identity or access friction slow your students and staff down the most today?",
@@ -2773,25 +2771,25 @@
   ],
   "dailyDrafts": [
     {
-      "id": "daily-roundup-2026-12-29",
+      "id": "daily-roundup-2026-12-30",
       "pillar": "edtech",
       "pillarName": "Daily Brief Roundup",
       "audience": "P20",
       "angle": "Daily 3 item executive briefing linking to niccarroll.org/brief.html",
-      "post": "Three practical shifts on my radar today for education and technology leaders (December 29, 2026):\n\n• EdTech Higher Education: 4 Ways AI Shaped Higher Ed IT This Year.\n• AWS What's New: AWS Quick brings Flows automation, research, upgraded agents, and a new web experience to AWS GovCloud (US West).\n• Microsoft Security Blog: Microsoft named an Overall Leader in the KuppingerCole Analysts Leadership Compass AI SPM 2026.\n\nNone of this is hype. Each one touches how IT and security teams protect people, simplify systems, and free up time for real work.\n\nI pulled the takeaways and source links into today's Daily Tech Brief on niccarroll.org/brief.\n\nWhich of these is showing up on your team's agenda this week?\n\n#EdTech #TechLeadership #HigherEdIT",
+      "post": "Three practical shifts on my radar today for education and technology leaders (December 30, 2026):\n\n• EdTech Higher Education: 4 Ways AI Shaped Higher Ed IT This Year.\n• AWS What's New: AWS Quick brings Flows automation, research, upgraded agents, and a new web experience to AWS GovCloud (US West).\n• Microsoft Security Blog: Microsoft named an Overall Leader in the KuppingerCole Analysts Leadership Compass AI SPM 2026.\n\nNone of this is hype. Each one touches how IT and security teams protect people, simplify systems, and free up time for real work.\n\nI pulled the takeaways and source links into today's Daily Tech Brief on niccarroll.org/brief.\n\nWhich of these is showing up on your team's agenda this week?\n\n#EdTech #TechLeadership #HigherEdIT",
       "sourceUrl": "https://niccarroll.org/brief.html"
     },
     {
-      "id": "daily-leadership-2026-12-29",
+      "id": "daily-leadership-2026-12-30",
       "pillar": "leadership",
       "pillarName": "Reimagining IT Leadership",
       "audience": "P20",
-      "angle": "Why Clean Identity and Access Management Unlocks Everything Else",
-      "post": "Being an executive technology leader today is rarely about wearing one title.\n\nEvery new AI tool, portal, and classroom platform depends on knowing who someone is and what they should access. Without clean rostering and role based access, even the best software creates friction and risk.\n\nInvest in identity hygiene before buying the next shiny platform. Clean roles protect data and make single sign on invisible for students and staff.\n\nThis is why I focus so much on reimagining what IT can be. It is not about chasing another tool. It is about leading people and blending vision, technology, innovation, and security into one clear direction.\n\nWhere does identity or access friction slow your students and staff down the most today?\n\n#TechLeadership #CIO #CISO",
-      "sourceUrl": "https://niccarroll.org/showcase.html"
+      "angle": "The Modern Executive Tech Leader Wears Every Hat at Once",
+      "post": "Being an executive technology leader today is rarely about wearing one title.\n\nIn one morning, an executive technology leader shifts from security risk, to instructional impact, to infrastructure budget, to coaching staff through change. The role is no longer managing tickets. It is unifying leadership, technology, innovation, and security around people.\n\nStop treating CIO, CTO, and CISO thinking as separate silos. The strongest decisions happen when vision, architecture, and risk sit in the same room from minute one.\n\nThis is why I focus so much on reimagining what IT can be. It is not about chasing another tool. It is about leading people and blending vision, technology, innovation, and security into one clear direction.\n\nWhich hat is hardest to balance in your meetings right now: innovation, security, budget, or people leadership?\n\n#TechLeadership #CIO #CISO",
+      "sourceUrl": "https://niccarroll.org/reimagine.html"
     },
     {
-      "id": "daily-bigtech-2026-12-29",
+      "id": "daily-bigtech-2026-12-30",
       "pillar": "big-tech",
       "pillarName": "Big Tech and AI",
       "audience": "P20",
@@ -2800,7 +2798,7 @@
       "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-flows-govcloud-west/"
     },
     {
-      "id": "daily-security-2026-12-29",
+      "id": "daily-security-2026-12-30",
       "pillar": "security",
       "pillarName": "Cybersecurity Alerts",
       "audience": "Higher Ed",
@@ -2809,16 +2807,47 @@
       "sourceUrl": "https://www.microsoft.com/en-us/security/blog/2026/12/15/microsoft-named-an-overall-leader-in-the-kuppingercole-analysts-leadership-compass-ai-spm-2026/"
     },
     {
-      "id": "daily-walkthrough-2026-12-29",
+      "id": "daily-walkthrough-2026-12-30",
       "pillar": "how-it-works",
       "pillarName": "How It Works Walkthrough",
       "audience": "P20",
-      "angle": "How NextGen SIS Stays Fast and Reliable Under Real School Day Load",
-      "post": "Talking about reimagining IT is easy. Showing how the work actually functions and how to repeat it consistently is what helps teams move.\n\nPurpose: Demonstrate how a district self hosted student information system can keep full data ownership while meeting enterprise reliability expectations.\n\nHow it functions: Runs as a containerized web app with shared cached district reports, paginated state reporting checks, and single query teacher home pages. Load tested with 42 machines simulating 10,332 concurrent users and 387,677 pages served in 26 minutes.\n\nHow to do it consistently: Build automated nightly quality checks and real load testing into your release rhythm so performance and reliability are measured every week, not guessed on the first day of school.\n\nSee it live: niccarroll.org/showcase#sis\n\nHow does your team test whether mission critical campus systems will hold up on the busiest morning of the semester before users hit them?\n\n#ReimagineIT #EdTech #TechLeadership",
-      "sourceUrl": "https://niccarroll.org/showcase.html#sis"
+      "angle": "How EduSite Keeps Every School Website Accessible and On Brand Consistently",
+      "post": "Talking about reimagining IT is easy. Showing how the work actually functions and how to repeat it consistently is what helps teams move.\n\nPurpose: Give districts one accessible Section 508 and 504 website platform so every school site stays compliant without duplicating design work.\n\nHow it functions: Separates content from design through an uploadable district brand package. Colors, contrast ratios, typography, and accessible layouts are enforced automatically across every school page.\n\nHow to do it consistently: Lock accessibility and brand contrast into the template layer and test it automatically before publishing, so compliance happens by default instead of through manual audits.\n\nSee it live: niccarroll.org/showcase#edusite\n\nWhere does website accessibility or brand drift usually creep in across your schools or departments?\n\n#ReimagineIT #EdTech #TechLeadership",
+      "sourceUrl": "https://niccarroll.org/showcase.html#edusite"
     }
   ],
   "archive": [
+    {
+      "date": "2026-12-30",
+      "dateLabel": "Wednesday, December 30, 2026",
+      "month": "December 2026",
+      "focusPillar": "big-tech",
+      "focusName": "Big Tech and AI",
+      "summary": "Today's focus is Big Tech and AI: Platform shifts and AI releases from major technology companies that change how teams build and work.",
+      "items": [
+        {
+          "pillar": "edtech",
+          "source": "EdTech Higher Education",
+          "title": "4 Ways AI Shaped Higher Ed IT This Year",
+          "url": "https://edtechmagazine.com/higher/article/2026/12/4-ways-ai-shaped-higher-ed-it-year",
+          "takeaway": "Look past the feature announcement and ask how this changes daily work for teachers, faculty, students, and support staff."
+        },
+        {
+          "pillar": "leadership",
+          "source": "Reimagining IT Leadership",
+          "title": "The Modern Executive Tech Leader Wears Every Hat at Once",
+          "url": "https://niccarroll.org/reimagine.html",
+          "takeaway": "Stop treating CIO, CTO, and CISO thinking as separate silos. The strongest decisions happen when vision, architecture, and risk sit in the same room from minute one."
+        },
+        {
+          "pillar": "big-tech",
+          "source": "AWS What's New",
+          "title": "AWS Quick brings Flows automation, research, upgraded agents, and a new web experience to AWS GovCloud (US West)",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-flows-govcloud-west/",
+          "takeaway": "Evaluate how this platform update can remove repetitive work for your team while keeping identity, privacy, and governance clear."
+        }
+      ]
+    },
     {
       "date": "2026-12-29",
       "dateLabel": "Tuesday, December 29, 2026",
