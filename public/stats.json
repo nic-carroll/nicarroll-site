@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T18:57:36Z",
+  "updatedAt": "2027-01-02T17:29:06Z",
   "window": "Last 30 Days",
   "source": "niccarroll.org anonymous click and download counters (zero cookies, zero visitor IDs)",
   "topDownloads": [
@@ -59,7 +59,7 @@
       "id": "home",
       "label": "Home",
       "url": "",
-      "count": 132
+      "count": 137
     },
     {
       "id": "fact_vs_myth_cloud_privacy",
@@ -108,6 +108,12 @@
       "label": "Showcase Html",
       "url": "",
       "count": 6
+    },
+    {
+      "id": "brand_html",
+      "label": "Brand Html",
+      "url": "",
+      "count": 5
     },
     {
       "id": "installments_vol_45_html",
@@ -166,12 +172,6 @@
     {
       "id": "reimagine_html",
       "label": "Reimagine Html",
-      "url": "",
-      "count": 5
-    },
-    {
-      "id": "security_html",
-      "label": "Security Html",
       "url": "",
       "count": 5
     }
